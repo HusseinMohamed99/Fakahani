@@ -57,16 +57,12 @@ class PageViewItem extends StatelessWidget {
           ),
         ),
         verticalSpacing(64),
-        Column(
-          children: [
-            title,
-            verticalSpacing(24),
-            Text(
-              subTitle,
-              style: StyleManager.onBoardingSubTitleStyle(context: context),
-              textAlign: TextAlign.center,
-            ),
-          ],
+        title,
+        verticalSpacing(24),
+        Text(
+          subTitle,
+          style: StyleManager.onBoardingSubTitleStyle(context: context),
+          textAlign: TextAlign.center,
         ).hPadding(24),
       ],
     );
