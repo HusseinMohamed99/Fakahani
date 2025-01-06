@@ -1,5 +1,9 @@
+import 'package:fakhani/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'features/on_boarding/presentation/views/on_boarding_view.dart';
 
 class FakhaniApp extends StatelessWidget {
   const FakhaniApp({super.key});
@@ -18,10 +22,19 @@ class FakhaniApp extends StatelessWidget {
             textScaler: const TextScaler.linear(1.0),
           ),
           child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            localizationsDelegates: [
+              S.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: S.delegate.supportedLocales,
+            locale: const Locale('ar'),
             // Using "navigatorKey.currentState?.pushNamed(route, arguments: arguments);"
             navigatorKey: navigatorKey,
             title: 'Fakhani App',
-            home: Text('Hello World'),
+            home: OnBoardingView(),
           ),
         );
       },

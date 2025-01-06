@@ -1,0 +1,52 @@
+import 'package:fakhani/core/helpers/extensions/responsive_size_extension.dart';
+import 'package:fakhani/core/helpers/extensions/widget_extension.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+class PageViewItem extends StatelessWidget {
+  const PageViewItem({
+    super.key,
+    required this.title,
+    required this.subTitle,
+    required this.image,
+    required this.backgroundImage,
+  });
+  final String image, backgroundImage, subTitle;
+  final Widget title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        SizedBox(
+          width: context.width,
+          height: context.height * 0.6,
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: SvgPicture.asset(
+                  backgroundImage,
+                  fit: BoxFit.fill,
+                ),
+              ),
+              Positioned(
+                bottom: 0,
+                left: 0,
+                right: 0,
+                child: SvgPicture.asset(
+                  image,
+                ),
+              ),
+              Text(
+                'تخط',
+              ).allPadding(
+                vPadding: 16,
+                hPadding: 16,
+              ),
+            ],
+          ),
+        )
+      ],
+    );
+  }
+}

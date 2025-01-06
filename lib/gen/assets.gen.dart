@@ -12,6 +12,20 @@ import 'package:flutter/widgets.dart';
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/page_view1_background_image.svg
+  String get pageView1BackgroundImage =>
+      'assets/images/page_view1_background_image.svg';
+
+  /// File path: assets/images/page_view1_image.svg
+  String get pageView1Image => 'assets/images/page_view1_image.svg';
+
+  /// File path: assets/images/page_view2_background_image.svg
+  String get pageView2BackgroundImage =>
+      'assets/images/page_view2_background_image.svg';
+
+  /// File path: assets/images/page_view2_image.svg
+  String get pageView2Image => 'assets/images/page_view2_image.svg';
+
   /// File path: assets/images/splash.png
   AssetGenImage get splash => const AssetGenImage('assets/images/splash.png');
 
@@ -20,7 +34,14 @@ class $AssetsImagesGen {
       const AssetGenImage('assets/images/splash_android12.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [splash, splashAndroid12];
+  List<dynamic> get values => [
+        pageView1BackgroundImage,
+        pageView1Image,
+        pageView2BackgroundImage,
+        pageView2Image,
+        splash,
+        splashAndroid12
+      ];
 }
 
 class Assets {
