@@ -9,27 +9,30 @@ class OnBoardingPageView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PageView(children: [
-      PageViewItemWidget(
-        titleParts: [
-          TitlePart(text: context.localization.welcome_to),
-          TitlePart(text: context.localization.fak, color: ColorManager.green),
-          TitlePart(
-              text: context.localization.hani, color: ColorManager.orange),
-        ],
-        subTitle: context.localization.page_view_subTitle1,
-        image: $AssetsImagesGen().pageView1Image,
-        backgroundImage: $AssetsImagesGen().pageView1BackgroundImage,
-      ),
-      PageViewItemWidget(
-        titleParts: [
-          TitlePart(text: context.localization.search),
-          TitlePart(text: " ${context.localization.shopping} "),
-        ],
-        subTitle: context.localization.page_view_subTitle2,
-        image: $AssetsImagesGen().pageView2Image,
-        backgroundImage: $AssetsImagesGen().pageView2BackgroundImage,
-      )
-    ]);
+    return PageView(
+      children: [
+        PageViewItemWidget(
+          titleParts: [
+            TitlePart(text: context.localization.welcome_to),
+            TitlePart(
+                text: context.localization.fak, color: ColorManager.green),
+            TitlePart(
+                text: context.localization.hani, color: ColorManager.orange),
+          ],
+          subTitle: context.localization.page_view_subTitle1,
+          image: $AssetsImagesGen().pageView1Image,
+          backgroundImage: $AssetsImagesGen().pageView1BackgroundImage,
+        ),
+        PageViewItemWidget(
+          titleParts: [
+            TitlePart(text: context.localization.search),
+            TitlePart(text: " ${context.localization.shopping} "),
+          ],
+          subTitle: context.localization.page_view_subTitle2,
+          image: $AssetsImagesGen().pageView2Image,
+          backgroundImage: $AssetsImagesGen().pageView2BackgroundImage,
+        )
+      ],
+    );
   }
 }
