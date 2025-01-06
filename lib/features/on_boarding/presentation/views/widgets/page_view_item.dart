@@ -2,7 +2,9 @@ import 'package:fakhani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakhani/core/helpers/extensions/responsive_size_extension.dart';
 import 'package:fakhani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakhani/core/helpers/responsive/spacing.dart';
+import 'package:fakhani/core/theming/style_manager/text_style.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class PageViewItem extends StatelessWidget {
@@ -33,8 +35,8 @@ class PageViewItem extends StatelessWidget {
               ),
               Positioned(
                 bottom: 0,
-                left: 0,
-                right: 0,
+                left: 29.w,
+                right: 29.w,
                 child: SvgPicture.asset(
                   image,
                 ),
@@ -55,12 +57,17 @@ class PageViewItem extends StatelessWidget {
           ),
         ),
         verticalSpacing(64),
-        title,
-        verticalSpacing(24),
-        Text(
-          subTitle,
-          textAlign: TextAlign.center,
-        ),
+        Column(
+          children: [
+            title,
+            verticalSpacing(24),
+            Text(
+              subTitle,
+              style: StyleManager.onBoardingSubTitleStyle(context: context),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ).hPadding(24),
       ],
     );
   }
