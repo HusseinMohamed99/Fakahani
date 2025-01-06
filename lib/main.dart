@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   initServices();
 
   runApp(
@@ -14,7 +15,6 @@ void main() async {
 }
 
 Future<void> initServices() async {
-  WidgetsFlutterBinding.ensureInitialized();
   setupGetIt();
   await ScreenUtil.ensureScreenSize();
   Bloc.observer = MyBlocObserver();

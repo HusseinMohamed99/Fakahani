@@ -33,7 +33,7 @@ class FakhaniApp extends StatelessWidget {
             locale: const Locale('ar'),
             // Using "navigatorKey.currentState?.pushNamed(route, arguments: arguments);"
             navigatorKey: navigatorKey,
-            title: 'Fakhani App',
+            title: "Fakhani",
             home: OnBoardingView(),
           ),
         );

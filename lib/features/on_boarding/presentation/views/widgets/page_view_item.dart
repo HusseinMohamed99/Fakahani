@@ -1,3 +1,4 @@
+import 'package:fakhani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakhani/core/helpers/extensions/responsive_size_extension.dart';
 import 'package:fakhani/core/helpers/extensions/widget_extension.dart';
 import 'package:flutter/material.dart';
@@ -38,7 +39,7 @@ class PageViewItem extends StatelessWidget {
                 ),
               ),
               Text(
-                'تخط',
+                context.localization.skip,
               ).allPadding(
                 vPadding: 16,
                 hPadding: 16,

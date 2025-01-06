@@ -3,7 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 extension WidgetExtension on Widget {
   // Padding
-  Widget allPadding({required double vPadding, hPadding}) => Padding(
+  Widget allPadding({required double vPadding, required double hPadding}) =>
+      Padding(
         padding: EdgeInsets.symmetric(
           vertical: vPadding.h,
           horizontal: hPadding.w,

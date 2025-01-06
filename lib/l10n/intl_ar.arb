@@ -1,1 +1,7 @@
-{}
+{
+      "@@locale": "ar",
+      "app_title": "فكهانى",
+      "@app_title": {},
+      "skip": "تخط",
+      "@skip": {}
+}

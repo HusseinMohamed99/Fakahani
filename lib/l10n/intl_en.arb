@@ -1,1 +1,7 @@
-{}
+{
+      "@@locale": "en",
+      "app_title": "Fakhani",
+      "@app_title": {},
+      "skip": "skip",
+      "@skip": {}
+}
