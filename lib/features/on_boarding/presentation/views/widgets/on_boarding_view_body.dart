@@ -1,6 +1,5 @@
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:fakhani/core/helpers/extensions/localization_extension.dart';
-import 'package:fakhani/core/helpers/extensions/responsive_size_extension.dart';
 import 'package:fakhani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakhani/core/helpers/responsive/spacing.dart';
 import 'package:fakhani/core/theming/color_manager/color_manager.dart';
@@ -32,7 +31,7 @@ class OnBoardingViewBody extends StatelessWidget {
           text: context.localization.start_now,
           onPressed: () {},
         ).hPadding(16),
-        verticalSpacing(context.height * 0.05),
+        verticalSpacing(43),
       ],
     );
   }
