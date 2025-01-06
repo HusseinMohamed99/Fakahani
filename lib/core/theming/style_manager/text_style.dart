@@ -107,12 +107,21 @@ abstract class StyleManager {
     );
   }
 
-  static TextStyle onBoardingSubTitleStyle(
-      {required BuildContext context, Color? color}) {
+  static TextStyle onBoardingGrayTextStyle(
+      {required BuildContext context, Color? color, FontWeight? fontWeight}) {
     return TextStyle(
       color: color ?? ColorManager.grey,
       fontSize: getResponsiveFontSize(context, fontSize: FontSizeHelper.s13),
-      fontWeight: FontWeightHelper.semiBold,
+      fontWeight: fontWeight ?? FontWeightHelper.semiBold,
+      fontFamily: FontFamilyHelper.standardFont,
+    );
+  }
+
+  static TextStyle onBoardingButtonStyle({required BuildContext context}) {
+    return TextStyle(
+      color: ColorManager.white,
+      fontSize: getResponsiveFontSize(context, fontSize: FontSizeHelper.s16),
+      fontWeight: FontWeightHelper.bold,
       fontFamily: FontFamilyHelper.standardFont,
     );
   }
