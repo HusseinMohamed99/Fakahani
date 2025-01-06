@@ -23,6 +23,16 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "app_title": MessageLookupByLibrary.simpleMessage("Fakhani"),
-        "skip": MessageLookupByLibrary.simpleMessage("skip")
+        "fak": MessageLookupByLibrary.simpleMessage("Fak"),
+        "hani": MessageLookupByLibrary.simpleMessage("Hani"),
+        "page_view_subTitle1": MessageLookupByLibrary.simpleMessage(
+            "Discover a unique shopping experience with Fakhani. Explore our wide range of premium fresh fruits and get the best offers and high quality."),
+        "page_view_subTitle2": MessageLookupByLibrary.simpleMessage(
+            "We offer you the best carefully selected fruits. Check out the details, photos, and ratings to make sure you choose the perfect fruit"),
+        "search": MessageLookupByLibrary.simpleMessage("Search"),
+        "shopping": MessageLookupByLibrary.simpleMessage("And Shopping"),
+        "skip": MessageLookupByLibrary.simpleMessage("skip"),
+        "start_now": MessageLookupByLibrary.simpleMessage("Start Now"),
+        "welcome_to": MessageLookupByLibrary.simpleMessage("Welcome to")
       };
 }

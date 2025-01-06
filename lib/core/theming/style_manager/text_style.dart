@@ -1,4 +1,5 @@
 import 'package:fakhani/core/helpers/responsive/responsive_font_size.dart';
+import 'package:fakhani/core/theming/color_manager/color_manager.dart';
 import 'package:fakhani/core/theming/style_manager/font_family.dart';
 import 'package:fakhani/core/theming/style_manager/font_size.dart';
 import 'package:fakhani/core/theming/style_manager/font_weight.dart';
@@ -93,6 +94,26 @@ abstract class StyleManager {
       fontWeight: FontWeightHelper.regular,
       fontFamily: FontFamilyHelper.standardFont,
       height: 1.4.h,
+    );
+  }
+
+  static TextStyle onBoardingTitleStyle(
+      {required BuildContext context, Color? color}) {
+    return TextStyle(
+      color: color ?? ColorManager.black,
+      fontSize: getResponsiveFontSize(context, fontSize: FontSizeHelper.s23),
+      fontWeight: FontWeightHelper.bold,
+      fontFamily: FontFamilyHelper.standardFont,
+    );
+  }
+
+  static TextStyle onBoardingSubTitleStyle(
+      {required BuildContext context, Color? color}) {
+    return TextStyle(
+      color: color ?? ColorManager.grey,
+      fontSize: getResponsiveFontSize(context, fontSize: FontSizeHelper.s13),
+      fontWeight: FontWeightHelper.semiBold,
+      fontFamily: FontFamilyHelper.standardFont,
     );
   }
 }

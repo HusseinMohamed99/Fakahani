@@ -2,6 +2,23 @@
       "@@locale": "en",
       "app_title": "Fakhani",
       "@app_title": {},
+      "fak": "Fak",
+      "@fak": {},
+      "hani": "Hani",
+      "@hani": {},
       "skip": "skip",
-      "@skip": {}
+      "@skip": {},
+      "welcome_to":"Welcome to",
+      "@welcome_to": {},
+      "page_view_subTitle1":"Discover a unique shopping experience with Fakhani. Explore our wide range of premium fresh fruits and get the best offers and high quality.",
+      "@page_view_subTitle1": {},
+      "page_view_subTitle2":"We offer you the best carefully selected fruits. Check out the details, photos, and ratings to make sure you choose the perfect fruit",
+      "@page_view_subTitle2": {},
+      "search":"Search",
+      "@search": {},
+      "shopping":"And Shopping",
+      "@shopping": {},
+      "start_now":"Start Now",
+      "@start_now": {}
+
 }

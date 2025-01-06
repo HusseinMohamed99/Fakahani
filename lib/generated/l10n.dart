@@ -60,11 +60,91 @@ class S {
     );
   }
 
+  /// `Fak`
+  String get fak {
+    return Intl.message(
+      'Fak',
+      name: 'fak',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hani`
+  String get hani {
+    return Intl.message(
+      'Hani',
+      name: 'hani',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `skip`
   String get skip {
     return Intl.message(
       'skip',
       name: 'skip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Welcome to`
+  String get welcome_to {
+    return Intl.message(
+      'Welcome to',
+      name: 'welcome_to',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Discover a unique shopping experience with Fakhani. Explore our wide range of premium fresh fruits and get the best offers and high quality.`
+  String get page_view_subTitle1 {
+    return Intl.message(
+      'Discover a unique shopping experience with Fakhani. Explore our wide range of premium fresh fruits and get the best offers and high quality.',
+      name: 'page_view_subTitle1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We offer you the best carefully selected fruits. Check out the details, photos, and ratings to make sure you choose the perfect fruit`
+  String get page_view_subTitle2 {
+    return Intl.message(
+      'We offer you the best carefully selected fruits. Check out the details, photos, and ratings to make sure you choose the perfect fruit',
+      name: 'page_view_subTitle2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search`
+  String get search {
+    return Intl.message(
+      'Search',
+      name: 'search',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `And Shopping`
+  String get shopping {
+    return Intl.message(
+      'And Shopping',
+      name: 'shopping',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start Now`
+  String get start_now {
+    return Intl.message(
+      'Start Now',
+      name: 'start_now',
       desc: '',
       args: [],
     );

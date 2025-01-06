@@ -22,7 +22,7 @@ class FakhaniApp extends StatelessWidget {
             textScaler: const TextScaler.linear(1.0),
           ),
           child: MaterialApp(
-            debugShowCheckedModeBanner: false,
+            locale: const Locale('ar'), debugShowCheckedModeBanner: false,
             localizationsDelegates: [
               S.delegate,
               GlobalMaterialLocalizations.delegate,
@@ -30,7 +30,6 @@ class FakhaniApp extends StatelessWidget {
               GlobalCupertinoLocalizations.delegate,
             ],
             supportedLocales: S.delegate.supportedLocales,
-            locale: const Locale('ar'),
             // Using "navigatorKey.currentState?.pushNamed(route, arguments: arguments);"
             navigatorKey: navigatorKey,
             title: "Fakhani",

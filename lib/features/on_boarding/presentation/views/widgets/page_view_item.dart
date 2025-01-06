@@ -1,6 +1,7 @@
 import 'package:fakhani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakhani/core/helpers/extensions/responsive_size_extension.dart';
 import 'package:fakhani/core/helpers/extensions/widget_extension.dart';
+import 'package:fakhani/core/helpers/responsive/spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -21,7 +22,7 @@ class PageViewItem extends StatelessWidget {
       children: [
         SizedBox(
           width: context.width,
-          height: context.height * 0.6,
+          height: context.height * 0.5,
           child: Stack(
             children: [
               Positioned.fill(
@@ -38,15 +39,28 @@ class PageViewItem extends StatelessWidget {
                   image,
                 ),
               ),
-              Text(
-                context.localization.skip,
-              ).allPadding(
-                vPadding: 16,
-                hPadding: 16,
+              Positioned(
+                top: context.height * 0.05,
+                child: GestureDetector(
+                  onTap: () {},
+                  child: Text(
+                    context.localization.skip,
+                  ).allPadding(
+                    vPadding: 16,
+                    hPadding: 16,
+                  ),
+                ),
               ),
             ],
           ),
-        )
+        ),
+        verticalSpacing(64),
+        title,
+        verticalSpacing(24),
+        Text(
+          subTitle,
+          textAlign: TextAlign.center,
+        ),
       ],
     );
   }
