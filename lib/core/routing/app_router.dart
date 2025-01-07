@@ -1,4 +1,5 @@
 import 'package:fakahani/core/routing/routes.dart';
+import 'package:fakahani/features/auth/login/presentation/view/login_view.dart';
 import 'package:fakahani/features/on_boarding/presentation/views/on_boarding_view.dart';
 import 'package:flutter/material.dart';
 
@@ -12,7 +13,12 @@ class AppRouters {
         return MaterialPageRoute(
           builder: (_) => const OnBoardingView(),
         );
+      case Routes.loginView:
+        return MaterialPageRoute(
+          builder: (_) => const LoginView(),
+        );
     }
+
     return null;
   }
 }

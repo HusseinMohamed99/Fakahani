@@ -3,6 +3,7 @@ import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
+import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:flutter/material.dart';
@@ -50,8 +51,7 @@ class PageViewItem extends StatelessWidget {
                   top: context.height * 0.03,
                   child: GestureDetector(
                     onTap: () {
-                      //TODO: navigate to login view
-                      context.pushReplacementNamed('Routes.loginView');
+                      context.pushReplacementNamed(Routes.loginView);
                     },
                     child: Text(
                       context.localization.skip,
