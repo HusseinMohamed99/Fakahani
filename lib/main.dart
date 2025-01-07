@@ -31,8 +31,8 @@ Future<void> initServices() async {
 checkIfOnBoarding() async {
   bool onBoarding = await CachingHelper.getBool(SharedPrefKeys.isOnBoarding);
   if (!onBoarding.isNullOrEmpty()) {
-    onBoardingView = true;
+    isOnBoardingView = true;
   } else {
-    onBoardingView = false;
+    isOnBoardingView = false;
   }
 }

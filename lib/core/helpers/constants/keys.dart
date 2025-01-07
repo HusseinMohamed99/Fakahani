@@ -1,5 +1,6 @@
 class SharedPrefKeys {
   static const String isOnBoarding = 'onBoarding';
 }
+
 bool isLoggedInUser = false;
-bool onBoardingView = false;
+bool isOnBoardingView = false;
