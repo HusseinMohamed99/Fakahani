@@ -1,0 +1,83 @@
+import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
+import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
+import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
+import 'package:fakahani/core/helpers/responsive/spacing.dart';
+import 'package:fakahani/core/theming/color_manager/color_manager.dart';
+import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+class PageViewItem extends StatelessWidget {
+  const PageViewItem({
+    super.key,
+    required this.title,
+    required this.subTitle,
+    required this.image,
+    required this.backgroundImage,
+    required this.isVisible,
+  });
+  final String image, backgroundImage, subTitle;
+  final Widget title;
+  final bool isVisible;
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        SizedBox(
+          width: context.width,
+          height: context.height * 0.5,
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: SvgPicture.asset(
+                  backgroundImage,
+                  fit: BoxFit.fill,
+                ),
+              ),
+              Positioned(
+                bottom: 0,
+                left: 29.w,
+                right: 29.w,
+                child: SvgPicture.asset(
+                  image,
+                ),
+              ),
+              Visibility(
+                visible: isVisible,
+                child: Positioned(
+                  top: context.height * 0.03,
+                  child: GestureDetector(
+                    onTap: () {
+                      //TODO: navigate to login view
+                      context.pushReplacementNamed('Routes.loginView');
+                    },
+                    child: Text(
+                      context.localization.skip,
+                      style: TextStyleManager.regular13(
+                        context: context,
+                        color: ColorManager.lightGrey,
+                      ),
+                    ).allPadding(
+                      vPadding: 16,
+                      hPadding: 16,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        verticalSpacing(64),
+        title,
+        verticalSpacing(24),
+        Text(
+          subTitle,
+          style: TextStyleManager.semiBold13(context: context),
+          textAlign: TextAlign.center,
+        ).hPadding(37),
+      ],
+    );
+  }
+}
