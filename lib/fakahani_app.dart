@@ -27,7 +27,8 @@ class FakahaniApp extends StatelessWidget {
             textScaler: const TextScaler.linear(1.0),
           ),
           child: MaterialApp(
-            locale: const Locale('ar'), debugShowCheckedModeBanner: false,
+            locale: const Locale('ar'),
+            debugShowCheckedModeBanner: false,
             localizationsDelegates: [
               S.delegate,
               GlobalMaterialLocalizations.delegate,
