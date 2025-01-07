@@ -4,9 +4,8 @@ import 'package:flutter/material.dart';
 
 class PageViewItemWidget extends StatelessWidget {
   final List<TitlePart> titleParts;
-  final String subTitle;
-  final String image;
-  final String backgroundImage;
+  final String subTitle, image, backgroundImage;
+  final bool isVisible;
 
   const PageViewItemWidget({
     super.key,
@@ -14,6 +13,7 @@ class PageViewItemWidget extends StatelessWidget {
     required this.subTitle,
     required this.image,
     required this.backgroundImage,
+    required this.isVisible,
   });
 
   @override
@@ -28,6 +28,7 @@ class PageViewItemWidget extends StatelessWidget {
       subTitle: subTitle,
       image: image,
       backgroundImage: backgroundImage,
+      isVisible: isVisible,
     );
   }
 }

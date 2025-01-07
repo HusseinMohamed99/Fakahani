@@ -16,10 +16,11 @@ class PageViewItem extends StatelessWidget {
     required this.subTitle,
     required this.image,
     required this.backgroundImage,
+    required this.isVisible,
   });
   final String image, backgroundImage, subTitle;
   final Widget title;
-
+  final bool isVisible;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -43,20 +44,23 @@ class PageViewItem extends StatelessWidget {
                   image,
                 ),
               ),
-              Positioned(
-                top: context.height * 0.05,
-                child: GestureDetector(
-                  onTap: () {},
-                  child: Text(
-                    context.localization.skip,
-                    style: StyleManager.onBoardingGrayTextStyle(
-                      context: context,
-                      color: ColorManager.lightGrey,
-                      fontWeight: FontWeightHelper.regular,
+              Visibility(
+                visible: isVisible,
+                child: Positioned(
+                  top: context.height * 0.05,
+                  child: GestureDetector(
+                    onTap: () {},
+                    child: Text(
+                      context.localization.skip,
+                      style: StyleManager.onBoardingGrayTextStyle(
+                        context: context,
+                        color: ColorManager.lightGrey,
+                        fontWeight: FontWeightHelper.regular,
+                      ),
+                    ).allPadding(
+                      vPadding: 16,
+                      hPadding: 16,
                     ),
-                  ).allPadding(
-                    vPadding: 16,
-                    hPadding: 16,
                   ),
                 ),
               ),

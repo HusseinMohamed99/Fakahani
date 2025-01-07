@@ -5,11 +5,16 @@ import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 
 class OnBoardingPageView extends StatelessWidget {
-  const OnBoardingPageView({super.key});
+  const OnBoardingPageView({
+    super.key,
+    required this.pageController,
+  });
+  final PageController pageController;
 
   @override
   Widget build(BuildContext context) {
     return PageView(
+      controller: pageController,
       children: [
         PageViewItemWidget(
           titleParts: [
@@ -22,6 +27,7 @@ class OnBoardingPageView extends StatelessWidget {
           subTitle: context.localization.page_view_subTitle1,
           image: $AssetsImagesGen().pageView1Image,
           backgroundImage: $AssetsImagesGen().pageView1BackgroundImage,
+          isVisible: true,
         ),
         PageViewItemWidget(
           titleParts: [
@@ -31,6 +37,7 @@ class OnBoardingPageView extends StatelessWidget {
           subTitle: context.localization.page_view_subTitle2,
           image: $AssetsImagesGen().pageView2Image,
           backgroundImage: $AssetsImagesGen().pageView2BackgroundImage,
+          isVisible: false,
         )
       ],
     );
