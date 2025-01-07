@@ -1,10 +1,10 @@
-import 'package:fakhani/core/helpers/extensions/localization_extension.dart';
-import 'package:fakhani/core/helpers/extensions/responsive_size_extension.dart';
-import 'package:fakhani/core/helpers/extensions/widget_extension.dart';
-import 'package:fakhani/core/helpers/responsive/spacing.dart';
-import 'package:fakhani/core/theming/color_manager/color_manager.dart';
-import 'package:fakhani/core/theming/style_manager/font_weight.dart';
-import 'package:fakhani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
+import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
+import 'package:fakahani/core/helpers/responsive/spacing.dart';
+import 'package:fakahani/core/theming/color_manager/color_manager.dart';
+import 'package:fakahani/core/theming/style_manager/font_weight.dart';
+import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';

@@ -1,12 +1,12 @@
-import 'package:fakhani/generated/l10n.dart';
+import 'package:fakahani/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'features/on_boarding/presentation/views/on_boarding_view.dart';
 
-class FakhaniApp extends StatelessWidget {
-  const FakhaniApp({super.key});
+class FakahaniApp extends StatelessWidget {
+  const FakahaniApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +32,7 @@ class FakhaniApp extends StatelessWidget {
             supportedLocales: S.delegate.supportedLocales,
             // Using "navigatorKey.currentState?.pushNamed(route, arguments: arguments);"
             navigatorKey: navigatorKey,
-            title: "Fakhani",
+            title: "Fakahani",
             home: OnBoardingView(),
           ),
         );

@@ -1,7 +1,7 @@
-import 'package:fakhani/core/helpers/extensions/localization_extension.dart';
-import 'package:fakhani/core/theming/color_manager/color_manager.dart';
-import 'package:fakhani/features/on_boarding/presentation/views/widgets/build_page_view_item.dart';
-import 'package:fakhani/gen/assets.gen.dart';
+import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/theming/color_manager/color_manager.dart';
+import 'package:fakahani/features/on_boarding/presentation/views/widgets/build_page_view_item.dart';
+import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 
 class OnBoardingPageView extends StatelessWidget {

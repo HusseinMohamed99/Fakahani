@@ -1,8 +1,8 @@
-import 'package:fakhani/core/helpers/responsive/responsive_font_size.dart';
-import 'package:fakhani/core/theming/color_manager/color_manager.dart';
-import 'package:fakhani/core/theming/style_manager/font_family.dart';
-import 'package:fakhani/core/theming/style_manager/font_size.dart';
-import 'package:fakhani/core/theming/style_manager/font_weight.dart';
+import 'package:fakahani/core/helpers/responsive/responsive_font_size.dart';
+import 'package:fakahani/core/theming/color_manager/color_manager.dart';
+import 'package:fakahani/core/theming/style_manager/font_family.dart';
+import 'package:fakahani/core/theming/style_manager/font_size.dart';
+import 'package:fakahani/core/theming/style_manager/font_weight.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

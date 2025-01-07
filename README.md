@@ -1,6 +1,6 @@
-# Fakhani - E-Commerce Fruit App
+# Fakahani - E-Commerce Fruit App
 
-Welcome to **Fakhani**, the ultimate E-commerce fruit app! Fakhani makes it easier than ever to browse, purchase, and manage your fruit-related orders with a smooth and user-friendly interface. Experience hassle-free fruit shopping with secure login options, flexible payment methods, real-time order tracking, and much more.
+Welcome to **Fakahani**, the ultimate E-commerce fruit app! Fakahani makes it easier than ever to browse, purchase, and manage your fruit-related orders with a smooth and user-friendly interface. Experience hassle-free fruit shopping with secure login options, flexible payment methods, real-time order tracking, and much more.
 
 [![forthebadge](https://forthebadge.com/images/badges/made-with-flutter.svg)](https://flutter.dev/)
 
@@ -84,4 +84,4 @@ For any inquiries or support, feel free to reach out:
 
 - Email: <hussein.mohmed1907@gmail.com>
 
-- GitHub: <https://github.com/HusseinMohamed99/Fakhani>
+- GitHub: <https://github.com/HusseinMohamed99/Fakahani>

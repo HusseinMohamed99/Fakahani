@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "fakhani" "\0"
+            VALUE "FileDescription", "fakahani" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "fakhani" "\0"
+            VALUE "InternalName", "fakahani" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2024 com.example. All rights reserved." "\0"
-            VALUE "OriginalFilename", "fakhani.exe" "\0"
-            VALUE "ProductName", "fakhani" "\0"
+            VALUE "OriginalFilename", "fakahani.exe" "\0"
+            VALUE "ProductName", "fakahani" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

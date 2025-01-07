@@ -1,10 +1,10 @@
 import 'package:dots_indicator/dots_indicator.dart';
-import 'package:fakhani/core/helpers/extensions/localization_extension.dart';
-import 'package:fakhani/core/helpers/extensions/widget_extension.dart';
-import 'package:fakhani/core/helpers/responsive/spacing.dart';
-import 'package:fakhani/core/theming/color_manager/color_manager.dart';
-import 'package:fakhani/core/widgets/custom_button.dart';
-import 'package:fakhani/features/on_boarding/presentation/views/widgets/on_boarding_page_view.dart';
+import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
+import 'package:fakahani/core/helpers/responsive/spacing.dart';
+import 'package:fakahani/core/theming/color_manager/color_manager.dart';
+import 'package:fakahani/core/widgets/custom_button.dart';
+import 'package:fakahani/features/on_boarding/presentation/views/widgets/on_boarding_page_view.dart';
 import 'package:flutter/material.dart';
 
 class OnBoardingViewBody extends StatelessWidget {

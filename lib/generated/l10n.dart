@@ -1,6 +1,7 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -50,20 +51,20 @@ class S {
     return Localizations.of<S>(context, S);
   }
 
-  /// `Fakhani`
+  /// `Fakahani`
   String get app_title {
     return Intl.message(
-      'Fakhani',
+      'Fakahani',
       name: 'app_title',
       desc: '',
       args: [],
     );
   }
 
-  /// `Fak`
+  /// `Faka`
   String get fak {
     return Intl.message(
-      'Fak',
+      'Faka',
       name: 'fak',
       desc: '',
       args: [],
@@ -100,10 +101,10 @@ class S {
     );
   }
 
-  /// `Discover a unique shopping experience with Fakhani. Explore our wide range of premium fresh fruits and get the best offers and high quality.`
+  /// `Discover a unique shopping experience with fakahani. Explore our wide range of premium fresh fruits and get the best offers and high quality.`
   String get page_view_subTitle1 {
     return Intl.message(
-      'Discover a unique shopping experience with Fakhani. Explore our wide range of premium fresh fruits and get the best offers and high quality.',
+      'Discover a unique shopping experience with fakahani. Explore our wide range of premium fresh fruits and get the best offers and high quality.',
       name: 'page_view_subTitle1',
       desc: '',
       args: [],

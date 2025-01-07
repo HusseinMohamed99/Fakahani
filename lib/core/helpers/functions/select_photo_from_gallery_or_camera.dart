@@ -1,4 +1,4 @@
-import 'package:fakhani/core/helpers/extensions/ui_extension.dart';
+import 'package:fakahani/core/helpers/extensions/ui_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

@@ -1,6 +1,6 @@
-import 'package:fakhani/core/helpers/extensions/responsive_size_extension.dart';
-import 'package:fakhani/core/theming/color_manager/color_manager.dart';
-import 'package:fakhani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
+import 'package:fakahani/core/theming/color_manager/color_manager.dart';
+import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

@@ -1,4 +1,4 @@
-package com.example.fakhani
+package com.example.fakahani
 
 import io.flutter.embedding.android.FlutterActivity
 

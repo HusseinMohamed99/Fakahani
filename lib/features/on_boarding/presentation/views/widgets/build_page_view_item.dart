@@ -1,5 +1,5 @@
-import 'package:fakhani/core/theming/style_manager/text_style.dart';
-import 'package:fakhani/features/on_boarding/presentation/views/widgets/page_view_item.dart';
+import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/features/on_boarding/presentation/views/widgets/page_view_item.dart';
 import 'package:flutter/material.dart';
 
 class PageViewItemWidget extends StatelessWidget {
