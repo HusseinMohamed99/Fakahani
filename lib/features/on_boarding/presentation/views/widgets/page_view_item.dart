@@ -52,7 +52,7 @@ class PageViewItem extends StatelessWidget {
                     onTap: () {},
                     child: Text(
                       context.localization.skip,
-                      style: StyleManager.onBoardingGrayTextStyle(
+                      style: TextStyleManager.onBoardingGrayTextStyle(
                         context: context,
                         color: ColorManager.lightGrey,
                         fontWeight: FontWeightHelper.regular,
@@ -72,7 +72,7 @@ class PageViewItem extends StatelessWidget {
         verticalSpacing(24),
         Text(
           subTitle,
-          style: StyleManager.onBoardingGrayTextStyle(context: context),
+          style: TextStyleManager.onBoardingGrayTextStyle(context: context),
           textAlign: TextAlign.center,
         ).hPadding(24),
       ],

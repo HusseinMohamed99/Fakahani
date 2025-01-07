@@ -45,7 +45,7 @@ class TitlePart {
   TextSpan toTextSpan(BuildContext context) {
     return TextSpan(
       text: text,
-      style: StyleManager.onBoardingTitleStyle(
+      style: TextStyleManager.onBoardingTitleStyle(
         context: context,
         color: color,
       ),
