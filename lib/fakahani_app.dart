@@ -1,3 +1,4 @@
+import 'package:fakahani/core/theming/style_manager/font_family.dart';
 import 'package:fakahani/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -27,8 +28,12 @@ class FakahaniApp extends StatelessWidget {
             textScaler: const TextScaler.linear(1.0),
           ),
           child: MaterialApp(
+            theme: ThemeData(
+              fontFamily: FontFamilyHelper.standardFont,
+            ),
             locale: const Locale('ar'),
             debugShowCheckedModeBanner: false,
+
             localizationsDelegates: [
               S.delegate,
               GlobalMaterialLocalizations.delegate,
