@@ -47,7 +47,7 @@ class PageViewItem extends StatelessWidget {
               Visibility(
                 visible: isVisible,
                 child: Positioned(
-                  top: context.height * 0.05,
+                  top: context.height * 0.03,
                   child: GestureDetector(
                     onTap: () {},
                     child: Text(

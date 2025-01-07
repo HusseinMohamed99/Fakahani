@@ -63,7 +63,7 @@ class _OnBoardingViewBodyState extends State<OnBoardingViewBody> {
             onPressed: () {},
           ).hPadding(16),
         ),
-        verticalSpacing(43),
+        verticalSpacing(24),
       ],
     );
   }
