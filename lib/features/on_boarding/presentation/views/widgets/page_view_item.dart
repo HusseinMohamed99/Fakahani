@@ -3,7 +3,6 @@ import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart'
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
-import 'package:fakahani/core/theming/style_manager/font_weight.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -52,10 +51,9 @@ class PageViewItem extends StatelessWidget {
                     onTap: () {},
                     child: Text(
                       context.localization.skip,
-                      style: TextStyleManager.onBoardingGrayTextStyle(
+                      style: TextStyleManager.regular13(
                         context: context,
                         color: ColorManager.lightGrey,
-                        fontWeight: FontWeightHelper.regular,
                       ),
                     ).allPadding(
                       vPadding: 16,
@@ -72,9 +70,9 @@ class PageViewItem extends StatelessWidget {
         verticalSpacing(24),
         Text(
           subTitle,
-          style: TextStyleManager.onBoardingGrayTextStyle(context: context),
+          style: TextStyleManager.semiBold13(context: context),
           textAlign: TextAlign.center,
-        ).hPadding(24),
+        ).hPadding(37),
       ],
     );
   }

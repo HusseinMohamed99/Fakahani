@@ -26,8 +26,7 @@ class CustomButton extends StatelessWidget {
         child: Text(
           text,
           textAlign: TextAlign.center,
-          style: textStyle ??
-              TextStyleManager.onBoardingButtonStyle(context: context),
+          style: textStyle ?? TextStyleManager.bold16(context: context),
         ),
       ),
     );
