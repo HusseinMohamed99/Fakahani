@@ -1,4 +1,5 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
@@ -48,7 +49,10 @@ class PageViewItem extends StatelessWidget {
                 child: Positioned(
                   top: context.height * 0.03,
                   child: GestureDetector(
-                    onTap: () {},
+                    onTap: () {
+                      //TODO: navigate to login view
+                      context.pushReplacementNamed('Routes.loginView');
+                    },
                     child: Text(
                       context.localization.skip,
                       style: TextStyleManager.regular13(

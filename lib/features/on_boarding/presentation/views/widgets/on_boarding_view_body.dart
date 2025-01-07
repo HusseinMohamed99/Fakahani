@@ -1,5 +1,6 @@
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
@@ -60,7 +61,10 @@ class _OnBoardingViewBodyState extends State<OnBoardingViewBody> {
           maintainState: true,
           child: CustomButton(
             text: context.localization.start_now,
-            onPressed: () {},
+            onPressed: () {
+              //TODO: navigate to login view
+              context.pushReplacementNamed('Routes.loginView');
+            },
           ).hPadding(16),
         ),
         verticalSpacing(24),
