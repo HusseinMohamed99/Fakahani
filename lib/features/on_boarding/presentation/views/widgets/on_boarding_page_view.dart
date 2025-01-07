@@ -13,7 +13,7 @@ class OnBoardingPageView extends StatelessWidget {
       children: [
         PageViewItemWidget(
           titleParts: [
-            TitlePart(text: context.localization.welcome_to),
+            TitlePart(text: "${context.localization.welcome_to} "),
             TitlePart(
                 text: context.localization.fak, color: ColorManager.green),
             TitlePart(
