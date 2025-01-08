@@ -105,7 +105,8 @@ class LoginViewBody extends StatelessWidget {
               ),
             ],
           ),
-        )
+        ),
+        SliverToBoxAdapter(child: verticalSpacing(standardVerticalPadding)),
       ],
     ).hPadding(standardHorizontalPadding);
   }
