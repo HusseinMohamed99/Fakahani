@@ -12,6 +12,7 @@ class PasswordFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomTextFormField(
+      isPassword: true,
       controller: TextEditingController(),
       textInputType: TextInputType.visiblePassword,
       hintText: context.localization.password,

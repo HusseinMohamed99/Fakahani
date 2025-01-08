@@ -12,12 +12,14 @@ class CustomTextFormField extends StatelessWidget {
     required this.controller,
     this.textInputAction,
     this.suffixIcon,
+    this.isPassword,
   });
   final String hintText;
   final TextInputType? textInputType;
   final TextEditingController controller;
   final TextInputAction? textInputAction;
   final Widget? suffixIcon;
+  final bool? isPassword;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +27,11 @@ class CustomTextFormField extends StatelessWidget {
       controller: controller,
       keyboardType: textInputType ?? TextInputType.text,
       textInputAction: textInputAction ?? TextInputAction.next,
+      obscureText: isPassword ?? false,
+      style: TextStyleManager.semiBold16(
+        context: context,
+        color: ColorManager.darkBlack,
+      ),
       decoration: InputDecoration(
         filled: true,
         fillColor: ColorManager.softWhite,
