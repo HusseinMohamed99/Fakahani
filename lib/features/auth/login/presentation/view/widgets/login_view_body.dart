@@ -80,6 +80,32 @@ class LoginViewBody extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
         ),
+        SliverToBoxAdapter(child: verticalSpacing(secondaryVerticalPadding)),
+        SliverToBoxAdapter(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Divider(
+                  color: ColorManager.lighterGrey,
+                ),
+              ),
+              Text(
+                context.localization.or,
+                textAlign: TextAlign.center,
+                style: TextStyleManager.semiBold16(
+                  context: context,
+                  color: ColorManager.mediumGrey,
+                ),
+              ).hPadding(standardHorizontalPadding),
+              Expanded(
+                child: Divider(
+                  color: ColorManager.lighterGrey,
+                ),
+              ),
+            ],
+          ),
+        )
       ],
     ).hPadding(standardHorizontalPadding);
   }
