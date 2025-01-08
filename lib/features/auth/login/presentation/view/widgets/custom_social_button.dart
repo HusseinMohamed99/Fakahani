@@ -18,28 +18,36 @@ class CustomSocialButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextButton.icon(
-      style: TextButton.styleFrom(
-        minimumSize: Size(context.width, buttonHeight.h),
-        maximumSize: Size(context.width, buttonHeight.h),
-        backgroundColor: ColorManager.softWhite,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(commonBorderRadius).r,
-          side: BorderSide(
-            color: ColorManager.lighterGrey,
-            width: 1.w,
+    return SizedBox(
+      width: context.width,
+      height: buttonHeight.h,
+      child: TextButton(
+        style: TextButton.styleFrom(
+          minimumSize: Size(context.width, buttonHeight.h),
+          maximumSize: Size(context.width, buttonHeight.h),
+          backgroundColor: ColorManager.softWhite,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(commonBorderRadius).r,
+            side: BorderSide(
+              color: ColorManager.lighterGrey,
+              width: 1.w,
+            ),
+          ),
+        ),
+        onPressed: onPressed,
+        child: ListTile(
+          visualDensity: VisualDensity(vertical: VisualDensity.minimumDensity),
+          leading: SvgPicture.asset(icon, width: 20.w, height: 20.h),
+          title: Text(
+            title,
+            textAlign: TextAlign.center,
+            style: TextStyleManager.semiBold16(
+              context: context,
+              color: ColorManager.darkBlack,
+            ),
           ),
         ),
       ),
-      onPressed: onPressed,
-      label: Text(
-        title,
-        style: TextStyleManager.semiBold16(
-          context: context,
-          color: ColorManager.darkBlack,
-        ),
-      ),
-      icon: SvgPicture.asset(icon, width: 20.w, height: 20.h),
     );
   }
 }
