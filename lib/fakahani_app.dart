@@ -10,6 +10,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class FakahaniApp extends StatelessWidget {
   const FakahaniApp({super.key, required this.appRouter});
+
   final AppRouters appRouter;
 
   @override
