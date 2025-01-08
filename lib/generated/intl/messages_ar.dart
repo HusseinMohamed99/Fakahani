@@ -23,6 +23,7 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "app_title": MessageLookupByLibrary.simpleMessage("فكهانى"),
+        "email": MessageLookupByLibrary.simpleMessage("البريد الالكترونى"),
         "fak": MessageLookupByLibrary.simpleMessage("فكـ"),
         "hani": MessageLookupByLibrary.simpleMessage("هانى"),
         "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),

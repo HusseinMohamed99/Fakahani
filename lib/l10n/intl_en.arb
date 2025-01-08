@@ -21,6 +21,9 @@
       "start_now":"Start Now",
       "@start_now": {},
       "login":"Login",
-      "@login": {}
+      "@login": {},
+      "email": "Email",
+      "@email": {}
+
 
 }

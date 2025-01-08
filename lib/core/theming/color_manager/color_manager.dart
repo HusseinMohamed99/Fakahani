@@ -12,4 +12,5 @@ class ColorManager {
   static const Color lightGreen = Color(0xFF5DB957);
   static const Color lightGrey = Color(0xFF949D9E);
   static const Color grey = Color(0xFF4E5556);
+  static const Color red = Color(0xFFF30202);
 }
