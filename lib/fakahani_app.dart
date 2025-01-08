@@ -1,6 +1,7 @@
 import 'package:fakahani/core/helpers/constants/keys.dart';
 import 'package:fakahani/core/routing/app_router.dart';
 import 'package:fakahani/core/routing/routes.dart';
+import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/font_family.dart';
 import 'package:fakahani/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -33,6 +34,10 @@ class FakahaniApp extends StatelessWidget {
           child: MaterialApp(
             theme: ThemeData(
               fontFamily: FontFamilyHelper.standardFont,
+              scaffoldBackgroundColor: ColorManager.white,
+              colorScheme: ColorScheme.fromSeed(
+                seedColor: ColorManager.green,
+              ),
             ),
             locale: const Locale('ar'),
             debugShowCheckedModeBanner: false,
