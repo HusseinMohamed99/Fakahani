@@ -39,7 +39,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "fak": MessageLookupByLibrary.simpleMessage("فكـ"),
         "forgot_password":
             MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور؟"),
-        "full_name": MessageLookupByLibrary.simpleMessage("الاسم الكامل"),
+        "full_name": MessageLookupByLibrary.simpleMessage("الاسم كامل"),
         "hani": MessageLookupByLibrary.simpleMessage("هانى"),
         "have_account":
             MessageLookupByLibrary.simpleMessage("تمتلك حساب بالفعل؟"),
