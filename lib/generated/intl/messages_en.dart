@@ -30,15 +30,21 @@ class MessageLookup extends MessageLookupByLibrary {
         "continue_with_google":
             MessageLookupByLibrary.simpleMessage("Continue with Google"),
         "create_account":
-            MessageLookupByLibrary.simpleMessage("Create an account"),
+            MessageLookupByLibrary.simpleMessage("Create an Account"),
+        "create_new_account":
+            MessageLookupByLibrary.simpleMessage("Create New Account"),
         "do_not_have_account":
             MessageLookupByLibrary.simpleMessage("Don\'t have an account?"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "fak": MessageLookupByLibrary.simpleMessage("Faka"),
         "forgot_password":
             MessageLookupByLibrary.simpleMessage("Forgot Password?"),
+        "full_name": MessageLookupByLibrary.simpleMessage("Full Name"),
         "hani": MessageLookupByLibrary.simpleMessage("Hani"),
+        "have_account":
+            MessageLookupByLibrary.simpleMessage("Already have an account?"),
         "login": MessageLookupByLibrary.simpleMessage("Login"),
+        "new_account": MessageLookupByLibrary.simpleMessage("New Account"),
         "or": MessageLookupByLibrary.simpleMessage("Or"),
         "page_view_subTitle1": MessageLookupByLibrary.simpleMessage(
             "Discover a unique shopping experience with Fakahani. Explore our wide range of premium fresh fruits and get the best offers and high quality."),
@@ -49,6 +55,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "shopping": MessageLookupByLibrary.simpleMessage("And Shopping"),
         "skip": MessageLookupByLibrary.simpleMessage("skip"),
         "start_now": MessageLookupByLibrary.simpleMessage("Start Now"),
-        "welcome_to": MessageLookupByLibrary.simpleMessage("Welcome to")
+        "terms_of_service":
+            MessageLookupByLibrary.simpleMessage("Terms of Service"),
+        "welcome_to": MessageLookupByLibrary.simpleMessage("Welcome to"),
+        "you_agree_to": MessageLookupByLibrary.simpleMessage(
+            "By creating an account, you agree to:")
       };
 }

@@ -1,6 +1,9 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
+import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 class DoNotHaveAnAccountWidget extends StatelessWidget {
@@ -26,6 +29,10 @@ class DoNotHaveAnAccountWidget extends StatelessWidget {
               context: context,
               color: ColorManager.primaryGreen,
             ),
+            recognizer: TapGestureRecognizer()
+              ..onTap = () {
+                context.pushNamed(Routes.registerView);
+              },
           ),
         ],
       ),

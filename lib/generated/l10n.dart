@@ -200,10 +200,10 @@ class S {
     );
   }
 
-  /// `Create an account`
+  /// `Create an Account`
   String get create_account {
     return Intl.message(
-      'Create an account',
+      'Create an Account',
       name: 'create_account',
       desc: '',
       args: [],
@@ -245,6 +245,66 @@ class S {
     return Intl.message(
       'Continue with Apple',
       name: 'continue_with_apple',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New Account`
+  String get new_account {
+    return Intl.message(
+      'New Account',
+      name: 'new_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Create New Account`
+  String get create_new_account {
+    return Intl.message(
+      'Create New Account',
+      name: 'create_new_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Full Name`
+  String get full_name {
+    return Intl.message(
+      'Full Name',
+      name: 'full_name',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Already have an account?`
+  String get have_account {
+    return Intl.message(
+      'Already have an account?',
+      name: 'have_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `By creating an account, you agree to:`
+  String get you_agree_to {
+    return Intl.message(
+      'By creating an account, you agree to:',
+      name: 'you_agree_to',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Terms of Service`
+  String get terms_of_service {
+    return Intl.message(
+      'Terms of Service',
+      name: 'terms_of_service',
       desc: '',
       args: [],
     );
