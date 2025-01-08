@@ -1,5 +1,4 @@
 import 'package:fakahani/core/helpers/constants/keys.dart';
-import 'package:fakahani/core/helpers/functions/app_logs.dart';
 import 'package:fakahani/core/routing/app_router.dart';
 import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/style_manager/font_family.dart';
@@ -22,7 +21,6 @@ class FakahaniApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (_, child) {
-        AppLogs.infoLog(isOnBoardingView.toString());
         SystemChrome.setPreferredOrientations([
           DeviceOrientation.portraitUp,
           DeviceOrientation.portraitDown,
