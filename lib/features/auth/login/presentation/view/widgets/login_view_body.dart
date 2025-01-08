@@ -5,13 +5,12 @@ import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
-import 'package:fakahani/core/widgets/custom_text_form_field.dart';
-import 'package:fakahani/features/auth/login/presentation/view/widgets/custom_social_button.dart';
 import 'package:fakahani/features/auth/login/presentation/view/widgets/do_not_have_an_account.dart';
+import 'package:fakahani/features/auth/login/presentation/view/widgets/email_form_field_widget.dart';
 import 'package:fakahani/features/auth/login/presentation/view/widgets/or_widget.dart';
-import 'package:fakahani/gen/assets.gen.dart';
+import 'package:fakahani/features/auth/login/presentation/view/widgets/password_form_field_widget.dart';
+import 'package:fakahani/features/auth/login/presentation/view/widgets/social_account_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LoginViewBody extends StatelessWidget {
   const LoginViewBody({super.key});
@@ -22,25 +21,11 @@ class LoginViewBody extends StatelessWidget {
       slivers: [
         SliverToBoxAdapter(child: verticalSpacing(standardAppBarBottomPadding)),
         SliverToBoxAdapter(
-          child: CustomTextFormField(
-            controller: TextEditingController(),
-            textInputType: TextInputType.emailAddress,
-            hintText: context.localization.email,
-          ),
+          child: EmailFormField(),
         ),
         SliverToBoxAdapter(child: verticalSpacing(standardVerticalPadding)),
         SliverToBoxAdapter(
-          child: CustomTextFormField(
-            controller: TextEditingController(),
-            textInputType: TextInputType.visiblePassword,
-            hintText: context.localization.password,
-            textInputAction: TextInputAction.done,
-            suffixIcon: Icon(
-              Icons.visibility,
-              color: ColorManager.lightGrey,
-              size: 24.sp,
-            ),
-          ),
+          child: PasswordFormField(),
         ),
         SliverToBoxAdapter(child: verticalSpacing(standardVerticalPadding)),
         SliverToBoxAdapter(
@@ -66,26 +51,7 @@ class LoginViewBody extends StatelessWidget {
         SliverToBoxAdapter(child: OrWidget()),
         SliverToBoxAdapter(child: verticalSpacing(standardVerticalPadding)),
         SliverToBoxAdapter(
-          child: Column(
-            spacing: standardVerticalPadding,
-            children: [
-              CustomSocialButton(
-                icon: $AssetsImagesGen().googleIcons,
-                title: context.localization.continue_with_google,
-                onPressed: () {},
-              ),
-              CustomSocialButton(
-                icon: $AssetsImagesGen().appleIcons,
-                title: context.localization.continue_with_apple,
-                onPressed: () {},
-              ),
-              CustomSocialButton(
-                icon: $AssetsImagesGen().facebookIcons,
-                title: context.localization.continue_with_facebook,
-                onPressed: () {},
-              ),
-            ],
-          ),
+          child: SocialAccountWidget(),
         ),
       ],
     ).hPadding(standardHorizontalPadding);
