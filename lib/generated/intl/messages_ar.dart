@@ -59,6 +59,6 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("الشروط والأحكام الخاصة بنا"),
         "welcome_to": MessageLookupByLibrary.simpleMessage("مرحبًا بك في"),
         "you_agree_to": MessageLookupByLibrary.simpleMessage(
-            "من خلال إنشاء حساب، فإنك توافق على:")
+            "من خلال إنشاء حساب، فإنك توافق على")
       };
 }

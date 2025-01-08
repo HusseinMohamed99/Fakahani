@@ -8,6 +8,7 @@ import 'package:fakahani/features/auth/core/widgets/have_an_account.dart';
 import 'package:fakahani/features/auth/register/presentation/view/widgets/email_form_field_widget.dart';
 import 'package:fakahani/features/auth/register/presentation/view/widgets/full_name_form_field_widget.dart';
 import 'package:fakahani/features/auth/register/presentation/view/widgets/password_form_field_widget.dart';
+import 'package:fakahani/features/auth/register/presentation/view/widgets/terms_of_conditions.dart';
 import 'package:flutter/material.dart';
 
 class RegisterViewBody extends StatelessWidget {
@@ -24,6 +25,8 @@ class RegisterViewBody extends StatelessWidget {
         SliverToBoxAdapter(child: verticalSpacing(standardVerticalPadding)),
         SliverToBoxAdapter(child: RegisterPasswordFormField()),
         SliverToBoxAdapter(child: verticalSpacing(standardVerticalPadding)),
+        SliverToBoxAdapter(child: TermsOfConditions()),
+        SliverToBoxAdapter(child: verticalSpacing(secondaryVerticalPadding)),
         SliverToBoxAdapter(
           child: CustomButton(
             text: context.localization.create_new_account,
