@@ -19,5 +19,7 @@
       "shopping":"و تسوق",
       "@shopping": {},
       "start_now":"ابدأ الآن",
-      "@start_now": {}
+      "@start_now": {},
+      "login":"تسجيل الدخول",
+      "@login": {}
 }

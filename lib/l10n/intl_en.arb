@@ -19,6 +19,8 @@
       "shopping":"And Shopping",
       "@shopping": {},
       "start_now":"Start Now",
-      "@start_now": {}
+      "@start_now": {},
+      "login":"Login",
+      "@login": {}
 
 }

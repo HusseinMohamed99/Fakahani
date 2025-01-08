@@ -25,6 +25,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "app_title": MessageLookupByLibrary.simpleMessage("Fakahani"),
         "fak": MessageLookupByLibrary.simpleMessage("Faka"),
         "hani": MessageLookupByLibrary.simpleMessage("Hani"),
+        "login": MessageLookupByLibrary.simpleMessage("Login"),
         "page_view_subTitle1": MessageLookupByLibrary.simpleMessage(
             "Discover a unique shopping experience with Fakahani. Explore our wide range of premium fresh fruits and get the best offers and high quality."),
         "page_view_subTitle2": MessageLookupByLibrary.simpleMessage(
