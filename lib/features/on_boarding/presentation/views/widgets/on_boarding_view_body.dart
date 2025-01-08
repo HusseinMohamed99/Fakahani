@@ -4,7 +4,7 @@ import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
-import 'package:fakahani/core/helpers/value_manager/padding.dart';
+import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/networking/cache_helper/caching_helper.dart';
 import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';

@@ -1,13 +1,16 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
-import 'package:fakahani/core/helpers/value_manager/padding.dart';
+import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/core/widgets/custom_text_form_field.dart';
+import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class LoginViewBody extends StatelessWidget {
   const LoginViewBody({super.key});
@@ -107,6 +110,31 @@ class LoginViewBody extends StatelessWidget {
           ),
         ),
         SliverToBoxAdapter(child: verticalSpacing(standardVerticalPadding)),
+        SliverToBoxAdapter(
+          child: TextButton.icon(
+            style: TextButton.styleFrom(
+              minimumSize: Size(context.width, buttonHeight.h),
+              maximumSize: Size(context.width, buttonHeight.h),
+              backgroundColor: ColorManager.softWhite,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(commonBorderRadius).r,
+                side: BorderSide(
+                  color: ColorManager.lighterGrey,
+                  width: 1.w,
+                ),
+              ),
+            ),
+            onPressed: () {},
+            label: Text(
+              context.localization.continue_with_google,
+              style: TextStyleManager.semiBold16(
+                context: context,
+                color: ColorManager.darkBlack,
+              ),
+            ),
+            icon: SvgPicture.asset($AssetsImagesGen().googleIcons),
+          ),
+        ),
       ],
     ).hPadding(standardHorizontalPadding);
   }

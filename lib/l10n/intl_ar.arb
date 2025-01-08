@@ -33,7 +33,13 @@
       "create_account":"قم بإنشاء حساب",
       "@create_account": {},
       "or": "أو",
-      "@or": {}
+      "@or": {},
+      "continue_with_facebook":"تسجيل بواسطة الفيسبوك",
+      "@continue_with_facebook": {},
+      "continue_with_google":"تسجيل بواسطة جوجل",
+      "@continue_with_google": {},
+      "continue_with_apple":"تسجيل بواسطة أبل",
+      "@continue_with_apple": {}
 
 
 }

@@ -33,7 +33,13 @@
       "create_account":"Create an account",
       "@create_account": {},
       "or":"Or",
-      "@or": {}
+      "@or": {},
+      "continue_with_facebook":"Continue with Facebook",
+      "@continue_with_facebook": {},
+      "continue_with_google":"Continue with Google",
+      "@continue_with_google": {},
+      "continue_with_apple":"Continue with Apple",
+      "@continue_with_apple": {}
 
 
 

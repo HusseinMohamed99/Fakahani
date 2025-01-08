@@ -1,4 +1,4 @@
-import 'package:fakahani/core/helpers/value_manager/padding.dart';
+import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:flutter/material.dart';
@@ -47,7 +47,7 @@ class CustomTextFormField extends StatelessWidget {
 
   OutlineInputBorder buildOutlineBorder({Color? color}) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(4).r,
+      borderRadius: BorderRadius.circular(formFieldBorderRadius).r,
       borderSide: BorderSide(
         width: 1.w,
         color: color ?? ColorManager.offWhite,
