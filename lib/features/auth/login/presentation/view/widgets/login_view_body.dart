@@ -4,6 +4,7 @@ import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/padding.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/core/widgets/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -15,7 +16,7 @@ class LoginViewBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomScrollView(
       slivers: [
-        SliverToBoxAdapter(child: verticalSpacing(24)),
+        SliverToBoxAdapter(child: verticalSpacing(standardAppBarBottomPadding)),
         SliverToBoxAdapter(
           child: CustomTextFormField(
             controller: TextEditingController(),
@@ -48,7 +49,14 @@ class LoginViewBody extends StatelessWidget {
             ),
           ),
         ),
-        SliverToBoxAdapter(child: verticalSpacing(33)),
+        SliverToBoxAdapter(child: verticalSpacing(secondaryVerticalPadding)),
+        SliverToBoxAdapter(
+          child: CustomButton(
+            text: context.localization.login,
+            onPressed: () {},
+          ),
+        ),
+        SliverToBoxAdapter(child: verticalSpacing(secondaryVerticalPadding)),
       ],
     ).hPadding(standardHorizontalPadding);
   }
