@@ -27,6 +27,13 @@
       "password": "كلمة المرور",
       "@password": {},
       "forgot_password":"نسيت كلمة المرور؟",
-      "@forgot_password": {}
+      "@forgot_password": {},
+      "do_not_have_account":"لا تملك حساب؟",
+      "@do_not_have_account": {},
+      "create_account":"قم بإنشاء حساب",
+      "@create_account": {},
+      "or": "أو",
+      "@or": {}
+
 
 }

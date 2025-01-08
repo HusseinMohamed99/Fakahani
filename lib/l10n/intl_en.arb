@@ -27,7 +27,14 @@
       "password": "Password",
       "@password": {},
       "forgot_password":"Forgot Password?",
-      "@forgot_password": {}
+      "@forgot_password": {},
+      "do_not_have_account":"Don't have an account?",
+      "@do_not_have_account": {},
+      "create_account":"Create an account",
+      "@create_account": {},
+      "or":"Or",
+      "@or": {}
+
 
 
 

@@ -189,6 +189,36 @@ class S {
       args: [],
     );
   }
+
+  /// `Don't have an account?`
+  String get do_not_have_account {
+    return Intl.message(
+      'Don\'t have an account?',
+      name: 'do_not_have_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Create an account`
+  String get create_account {
+    return Intl.message(
+      'Create an account',
+      name: 'create_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Or`
+  String get or {
+    return Intl.message(
+      'Or',
+      name: 'or',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

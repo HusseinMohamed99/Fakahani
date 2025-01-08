@@ -51,9 +51,9 @@ abstract class TextStyleManager {
     );
   }
 
-  static TextStyle semiBold16({required BuildContext context}) {
+  static TextStyle semiBold16({required BuildContext context, Color? color}) {
     return TextStyle(
-      color: ColorManager.pureWhite,
+      color: color ?? ColorManager.pureWhite,
       fontSize: getResponsiveFontSize(context, fontSize: FontSizeHelper.s16),
       fontWeight: FontWeightHelper.semiBold,
       fontFamily: FontFamilyHelper.standardFont,
