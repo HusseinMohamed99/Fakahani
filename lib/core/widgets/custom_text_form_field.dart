@@ -1,3 +1,4 @@
+import 'package:fakahani/core/helpers/value_manager/padding.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +30,10 @@ class CustomTextFormField extends StatelessWidget {
         fillColor: ColorManager.softWhite,
         hintText: hintText,
         hintStyle: TextStyleManager.bold13(context: context),
-        contentPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 15.h),
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: contentHorizontalPadding.w,
+          vertical: contentVerticalPadding.h,
+        ),
         suffixIcon: suffixIcon,
         border: buildOutlineBorder(),
         enabledBorder: buildOutlineBorder(),
