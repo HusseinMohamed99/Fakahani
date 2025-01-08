@@ -1,15 +1,17 @@
-import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
-import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
-import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-class DoNotHaveAnAccountWidget extends StatelessWidget {
-  const DoNotHaveAnAccountWidget({
+class HaveAnAccountWidget extends StatelessWidget {
+  const HaveAnAccountWidget({
     super.key,
+    required this.title1,
+    required this.title2,
+    required this.onTap,
   });
+  final String title1, title2;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -17,22 +19,19 @@ class DoNotHaveAnAccountWidget extends StatelessWidget {
       TextSpan(
         children: [
           TextSpan(
-            text: "${context.localization.do_not_have_account} ",
+            text: title1,
             style: TextStyleManager.semiBold16(
               context: context,
               color: ColorManager.mediumGrey,
             ),
           ),
           TextSpan(
-            text: context.localization.create_account,
+            text: title2,
             style: TextStyleManager.semiBold16(
               context: context,
               color: ColorManager.primaryGreen,
             ),
-            recognizer: TapGestureRecognizer()
-              ..onTap = () {
-                context.pushNamed(Routes.registerView);
-              },
+            recognizer: TapGestureRecognizer()..onTap = onTap,
           ),
         ],
       ),

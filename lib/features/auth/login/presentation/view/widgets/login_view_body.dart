@@ -1,11 +1,13 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
-import 'package:fakahani/features/auth/login/presentation/view/widgets/do_not_have_an_account.dart';
+import 'package:fakahani/features/auth/core/widgets/have_an_account.dart';
 import 'package:fakahani/features/auth/login/presentation/view/widgets/email_form_field_widget.dart';
 import 'package:fakahani/features/auth/login/presentation/view/widgets/or_widget.dart';
 import 'package:fakahani/features/auth/login/presentation/view/widgets/password_form_field_widget.dart';
@@ -42,7 +44,15 @@ class LoginViewBody extends StatelessWidget {
           ),
         ),
         SliverToBoxAdapter(child: verticalSpacing(secondaryVerticalPadding)),
-        SliverToBoxAdapter(child: DoNotHaveAnAccountWidget()),
+        SliverToBoxAdapter(
+          child: HaveAnAccountWidget(
+            title1: "${context.localization.do_not_have_account} ",
+            title2: context.localization.create_account,
+            onTap: () {
+              context.pushNamed(Routes.registerView);
+            },
+          ),
+        ),
         SliverToBoxAdapter(child: verticalSpacing(secondaryVerticalPadding)),
         SliverToBoxAdapter(child: OrWidget()),
         SliverToBoxAdapter(child: verticalSpacing(standardVerticalPadding)),
