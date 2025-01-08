@@ -20,13 +20,9 @@ class LoginViewBody extends StatelessWidget {
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(child: verticalSpacing(standardAppBarBottomPadding)),
-        SliverToBoxAdapter(
-          child: EmailFormField(),
-        ),
+        SliverToBoxAdapter(child: EmailFormField()),
         SliverToBoxAdapter(child: verticalSpacing(standardVerticalPadding)),
-        SliverToBoxAdapter(
-          child: PasswordFormField(),
-        ),
+        SliverToBoxAdapter(child: PasswordFormField()),
         SliverToBoxAdapter(child: verticalSpacing(standardVerticalPadding)),
         SliverToBoxAdapter(
           child: Text(
@@ -50,9 +46,7 @@ class LoginViewBody extends StatelessWidget {
         SliverToBoxAdapter(child: verticalSpacing(secondaryVerticalPadding)),
         SliverToBoxAdapter(child: OrWidget()),
         SliverToBoxAdapter(child: verticalSpacing(standardVerticalPadding)),
-        SliverToBoxAdapter(
-          child: SocialAccountWidget(),
-        ),
+        SliverToBoxAdapter(child: SocialAccountWidget()),
       ],
     ).hPadding(standardHorizontalPadding);
   }
