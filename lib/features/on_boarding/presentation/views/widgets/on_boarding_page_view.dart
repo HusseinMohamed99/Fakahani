@@ -20,9 +20,11 @@ class OnBoardingPageView extends StatelessWidget {
           titleParts: [
             TitlePart(text: "${context.localization.welcome_to} "),
             TitlePart(
-                text: context.localization.fak, color: ColorManager.green),
+                text: context.localization.fak,
+                color: ColorManager.primaryGreen),
             TitlePart(
-                text: context.localization.hani, color: ColorManager.orange),
+                text: context.localization.hani,
+                color: ColorManager.vibrantOrange),
           ],
           subTitle: context.localization.page_view_subTitle1,
           image: $AssetsImagesGen().pageView1Image,

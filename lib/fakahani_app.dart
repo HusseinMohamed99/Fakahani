@@ -1,6 +1,7 @@
+import 'package:fakahani/core/helpers/constants/keys.dart';
 import 'package:fakahani/core/routing/app_router.dart';
 import 'package:fakahani/core/routing/routes.dart';
-import 'package:fakahani/core/theming/style_manager/font_family.dart';
+import 'package:fakahani/core/theming/app_theming/light_theming.dart';
 import 'package:fakahani/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -9,6 +10,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class FakahaniApp extends StatelessWidget {
   const FakahaniApp({super.key, required this.appRouter});
+
   final AppRouters appRouter;
 
   @override
@@ -29,9 +31,7 @@ class FakahaniApp extends StatelessWidget {
             textScaler: const TextScaler.linear(1.0),
           ),
           child: MaterialApp(
-            theme: ThemeData(
-              fontFamily: FontFamilyHelper.standardFont,
-            ),
+            theme: buildLightTheming(),
             locale: const Locale('ar'),
             debugShowCheckedModeBanner: false,
 
@@ -45,9 +45,9 @@ class FakahaniApp extends StatelessWidget {
             // Using "navigatorKey.currentState?.pushNamed(route, arguments: arguments);"
             navigatorKey: navigatorKey,
             onGenerateRoute: appRouter.generateRoute,
-
             title: "Fakahani",
-            initialRoute: Routes.onBoardingView,
+            initialRoute:
+                isOnBoardingView ? Routes.loginView : Routes.onBoardingView,
           ),
         );
       },

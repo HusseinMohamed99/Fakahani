@@ -23,12 +23,28 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "app_title": MessageLookupByLibrary.simpleMessage("Fakahani"),
+        "continue_with_apple":
+            MessageLookupByLibrary.simpleMessage("Continue with Apple"),
+        "continue_with_facebook":
+            MessageLookupByLibrary.simpleMessage("Continue with Facebook"),
+        "continue_with_google":
+            MessageLookupByLibrary.simpleMessage("Continue with Google"),
+        "create_account":
+            MessageLookupByLibrary.simpleMessage("Create an account"),
+        "do_not_have_account":
+            MessageLookupByLibrary.simpleMessage("Don\'t have an account?"),
+        "email": MessageLookupByLibrary.simpleMessage("Email"),
         "fak": MessageLookupByLibrary.simpleMessage("Faka"),
+        "forgot_password":
+            MessageLookupByLibrary.simpleMessage("Forgot Password?"),
         "hani": MessageLookupByLibrary.simpleMessage("Hani"),
+        "login": MessageLookupByLibrary.simpleMessage("Login"),
+        "or": MessageLookupByLibrary.simpleMessage("Or"),
         "page_view_subTitle1": MessageLookupByLibrary.simpleMessage(
             "Discover a unique shopping experience with Fakahani. Explore our wide range of premium fresh fruits and get the best offers and high quality."),
         "page_view_subTitle2": MessageLookupByLibrary.simpleMessage(
             "We offer you the best carefully selected fruits. Check out the details, photos, and ratings to make sure you choose the perfect fruit"),
+        "password": MessageLookupByLibrary.simpleMessage("Password"),
         "search": MessageLookupByLibrary.simpleMessage("Search"),
         "shopping": MessageLookupByLibrary.simpleMessage("And Shopping"),
         "skip": MessageLookupByLibrary.simpleMessage("skip"),

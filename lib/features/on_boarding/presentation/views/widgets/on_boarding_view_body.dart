@@ -1,8 +1,12 @@
 import 'package:dots_indicator/dots_indicator.dart';
+import 'package:fakahani/core/helpers/constants/keys.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
+import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/networking/cache_helper/caching_helper.dart';
+import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/features/on_boarding/presentation/views/widgets/on_boarding_page_view.dart';
@@ -47,10 +51,11 @@ class _OnBoardingViewBodyState extends State<OnBoardingViewBody> {
           dotsCount: 2,
           decorator: DotsDecorator(
             activeSize: Size(11, 11),
-            activeColor: ColorManager.green,
+            activeColor: ColorManager.primaryGreen,
             size: currentPage == 1 ? Size(11, 11) : Size(9, 9),
-            color:
-                currentPage == 1 ? ColorManager.green : ColorManager.lightGrey,
+            color: currentPage == 1
+                ? ColorManager.primaryGreen
+                : ColorManager.mediumGrey,
           ),
         ),
         verticalSpacing(29),
@@ -62,10 +67,10 @@ class _OnBoardingViewBodyState extends State<OnBoardingViewBody> {
           child: CustomButton(
             text: context.localization.start_now,
             onPressed: () {
-              //TODO: navigate to login view
-              context.pushReplacementNamed('Routes.loginView');
+              CachingHelper.setData(SharedPrefKeys.isOnBoarding, true);
+              context.pushReplacementNamed(Routes.loginView);
             },
-          ).hPadding(16),
+          ).hPadding(standardHorizontalPadding),
         ),
         verticalSpacing(24),
       ],

@@ -23,12 +23,28 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "app_title": MessageLookupByLibrary.simpleMessage("فكهانى"),
+        "continue_with_apple":
+            MessageLookupByLibrary.simpleMessage("تسجيل بواسطة أبل"),
+        "continue_with_facebook":
+            MessageLookupByLibrary.simpleMessage("تسجيل بواسطة فيسبوك"),
+        "continue_with_google":
+            MessageLookupByLibrary.simpleMessage("تسجيل بواسطة جوجل"),
+        "create_account":
+            MessageLookupByLibrary.simpleMessage("قم بإنشاء حساب"),
+        "do_not_have_account":
+            MessageLookupByLibrary.simpleMessage("لا تملك حساب؟"),
+        "email": MessageLookupByLibrary.simpleMessage("البريد الإلكترونى"),
         "fak": MessageLookupByLibrary.simpleMessage("فكـ"),
+        "forgot_password":
+            MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور؟"),
         "hani": MessageLookupByLibrary.simpleMessage("هانى"),
+        "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
+        "or": MessageLookupByLibrary.simpleMessage("أو"),
         "page_view_subTitle1": MessageLookupByLibrary.simpleMessage(
             "اكتشف تجربة تسوق فريدة مع فكهانى. استكشف مجموعتنا الواسعة من الفواكه الطازجة الممتازة واحصل على أفضل العروض والجودة العالية."),
         "page_view_subTitle2": MessageLookupByLibrary.simpleMessage(
             "نقدم لك أفضل الفواكه المختارة بعناية. اطلع على التفاصيل والصور والتقييمات لتتأكد من اختيار الفاكهة المثالية"),
+        "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
         "search": MessageLookupByLibrary.simpleMessage("ابحث"),
         "shopping": MessageLookupByLibrary.simpleMessage("و تسوق"),
         "skip": MessageLookupByLibrary.simpleMessage("تخط"),

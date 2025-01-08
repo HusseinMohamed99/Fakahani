@@ -1,0 +1,64 @@
+import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/theming/color_manager/color_manager.dart';
+import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class CustomTextFormField extends StatelessWidget {
+  const CustomTextFormField({
+    super.key,
+    required this.hintText,
+    this.textInputType,
+    required this.controller,
+    this.textInputAction,
+    this.suffixIcon,
+    this.isPassword,
+  });
+  final String hintText;
+  final TextInputType? textInputType;
+  final TextEditingController controller;
+  final TextInputAction? textInputAction;
+  final Widget? suffixIcon;
+  final bool? isPassword;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: controller,
+      keyboardType: textInputType ?? TextInputType.text,
+      textInputAction: textInputAction ?? TextInputAction.next,
+      obscureText: isPassword ?? false,
+      style: TextStyleManager.semiBold16(
+        context: context,
+        color: ColorManager.darkBlack,
+      ),
+      decoration: InputDecoration(
+        filled: true,
+        fillColor: ColorManager.softWhite,
+        hintText: hintText,
+        hintStyle: TextStyleManager.bold13(context: context),
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: contentHorizontalPadding.w,
+          vertical: contentVerticalPadding.h,
+        ),
+        suffixIcon: suffixIcon,
+        border: buildOutlineBorder(),
+        enabledBorder: buildOutlineBorder(),
+        focusedBorder: buildOutlineBorder(),
+        disabledBorder: buildOutlineBorder(),
+        focusedErrorBorder: buildOutlineBorder(color: ColorManager.errorRed),
+        errorBorder: buildOutlineBorder(color: ColorManager.errorRed),
+      ),
+    );
+  }
+
+  OutlineInputBorder buildOutlineBorder({Color? color}) {
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(formFieldBorderRadius).r,
+      borderSide: BorderSide(
+        width: 1.w,
+        color: color ?? ColorManager.offWhite,
+      ),
+    );
+  }
+}

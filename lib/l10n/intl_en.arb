@@ -19,6 +19,29 @@
       "shopping":"And Shopping",
       "@shopping": {},
       "start_now":"Start Now",
-      "@start_now": {}
+      "@start_now": {},
+      "login":"Login",
+      "@login": {},
+      "email": "Email",
+      "@email": {},
+      "password": "Password",
+      "@password": {},
+      "forgot_password":"Forgot Password?",
+      "@forgot_password": {},
+      "do_not_have_account":"Don't have an account?",
+      "@do_not_have_account": {},
+      "create_account":"Create an account",
+      "@create_account": {},
+      "or":"Or",
+      "@or": {},
+      "continue_with_facebook":"Continue with Facebook",
+      "@continue_with_facebook": {},
+      "continue_with_google":"Continue with Google",
+      "@continue_with_google": {},
+      "continue_with_apple":"Continue with Apple",
+      "@continue_with_apple": {}
+
+
+
 
 }

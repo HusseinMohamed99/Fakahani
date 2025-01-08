@@ -19,5 +19,27 @@
       "shopping":"و تسوق",
       "@shopping": {},
       "start_now":"ابدأ الآن",
-      "@start_now": {}
+      "@start_now": {},
+      "login":"تسجيل الدخول",
+      "@login": {},
+      "email": "البريد الإلكترونى",
+      "@email": {},
+      "password": "كلمة المرور",
+      "@password": {},
+      "forgot_password":"نسيت كلمة المرور؟",
+      "@forgot_password": {},
+      "do_not_have_account":"لا تملك حساب؟",
+      "@do_not_have_account": {},
+      "create_account":"قم بإنشاء حساب",
+      "@create_account": {},
+      "or": "أو",
+      "@or": {},
+      "continue_with_facebook":"تسجيل بواسطة فيسبوك",
+      "@continue_with_facebook": {},
+      "continue_with_google":"تسجيل بواسطة جوجل",
+      "@continue_with_google": {},
+      "continue_with_apple":"تسجيل بواسطة أبل",
+      "@continue_with_apple": {}
+
+
 }

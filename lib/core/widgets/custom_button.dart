@@ -1,4 +1,5 @@
 import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
+import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:flutter/material.dart';
@@ -14,12 +15,12 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: context.width,
-      height: 54.h,
+      height: buttonHeight.h,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: ColorManager.green,
+          backgroundColor: ColorManager.primaryGreen,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16).r,
+            borderRadius: BorderRadius.circular(commonBorderRadius).r,
           ),
         ),
         onPressed: onPressed,
