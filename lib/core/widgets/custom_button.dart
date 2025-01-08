@@ -17,7 +17,7 @@ class CustomButton extends StatelessWidget {
       height: 54.h,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: ColorManager.green,
+          backgroundColor: ColorManager.primaryGreen,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16).r,
           ),

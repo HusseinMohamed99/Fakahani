@@ -51,10 +51,11 @@ class _OnBoardingViewBodyState extends State<OnBoardingViewBody> {
           dotsCount: 2,
           decorator: DotsDecorator(
             activeSize: Size(11, 11),
-            activeColor: ColorManager.green,
+            activeColor: ColorManager.primaryGreen,
             size: currentPage == 1 ? Size(11, 11) : Size(9, 9),
-            color:
-                currentPage == 1 ? ColorManager.green : ColorManager.lightGrey,
+            color: currentPage == 1
+                ? ColorManager.primaryGreen
+                : ColorManager.mediumGrey,
           ),
         ),
         verticalSpacing(29),

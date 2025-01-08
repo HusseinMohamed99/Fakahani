@@ -7,27 +7,36 @@ class CustomTextFormField extends StatelessWidget {
   const CustomTextFormField({
     super.key,
     required this.hintText,
+    this.textInputType,
+    required this.controller,
+    this.textInputAction,
+    this.suffixIcon,
   });
   final String hintText;
+  final TextInputType? textInputType;
+  final TextEditingController controller;
+  final TextInputAction? textInputAction;
+  final Widget? suffixIcon;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      controller: controller,
+      keyboardType: textInputType ?? TextInputType.text,
+      textInputAction: textInputAction ?? TextInputAction.next,
       decoration: InputDecoration(
         filled: true,
-        fillColor: ColorManager.secondaryWhite,
+        fillColor: ColorManager.softWhite,
         hintText: hintText,
         hintStyle: TextStyleManager.bold13(context: context),
-        contentPadding: EdgeInsets.symmetric(
-          horizontal: 20.w,
-          vertical: 15.h,
-        ),
+        contentPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 15.h),
+        suffixIcon: suffixIcon,
         border: buildOutlineBorder(),
         enabledBorder: buildOutlineBorder(),
         focusedBorder: buildOutlineBorder(),
         disabledBorder: buildOutlineBorder(),
-        focusedErrorBorder: buildOutlineBorder(color: ColorManager.red),
-        errorBorder: buildOutlineBorder(color: ColorManager.red),
+        focusedErrorBorder: buildOutlineBorder(color: ColorManager.errorRed),
+        errorBorder: buildOutlineBorder(color: ColorManager.errorRed),
       ),
     );
   }

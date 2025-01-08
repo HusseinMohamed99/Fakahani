@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 AppBar customAppBar(BuildContext context, {required String title}) {
   return AppBar(
-    backgroundColor: ColorManager.white,
+    backgroundColor: ColorManager.pureWhite,
     elevation: 0,
     centerTitle: true,
     leading: GestureDetector(
@@ -15,7 +15,7 @@ AppBar customAppBar(BuildContext context, {required String title}) {
       },
       child: Icon(
         Icons.arrow_back_ios_new,
-        color: ColorManager.black,
+        color: ColorManager.pureBlack,
         size: 24.sp,
       ),
     ),

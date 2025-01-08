@@ -23,5 +23,10 @@
       "login":"تسجيل الدخول",
       "@login": {},
       "email": "البريد الالكترونى",
-      "@email": {}
+      "@email": {},
+      "password": "كلمة المرور",
+      "@password": {},
+      "forgot_password":"نسيت كلمة المرور؟",
+      "@forgot_password": {}
+
 }

@@ -61,7 +61,7 @@ class PageViewItem extends StatelessWidget {
                       context.localization.skip,
                       style: TextStyleManager.regular13(
                         context: context,
-                        color: ColorManager.lightGrey,
+                        color: ColorManager.mediumGrey,
                       ),
                     ).allPadding(
                       vPadding: standardHorizontalPadding,

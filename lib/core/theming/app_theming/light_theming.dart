@@ -6,20 +6,20 @@ import 'package:flutter/services.dart';
 ThemeData buildLightTheming() {
   return ThemeData(
     fontFamily: FontFamilyHelper.standardFont,
-    scaffoldBackgroundColor: ColorManager.white,
+    scaffoldBackgroundColor: ColorManager.pureWhite,
     appBarTheme: AppBarTheme(
-      backgroundColor: ColorManager.white,
+      backgroundColor: ColorManager.pureWhite,
       elevation: 0,
       centerTitle: true,
       systemOverlayStyle: SystemUiOverlayStyle(
-        statusBarColor: ColorManager.white,
+        statusBarColor: ColorManager.pureWhite,
         statusBarIconBrightness: Brightness.dark,
         statusBarBrightness: Brightness.dark,
-        systemNavigationBarColor: ColorManager.white,
+        systemNavigationBarColor: ColorManager.pureWhite,
       ),
     ),
     colorScheme: ColorScheme.fromSeed(
-      seedColor: ColorManager.green,
+      seedColor: ColorManager.primaryGreen,
     ),
   );
 }
