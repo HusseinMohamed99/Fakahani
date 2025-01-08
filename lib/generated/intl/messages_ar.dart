@@ -26,14 +26,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "continue_with_apple":
             MessageLookupByLibrary.simpleMessage("تسجيل بواسطة أبل"),
         "continue_with_facebook":
-            MessageLookupByLibrary.simpleMessage("تسجيل بواسطة الفيسبوك"),
+            MessageLookupByLibrary.simpleMessage("تسجيل بواسطة فيسبوك"),
         "continue_with_google":
             MessageLookupByLibrary.simpleMessage("تسجيل بواسطة جوجل"),
         "create_account":
             MessageLookupByLibrary.simpleMessage("قم بإنشاء حساب"),
         "do_not_have_account":
             MessageLookupByLibrary.simpleMessage("لا تملك حساب؟"),
-        "email": MessageLookupByLibrary.simpleMessage("البريد الالكترونى"),
+        "email": MessageLookupByLibrary.simpleMessage("البريد الإلكترونى"),
         "fak": MessageLookupByLibrary.simpleMessage("فكـ"),
         "forgot_password":
             MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور؟"),
