@@ -7,11 +7,11 @@ import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
-import 'package:fakahani/features/auth/core/widgets/have_an_account.dart';
-import 'package:fakahani/features/auth/login/presentation/view/widgets/email_form_field_widget.dart';
-import 'package:fakahani/features/auth/login/presentation/view/widgets/or_widget.dart';
-import 'package:fakahani/features/auth/login/presentation/view/widgets/password_form_field_widget.dart';
-import 'package:fakahani/features/auth/login/presentation/view/widgets/social_account_widget.dart';
+import 'package:fakahani/features/auth/presentations/widgets/have_an_account.dart';
+import 'package:fakahani/features/auth/presentations/login/widgets/email_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentations/login/widgets/or_widget.dart';
+import 'package:fakahani/features/auth/presentations/login/widgets/password_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentations/login/widgets/social_account_widget.dart';
 import 'package:flutter/material.dart';
 
 class LoginViewBody extends StatelessWidget {

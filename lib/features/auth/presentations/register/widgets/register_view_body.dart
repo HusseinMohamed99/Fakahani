@@ -4,11 +4,11 @@ import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
-import 'package:fakahani/features/auth/core/widgets/have_an_account.dart';
-import 'package:fakahani/features/auth/register/presentation/view/widgets/email_form_field_widget.dart';
-import 'package:fakahani/features/auth/register/presentation/view/widgets/full_name_form_field_widget.dart';
-import 'package:fakahani/features/auth/register/presentation/view/widgets/password_form_field_widget.dart';
-import 'package:fakahani/features/auth/register/presentation/view/widgets/terms_of_conditions.dart';
+import 'package:fakahani/features/auth/presentations/widgets/have_an_account.dart';
+import 'package:fakahani/features/auth/presentations/register/widgets/email_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentations/register/widgets/full_name_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentations/register/widgets/password_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentations/register/widgets/terms_of_conditions.dart';
 import 'package:flutter/material.dart';
 
 class RegisterViewBody extends StatelessWidget {
