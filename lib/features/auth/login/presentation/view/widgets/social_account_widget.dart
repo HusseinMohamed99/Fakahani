@@ -1,3 +1,4 @@
+import 'package:fakahani/core/helpers/constants/platforms.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/features/auth/login/presentation/view/widgets/custom_social_button.dart';
@@ -19,11 +20,12 @@ class SocialAccountWidget extends StatelessWidget {
           title: context.localization.continue_with_google,
           onPressed: () {},
         ),
-        CustomSocialButton(
-          icon: $AssetsImagesGen().appleIcons,
-          title: context.localization.continue_with_apple,
-          onPressed: () {},
-        ),
+        if (isIOS)
+          CustomSocialButton(
+            icon: $AssetsImagesGen().appleIcons,
+            title: context.localization.continue_with_apple,
+            onPressed: () {},
+          ),
         CustomSocialButton(
           icon: $AssetsImagesGen().facebookIcons,
           title: context.localization.continue_with_facebook,
