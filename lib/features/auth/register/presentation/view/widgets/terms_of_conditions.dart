@@ -6,15 +6,25 @@ import 'package:fakahani/features/auth/register/presentation/view/widgets/custom
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class TermsOfConditions extends StatelessWidget {
+class TermsOfConditions extends StatefulWidget {
   const TermsOfConditions({super.key});
 
+  @override
+  State<TermsOfConditions> createState() => _TermsOfConditionsState();
+}
+
+class _TermsOfConditionsState extends State<TermsOfConditions> {
+  bool isTermsAccepted = false;
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
         CustomCheckBox(
-          isChecked: false,
+          isChecked: isTermsAccepted,
+          onChecked: (value) {
+            isTermsAccepted = value;
+            setState(() {});
+          },
         ),
         horizontalSpacing(16.w),
         Expanded(

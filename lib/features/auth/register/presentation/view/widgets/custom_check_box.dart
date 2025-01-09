@@ -7,31 +7,38 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomCheckBox extends StatelessWidget {
-  const CustomCheckBox({super.key, required this.isChecked});
+  const CustomCheckBox(
+      {super.key, required this.isChecked, required this.onChecked});
   final bool isChecked;
+  final ValueChanged<bool> onChecked;
   @override
   Widget build(BuildContext context) {
-    return AnimatedContainer(
-      width: defaultWidth.w,
-      height: defaultHeight.h,
-      duration: const Duration(milliseconds: 100),
-      clipBehavior: Clip.antiAlias,
-      decoration: ShapeDecoration(
-        color: isChecked ? ColorManager.primaryGreen : ColorManager.pureWhite,
-        shape: RoundedRectangleBorder(
-          side: BorderSide(
-            width: 1.50.w,
-            color: isChecked ? Colors.transparent : ColorManager.lighterGrey,
+    return GestureDetector(
+      onTap: () {
+        onChecked(!isChecked);
+      },
+      child: AnimatedContainer(
+        width: defaultWidth.w,
+        height: defaultHeight.h,
+        duration: const Duration(milliseconds: 100),
+        clipBehavior: Clip.antiAlias,
+        decoration: ShapeDecoration(
+          color: isChecked ? ColorManager.primaryGreen : ColorManager.pureWhite,
+          shape: RoundedRectangleBorder(
+            side: BorderSide(
+              width: 1.50.w,
+              color: isChecked ? Colors.transparent : ColorManager.lighterGrey,
+            ),
+            borderRadius: BorderRadius.circular(secondaryBorderRadius),
           ),
-          borderRadius: BorderRadius.circular(secondaryBorderRadius),
         ),
+        child: isChecked
+            ? SvgPicture.asset(
+                $AssetsImagesGen().check,
+              ).allPadding(
+                vPadding: mimiVerticalPadding, hPadding: mimiHorizontalPadding)
+            : null,
       ),
-      child: isChecked
-          ? SvgPicture.asset(
-              $AssetsImagesGen().check,
-            ).allPadding(
-              vPadding: mimiVerticalPadding, hPadding: mimiHorizontalPadding)
-          : null,
     );
   }
 }
