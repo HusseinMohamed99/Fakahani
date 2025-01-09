@@ -3,6 +3,7 @@ import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/features/auth/register/presentation/view/widgets/custom_check_box.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -44,6 +45,7 @@ class _TermsOfConditionsState extends State<TermsOfConditions> {
                     context: context,
                     color: ColorManager.mediumGreen,
                   ),
+                  recognizer: TapGestureRecognizer()..onTap = () {},
                 ),
               ],
             ),
