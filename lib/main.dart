@@ -6,12 +6,13 @@ import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/networking/cache_helper/caching_helper.dart';
 import 'package:fakahani/core/routing/app_router.dart';
 import 'package:fakahani/fakahani_app.dart';
+import 'package:fakahani/firebase_options.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
   await initServices();
 
   runApp(
@@ -22,6 +23,9 @@ void main() async {
 }
 
 Future<void> initServices() async {
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   await setupGetIt();
   await ScreenUtil.ensureScreenSize();
   Bloc.observer = MyBlocObserver();
