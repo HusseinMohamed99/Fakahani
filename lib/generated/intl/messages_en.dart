@@ -36,21 +36,63 @@ class MessageLookup extends MessageLookupByLibrary {
         "do_not_have_account":
             MessageLookupByLibrary.simpleMessage("Don\'t have an account?"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
+        "email_already_exists":
+            MessageLookupByLibrary.simpleMessage("Email already exists"),
+        "email_empty":
+            MessageLookupByLibrary.simpleMessage("Email can\'t be empty"),
+        "email_valid": MessageLookupByLibrary.simpleMessage(
+            "Please enter a valid email address"),
         "fak": MessageLookupByLibrary.simpleMessage("Faka"),
         "forgot_password":
             MessageLookupByLibrary.simpleMessage("Forgot Password?"),
         "full_name": MessageLookupByLibrary.simpleMessage("Full Name"),
+        "full_name_empty":
+            MessageLookupByLibrary.simpleMessage("Full name can\'t be empty"),
+        "full_name_maximum_length": MessageLookupByLibrary.simpleMessage(
+            "Full name must be at most 20 characters"),
+        "full_name_minimum_length": MessageLookupByLibrary.simpleMessage(
+            "Full name must be at least 3 characters"),
         "hani": MessageLookupByLibrary.simpleMessage("Hani"),
         "have_account":
             MessageLookupByLibrary.simpleMessage("Already have an account?"),
         "login": MessageLookupByLibrary.simpleMessage("Login"),
         "new_account": MessageLookupByLibrary.simpleMessage("New Account"),
         "or": MessageLookupByLibrary.simpleMessage("Or"),
+        "otp": MessageLookupByLibrary.simpleMessage("OTP"),
+        "otp_empty":
+            MessageLookupByLibrary.simpleMessage("OTP can\'t be empty"),
+        "otp_length":
+            MessageLookupByLibrary.simpleMessage("OTP must be 4 digits"),
+        "otp_valid":
+            MessageLookupByLibrary.simpleMessage("Please enter a valid OTP"),
         "page_view_subTitle1": MessageLookupByLibrary.simpleMessage(
             "Discover a unique shopping experience with Fakahani. Explore our wide range of premium fresh fruits and get the best offers and high quality."),
         "page_view_subTitle2": MessageLookupByLibrary.simpleMessage(
             "We offer you the best carefully selected fruits. Check out the details, photos, and ratings to make sure you choose the perfect fruit"),
         "password": MessageLookupByLibrary.simpleMessage("Password"),
+        "password_does_not_match":
+            MessageLookupByLibrary.simpleMessage("Passwords don\'t match"),
+        "password_empty":
+            MessageLookupByLibrary.simpleMessage("Password can\'t be empty"),
+        "password_length": MessageLookupByLibrary.simpleMessage(
+            "Password must be at least 6 characters"),
+        "password_missing_lowercase": MessageLookupByLibrary.simpleMessage(
+            "Password must contain at least one lowercase letter"),
+        "password_missing_number": MessageLookupByLibrary.simpleMessage(
+            "Password must contain at least one number"),
+        "password_missing_special": MessageLookupByLibrary.simpleMessage(
+            "Password must contain at least one special character"),
+        "password_missing_uppercase": MessageLookupByLibrary.simpleMessage(
+            "Password must contain at least one uppercase letter"),
+        "phone_already_exists":
+            MessageLookupByLibrary.simpleMessage("Phone number already exists"),
+        "phone_empty": MessageLookupByLibrary.simpleMessage(
+            "Phone number can\'t be empty"),
+        "phone_number": MessageLookupByLibrary.simpleMessage("Phone Number"),
+        "phone_valid": MessageLookupByLibrary.simpleMessage(
+            "Please enter a valid phone number"),
+        "privacy_policy":
+            MessageLookupByLibrary.simpleMessage("Privacy Policy"),
         "search": MessageLookupByLibrary.simpleMessage("Search"),
         "shopping": MessageLookupByLibrary.simpleMessage("And Shopping"),
         "skip": MessageLookupByLibrary.simpleMessage("skip"),

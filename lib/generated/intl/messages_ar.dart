@@ -36,21 +36,62 @@ class MessageLookup extends MessageLookupByLibrary {
         "do_not_have_account":
             MessageLookupByLibrary.simpleMessage("لا تملك حساب؟"),
         "email": MessageLookupByLibrary.simpleMessage("البريد الإلكترونى"),
+        "email_already_exists": MessageLookupByLibrary.simpleMessage(
+            "البريد الإلكتروني موجود بالفعل"),
+        "email_empty": MessageLookupByLibrary.simpleMessage(
+            "لا يمكن ترك البريد الإلكترونى فارغًا"),
+        "email_valid": MessageLookupByLibrary.simpleMessage(
+            "الرجاء إدخال عنوان بريد إلكتروني صالح"),
         "fak": MessageLookupByLibrary.simpleMessage("فكـ"),
         "forgot_password":
             MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور؟"),
         "full_name": MessageLookupByLibrary.simpleMessage("الاسم كامل"),
+        "full_name_empty": MessageLookupByLibrary.simpleMessage(
+            "لا يمكن ترك الاسم الكامل فارغًا"),
+        "full_name_maximum_length": MessageLookupByLibrary.simpleMessage(
+            "يجب أن يحتوي الاسم الكامل على 20 حرفًا كحد أقصى"),
+        "full_name_minimum_length": MessageLookupByLibrary.simpleMessage(
+            "يجب أن يحتوي الاسم الكامل على 3 أحرف على الأقل"),
         "hani": MessageLookupByLibrary.simpleMessage("هانى"),
         "have_account":
             MessageLookupByLibrary.simpleMessage("تمتلك حساب بالفعل؟"),
         "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
         "new_account": MessageLookupByLibrary.simpleMessage("حساب جديد"),
         "or": MessageLookupByLibrary.simpleMessage("أو"),
+        "otp": MessageLookupByLibrary.simpleMessage("رمز التحقق"),
+        "otp_empty": MessageLookupByLibrary.simpleMessage(
+            "لا يمكن ترك رمز التحقق فارغًا"),
+        "otp_length": MessageLookupByLibrary.simpleMessage(
+            "الرمز التحقق يجب على الأقل 4 رقم"),
+        "otp_valid": MessageLookupByLibrary.simpleMessage(
+            "الرجاء إدخال رمز التحقق صالح"),
         "page_view_subTitle1": MessageLookupByLibrary.simpleMessage(
             "اكتشف تجربة تسوق فريدة مع فكهانى. استكشف مجموعتنا الواسعة من الفواكه الطازجة الممتازة واحصل على أفضل العروض والجودة العالية."),
         "page_view_subTitle2": MessageLookupByLibrary.simpleMessage(
             "نقدم لك أفضل الفواكه المختارة بعناية. اطلع على التفاصيل والصور والتقييمات لتتأكد من اختيار الفاكهة المثالية"),
         "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
+        "password_does_not_match":
+            MessageLookupByLibrary.simpleMessage("كلمات المرور لا تتطابق"),
+        "password_empty": MessageLookupByLibrary.simpleMessage(
+            "لا يمكن ترك كلمة المرور فارغة"),
+        "password_length": MessageLookupByLibrary.simpleMessage(
+            "كلمة المرور يجب أن تكون على الأقل 6 حروف"),
+        "password_missing_lowercase": MessageLookupByLibrary.simpleMessage(
+            "كلمة المرور يجب أن تحتوي على حروف صغيرة"),
+        "password_missing_number": MessageLookupByLibrary.simpleMessage(
+            "كلمة المرور يجب أن تحتوي على رقم"),
+        "password_missing_special": MessageLookupByLibrary.simpleMessage(
+            "كلمة المرور يجب أن تحتوي على رمز خاص"),
+        "password_missing_uppercase": MessageLookupByLibrary.simpleMessage(
+            "كلمة المرور يجب أن تحتوي على حروف كبيرة"),
+        "phone_already_exists":
+            MessageLookupByLibrary.simpleMessage("رقم الهاتف موجود بالفعل"),
+        "phone_empty": MessageLookupByLibrary.simpleMessage(
+            "لا يمكن ترك رقم الهاتف فارغًا"),
+        "phone_valid":
+            MessageLookupByLibrary.simpleMessage("الرجاء إدخال رقم هاتف صالح"),
+        "privacy_policy":
+            MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
         "search": MessageLookupByLibrary.simpleMessage("ابحث"),
         "shopping": MessageLookupByLibrary.simpleMessage("و تسوق"),
         "skip": MessageLookupByLibrary.simpleMessage("تخط"),
