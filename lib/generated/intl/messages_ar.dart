@@ -31,14 +31,20 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تسجيل بواسطة جوجل"),
         "create_account":
             MessageLookupByLibrary.simpleMessage("قم بإنشاء حساب"),
+        "create_new_account":
+            MessageLookupByLibrary.simpleMessage("إنشاء حساب جديد"),
         "do_not_have_account":
             MessageLookupByLibrary.simpleMessage("لا تملك حساب؟"),
         "email": MessageLookupByLibrary.simpleMessage("البريد الإلكترونى"),
         "fak": MessageLookupByLibrary.simpleMessage("فكـ"),
         "forgot_password":
             MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور؟"),
+        "full_name": MessageLookupByLibrary.simpleMessage("الاسم كامل"),
         "hani": MessageLookupByLibrary.simpleMessage("هانى"),
+        "have_account":
+            MessageLookupByLibrary.simpleMessage("تمتلك حساب بالفعل؟"),
         "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
+        "new_account": MessageLookupByLibrary.simpleMessage("حساب جديد"),
         "or": MessageLookupByLibrary.simpleMessage("أو"),
         "page_view_subTitle1": MessageLookupByLibrary.simpleMessage(
             "اكتشف تجربة تسوق فريدة مع فكهانى. استكشف مجموعتنا الواسعة من الفواكه الطازجة الممتازة واحصل على أفضل العروض والجودة العالية."),
@@ -49,6 +55,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "shopping": MessageLookupByLibrary.simpleMessage("و تسوق"),
         "skip": MessageLookupByLibrary.simpleMessage("تخط"),
         "start_now": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
-        "welcome_to": MessageLookupByLibrary.simpleMessage("مرحبًا بك في")
+        "terms_of_service":
+            MessageLookupByLibrary.simpleMessage("الشروط والأحكام الخاصة بنا"),
+        "welcome_to": MessageLookupByLibrary.simpleMessage("مرحبًا بك في"),
+        "you_agree_to": MessageLookupByLibrary.simpleMessage(
+            "من خلال إنشاء حساب، فإنك توافق على")
       };
 }

@@ -75,7 +75,7 @@ class PageViewItem extends StatelessWidget {
         ),
         verticalSpacing(64),
         title,
-        verticalSpacing(24),
+        verticalSpacing(defaultHeight),
         Text(
           subTitle,
           style: TextStyleManager.semiBold13(context: context),

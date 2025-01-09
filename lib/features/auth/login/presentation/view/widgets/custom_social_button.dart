@@ -37,7 +37,8 @@ class CustomSocialButton extends StatelessWidget {
         onPressed: onPressed,
         child: ListTile(
           visualDensity: VisualDensity(vertical: VisualDensity.minimumDensity),
-          leading: SvgPicture.asset(icon, width: 20.w, height: 20.h),
+          leading: SvgPicture.asset(icon,
+              width: secondaryWidth.w, height: secondaryHeight.h),
           title: Text(
             title,
             textAlign: TextAlign.center,
