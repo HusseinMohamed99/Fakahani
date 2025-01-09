@@ -3,7 +3,7 @@ import 'package:fakahani/bloc_observer.dart';
 import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/helpers/constants/keys.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
-import 'package:fakahani/core/networking/cache_helper/caching_helper.dart';
+import 'package:fakahani/core/networking/cache/caching_helper.dart';
 import 'package:fakahani/core/routing/app_router.dart';
 import 'package:fakahani/fakahani_app.dart';
 import 'package:fakahani/firebase_options.dart';
