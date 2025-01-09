@@ -72,7 +72,7 @@ class _OnBoardingViewBodyState extends State<OnBoardingViewBody> {
             },
           ).hPadding(standardHorizontalPadding),
         ),
-        verticalSpacing(24),
+        verticalSpacing(defaultHeight),
       ],
     );
   }

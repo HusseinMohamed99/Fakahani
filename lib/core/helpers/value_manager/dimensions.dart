@@ -7,14 +7,19 @@ const double standardAppBarBottomPadding = 24.0;
 
 // Secondary padding values
 const double secondaryVerticalPadding = 33.0;
+const double secondaryHorizontalPadding = 33.0;
 
 // Content-specific padding values
 const double contentHorizontalPadding = 20.0;
 const double contentVerticalPadding = 15.0;
 
 const double buttonHeight = 54.0;
+
+// Dimensions
 const double defaultWidth = 24.0;
+const double secondaryWidth = 20.0;
 const double defaultHeight = 24.0;
+const double secondaryHeight = 20.0;
 
 const double commonBorderRadius = 16.0;
 const double secondaryBorderRadius = 8.0;
