@@ -3,8 +3,8 @@ import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
 import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_cubit.dart';
 import 'package:fakahani/features/auth/presentations/logic/signup_cubit/signup_cubit.dart';
-import 'package:fakahani/features/auth/presentations/login/login_view.dart';
-import 'package:fakahani/features/auth/presentations/register/register_view.dart';
+import 'package:fakahani/features/auth/presentations/signup/signup_view.dart';
+import 'package:fakahani/features/auth/presentations/signin/signin_view.dart';
 import 'package:fakahani/features/on_boarding/presentation/views/on_boarding_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,7 +26,7 @@ class AppRouters {
             create: (context) => SigninCubit(
               getIt<AuthRepo>(),
             ),
-            child: const LoginView(),
+            child: const SigninView(),
           ),
         );
       case Routes.registerView:
@@ -35,7 +35,7 @@ class AppRouters {
             create: (context) => SignupCubit(
               getIt<AuthRepo>(),
             ),
-            child: const RegisterView(),
+            child: const SignupView(),
           ),
         );
     }

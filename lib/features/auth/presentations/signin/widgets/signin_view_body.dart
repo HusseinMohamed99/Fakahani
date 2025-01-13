@@ -5,15 +5,15 @@ import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_cubit.dart';
-import 'package:fakahani/features/auth/presentations/login/widgets/login_form_field.dart';
-import 'package:fakahani/features/auth/presentations/login/widgets/or_widget.dart';
-import 'package:fakahani/features/auth/presentations/login/widgets/social_account_widget.dart';
-import 'package:fakahani/features/auth/presentations/register/widgets/have_an_account.dart';
+import 'package:fakahani/features/auth/presentations/signup/widgets/have_an_account.dart';
+import 'package:fakahani/features/auth/presentations/signin/widgets/or_widget.dart';
+import 'package:fakahani/features/auth/presentations/signin/widgets/signin_form_field.dart';
+import 'package:fakahani/features/auth/presentations/signin/widgets/social_account_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class LoginViewBody extends StatelessWidget {
-  const LoginViewBody({super.key});
+class SigninViewBody extends StatelessWidget {
+  const SigninViewBody({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,7 @@ class LoginViewBody extends StatelessWidget {
       autovalidateMode: context.read<SigninCubit>().autovalidateMode,
       child: CustomScrollView(
         slivers: [
-          SliverToBoxAdapter(child: LoginFormField()),
+          SliverToBoxAdapter(child: SigninFormField()),
           SliverToBoxAdapter(
             child: HaveAnAccountWidget(
               title1: "${context.localization.do_not_have_account} ",

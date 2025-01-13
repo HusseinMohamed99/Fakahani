@@ -4,21 +4,21 @@ import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/features/auth/presentations/logic/signup_cubit/signup_cubit.dart';
-import 'package:fakahani/features/auth/presentations/register/widgets/email_form_field_widget.dart';
-import 'package:fakahani/features/auth/presentations/register/widgets/full_name_form_field_widget.dart';
-import 'package:fakahani/features/auth/presentations/register/widgets/password_form_field_widget.dart';
-import 'package:fakahani/features/auth/presentations/register/widgets/terms_of_conditions.dart';
+import 'package:fakahani/features/auth/presentations/signup/widgets/email_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentations/signup/widgets/full_name_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentations/signup/widgets/password_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentations/signup/widgets/terms_of_conditions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class RegisterFormField extends StatefulWidget {
-  const RegisterFormField({super.key});
+class SignupFormField extends StatefulWidget {
+  const SignupFormField({super.key});
 
   @override
-  State<RegisterFormField> createState() => _RegisterFormFieldState();
+  State<SignupFormField> createState() => _SignupFormFieldState();
 }
 
-class _RegisterFormFieldState extends State<RegisterFormField> {
+class _SignupFormFieldState extends State<SignupFormField> {
   bool isPassword = true;
   IconData? suffix = Icons.visibility_off;
 

@@ -5,19 +5,19 @@ import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_cubit.dart';
-import 'package:fakahani/features/auth/presentations/login/widgets/email_form_field_widget.dart';
-import 'package:fakahani/features/auth/presentations/login/widgets/password_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentations/signin/widgets/email_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentations/signin/widgets/password_form_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class LoginFormField extends StatefulWidget {
-  const LoginFormField({super.key});
+class SigninFormField extends StatefulWidget {
+  const SigninFormField({super.key});
 
   @override
-  State<LoginFormField> createState() => _LoginFormFieldState();
+  State<SigninFormField> createState() => _SigninFormFieldState();
 }
 
-class _LoginFormFieldState extends State<LoginFormField> {
+class _SigninFormFieldState extends State<SigninFormField> {
   bool isPassword = true;
   IconData? suffix = Icons.visibility_off;
 
