@@ -25,7 +25,7 @@ class SigninBlocConsumer extends StatelessWidget {
       },
       builder: (context, state) {
         return CustomProgressHud(
-          isLoading: state is SigninInitial ? true : false,
+          isLoading: state is SigninLoading ? true : false,
           child: const SigninViewBody(),
         );
       },
