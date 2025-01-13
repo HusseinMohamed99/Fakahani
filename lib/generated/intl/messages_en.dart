@@ -44,6 +44,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "The account already exists for that email."),
         "email_empty":
             MessageLookupByLibrary.simpleMessage("Email can\'t be empty"),
+        "email_or_password_incorrect": MessageLookupByLibrary.simpleMessage(
+            "Email or password is incorrect"),
         "email_valid": MessageLookupByLibrary.simpleMessage(
             "Please enter a valid email address"),
         "fak": MessageLookupByLibrary.simpleMessage("Faka"),

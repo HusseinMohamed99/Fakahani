@@ -659,6 +659,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Email or password is incorrect`
+  String get email_or_password_incorrect {
+    return Intl.message(
+      'Email or password is incorrect',
+      name: 'email_or_password_incorrect',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

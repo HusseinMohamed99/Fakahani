@@ -71,7 +71,7 @@ class _SigninFormFieldState extends State<SigninFormField> {
               signinCubit.formKey.currentState!.save();
               signinCubit.signInWithEmailAndPassword(
                 context.localization.network_request_failed_message,
-                context.localization.wrong_password_message,
+                context.localization.email_or_password_incorrect,
                 context.localization.user_not_found_message,
                 context.localization.user_disabled_message,
                 context.localization.operation_not_allowed_message,

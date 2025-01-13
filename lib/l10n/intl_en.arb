@@ -121,5 +121,7 @@
       "wrong_password_message": "Incorrect password. Please try again.",
       "@wrong_password_message": {},
       "user_not_found_message": "No user found with this email.",
-      "@user_not_found_message": {}
+      "@user_not_found_message": {},
+      "email_or_password_incorrect":"Email or password is incorrect",
+      "@email_or_password_incorrect": {}
 }

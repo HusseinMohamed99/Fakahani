@@ -121,5 +121,7 @@
       "wrong_password_message": "كلمة المرور خاطئة. يرجى المحاولة مرة أخرى.",
       "@wrong_password_message": {},
       "user_not_found_message": "لم يتم العثور على حساب باستخدام هذا البريد الإلكتروني.",
-      "@user_not_found_message": {}
+      "@user_not_found_message": {},
+      "email_or_password_incorrect": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+      "@email_or_password_incorrect": {}
 }

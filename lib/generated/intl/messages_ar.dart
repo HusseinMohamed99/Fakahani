@@ -44,6 +44,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "عنوان البريد الإلكتروني قيد الاستخدام بالفعل بواسطة حساب آخر."),
         "email_empty": MessageLookupByLibrary.simpleMessage(
             "لا يمكن ترك البريد الإلكترونى فارغًا"),
+        "email_or_password_incorrect": MessageLookupByLibrary.simpleMessage(
+            "البريد الإلكتروني أو كلمة المرور غير صحيحة"),
         "email_valid": MessageLookupByLibrary.simpleMessage(
             "الرجاء إدخال عنوان بريد إلكتروني صالح"),
         "fak": MessageLookupByLibrary.simpleMessage("فكـ"),
