@@ -52,4 +52,46 @@ class AuthRepoImpl extends AuthRepo {
       );
     }
   }
+
+  @override
+  Future<Either<Failure, UserEntity>> signInWithEmailAndPassword(
+    String email,
+    String password,
+    String wrongPasswordMessage,
+    String userNotFoundMessage,
+    String generalErrorMessage,
+    String internetConnectionMessage,
+    String internalErrorMessage,
+    String tooManyRequestsMessage,
+    String userDisabledMessage,
+    String operationNotAllowedMessage,
+    String invalidEmailMessage,
+  ) async {
+    try {
+      var user = await firebaseAuthServices.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+        wrongPasswordMessage: wrongPasswordMessage,
+        userNotFoundMessage: userNotFoundMessage,
+        generalErrorMessage: generalErrorMessage,
+        internetConnectionMessage: internetConnectionMessage,
+        internalErrorMessage: internalErrorMessage,
+        tooManyRequestsMessage: tooManyRequestsMessage,
+        userDisabledMessage: userDisabledMessage,
+        operationNotAllowedMessage: operationNotAllowedMessage,
+        invalidEmailMessage: invalidEmailMessage,
+      );
+      return Right(
+        UserModel.fromFirebaseUser(user),
+      );
+    } on CustomException catch (e) {
+      return Left(
+        ServerFailure(e.message),
+      );
+    } catch (e) {
+      return Left(
+        ServerFailure(generalErrorMessage),
+      );
+    }
+  }
 }

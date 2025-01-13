@@ -118,9 +118,13 @@ class MessageLookup extends MessageLookupByLibrary {
             "تم إرسال العديد من الطلبات. يرجى المحاولة لاحقًا."),
         "user_disabled_message": MessageLookupByLibrary.simpleMessage(
             "تم تعطيل حساب هذا المستخدم بواسطة المسؤول."),
+        "user_not_found_message": MessageLookupByLibrary.simpleMessage(
+            "لم يتم العثور على حساب باستخدام هذا البريد الإلكتروني."),
         "weak_password_error": MessageLookupByLibrary.simpleMessage(
             "كلمة المرور ضعيفة جدًا. يرجى تقديم كلمة مرور أقوى."),
         "welcome_to": MessageLookupByLibrary.simpleMessage("مرحبًا بك في"),
+        "wrong_password_message": MessageLookupByLibrary.simpleMessage(
+            "كلمة المرور خاطئة. يرجى المحاولة مرة أخرى."),
         "you_agree_to": MessageLookupByLibrary.simpleMessage(
             "من خلال إنشاء حساب، فإنك توافق على")
       };

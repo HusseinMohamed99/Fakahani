@@ -59,4 +59,59 @@ class FirebaseAuthServices {
       throw CustomException(message: generalErrorMessage);
     }
   }
+
+  Future<User> signInWithEmailAndPassword({
+    required String email,
+    required String password,
+    required String wrongPasswordMessage,
+    required String userNotFoundMessage,
+    required String generalErrorMessage,
+    required String internetConnectionMessage,
+    required String internalErrorMessage,
+    required String tooManyRequestsMessage,
+    required String userDisabledMessage,
+    required String operationNotAllowedMessage,
+    required String invalidEmailMessage,
+  }) async {
+    try {
+      final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      return credential.user!;
+    } on FirebaseAuthException catch (e) {
+      AppLogs.errorLog(
+        'FirebaseAuthServices.signInWithEmailAndPassword Exception: ${e.toString()} "Error code: ${e.code}"',
+        'Auth',
+      );
+      if (e.code == 'wrong-password') {
+        AppLogs.errorLog(wrongPasswordMessage, 'Auth');
+        throw CustomException(message: wrongPasswordMessage);
+      } else if (e.code == 'user-not-found') {
+        AppLogs.errorLog(userNotFoundMessage, 'Auth');
+        throw CustomException(message: userNotFoundMessage);
+      } else if (e.code == 'network-request-failed') {
+        AppLogs.errorLog(internetConnectionMessage, 'Auth');
+        throw CustomException(message: internetConnectionMessage);
+      } else if (e.code == 'internal-error') {
+        throw CustomException(message: internalErrorMessage);
+      } else if (e.code == 'too-many-requests') {
+        throw CustomException(message: tooManyRequestsMessage);
+      } else if (e.code == 'user-disabled') {
+        throw CustomException(message: userDisabledMessage);
+      } else if (e.code == 'operation-not-allowed') {
+        throw CustomException(message: operationNotAllowedMessage);
+      } else if (e.code == 'invalid-email') {
+        throw CustomException(message: invalidEmailMessage);
+      } else {
+        AppLogs.errorLog(generalErrorMessage, 'Auth');
+        throw CustomException(message: generalErrorMessage);
+      }
+    } catch (e) {
+      AppLogs.errorLog(
+          'FirebaseAuthServices.signInWithEmailAndPassword Exception: ${e.toString()} ',
+          'Auth');
+      throw CustomException(message: generalErrorMessage);
+    }
+  }
 }

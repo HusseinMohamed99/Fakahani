@@ -639,6 +639,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Incorrect password. Please try again.`
+  String get wrong_password_message {
+    return Intl.message(
+      'Incorrect password. Please try again.',
+      name: 'wrong_password_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No user found with this email.`
+  String get user_not_found_message {
+    return Intl.message(
+      'No user found with this email.',
+      name: 'user_not_found_message',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

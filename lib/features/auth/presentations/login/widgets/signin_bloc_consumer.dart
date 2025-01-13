@@ -1,0 +1,31 @@
+import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
+import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_cubit.dart';
+import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_state.dart';
+import 'package:fakahani/features/auth/presentations/login/widgets/login_view_body.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class SigninBlocConsumer extends StatelessWidget {
+  const SigninBlocConsumer({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<SigninCubit, SigninState>(
+      listener: (context, state) {
+        if (state is SigninSuccess) {
+          context.showSnackBar(
+            ' context.localization.login_success',
+          );
+        }
+        if (state is SigninError) {
+          context.showSnackBar(state.error);
+        }
+      },
+      builder: (context, state) {
+        return LoginViewBody();
+      },
+    );
+  }
+}

@@ -17,4 +17,18 @@ abstract class AuthRepo {
     String operationNotAllowedMessage,
     String invalidEmailMessage,
   );
+
+  Future<Either<Failure, UserEntity>> signInWithEmailAndPassword(
+    String email,
+    String password,
+    String wrongPasswordMessage,
+    String userNotFoundMessage,
+    String generalErrorMessage,
+    String internetConnectionMessage,
+    String internalErrorMessage,
+    String tooManyRequestsMessage,
+    String userDisabledMessage,
+    String operationNotAllowedMessage,
+    String invalidEmailMessage,
+  );
 }

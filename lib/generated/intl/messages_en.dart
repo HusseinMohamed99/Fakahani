@@ -119,9 +119,13 @@ class MessageLookup extends MessageLookupByLibrary {
             "Too many requests. Please try again later."),
         "user_disabled_message": MessageLookupByLibrary.simpleMessage(
             "This user account has been disabled by an administrator."),
+        "user_not_found_message": MessageLookupByLibrary.simpleMessage(
+            "No user found with this email."),
         "weak_password_error": MessageLookupByLibrary.simpleMessage(
             "The password provided is too weak."),
         "welcome_to": MessageLookupByLibrary.simpleMessage("Welcome to"),
+        "wrong_password_message": MessageLookupByLibrary.simpleMessage(
+            "Incorrect password. Please try again."),
         "you_agree_to": MessageLookupByLibrary.simpleMessage(
             "By creating an account, you agree to:")
       };
