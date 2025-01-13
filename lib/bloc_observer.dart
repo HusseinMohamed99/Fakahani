@@ -27,6 +27,6 @@ class MyBlocObserver extends BlocObserver {
   void onClose(BlocBase bloc) {
     super.onClose(bloc);
 
-    AppLogs.debugLog('onClose -- ${bloc.runtimeType}');
+    AppLogs.closeLog('onClose -- ${bloc.runtimeType}');
   }
 }
