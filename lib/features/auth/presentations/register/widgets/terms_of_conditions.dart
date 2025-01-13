@@ -8,8 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TermsOfConditions extends StatefulWidget {
-  const TermsOfConditions({super.key});
-
+  const TermsOfConditions({super.key, required this.onTermsAccepted});
+  final ValueChanged<bool> onTermsAccepted;
   @override
   State<TermsOfConditions> createState() => _TermsOfConditionsState();
 }
@@ -24,6 +24,7 @@ class _TermsOfConditionsState extends State<TermsOfConditions> {
           isChecked: isTermsAccepted,
           onChecked: (value) {
             isTermsAccepted = value;
+            widget.onTermsAccepted(value);
             setState(() {});
           },
         ),

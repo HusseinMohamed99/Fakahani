@@ -12,6 +12,7 @@ class SignupCubit extends Cubit<SignupState> {
   TextEditingController nameController = TextEditingController();
   final formKey = GlobalKey<FormState>();
   final AutovalidateMode autovalidateMode = AutovalidateMode.disabled;
+  bool termsAccepted = false;
   Future<void> createUserWithEmailAndPassword(
     String weakPasswordMessage,
     String emailAlreadyInUseMessage,

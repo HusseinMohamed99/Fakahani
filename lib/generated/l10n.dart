@@ -559,6 +559,16 @@ class S {
       args: [],
     );
   }
+
+  /// `You must agree to the terms of conditions.`
+  String get terms_of_conditions_error {
+    return Intl.message(
+      'You must agree to the terms of conditions.',
+      name: 'terms_of_conditions_error',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -101,7 +101,9 @@
       "email_already_inUse_error":"The account already exists for that email.",
       "@email_already_inUse_error": {},
       "general_error":"An error occurred, please try again later.",
-      "@general_error": {}
+      "@general_error": {},
+      "terms_of_conditions_error":"You must agree to the terms of conditions.",
+      "@terms_of_conditions_error": {}
 
 
 }

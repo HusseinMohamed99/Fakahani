@@ -1,4 +1,5 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
@@ -59,17 +60,27 @@ class _RegisterFormFieldState extends State<RegisterFormField> {
           visibilityIcon: suffix!,
           passwordController: signupCubit.passwordController,
         ),
-        TermsOfConditions(),
+        TermsOfConditions(
+          onTermsAccepted: (value) {
+            signupCubit.termsAccepted = value;
+          },
+        ),
         CustomButton(
           text: context.localization.create_new_account,
           onPressed: () {
             if (signupCubit.formKey.currentState!.validate()) {
               signupCubit.formKey.currentState!.save();
-              signupCubit.createUserWithEmailAndPassword(
-                context.localization.weak_password_error,
-                context.localization.email_already_inUse_error,
-                context.localization.general_error,
-              );
+
+              if (signupCubit.termsAccepted) {
+                signupCubit.createUserWithEmailAndPassword(
+                  context.localization.weak_password_error,
+                  context.localization.email_already_inUse_error,
+                  context.localization.general_error,
+                );
+              } else {
+                context.showSnackBar(
+                    context.localization.terms_of_conditions_error);
+              }
             } else {
               signupCubit.autovalidateMode == AutovalidateMode.always;
             }

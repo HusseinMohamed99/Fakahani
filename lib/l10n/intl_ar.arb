@@ -102,5 +102,7 @@
       "email_already_inUse_error":"الحساب موجود بالفعل لهذا البريد الإلكتروني.",
       "@email_already_inUse_error": {},
       "general_error":"حدث خطأ ما. الرجاء المحاولة مرة أخرى",
-      "@general_error": {}
+      "@general_error": {},
+      "terms_of_conditions_error":"يجب عليك الموافقة على الشروط والأحكام.",
+      "@terms_of_conditions_error": {}
 }

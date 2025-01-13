@@ -101,6 +101,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "shopping": MessageLookupByLibrary.simpleMessage("And Shopping"),
         "skip": MessageLookupByLibrary.simpleMessage("skip"),
         "start_now": MessageLookupByLibrary.simpleMessage("Start Now"),
+        "terms_of_conditions_error": MessageLookupByLibrary.simpleMessage(
+            "You must agree to the terms of conditions."),
         "terms_of_service":
             MessageLookupByLibrary.simpleMessage("Terms of Service"),
         "weak_password_error": MessageLookupByLibrary.simpleMessage(
