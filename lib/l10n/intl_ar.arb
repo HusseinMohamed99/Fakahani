@@ -123,5 +123,7 @@
       "user_not_found_message": "لم يتم العثور على حساب باستخدام هذا البريد الإلكتروني.",
       "@user_not_found_message": {},
       "email_or_password_incorrect": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
-      "@email_or_password_incorrect": {}
+      "@email_or_password_incorrect": {},
+      "sign_in_successfully": "تم تسجيل الدخول بنجاح",
+      "@sign_in_successfully": {}
 }

@@ -1,3 +1,4 @@
+import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
 import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_cubit.dart';
 import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_state.dart';
@@ -15,9 +16,7 @@ class SigninBlocConsumer extends StatelessWidget {
     return BlocConsumer<SigninCubit, SigninState>(
       listener: (context, state) {
         if (state is SigninSuccess) {
-          context.showSnackBar(
-            ' context.localization.login_success',
-          );
+          context.showSnackBar(context.localization.sign_in_successfully);
         }
         if (state is SigninError) {
           context.showSnackBar(state.error);

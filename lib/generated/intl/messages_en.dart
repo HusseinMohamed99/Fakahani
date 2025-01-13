@@ -111,6 +111,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Privacy Policy"),
         "search": MessageLookupByLibrary.simpleMessage("Search"),
         "shopping": MessageLookupByLibrary.simpleMessage("And Shopping"),
+        "sign_in_successfully":
+            MessageLookupByLibrary.simpleMessage("Sign in successfully"),
         "skip": MessageLookupByLibrary.simpleMessage("skip"),
         "start_now": MessageLookupByLibrary.simpleMessage("Start Now"),
         "terms_of_conditions_error": MessageLookupByLibrary.simpleMessage(

@@ -123,5 +123,8 @@
       "user_not_found_message": "No user found with this email.",
       "@user_not_found_message": {},
       "email_or_password_incorrect":"Email or password is incorrect",
-      "@email_or_password_incorrect": {}
+      "@email_or_password_incorrect": {},
+      "sign_in_successfully":"Sign in successfully",
+      "@sign_in_successfully": {}
+
 }

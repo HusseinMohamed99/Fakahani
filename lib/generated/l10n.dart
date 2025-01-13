@@ -669,6 +669,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Sign in successfully`
+  String get sign_in_successfully {
+    return Intl.message(
+      'Sign in successfully',
+      name: 'sign_in_successfully',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
