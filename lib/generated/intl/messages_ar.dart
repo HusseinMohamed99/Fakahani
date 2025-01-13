@@ -22,6 +22,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "account_created_successfully":
+            MessageLookupByLibrary.simpleMessage("تم إنشاء الحساب بنجاح"),
         "app_title": MessageLookupByLibrary.simpleMessage("فكهانى"),
         "continue_with_apple":
             MessageLookupByLibrary.simpleMessage("تسجيل بواسطة أبل"),
@@ -39,7 +41,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "email_already_exists": MessageLookupByLibrary.simpleMessage(
             "البريد الإلكتروني موجود بالفعل"),
         "email_already_inUse_error": MessageLookupByLibrary.simpleMessage(
-            "الحساب موجود بالفعل لهذا البريد الإلكتروني."),
+            "عنوان البريد الإلكتروني قيد الاستخدام بالفعل بواسطة حساب آخر."),
         "email_empty": MessageLookupByLibrary.simpleMessage(
             "لا يمكن ترك البريد الإلكترونى فارغًا"),
         "email_valid": MessageLookupByLibrary.simpleMessage(
@@ -55,12 +57,20 @@ class MessageLookup extends MessageLookupByLibrary {
         "full_name_minimum_length": MessageLookupByLibrary.simpleMessage(
             "يجب أن يحتوي الاسم الكامل على 3 أحرف على الأقل"),
         "general_error": MessageLookupByLibrary.simpleMessage(
-            "حدث خطأ ما. الرجاء المحاولة مرة أخرى"),
+            "حدث خطأ غير معروف. يرجى المحاولة لاحقًا."),
         "hani": MessageLookupByLibrary.simpleMessage("هانى"),
         "have_account":
             MessageLookupByLibrary.simpleMessage("تمتلك حساب بالفعل؟"),
+        "internal_error_message": MessageLookupByLibrary.simpleMessage(
+            "حدث خطأ داخلي. يرجى المحاولة مرة أخرى لاحقًا."),
+        "invalid_email_message": MessageLookupByLibrary.simpleMessage(
+            "عنوان البريد الإلكتروني بتنسيق غير صحيح."),
         "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
+        "network_request_failed_message": MessageLookupByLibrary.simpleMessage(
+            "حدث خطأ في الشبكة. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى."),
         "new_account": MessageLookupByLibrary.simpleMessage("حساب جديد"),
+        "operation_not_allowed_message": MessageLookupByLibrary.simpleMessage(
+            "حسابات البريد الإلكتروني/كلمة المرور غير مفعلّة. الرجاء تفعيلها في Firebase."),
         "or": MessageLookupByLibrary.simpleMessage("أو"),
         "otp": MessageLookupByLibrary.simpleMessage("رمز التحقق"),
         "otp_empty": MessageLookupByLibrary.simpleMessage(
@@ -104,8 +114,12 @@ class MessageLookup extends MessageLookupByLibrary {
             "يجب عليك الموافقة على الشروط والأحكام."),
         "terms_of_service":
             MessageLookupByLibrary.simpleMessage("الشروط والأحكام الخاصة بنا"),
+        "too_many_requests_message": MessageLookupByLibrary.simpleMessage(
+            "تم إرسال العديد من الطلبات. يرجى المحاولة لاحقًا."),
+        "user_disabled_message": MessageLookupByLibrary.simpleMessage(
+            "تم تعطيل حساب هذا المستخدم بواسطة المسؤول."),
         "weak_password_error": MessageLookupByLibrary.simpleMessage(
-            "كلمة المرور التي قدمتها ضعيفة جدًا."),
+            "كلمة المرور ضعيفة جدًا. يرجى تقديم كلمة مرور أقوى."),
         "welcome_to": MessageLookupByLibrary.simpleMessage("مرحبًا بك في"),
         "you_agree_to": MessageLookupByLibrary.simpleMessage(
             "من خلال إنشاء حساب، فإنك توافق على")

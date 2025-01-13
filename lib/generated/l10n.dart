@@ -569,6 +569,76 @@ class S {
       args: [],
     );
   }
+
+  /// `Account created successfully`
+  String get account_created_successfully {
+    return Intl.message(
+      'Account created successfully',
+      name: 'account_created_successfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please check your internet connection`
+  String get network_request_failed_message {
+    return Intl.message(
+      'Please check your internet connection',
+      name: 'network_request_failed_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The email address is badly formatted.`
+  String get invalid_email_message {
+    return Intl.message(
+      'The email address is badly formatted.',
+      name: 'invalid_email_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Email/password accounts are not enabled. Please enable it in Firebase.`
+  String get operation_not_allowed_message {
+    return Intl.message(
+      'Email/password accounts are not enabled. Please enable it in Firebase.',
+      name: 'operation_not_allowed_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This user account has been disabled by an administrator.`
+  String get user_disabled_message {
+    return Intl.message(
+      'This user account has been disabled by an administrator.',
+      name: 'user_disabled_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `An internal error occurred. Please try again later.`
+  String get internal_error_message {
+    return Intl.message(
+      'An internal error occurred. Please try again later.',
+      name: 'internal_error_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Too many requests. Please try again later.`
+  String get too_many_requests_message {
+    return Intl.message(
+      'Too many requests. Please try again later.',
+      name: 'too_many_requests_message',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -18,6 +18,12 @@ class AuthRepoImpl extends AuthRepo {
     String weakPasswordMessage,
     String emailAlreadyInUseMessage,
     String generalErrorMessage,
+    String internetConnectionMessage,
+    String internalErrorMessage,
+    String tooManyRequestsMessage,
+    String userDisabledMessage,
+    String operationNotAllowedMessage,
+    String invalidEmailMessage,
   ) async {
     try {
       var user = await firebaseAuthServices.createUserWithEmailAndPassword(
@@ -26,6 +32,12 @@ class AuthRepoImpl extends AuthRepo {
         weakPasswordMessage: weakPasswordMessage,
         emailAlreadyInUseMessage: emailAlreadyInUseMessage,
         generalErrorMessage: generalErrorMessage,
+        internetConnectionMessage: internetConnectionMessage,
+        internalErrorMessage: internalErrorMessage,
+        tooManyRequestsMessage: tooManyRequestsMessage,
+        userDisabledMessage: userDisabledMessage,
+        operationNotAllowedMessage: operationNotAllowedMessage,
+        invalidEmailMessage: invalidEmailMessage,
       );
       return Right(
         UserModel.fromFirebaseUser(user),

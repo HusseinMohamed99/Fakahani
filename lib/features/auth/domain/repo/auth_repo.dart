@@ -10,5 +10,11 @@ abstract class AuthRepo {
     String weakPasswordMessage,
     String emailAlreadyInUseMessage,
     String generalErrorMessage,
+    String internetConnectionMessage,
+    String internalErrorMessage,
+    String tooManyRequestsMessage,
+    String userDisabledMessage,
+    String operationNotAllowedMessage,
+    String invalidEmailMessage,
   );
 }

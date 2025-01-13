@@ -22,6 +22,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "account_created_successfully": MessageLookupByLibrary.simpleMessage(
+            "Account created successfully"),
         "app_title": MessageLookupByLibrary.simpleMessage("Fakahani"),
         "continue_with_apple":
             MessageLookupByLibrary.simpleMessage("Continue with Apple"),
@@ -59,8 +61,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "hani": MessageLookupByLibrary.simpleMessage("Hani"),
         "have_account":
             MessageLookupByLibrary.simpleMessage("Already have an account?"),
+        "internal_error_message": MessageLookupByLibrary.simpleMessage(
+            "An internal error occurred. Please try again later."),
+        "invalid_email_message": MessageLookupByLibrary.simpleMessage(
+            "The email address is badly formatted."),
         "login": MessageLookupByLibrary.simpleMessage("Login"),
+        "network_request_failed_message": MessageLookupByLibrary.simpleMessage(
+            "Please check your internet connection"),
         "new_account": MessageLookupByLibrary.simpleMessage("New Account"),
+        "operation_not_allowed_message": MessageLookupByLibrary.simpleMessage(
+            "Email/password accounts are not enabled. Please enable it in Firebase."),
         "or": MessageLookupByLibrary.simpleMessage("Or"),
         "otp": MessageLookupByLibrary.simpleMessage("OTP"),
         "otp_empty":
@@ -105,6 +115,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "You must agree to the terms of conditions."),
         "terms_of_service":
             MessageLookupByLibrary.simpleMessage("Terms of Service"),
+        "too_many_requests_message": MessageLookupByLibrary.simpleMessage(
+            "Too many requests. Please try again later."),
+        "user_disabled_message": MessageLookupByLibrary.simpleMessage(
+            "This user account has been disabled by an administrator."),
         "weak_password_error": MessageLookupByLibrary.simpleMessage(
             "The password provided is too weak."),
         "welcome_to": MessageLookupByLibrary.simpleMessage("Welcome to"),

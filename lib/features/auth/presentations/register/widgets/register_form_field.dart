@@ -76,6 +76,12 @@ class _RegisterFormFieldState extends State<RegisterFormField> {
                   context.localization.weak_password_error,
                   context.localization.email_already_inUse_error,
                   context.localization.general_error,
+                  context.localization.network_request_failed_message,
+                  context.localization.internal_error_message,
+                  context.localization.too_many_requests_message,
+                  context.localization.user_disabled_message,
+                  context.localization.operation_not_allowed_message,
+                  context.localization.invalid_email_message,
                 );
               } else {
                 context.showSnackBar(

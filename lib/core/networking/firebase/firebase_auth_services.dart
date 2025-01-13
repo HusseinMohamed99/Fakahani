@@ -9,6 +9,12 @@ class FirebaseAuthServices {
     required String weakPasswordMessage,
     required String emailAlreadyInUseMessage,
     required String generalErrorMessage,
+    required String internetConnectionMessage,
+    required String internalErrorMessage,
+    required String tooManyRequestsMessage,
+    required String userDisabledMessage,
+    required String operationNotAllowedMessage,
+    required String invalidEmailMessage,
   }) async {
     try {
       final credential =
@@ -18,19 +24,38 @@ class FirebaseAuthServices {
       );
       return credential.user!;
     } on FirebaseAuthException catch (e) {
-      AppLogs.errorLog('FirebaseAuthException: ${e.code}', 'Auth');
+      AppLogs.errorLog(
+        'FirebaseAuthServices.createUserWithEmailAndPassword Exception: ${e.toString()} "Error code: ${e.code}"',
+        'Auth',
+      );
       if (e.code == 'weak-password') {
         AppLogs.errorLog(weakPasswordMessage, 'Auth');
         throw CustomException(message: weakPasswordMessage);
       } else if (e.code == 'email-already-in-use') {
         AppLogs.errorLog(emailAlreadyInUseMessage, 'Auth');
         throw CustomException(message: emailAlreadyInUseMessage);
+      } else if (e.code == 'invalid-email') {
+        throw CustomException(message: invalidEmailMessage);
+      } else if (e.code == 'operation-not-allowed') {
+        throw CustomException(message: operationNotAllowedMessage);
+      } else if (e.code == 'user-disabled') {
+        throw CustomException(message: userDisabledMessage);
+      } else if (e.code == 'network-request-failed') {
+        AppLogs.errorLog(internetConnectionMessage, 'Auth');
+        throw CustomException(message: internetConnectionMessage);
+      } else if (e.code == 'internal-error') {
+        throw CustomException(message: internalErrorMessage);
+      } else if (e.code == 'too-many-requests') {
+        throw CustomException(message: tooManyRequestsMessage);
       } else {
         AppLogs.errorLog(generalErrorMessage, 'Auth');
         throw CustomException(message: generalErrorMessage);
       }
     } catch (e) {
-      AppLogs.errorLog('Unexpected error: $e', 'Auth');
+      AppLogs.errorLog(
+        'FirebaseAuthServices.createUserWithEmailAndPassword Exception:: ${e.toString()}',
+        'Auth',
+      );
       throw CustomException(message: generalErrorMessage);
     }
   }

@@ -17,6 +17,12 @@ class SignupCubit extends Cubit<SignupState> {
     String weakPasswordMessage,
     String emailAlreadyInUseMessage,
     String generalErrorMessage,
+    String internetConnectionMessage,
+    String internalErrorMessage,
+    String tooManyRequestsMessage,
+    String userDisabledMessage,
+    String operationNotAllowedMessage,
+    String invalidEmailMessage,
   ) async {
     emit(SignupLoading());
     final result = await authRepo.createUserWithEmailAndPassword(
@@ -26,6 +32,12 @@ class SignupCubit extends Cubit<SignupState> {
       weakPasswordMessage,
       emailAlreadyInUseMessage,
       generalErrorMessage,
+      internetConnectionMessage,
+      internalErrorMessage,
+      tooManyRequestsMessage,
+      userDisabledMessage,
+      operationNotAllowedMessage,
+      invalidEmailMessage,
     );
     result.fold(
       (failure) => emit(SignupError(error: failure.message)),

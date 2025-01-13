@@ -103,7 +103,22 @@
       "general_error":"An error occurred, please try again later.",
       "@general_error": {},
       "terms_of_conditions_error":"You must agree to the terms of conditions.",
-      "@terms_of_conditions_error": {}
+      "@terms_of_conditions_error": {},
+      "account_created_successfully":"Account created successfully",
+      "@account_created_successfully": {},
+      "network_request_failed_message":"Please check your internet connection",
+      "@network_request_failed_message": {},
+        "invalid_email_message": "The email address is badly formatted.",
+            "@invalid_email_message": {},
+              "operation_not_allowed_message": "Email/password accounts are not enabled. Please enable it in Firebase.",
+            "@operation_not_allowed_message": {},
+              "user_disabled_message": "This user account has been disabled by an administrator.",
+            "@user_disabled_message": {},
+              "internal_error_message": "An internal error occurred. Please try again later.",
+            "@internal_error_message": {},
+              "too_many_requests_message": "Too many requests. Please try again later.",
+            "@too_many_requests_message": {}
+            
 
 
 }
