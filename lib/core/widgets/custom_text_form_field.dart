@@ -15,6 +15,7 @@ class CustomTextFormField extends StatelessWidget {
     this.isPassword,
     this.onSaved,
     this.validator,
+    this.suffixIconOnTap,
   });
   final String hintText;
   final TextInputType? textInputType;
@@ -24,6 +25,7 @@ class CustomTextFormField extends StatelessWidget {
   final bool? isPassword;
   final void Function(String?)? onSaved;
   final String? Function(String?)? validator;
+  final Function()? suffixIconOnTap;
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +49,12 @@ class CustomTextFormField extends StatelessWidget {
           horizontal: contentHorizontalPadding.w,
           vertical: contentVerticalPadding.h,
         ),
-        suffixIcon: suffixIcon,
+        suffixIcon: suffixIcon == null
+            ? null
+            : IconButton(
+                onPressed: suffixIconOnTap,
+                icon: suffixIcon!,
+              ),
         border: buildOutlineBorder(),
         enabledBorder: buildOutlineBorder(),
         focusedBorder: buildOutlineBorder(),

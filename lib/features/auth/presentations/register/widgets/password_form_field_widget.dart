@@ -10,13 +10,19 @@ class RegisterPasswordFormField extends StatelessWidget {
   const RegisterPasswordFormField({
     super.key,
     required this.passwordController,
+    required this.visibilityIcon,
+    this.suffixIconOnTap,
+    required this.isPassword,
   });
   final TextEditingController passwordController;
+  final IconData visibilityIcon;
+  final Function()? suffixIconOnTap;
+  final bool isPassword;
 
   @override
   Widget build(BuildContext context) {
     return CustomTextFormField(
-      isPassword: true,
+      isPassword: isPassword,
       controller: passwordController,
       onSaved: (value) => passwordController.text = value!,
       validator: (value) {
@@ -25,8 +31,9 @@ class RegisterPasswordFormField extends StatelessWidget {
       textInputType: TextInputType.visiblePassword,
       hintText: context.localization.password,
       textInputAction: TextInputAction.done,
+      suffixIconOnTap: suffixIconOnTap,
       suffixIcon: Icon(
-        Icons.visibility,
+        visibilityIcon,
         color: ColorManager.lightGrey,
         size: defaultIconSize.sp,
       ),

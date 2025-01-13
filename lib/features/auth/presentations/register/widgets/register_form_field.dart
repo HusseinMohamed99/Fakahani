@@ -10,8 +10,32 @@ import 'package:fakahani/features/auth/presentations/register/widgets/terms_of_c
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class RegisterFormField extends StatelessWidget {
+class RegisterFormField extends StatefulWidget {
   const RegisterFormField({super.key});
+
+  @override
+  State<RegisterFormField> createState() => _RegisterFormFieldState();
+}
+
+class _RegisterFormFieldState extends State<RegisterFormField> {
+  bool isPassword = true;
+  IconData? suffix = Icons.visibility_off;
+
+  void changePassword() {
+    isPassword = !isPassword;
+    suffix = isPassword ? Icons.visibility : Icons.visibility_off;
+  }
+
+  late TextEditingController fullNameController;
+  late TextEditingController emailController;
+  late TextEditingController passwordController;
+  @override
+  void initState() {
+    super.initState();
+    fullNameController = context.read<SignupCubit>().nameController;
+    emailController = context.read<SignupCubit>().emailController;
+    passwordController = context.read<SignupCubit>().passwordController;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +50,13 @@ class RegisterFormField extends StatelessWidget {
           emailController: signupCubit.emailController,
         ),
         RegisterPasswordFormField(
+          isPassword: isPassword,
+          suffixIconOnTap: () {
+            setState(() {
+              changePassword();
+            });
+          },
+          visibilityIcon: suffix!,
           passwordController: signupCubit.passwordController,
         ),
         TermsOfConditions(),
