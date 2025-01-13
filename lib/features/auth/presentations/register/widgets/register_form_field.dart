@@ -35,9 +35,9 @@ class RegisterFormField extends StatelessWidget {
             if (signupCubit.formKey.currentState!.validate()) {
               signupCubit.formKey.currentState!.save();
               signupCubit.createUserWithEmailAndPassword(
-                signupCubit.emailController.text,
-                signupCubit.passwordController.text,
-                signupCubit.nameController.text,
+                context.localization.weak_password_error,
+                context.localization.email_already_inUse_error,
+                context.localization.general_error,
               );
             } else {
               signupCubit.autovalidateMode == AutovalidateMode.always;

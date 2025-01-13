@@ -5,6 +5,9 @@ class FirebaseAuthServices {
   Future<User> createUserWithEmailAndPassword({
     required String email,
     required String password,
+    required String weakPasswordMessage,
+    required String emailAlreadyInUseMessage,
+    required String generalErrorMessage,
   }) async {
     try {
       final credential =
@@ -15,15 +18,14 @@ class FirebaseAuthServices {
       return credential.user!;
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password') {
-        throw CustomException(message: 'The password provided is too weak.');
+        throw CustomException(message: weakPasswordMessage);
       } else if (e.code == 'email-already-in-use') {
-        throw CustomException(
-            message: 'The account already exists for that email.');
+        throw CustomException(message: emailAlreadyInUseMessage);
       } else {
-        throw CustomException(message: 'An error occurred. Please try again.');
+        throw CustomException(message: generalErrorMessage);
       }
     } catch (e) {
-      throw CustomException(message: 'An error occurred. Please try again.');
+      throw CustomException(message: generalErrorMessage);
     }
   }
 }

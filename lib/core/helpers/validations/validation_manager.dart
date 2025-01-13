@@ -14,7 +14,7 @@ class ValidationManager {
     if (displayName.length < 3) {
       return localization.full_name_minimum_length;
     }
-    if (displayName.length > 30) {
+    if (displayName.length > 20) {
       return localization.full_name_maximum_length;
     }
     return null;

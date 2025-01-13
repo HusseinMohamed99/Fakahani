@@ -60,7 +60,7 @@
       "@email_valid": {},
       "password_empty":"لا يمكن ترك كلمة المرور فارغة",
       "@password_empty": {},
-      "password_length":"كلمة المرور يجب أن تكون على الأقل 6 حروف",
+      "password_length":"كلمة المرور يجب أن تكون على الأقل 8 حروف",
       "@password_length": {},
       "password_does_not_match":"كلمات المرور لا تتطابق",
       "@password_does_not_match": {},
@@ -96,5 +96,11 @@
       "otp_length":"الرمز التحقق يجب على الأقل 4 رقم",
       "@otp_length": {},
       "otp":"رمز التحقق",
-      "@otp": {}
+      "@otp": {},
+      "weak_password_error":"كلمة المرور التي قدمتها ضعيفة جدًا.",
+      "@weak_password_error": {},
+      "email_already_inUse_error":"الحساب موجود بالفعل لهذا البريد الإلكتروني.",
+      "@email_already_inUse_error": {},
+      "general_error":"حدث خطأ ما. الرجاء المحاولة مرة أخرى",
+      "@general_error": {}
 }

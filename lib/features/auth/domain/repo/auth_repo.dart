@@ -7,5 +7,8 @@ abstract class AuthRepo {
     String email,
     String password,
     String name,
+    String weakPasswordMessage,
+    String emailAlreadyInUseMessage,
+    String generalErrorMessage,
   );
 }

@@ -38,6 +38,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "email": MessageLookupByLibrary.simpleMessage("البريد الإلكترونى"),
         "email_already_exists": MessageLookupByLibrary.simpleMessage(
             "البريد الإلكتروني موجود بالفعل"),
+        "email_already_inUse_error": MessageLookupByLibrary.simpleMessage(
+            "الحساب موجود بالفعل لهذا البريد الإلكتروني."),
         "email_empty": MessageLookupByLibrary.simpleMessage(
             "لا يمكن ترك البريد الإلكترونى فارغًا"),
         "email_valid": MessageLookupByLibrary.simpleMessage(
@@ -52,6 +54,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "يجب أن يحتوي الاسم الكامل على 20 حرفًا كحد أقصى"),
         "full_name_minimum_length": MessageLookupByLibrary.simpleMessage(
             "يجب أن يحتوي الاسم الكامل على 3 أحرف على الأقل"),
+        "general_error": MessageLookupByLibrary.simpleMessage(
+            "حدث خطأ ما. الرجاء المحاولة مرة أخرى"),
         "hani": MessageLookupByLibrary.simpleMessage("هانى"),
         "have_account":
             MessageLookupByLibrary.simpleMessage("تمتلك حساب بالفعل؟"),
@@ -75,7 +79,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "password_empty": MessageLookupByLibrary.simpleMessage(
             "لا يمكن ترك كلمة المرور فارغة"),
         "password_length": MessageLookupByLibrary.simpleMessage(
-            "كلمة المرور يجب أن تكون على الأقل 6 حروف"),
+            "كلمة المرور يجب أن تكون على الأقل 8 حروف"),
         "password_missing_lowercase": MessageLookupByLibrary.simpleMessage(
             "كلمة المرور يجب أن تحتوي على حروف صغيرة"),
         "password_missing_number": MessageLookupByLibrary.simpleMessage(
@@ -98,6 +102,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "start_now": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
         "terms_of_service":
             MessageLookupByLibrary.simpleMessage("الشروط والأحكام الخاصة بنا"),
+        "weak_password_error": MessageLookupByLibrary.simpleMessage(
+            "كلمة المرور التي قدمتها ضعيفة جدًا."),
         "welcome_to": MessageLookupByLibrary.simpleMessage("مرحبًا بك في"),
         "you_agree_to": MessageLookupByLibrary.simpleMessage(
             "من خلال إنشاء حساب، فإنك توافق على")

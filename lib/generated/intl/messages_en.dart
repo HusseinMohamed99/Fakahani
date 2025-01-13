@@ -38,6 +38,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "email_already_exists":
             MessageLookupByLibrary.simpleMessage("Email already exists"),
+        "email_already_inUse_error": MessageLookupByLibrary.simpleMessage(
+            "The account already exists for that email."),
         "email_empty":
             MessageLookupByLibrary.simpleMessage("Email can\'t be empty"),
         "email_valid": MessageLookupByLibrary.simpleMessage(
@@ -52,6 +54,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Full name must be at most 20 characters"),
         "full_name_minimum_length": MessageLookupByLibrary.simpleMessage(
             "Full name must be at least 3 characters"),
+        "general_error": MessageLookupByLibrary.simpleMessage(
+            "An error occurred, please try again later."),
         "hani": MessageLookupByLibrary.simpleMessage("Hani"),
         "have_account":
             MessageLookupByLibrary.simpleMessage("Already have an account?"),
@@ -75,7 +79,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "password_empty":
             MessageLookupByLibrary.simpleMessage("Password can\'t be empty"),
         "password_length": MessageLookupByLibrary.simpleMessage(
-            "Password must be at least 6 characters"),
+            "Password must be at least 8 characters"),
         "password_missing_lowercase": MessageLookupByLibrary.simpleMessage(
             "Password must contain at least one lowercase letter"),
         "password_missing_number": MessageLookupByLibrary.simpleMessage(
@@ -99,6 +103,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "start_now": MessageLookupByLibrary.simpleMessage("Start Now"),
         "terms_of_service":
             MessageLookupByLibrary.simpleMessage("Terms of Service"),
+        "weak_password_error": MessageLookupByLibrary.simpleMessage(
+            "The password provided is too weak."),
         "welcome_to": MessageLookupByLibrary.simpleMessage("Welcome to"),
         "you_agree_to": MessageLookupByLibrary.simpleMessage(
             "By creating an account, you agree to:")

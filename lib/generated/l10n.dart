@@ -360,10 +360,10 @@ class S {
     );
   }
 
-  /// `Password must be at least 6 characters`
+  /// `Password must be at least 8 characters`
   String get password_length {
     return Intl.message(
-      'Password must be at least 6 characters',
+      'Password must be at least 8 characters',
       name: 'password_length',
       desc: '',
       args: [],
@@ -525,6 +525,36 @@ class S {
     return Intl.message(
       'Phone Number',
       name: 'phone_number',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The password provided is too weak.`
+  String get weak_password_error {
+    return Intl.message(
+      'The password provided is too weak.',
+      name: 'weak_password_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The account already exists for that email.`
+  String get email_already_inUse_error {
+    return Intl.message(
+      'The account already exists for that email.',
+      name: 'email_already_inUse_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `An error occurred, please try again later.`
+  String get general_error {
+    return Intl.message(
+      'An error occurred, please try again later.',
+      name: 'general_error',
       desc: '',
       args: [],
     );

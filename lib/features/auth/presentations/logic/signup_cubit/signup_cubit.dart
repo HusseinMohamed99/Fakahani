@@ -14,12 +14,18 @@ class SignupCubit extends Cubit<SignupState> {
   final AutovalidateMode autovalidateMode = AutovalidateMode.disabled;
   final FocusNode focusNode = FocusNode();
   Future<void> createUserWithEmailAndPassword(
-      String email, String password, String name) async {
+    String weakPasswordMessage,
+    String emailAlreadyInUseMessage,
+    String generalErrorMessage,
+  ) async {
     emit(SignupLoading());
     final result = await authRepo.createUserWithEmailAndPassword(
-      email,
-      password,
-      name,
+      emailController.text.trim(),
+      passwordController.text.trim(),
+      nameController.text.trim(),
+      weakPasswordMessage,
+      emailAlreadyInUseMessage,
+      generalErrorMessage,
     );
     result.fold(
       (failure) => emit(SignupError(error: failure.message)),

@@ -15,11 +15,17 @@ class AuthRepoImpl extends AuthRepo {
     String email,
     String password,
     String name,
+    String weakPasswordMessage,
+    String emailAlreadyInUseMessage,
+    String generalErrorMessage,
   ) async {
     try {
       var user = await firebaseAuthServices.createUserWithEmailAndPassword(
         email: email,
         password: password,
+        weakPasswordMessage: weakPasswordMessage,
+        emailAlreadyInUseMessage: emailAlreadyInUseMessage,
+        generalErrorMessage: generalErrorMessage,
       );
       return Right(
         UserModel.fromFirebaseUser(user),
@@ -30,7 +36,7 @@ class AuthRepoImpl extends AuthRepo {
       );
     } catch (e) {
       return Left(
-        ServerFailure('An error occurred. Please try again.'),
+        ServerFailure(generalErrorMessage),
       );
     }
   }
