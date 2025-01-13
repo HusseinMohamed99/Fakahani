@@ -19,7 +19,6 @@ class FirebaseAuthServices {
       return credential.user!;
     } on FirebaseAuthException catch (e) {
       AppLogs.errorLog('FirebaseAuthException: ${e.code}', 'Auth');
-
       if (e.code == 'weak-password') {
         AppLogs.errorLog(weakPasswordMessage, 'Auth');
         throw CustomException(message: weakPasswordMessage);
