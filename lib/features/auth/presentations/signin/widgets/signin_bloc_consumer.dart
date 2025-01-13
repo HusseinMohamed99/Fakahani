@@ -1,5 +1,6 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
+import 'package:fakahani/core/widgets/custom_loading_indicator.dart';
 import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_cubit.dart';
 import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_state.dart';
 import 'package:fakahani/features/auth/presentations/signin/widgets/signin_view_body.dart';
@@ -23,7 +24,10 @@ class SigninBlocConsumer extends StatelessWidget {
         }
       },
       builder: (context, state) {
-        return SigninViewBody();
+        return CustomProgressHud(
+          isLoading: state is SigninInitial ? true : false,
+          child: const SigninViewBody(),
+        );
       },
     );
   }
