@@ -30,6 +30,7 @@ class CustomTextFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      obscuringCharacter: '*',
       controller: controller,
       keyboardType: textInputType ?? TextInputType.text,
       textInputAction: textInputAction ?? TextInputAction.next,
