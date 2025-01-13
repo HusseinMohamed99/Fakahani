@@ -43,7 +43,7 @@ class FakahaniApp extends StatelessWidget {
             ],
             supportedLocales: S.delegate.supportedLocales,
             // Using "navigatorKey.currentState?.pushNamed(route, arguments: arguments);"
-            navigatorKey: navigatorKey,
+            // navigatorKey: navigatorKey,
             onGenerateRoute: appRouter.generateRoute,
             title: "Fakahani",
             initialRoute:

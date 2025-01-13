@@ -1,6 +1,6 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/widgets/custom_app_bar.dart';
-import 'package:fakahani/features/auth/presentations/register/widgets/signup_bloc_consumer.dart';
+import 'package:fakahani/features/auth/presentations/register/presentation/view/widgets/signup_bloc_consumer.dart';
 import 'package:flutter/material.dart';
 
 class RegisterView extends StatelessWidget {

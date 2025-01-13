@@ -1,6 +1,7 @@
+import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
 import 'package:fakahani/features/auth/presentations/logic/signup_cubit/signup_cubit.dart';
 import 'package:fakahani/features/auth/presentations/logic/signup_cubit/signup_state.dart';
-import 'package:fakahani/features/auth/presentations/register/widgets/register_view_body.dart';
+import 'package:fakahani/features/auth/presentations/register/presentation/view/widgets/register_view_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -12,7 +13,12 @@ class SignupBlocConsumer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<SignupCubit, SignupState>(
-      listener: (context, state) {},
+      listener: (context, state) {
+        if (state is SignupSuccess) {}
+        if (state is SignupError) {
+          context.showSnackBar(state.error);
+        }
+      },
       builder: (context, state) {
         return const RegisterViewBody();
       },

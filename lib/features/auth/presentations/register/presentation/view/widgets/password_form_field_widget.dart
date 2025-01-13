@@ -1,4 +1,5 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/validations/validation_manager.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/widgets/custom_text_form_field.dart';
@@ -8,13 +9,19 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class RegisterPasswordFormField extends StatelessWidget {
   const RegisterPasswordFormField({
     super.key,
+    required this.passwordController,
   });
+  final TextEditingController passwordController;
 
   @override
   Widget build(BuildContext context) {
     return CustomTextFormField(
       isPassword: true,
-      controller: TextEditingController(),
+      controller: passwordController,
+      onSaved: (value) => passwordController.text = value!,
+      validator: (value) {
+        return ValidationManager.passwordValidator(context, value!);
+      },
       textInputType: TextInputType.visiblePassword,
       hintText: context.localization.password,
       textInputAction: TextInputAction.done,
