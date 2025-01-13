@@ -3,10 +3,10 @@ import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/features/auth/presentations/logic/signup_cubit/signup_cubit.dart';
-import 'package:fakahani/features/auth/presentations/register/presentation/view/widgets/email_form_field_widget.dart';
-import 'package:fakahani/features/auth/presentations/register/presentation/view/widgets/full_name_form_field_widget.dart';
-import 'package:fakahani/features/auth/presentations/register/presentation/view/widgets/password_form_field_widget.dart';
-import 'package:fakahani/features/auth/presentations/register/presentation/view/widgets/terms_of_conditions.dart';
+import 'package:fakahani/features/auth/presentations/register/widgets/email_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentations/register/widgets/full_name_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentations/register/widgets/password_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentations/register/widgets/terms_of_conditions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -40,7 +40,7 @@ class RegisterFormField extends StatelessWidget {
                 signupCubit.nameController.text,
               );
             } else {
-              // signupCubit.autovalidateMode == AutovalidateMode.always;
+              signupCubit.autovalidateMode == AutovalidateMode.always;
             }
           },
         ),
