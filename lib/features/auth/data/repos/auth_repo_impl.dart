@@ -103,18 +103,18 @@ class AuthRepoImpl extends AuthRepo {
     String internetConnectionMessage,
     String generalErrorMessage,
     String cancelByUserErrorMessage,
+    String userDisabledMessage,
+    String operationNotAllowedMessage,
   ) async {
     try {
       var user = await firebaseAuthServices.signInWithGoogle(
+        userDisabledMessage: userDisabledMessage,
         cancelByUserErrorMessage: cancelByUserErrorMessage,
-        accountExistsMessage:
-            'An account already exists with a different credential.',
-        invalidCredentialMessage:
-            'The Google credential is invalid or expired.',
-        internetConnectionMessage:
-            'Please check your internet connection and try again.',
-        generalErrorMessage:
-            'An error occurred while signing in with Google. Please try again later.',
+        accountExistsMessage: accountExistsMessage,
+        invalidCredentialMessage: invalidCredentialMessage,
+        internetConnectionMessage: internetConnectionMessage,
+        generalErrorMessage: generalErrorMessage,
+        operationNotAllowedMessage: operationNotAllowedMessage,
       );
       return Right(
         UserModel.fromFirebaseUser(user),

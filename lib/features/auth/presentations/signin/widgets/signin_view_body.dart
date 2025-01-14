@@ -43,6 +43,8 @@ class SigninViewBody extends StatelessWidget {
                     context.localization.cancel_by_user_message,
                     context.localization.general_error,
                     context.localization.account_exists_message,
+                    context.localization.user_disabled_message,
+                    context.localization.operation_not_allowed_message,
                   );
             },
           )),

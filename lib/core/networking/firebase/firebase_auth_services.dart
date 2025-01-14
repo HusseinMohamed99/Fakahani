@@ -122,44 +122,29 @@ class FirebaseAuthServices {
     required String internetConnectionMessage,
     required String generalErrorMessage,
     required String cancelByUserErrorMessage,
+    required String userDisabledMessage,
+    required String operationNotAllowedMessage,
   }) async {
     try {
       // Trigger the Google Sign-In flow
       final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
 
-      if (googleUser == null) {
-        // User canceled the Google Sign-In process
-        AppLogs.errorLog('Google Sign-In canceled by user.', 'Auth');
-        throw CustomException(message: cancelByUserErrorMessage);
-      }
-
       // Obtain Google Sign-In authentication details
-      final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
-
-      if (googleAuth.accessToken == null || googleAuth.idToken == null) {
-        AppLogs.errorLog(
-            'Failed to retrieve Google authentication tokens.', 'Auth');
-        throw CustomException(message: generalErrorMessage);
-      }
+      final GoogleSignInAuthentication? googleAuth =
+          await googleUser?.authentication;
 
       // Create a new Firebase credential using Google credentials
       final credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth.accessToken,
-        idToken: googleAuth.idToken,
+        accessToken: googleAuth?.accessToken,
+        idToken: googleAuth?.idToken,
       );
-
-      // Sign in with Firebase
-      final UserCredential userCredential =
-          await FirebaseAuth.instance.signInWithCredential(credential);
-
-      return userCredential.user!;
+      return (await FirebaseAuth.instance.signInWithCredential(credential))
+          .user!;
     } on FirebaseAuthException catch (e) {
       AppLogs.errorLog(
         'FirebaseAuthServices.signInWithGoogle Exception: ${e.toString()} "Error code: ${e.code}"',
         'Auth',
       );
-
       if (e.code == 'account-exists-with-different-credential') {
         AppLogs.errorLog(accountExistsMessage, 'Auth');
         throw CustomException(message: accountExistsMessage);
@@ -169,6 +154,12 @@ class FirebaseAuthServices {
       } else if (e.code == 'network-request-failed') {
         AppLogs.errorLog(internetConnectionMessage, 'Auth');
         throw CustomException(message: internetConnectionMessage);
+      } else if (e.code == "user-disabled") {
+        AppLogs.errorLog(userDisabledMessage, 'Auth');
+        throw CustomException(message: userDisabledMessage);
+      } else if (e.code == "operation-not-allowed") {
+        AppLogs.errorLog(operationNotAllowedMessage, 'Auth');
+        throw CustomException(message: operationNotAllowedMessage);
       } else {
         AppLogs.errorLog(generalErrorMessage, 'Auth');
         throw CustomException(message: generalErrorMessage);

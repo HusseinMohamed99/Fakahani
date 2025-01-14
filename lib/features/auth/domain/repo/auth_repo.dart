@@ -37,5 +37,7 @@ abstract class AuthRepo {
     String internetConnectionMessage,
     String generalErrorMessage,
     String cancelByUserMessage,
+    String userDisabledMessage,
+    String operationNotAllowedMessage,
   );
 }

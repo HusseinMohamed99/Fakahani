@@ -49,6 +49,8 @@ class SigninCubit extends Cubit<SigninState> {
     String internetConnectionMessage,
     String generalErrorMessage,
     String cancelByUserMessage,
+    String userDisabledMessage,
+    String operationNotAllowedMessage,
   ) async {
     emit(SigninLoading());
     final result = await authRepo.signInWithGoogle(
@@ -57,6 +59,8 @@ class SigninCubit extends Cubit<SigninState> {
       invalidCredentialMessage,
       internetConnectionMessage,
       generalErrorMessage,
+      userDisabledMessage,
+      operationNotAllowedMessage,
     );
     result.fold(
       (failure) => emit(SigninError(error: failure.message)),
