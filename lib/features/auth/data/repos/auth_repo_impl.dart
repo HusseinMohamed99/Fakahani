@@ -58,7 +58,6 @@ class AuthRepoImpl extends AuthRepo {
   Future<Either<Failure, UserEntity>> signInWithEmailAndPassword(
     String email,
     String password,
-    String wrongPasswordMessage,
     String userNotFoundMessage,
     String generalErrorMessage,
     String internetConnectionMessage,
@@ -72,7 +71,6 @@ class AuthRepoImpl extends AuthRepo {
       var user = await firebaseAuthServices.signInWithEmailAndPassword(
         email: email,
         password: password,
-        wrongPasswordMessage: wrongPasswordMessage,
         userNotFoundMessage: userNotFoundMessage,
         generalErrorMessage: generalErrorMessage,
         internetConnectionMessage: internetConnectionMessage,

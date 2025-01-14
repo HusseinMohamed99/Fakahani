@@ -70,7 +70,6 @@ class FirebaseAuthServices {
   Future<User> signInWithEmailAndPassword({
     required String email,
     required String password,
-    required String wrongPasswordMessage,
     required String userNotFoundMessage,
     required String generalErrorMessage,
     required String internetConnectionMessage,
@@ -92,8 +91,8 @@ class FirebaseAuthServices {
         'Auth',
       );
       if (e.code == 'wrong-password') {
-        AppLogs.errorLog(wrongPasswordMessage, 'Auth');
-        throw CustomException(message: wrongPasswordMessage);
+        AppLogs.errorLog(userNotFoundMessage, 'Auth');
+        throw CustomException(message: userNotFoundMessage);
       } else if (e.code == 'user-not-found') {
         AppLogs.errorLog(userNotFoundMessage, 'Auth');
         throw CustomException(message: userNotFoundMessage);
@@ -110,6 +109,8 @@ class FirebaseAuthServices {
         throw CustomException(message: operationNotAllowedMessage);
       } else if (e.code == 'invalid-email') {
         throw CustomException(message: invalidEmailMessage);
+      } else if (e.code == 'invalid-credential') {
+        throw CustomException(message: userNotFoundMessage);
       } else {
         AppLogs.errorLog(generalErrorMessage, 'Auth');
         throw CustomException(message: generalErrorMessage);

@@ -27,7 +27,6 @@ class SigninCubit extends Cubit<SigninState> {
     final result = await authRepo.signInWithEmailAndPassword(
       emailController.text.trim(),
       passwordController.text.trim(),
-      wrongPasswordMessage,
       userNotFoundMessage,
       generalErrorMessage,
       internetConnectionMessage,
