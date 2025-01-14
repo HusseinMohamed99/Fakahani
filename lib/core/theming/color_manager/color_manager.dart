@@ -4,6 +4,7 @@ class ColorManager {
   /// Primary Color For App
   static const Color primaryGreen = Color(0xFF1B5E37); // Formerly green
   static const Color brightGreen = Color(0xFF5DB957); // Formerly lightGreen
+  static const Color lighterGreen = Color(0xff9ED8A9); // Very light green
   static const Color mediumGreen = Color(0xFF2D9F5D); // Formerly darkGreen
   static const Color pureBlack = Color(0xFF000000); // Formerly black
   static const Color darkBlack = Color(0xFF0C0D0D); // Formerly secondaryBlack
