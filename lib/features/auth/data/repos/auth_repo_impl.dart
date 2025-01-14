@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:fakahani/core/helpers/functions/app_logs.dart';
 import 'package:fakahani/core/networking/errors/exceptions.dart';
 import 'package:fakahani/core/networking/errors/failures.dart';
 import 'package:fakahani/core/networking/firebase/firebase_auth_services.dart';
@@ -91,6 +92,28 @@ class AuthRepoImpl extends AuthRepo {
     } catch (e) {
       return Left(
         ServerFailure(generalErrorMessage),
+      );
+    }
+  }
+
+  @override
+  Future<Either<Failure, UserEntity>> signInWithGoogle() async {
+    try {
+      var user = await firebaseAuthServices.signInWithGoogle();
+      return Right(
+        UserModel.fromFirebaseUser(user),
+      );
+    } on CustomException catch (e) {
+      return Left(
+        ServerFailure(e.message),
+      );
+    } catch (e) {
+      AppLogs.errorLog(
+        'AuthRepoImpl.signInWithGoogle Exception: ${e.toString()} ',
+        'Auth',
+      );
+      return Left(
+        ServerFailure(e.toString()),
       );
     }
   }
