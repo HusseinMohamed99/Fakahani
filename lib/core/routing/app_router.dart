@@ -1,8 +1,13 @@
+import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/routing/routes.dart';
-import 'package:fakahani/features/auth/login/presentation/view/login_view.dart';
-import 'package:fakahani/features/auth/register/presentation/view/register_view.dart';
+import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
+import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_cubit.dart';
+import 'package:fakahani/features/auth/presentations/logic/signup_cubit/signup_cubit.dart';
+import 'package:fakahani/features/auth/presentations/signup/signup_view.dart';
+import 'package:fakahani/features/auth/presentations/signin/signin_view.dart';
 import 'package:fakahani/features/on_boarding/presentation/views/on_boarding_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AppRouters {
   Route? generateRoute(RouteSettings settings) {
@@ -14,13 +19,24 @@ class AppRouters {
         return MaterialPageRoute(
           builder: (_) => const OnBoardingView(),
         );
+
       case Routes.loginView:
         return MaterialPageRoute(
-          builder: (_) => const LoginView(),
+          builder: (_) => BlocProvider(
+            create: (context) => SigninCubit(
+              getIt<AuthRepo>(),
+            ),
+            child: const SigninView(),
+          ),
         );
       case Routes.registerView:
         return MaterialPageRoute(
-          builder: (_) => const RegisterView(),
+          builder: (_) => BlocProvider(
+            create: (context) => SignupCubit(
+              getIt<AuthRepo>(),
+            ),
+            child: const SignupView(),
+          ),
         );
     }
 

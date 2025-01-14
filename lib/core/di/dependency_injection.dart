@@ -1,8 +1,17 @@
-import 'package:fakahani/core/networking/cache_helper/caching_helper.dart';
+import 'package:fakahani/core/networking/cache/caching_helper.dart';
+import 'package:fakahani/core/networking/firebase/firebase_auth_services.dart';
+import 'package:fakahani/features/auth/data/repos/auth_repo_impl.dart';
+import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
 import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.instance;
 
 Future<void> setupGetIt() async {
   await CachingHelper.init();
+  getIt.registerSingleton<FirebaseAuthServices>(FirebaseAuthServices());
+  getIt.registerSingleton<AuthRepo>(
+    AuthRepoImpl(
+      firebaseAuthServices: getIt<FirebaseAuthServices>(),
+    ),
+  );
 }
