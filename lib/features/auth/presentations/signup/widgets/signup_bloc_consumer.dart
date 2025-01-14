@@ -1,5 +1,6 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
+import 'package:fakahani/core/widgets/custom_loading_indicator.dart';
 import 'package:fakahani/features/auth/presentations/logic/signup_cubit/signup_cubit.dart';
 import 'package:fakahani/features/auth/presentations/logic/signup_cubit/signup_state.dart';
 import 'package:fakahani/features/auth/presentations/signup/widgets/signup_view_body.dart';
@@ -25,7 +26,10 @@ class SignupBlocConsumer extends StatelessWidget {
         }
       },
       builder: (context, state) {
-        return const SignupViewBody();
+        return LoadingIndicator(
+          isLoading: state is SignupLoading ? true : false,
+          child: const SignupViewBody(),
+        );
       },
     );
   }
