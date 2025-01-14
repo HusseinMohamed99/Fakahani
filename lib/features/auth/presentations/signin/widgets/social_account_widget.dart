@@ -9,8 +9,9 @@ class SocialAccountWidget extends StatelessWidget {
   const SocialAccountWidget({
     super.key,
     required this.signInWithGoogle,
+    required this.signInWithFacebook,
   });
-  final void Function() signInWithGoogle;
+  final void Function() signInWithGoogle, signInWithFacebook;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +32,7 @@ class SocialAccountWidget extends StatelessWidget {
         CustomSocialButton(
           icon: $AssetsImagesGen().facebookIcons,
           title: context.localization.continue_with_facebook,
-          onPressed: () {},
+          onPressed: signInWithFacebook,
         ),
       ],
     );

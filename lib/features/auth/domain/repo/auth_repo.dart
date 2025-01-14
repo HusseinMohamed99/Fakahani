@@ -40,4 +40,5 @@ abstract class AuthRepo {
     String userDisabledMessage,
     String operationNotAllowedMessage,
   );
+  Future<Either<Failure, UserEntity>> signInWithFacebook();
 }

@@ -35,21 +35,33 @@ class SigninViewBody extends StatelessWidget {
           SliverToBoxAdapter(child: verticalSpacing(secondaryVerticalPadding)),
           SliverToBoxAdapter(child: OrWidget()),
           SliverToBoxAdapter(child: verticalSpacing(standardVerticalPadding)),
-          SliverToBoxAdapter(child: SocialAccountWidget(
+          SliverToBoxAdapter(
+              child: SocialAccountWidget(
             signInWithGoogle: () {
-              context.read<SigninCubit>().signInWithGoogle(
-                    context.localization.network_request_failed_message,
-                    context.localization.invalid_credential_message,
-                    context.localization.cancel_by_user_message,
-                    context.localization.general_error,
-                    context.localization.account_exists_message,
-                    context.localization.user_disabled_message,
-                    context.localization.operation_not_allowed_message,
-                  );
+              signinWithGoogleMethod(context);
+            },
+            signInWithFacebook: () {
+              signinWithFacebookMethod(context);
             },
           )),
         ],
       ).hPadding(standardHorizontalPadding),
     );
+  }
+
+  void signinWithFacebookMethod(BuildContext context) {
+    context.read<SigninCubit>().signInWithFacebook();
+  }
+
+  void signinWithGoogleMethod(BuildContext context) {
+    context.read<SigninCubit>().signInWithGoogle(
+          context.localization.network_request_failed_message,
+          context.localization.invalid_credential_message,
+          context.localization.cancel_by_user_message,
+          context.localization.general_error,
+          context.localization.account_exists_message,
+          context.localization.user_disabled_message,
+          context.localization.operation_not_allowed_message,
+        );
   }
 }

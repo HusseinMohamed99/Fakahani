@@ -102,14 +102,14 @@ class AuthRepoImpl extends AuthRepo {
     String invalidCredentialMessage,
     String internetConnectionMessage,
     String generalErrorMessage,
-    String cancelByUserErrorMessage,
+    String cancelByUserMessage,
     String userDisabledMessage,
     String operationNotAllowedMessage,
   ) async {
     try {
       var user = await firebaseAuthServices.signInWithGoogle(
         userDisabledMessage: userDisabledMessage,
-        cancelByUserErrorMessage: cancelByUserErrorMessage,
+        cancelByUserErrorMessage: cancelByUserMessage,
         accountExistsMessage: accountExistsMessage,
         invalidCredentialMessage: invalidCredentialMessage,
         internetConnectionMessage: internetConnectionMessage,
@@ -126,6 +126,28 @@ class AuthRepoImpl extends AuthRepo {
     } catch (e) {
       AppLogs.errorLog(
         'AuthRepoImpl.signInWithGoogle Exception: ${e.toString()} ',
+        'Auth',
+      );
+      return Left(
+        ServerFailure(e.toString()),
+      );
+    }
+  }
+
+  @override
+  Future<Either<Failure, UserEntity>> signInWithFacebook() async {
+    try {
+      var user = await firebaseAuthServices.signInWithFacebook();
+      return Right(
+        UserModel.fromFirebaseUser(user),
+      );
+    } on CustomException catch (e) {
+      return Left(
+        ServerFailure(e.message),
+      );
+    } catch (e) {
+      AppLogs.errorLog(
+        'AuthRepoImpl.signInWithFacebook Exception: ${e.toString()} ',
         'Auth',
       );
       return Left(
