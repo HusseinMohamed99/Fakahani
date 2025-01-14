@@ -10,7 +10,7 @@ class SigninCubit extends Cubit<SigninState> {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
-  final AutovalidateMode autovalidateMode = AutovalidateMode.disabled;
+  AutovalidateMode autovalidateMode = AutovalidateMode.disabled;
 
   Future<void> signInWithEmailAndPassword(
     String wrongPasswordMessage,

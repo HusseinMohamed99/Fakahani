@@ -80,6 +80,9 @@ class _SigninFormFieldState extends State<SigninFormField> {
                 context.localization.internal_error_message,
                 context.localization.too_many_requests_message,
               );
+            } else {
+              signinCubit.autovalidateMode = AutovalidateMode.always;
+              setState(() {});
             }
           },
         ),

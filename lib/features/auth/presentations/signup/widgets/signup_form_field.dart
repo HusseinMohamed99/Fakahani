@@ -88,7 +88,7 @@ class _SignupFormFieldState extends State<SignupFormField> {
                     context.localization.terms_of_conditions_error);
               }
             } else {
-              signupCubit.autovalidateMode == AutovalidateMode.always;
+              signupCubit.autovalidateMode = AutovalidateMode.always;
             }
           },
         ),
