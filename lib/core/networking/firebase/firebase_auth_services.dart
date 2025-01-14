@@ -116,21 +116,68 @@ class FirebaseAuthServices {
     }
   }
 
-  Future<User> signInWithGoogle() async {
-    // Trigger the authentication flow
-    final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
+  Future<User> signInWithGoogle({
+    required String accountExistsMessage,
+    required String invalidCredentialMessage,
+    required String internetConnectionMessage,
+    required String generalErrorMessage,
+    required String cancelByUserErrorMessage,
+  }) async {
+    try {
+      // Trigger the Google Sign-In flow
+      final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
 
-    // Obtain the auth details from the request
-    final GoogleSignInAuthentication? googleAuth =
-        await googleUser?.authentication;
+      if (googleUser == null) {
+        // User canceled the Google Sign-In process
+        AppLogs.errorLog('Google Sign-In canceled by user.', 'Auth');
+        throw CustomException(message: cancelByUserErrorMessage);
+      }
 
-    // Create a new credential
-    final credential = GoogleAuthProvider.credential(
-      accessToken: googleAuth?.accessToken,
-      idToken: googleAuth?.idToken,
-    );
+      // Obtain Google Sign-In authentication details
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
 
-    // Once signed in, return the UserCredential
-    return (await FirebaseAuth.instance.signInWithCredential(credential)).user!;
+      if (googleAuth.accessToken == null || googleAuth.idToken == null) {
+        AppLogs.errorLog(
+            'Failed to retrieve Google authentication tokens.', 'Auth');
+        throw CustomException(message: generalErrorMessage);
+      }
+
+      // Create a new Firebase credential using Google credentials
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+
+      // Sign in with Firebase
+      final UserCredential userCredential =
+          await FirebaseAuth.instance.signInWithCredential(credential);
+
+      return userCredential.user!;
+    } on FirebaseAuthException catch (e) {
+      AppLogs.errorLog(
+        'FirebaseAuthServices.signInWithGoogle Exception: ${e.toString()} "Error code: ${e.code}"',
+        'Auth',
+      );
+
+      if (e.code == 'account-exists-with-different-credential') {
+        AppLogs.errorLog(accountExistsMessage, 'Auth');
+        throw CustomException(message: accountExistsMessage);
+      } else if (e.code == 'invalid-credential') {
+        AppLogs.errorLog(invalidCredentialMessage, 'Auth');
+        throw CustomException(message: invalidCredentialMessage);
+      } else if (e.code == 'network-request-failed') {
+        AppLogs.errorLog(internetConnectionMessage, 'Auth');
+        throw CustomException(message: internetConnectionMessage);
+      } else {
+        AppLogs.errorLog(generalErrorMessage, 'Auth');
+        throw CustomException(message: generalErrorMessage);
+      }
+    } catch (e) {
+      AppLogs.errorLog(
+          'FirebaseAuthServices.signInWithGoogle Exception: ${e.toString()}',
+          'Auth');
+      throw CustomException(message: generalErrorMessage);
+    }
   }
 }

@@ -5,10 +5,10 @@ import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_cubit.dart';
-import 'package:fakahani/features/auth/presentations/signup/widgets/have_an_account.dart';
 import 'package:fakahani/features/auth/presentations/signin/widgets/or_widget.dart';
 import 'package:fakahani/features/auth/presentations/signin/widgets/signin_form_field.dart';
 import 'package:fakahani/features/auth/presentations/signin/widgets/social_account_widget.dart';
+import 'package:fakahani/features/auth/presentations/signup/widgets/have_an_account.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -35,7 +35,17 @@ class SigninViewBody extends StatelessWidget {
           SliverToBoxAdapter(child: verticalSpacing(secondaryVerticalPadding)),
           SliverToBoxAdapter(child: OrWidget()),
           SliverToBoxAdapter(child: verticalSpacing(standardVerticalPadding)),
-          SliverToBoxAdapter(child: SocialAccountWidget()),
+          SliverToBoxAdapter(child: SocialAccountWidget(
+            signInWithGoogle: () {
+              context.read<SigninCubit>().signInWithGoogle(
+                    context.localization.network_request_failed_message,
+                    context.localization.invalid_credential_message,
+                    context.localization.cancel_by_user_message,
+                    context.localization.general_error,
+                    context.localization.account_exists_message,
+                  );
+            },
+          )),
         ],
       ).hPadding(standardHorizontalPadding),
     );

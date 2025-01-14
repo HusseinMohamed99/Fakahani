@@ -125,5 +125,12 @@
       "email_or_password_incorrect": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
       "@email_or_password_incorrect": {},
       "sign_in_successfully": "تم تسجيل الدخول بنجاح",
-      "@sign_in_successfully": {}
+      "@sign_in_successfully": {},
+      "account_exists_message": "يوجد حساب بالفعل ببيانات مختلفة.",
+      "@account_exists_message": {},
+      "invalid_credential_message": "بيانات غير صالحة أو منتهيةالصلاحية.",
+      "@invalid_credential_message": {},
+      "cancel_by_user_message": "تم إلغاء تسجيل الدخول بواسطة المستخدم.",
+      "@cancel_by_user_message": {}
+
 }

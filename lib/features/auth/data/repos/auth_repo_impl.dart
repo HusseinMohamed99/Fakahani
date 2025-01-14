@@ -97,9 +97,25 @@ class AuthRepoImpl extends AuthRepo {
   }
 
   @override
-  Future<Either<Failure, UserEntity>> signInWithGoogle() async {
+  Future<Either<Failure, UserEntity>> signInWithGoogle(
+    String accountExistsMessage,
+    String invalidCredentialMessage,
+    String internetConnectionMessage,
+    String generalErrorMessage,
+    String cancelByUserErrorMessage,
+  ) async {
     try {
-      var user = await firebaseAuthServices.signInWithGoogle();
+      var user = await firebaseAuthServices.signInWithGoogle(
+        cancelByUserErrorMessage: cancelByUserErrorMessage,
+        accountExistsMessage:
+            'An account already exists with a different credential.',
+        invalidCredentialMessage:
+            'The Google credential is invalid or expired.',
+        internetConnectionMessage:
+            'Please check your internet connection and try again.',
+        generalErrorMessage:
+            'An error occurred while signing in with Google. Please try again later.',
+      );
       return Right(
         UserModel.fromFirebaseUser(user),
       );

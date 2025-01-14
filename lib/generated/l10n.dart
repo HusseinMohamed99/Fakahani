@@ -679,6 +679,36 @@ class S {
       args: [],
     );
   }
+
+  /// `An account already exists with a different credential.`
+  String get account_exists_message {
+    return Intl.message(
+      'An account already exists with a different credential.',
+      name: 'account_exists_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The Google credential is invalid or expired.`
+  String get invalid_credential_message {
+    return Intl.message(
+      'The Google credential is invalid or expired.',
+      name: 'invalid_credential_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign-in canceled by the user.`
+  String get cancel_by_user_message {
+    return Intl.message(
+      'Sign-in canceled by the user.',
+      name: 'cancel_by_user_message',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

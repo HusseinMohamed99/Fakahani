@@ -8,7 +8,9 @@ import 'package:flutter/material.dart';
 class SocialAccountWidget extends StatelessWidget {
   const SocialAccountWidget({
     super.key,
+    required this.signInWithGoogle,
   });
+  final void Function() signInWithGoogle;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +20,7 @@ class SocialAccountWidget extends StatelessWidget {
         CustomSocialButton(
           icon: $AssetsImagesGen().googleIcons,
           title: context.localization.continue_with_google,
-          onPressed: () {},
+          onPressed: signInWithGoogle,
         ),
         if (isIOS)
           CustomSocialButton(

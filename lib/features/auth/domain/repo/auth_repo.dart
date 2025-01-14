@@ -31,5 +31,11 @@ abstract class AuthRepo {
     String operationNotAllowedMessage,
     String invalidEmailMessage,
   );
-  Future<Either<Failure, UserEntity>> signInWithGoogle();
+  Future<Either<Failure, UserEntity>> signInWithGoogle(
+    String accountExistsMessage,
+    String invalidCredentialMessage,
+    String internetConnectionMessage,
+    String generalErrorMessage,
+    String cancelByUserMessage,
+  );
 }

@@ -125,6 +125,12 @@
       "email_or_password_incorrect":"Email or password is incorrect",
       "@email_or_password_incorrect": {},
       "sign_in_successfully":"Sign in successfully",
-      "@sign_in_successfully": {}
+      "@sign_in_successfully": {},
+      "account_exists_message": "An account already exists with a different credential.",
+      "@account_exists_message": {},
+      "invalid_credential_message": "The Google credential is invalid or expired.",
+      "@invalid_credential_message": {},
+      "cancel_by_user_message": "Sign-in canceled by the user.",
+      "@cancel_by_user_message": {}
 
 }
