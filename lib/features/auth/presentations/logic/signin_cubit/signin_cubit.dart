@@ -76,4 +76,13 @@ class SigninCubit extends Cubit<SigninState> {
       (userEntity) => emit(SigninSuccess(userEntity: userEntity)),
     );
   }
+
+  Future<void> signInWithApple() async {
+    emit(SigninLoading());
+    final result = await authRepo.signInWithApple();
+    result.fold(
+      (failure) => emit(SigninError(error: failure.message)),
+      (userEntity) => emit(SigninSuccess(userEntity: userEntity)),
+    );
+  }
 }

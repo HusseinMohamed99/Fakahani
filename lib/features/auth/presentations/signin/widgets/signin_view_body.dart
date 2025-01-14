@@ -36,17 +36,25 @@ class SigninViewBody extends StatelessWidget {
           SliverToBoxAdapter(child: OrWidget()),
           SliverToBoxAdapter(child: verticalSpacing(standardVerticalPadding)),
           SliverToBoxAdapter(
-              child: SocialAccountWidget(
-            signInWithGoogle: () {
-              signinWithGoogleMethod(context);
-            },
-            signInWithFacebook: () {
-              signinWithFacebookMethod(context);
-            },
-          )),
+            child: SocialAccountWidget(
+              signInWithGoogle: () {
+                signinWithGoogleMethod(context);
+              },
+              signInWithFacebook: () {
+                signinWithFacebookMethod(context);
+              },
+              signInWithApple: () {
+                signinWithAppleMethod(context);
+              },
+            ),
+          ),
         ],
       ).hPadding(standardHorizontalPadding),
     );
+  }
+
+  void signinWithAppleMethod(BuildContext context) {
+    context.read<SigninCubit>().signInWithApple();
   }
 
   void signinWithFacebookMethod(BuildContext context) {

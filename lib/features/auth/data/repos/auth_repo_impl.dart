@@ -155,4 +155,26 @@ class AuthRepoImpl extends AuthRepo {
       );
     }
   }
+
+  @override
+  Future<Either<Failure, UserEntity>> signInWithApple() async {
+    try {
+      var user = await firebaseAuthServices.signInWithApple();
+      return Right(
+        UserModel.fromFirebaseUser(user),
+      );
+    } on CustomException catch (e) {
+      return Left(
+        ServerFailure(e.message),
+      );
+    } catch (e) {
+      AppLogs.errorLog(
+        'AuthRepoImpl.signinWithApple Exception: ${e.toString()} ',
+        'Auth',
+      );
+      return Left(
+        ServerFailure(e.toString()),
+      );
+    }
+  }
 }
