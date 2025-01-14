@@ -24,7 +24,11 @@ class MessageLookup extends MessageLookupByLibrary {
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "account_created_successfully": MessageLookupByLibrary.simpleMessage(
             "Account created successfully"),
+        "account_exists_message": MessageLookupByLibrary.simpleMessage(
+            "An account already exists with a different credential."),
         "app_title": MessageLookupByLibrary.simpleMessage("Fakahani"),
+        "cancel_by_user_message": MessageLookupByLibrary.simpleMessage(
+            "Sign-in canceled by the user."),
         "continue_with_apple":
             MessageLookupByLibrary.simpleMessage("Continue with Apple"),
         "continue_with_facebook":
@@ -65,6 +69,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Already have an account?"),
         "internal_error_message": MessageLookupByLibrary.simpleMessage(
             "An internal error occurred. Please try again later."),
+        "invalid_credential_message": MessageLookupByLibrary.simpleMessage(
+            "The Google credential is invalid or expired."),
         "invalid_email_message": MessageLookupByLibrary.simpleMessage(
             "The email address is badly formatted."),
         "login": MessageLookupByLibrary.simpleMessage("Login"),

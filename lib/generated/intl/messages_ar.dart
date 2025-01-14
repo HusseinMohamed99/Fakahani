@@ -24,7 +24,11 @@ class MessageLookup extends MessageLookupByLibrary {
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "account_created_successfully":
             MessageLookupByLibrary.simpleMessage("تم إنشاء الحساب بنجاح"),
+        "account_exists_message": MessageLookupByLibrary.simpleMessage(
+            "يوجد حساب بالفعل ببيانات مختلفة."),
         "app_title": MessageLookupByLibrary.simpleMessage("فكهانى"),
+        "cancel_by_user_message": MessageLookupByLibrary.simpleMessage(
+            "تم إلغاء تسجيل الدخول بواسطة المستخدم."),
         "continue_with_apple":
             MessageLookupByLibrary.simpleMessage("تسجيل بواسطة أبل"),
         "continue_with_facebook":
@@ -65,6 +69,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تمتلك حساب بالفعل؟"),
         "internal_error_message": MessageLookupByLibrary.simpleMessage(
             "حدث خطأ داخلي. يرجى المحاولة مرة أخرى لاحقًا."),
+        "invalid_credential_message": MessageLookupByLibrary.simpleMessage(
+            "بيانات غير صالحة أو منتهيةالصلاحية."),
         "invalid_email_message": MessageLookupByLibrary.simpleMessage(
             "عنوان البريد الإلكتروني بتنسيق غير صحيح."),
         "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),

@@ -1,6 +1,13 @@
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:crypto/crypto.dart';
 import 'package:fakahani/core/helpers/functions/app_logs.dart';
 import 'package:fakahani/core/networking/errors/exceptions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class FirebaseAuthServices {
   Future<User> createUserWithEmailAndPassword({
@@ -63,7 +70,6 @@ class FirebaseAuthServices {
   Future<User> signInWithEmailAndPassword({
     required String email,
     required String password,
-    required String wrongPasswordMessage,
     required String userNotFoundMessage,
     required String generalErrorMessage,
     required String internetConnectionMessage,
@@ -85,8 +91,8 @@ class FirebaseAuthServices {
         'Auth',
       );
       if (e.code == 'wrong-password') {
-        AppLogs.errorLog(wrongPasswordMessage, 'Auth');
-        throw CustomException(message: wrongPasswordMessage);
+        AppLogs.errorLog(userNotFoundMessage, 'Auth');
+        throw CustomException(message: userNotFoundMessage);
       } else if (e.code == 'user-not-found') {
         AppLogs.errorLog(userNotFoundMessage, 'Auth');
         throw CustomException(message: userNotFoundMessage);
@@ -103,6 +109,8 @@ class FirebaseAuthServices {
         throw CustomException(message: operationNotAllowedMessage);
       } else if (e.code == 'invalid-email') {
         throw CustomException(message: invalidEmailMessage);
+      } else if (e.code == 'invalid-credential') {
+        throw CustomException(message: userNotFoundMessage);
       } else {
         AppLogs.errorLog(generalErrorMessage, 'Auth');
         throw CustomException(message: generalErrorMessage);
@@ -113,5 +121,121 @@ class FirebaseAuthServices {
           'Auth');
       throw CustomException(message: generalErrorMessage);
     }
+  }
+
+  Future<User> signInWithGoogle({
+    required String accountExistsMessage,
+    required String invalidCredentialMessage,
+    required String internetConnectionMessage,
+    required String generalErrorMessage,
+    required String cancelByUserErrorMessage,
+    required String userDisabledMessage,
+    required String operationNotAllowedMessage,
+  }) async {
+    try {
+      // Trigger the Google Sign-In flow
+      final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
+
+      // Obtain Google Sign-In authentication details
+      final GoogleSignInAuthentication? googleAuth =
+          await googleUser?.authentication;
+
+      // Create a new Firebase credential using Google credentials
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth?.accessToken,
+        idToken: googleAuth?.idToken,
+      );
+      return (await FirebaseAuth.instance.signInWithCredential(credential))
+          .user!;
+    } on FirebaseAuthException catch (e) {
+      AppLogs.errorLog(
+        'FirebaseAuthServices.signInWithGoogle Exception: ${e.toString()} "Error code: ${e.code}"',
+        'Auth',
+      );
+      if (e.code == 'account-exists-with-different-credential') {
+        AppLogs.errorLog(accountExistsMessage, 'Auth');
+        throw CustomException(message: accountExistsMessage);
+      } else if (e.code == 'invalid-credential') {
+        AppLogs.errorLog(invalidCredentialMessage, 'Auth');
+        throw CustomException(message: invalidCredentialMessage);
+      } else if (e.code == 'network-request-failed') {
+        AppLogs.errorLog(internetConnectionMessage, 'Auth');
+        throw CustomException(message: internetConnectionMessage);
+      } else if (e.code == "user-disabled") {
+        AppLogs.errorLog(userDisabledMessage, 'Auth');
+        throw CustomException(message: userDisabledMessage);
+      } else if (e.code == "operation-not-allowed") {
+        AppLogs.errorLog(operationNotAllowedMessage, 'Auth');
+        throw CustomException(message: operationNotAllowedMessage);
+      } else {
+        AppLogs.errorLog(generalErrorMessage, 'Auth');
+        throw CustomException(message: generalErrorMessage);
+      }
+    } catch (e) {
+      AppLogs.errorLog(
+          'FirebaseAuthServices.signInWithGoogle Exception: ${e.toString()}',
+          'Auth');
+      throw CustomException(message: generalErrorMessage);
+    }
+  }
+
+  Future<User> signInWithFacebook() async {
+    // Trigger the sign-in flow
+    final LoginResult loginResult = await FacebookAuth.instance.login();
+
+    // Create a credential from the access token
+    final OAuthCredential facebookAuthCredential =
+        FacebookAuthProvider.credential(loginResult.accessToken!.tokenString);
+
+    // Once signed in, return the UserCredential
+    return (await FirebaseAuth.instance
+            .signInWithCredential(facebookAuthCredential))
+        .user!;
+  }
+
+  /// Generates a cryptographically secure random nonce, to be included in a
+  /// credential request.
+  String generateNonce([int length = 32]) {
+    final charset =
+        '0123456789ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvwxyz-._';
+    final random = Random.secure();
+    return List.generate(length, (_) => charset[random.nextInt(charset.length)])
+        .join();
+  }
+
+  /// Returns the sha256 hash of [input] in hex notation.
+  String sha256ofString(String input) {
+    final bytes = utf8.encode(input);
+    final digest = sha256.convert(bytes);
+    return digest.toString();
+  }
+
+  Future<User> signInWithApple() async {
+    // To prevent replay attacks with the credential returned from Apple, we
+    // include a nonce in the credential request. When signing in with
+    // Firebase, the nonce in the id token returned by Apple, is expected to
+    // match the sha256 hash of `rawNonce`.
+    final rawNonce = generateNonce();
+    final nonce = sha256ofString(rawNonce);
+
+    // Request credential for the currently signed in Apple account.
+    final appleCredential = await SignInWithApple.getAppleIDCredential(
+      scopes: [
+        AppleIDAuthorizationScopes.email,
+        AppleIDAuthorizationScopes.fullName,
+      ],
+      nonce: nonce,
+    );
+
+    // Create an `OAuthCredential` from the credential returned by Apple.
+    final oauthCredential = OAuthProvider("apple.com").credential(
+      idToken: appleCredential.identityToken,
+      rawNonce: rawNonce,
+    );
+
+    // Sign in the user with Firebase. If the nonce we generated earlier does
+    // not match the nonce in `appleCredential.identityToken`, sign in will fail.
+    return (await FirebaseAuth.instance.signInWithCredential(oauthCredential))
+        .user!;
   }
 }

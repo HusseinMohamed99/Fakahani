@@ -21,7 +21,6 @@ abstract class AuthRepo {
   Future<Either<Failure, UserEntity>> signInWithEmailAndPassword(
     String email,
     String password,
-    String wrongPasswordMessage,
     String userNotFoundMessage,
     String generalErrorMessage,
     String internetConnectionMessage,
@@ -31,4 +30,16 @@ abstract class AuthRepo {
     String operationNotAllowedMessage,
     String invalidEmailMessage,
   );
+  Future<Either<Failure, UserEntity>> signInWithGoogle(
+    String accountExistsMessage,
+    String invalidCredentialMessage,
+    String internetConnectionMessage,
+    String generalErrorMessage,
+    String cancelByUserMessage,
+    String userDisabledMessage,
+    String operationNotAllowedMessage,
+  );
+  Future<Either<Failure, UserEntity>> signInWithFacebook();
+
+  Future<Either<Failure, UserEntity>> signInWithApple();
 }

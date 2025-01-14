@@ -1,3 +1,4 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:fakahani/core/helpers/constants/platforms.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
@@ -8,7 +9,11 @@ import 'package:flutter/material.dart';
 class SocialAccountWidget extends StatelessWidget {
   const SocialAccountWidget({
     super.key,
+    required this.signInWithApple,
+    required this.signInWithGoogle,
+    required this.signInWithFacebook,
   });
+  final void Function() signInWithGoogle, signInWithFacebook, signInWithApple;
 
   @override
   Widget build(BuildContext context) {
@@ -18,18 +23,18 @@ class SocialAccountWidget extends StatelessWidget {
         CustomSocialButton(
           icon: $AssetsImagesGen().googleIcons,
           title: context.localization.continue_with_google,
-          onPressed: () {},
+          onPressed: signInWithGoogle,
         ),
         if (isIOS)
           CustomSocialButton(
             icon: $AssetsImagesGen().appleIcons,
             title: context.localization.continue_with_apple,
-            onPressed: () {},
+            onPressed: signInWithApple,
           ),
         CustomSocialButton(
           icon: $AssetsImagesGen().facebookIcons,
           title: context.localization.continue_with_facebook,
-          onPressed: () {},
+          onPressed: signInWithFacebook,
         ),
       ],
     );

@@ -27,7 +27,6 @@ class SigninCubit extends Cubit<SigninState> {
     final result = await authRepo.signInWithEmailAndPassword(
       emailController.text.trim(),
       passwordController.text.trim(),
-      wrongPasswordMessage,
       userNotFoundMessage,
       generalErrorMessage,
       internetConnectionMessage,
@@ -37,6 +36,49 @@ class SigninCubit extends Cubit<SigninState> {
       operationNotAllowedMessage,
       invalidEmailMessage,
     );
+    result.fold(
+      (failure) => emit(SigninError(error: failure.message)),
+      (userEntity) => emit(SigninSuccess(userEntity: userEntity)),
+    );
+  }
+
+  Future<void> signInWithGoogle(
+    String accountExistsMessage,
+    String invalidCredentialMessage,
+    String internetConnectionMessage,
+    String generalErrorMessage,
+    String cancelByUserMessage,
+    String userDisabledMessage,
+    String operationNotAllowedMessage,
+  ) async {
+    emit(SigninLoading());
+    final result = await authRepo.signInWithGoogle(
+      cancelByUserMessage,
+      accountExistsMessage,
+      invalidCredentialMessage,
+      internetConnectionMessage,
+      generalErrorMessage,
+      userDisabledMessage,
+      operationNotAllowedMessage,
+    );
+    result.fold(
+      (failure) => emit(SigninError(error: failure.message)),
+      (userEntity) => emit(SigninSuccess(userEntity: userEntity)),
+    );
+  }
+
+  Future<void> signInWithFacebook() async {
+    emit(SigninLoading());
+    final result = await authRepo.signInWithFacebook();
+    result.fold(
+      (failure) => emit(SigninError(error: failure.message)),
+      (userEntity) => emit(SigninSuccess(userEntity: userEntity)),
+    );
+  }
+
+  Future<void> signInWithApple() async {
+    emit(SigninLoading());
+    final result = await authRepo.signInWithApple();
     result.fold(
       (failure) => emit(SigninError(error: failure.message)),
       (userEntity) => emit(SigninSuccess(userEntity: userEntity)),
