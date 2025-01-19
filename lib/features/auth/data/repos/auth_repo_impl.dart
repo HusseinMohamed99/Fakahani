@@ -42,9 +42,7 @@ class AuthRepoImpl extends AuthRepo {
 
       return Right(userEntity);
     } on CustomException catch (e) {
-      if (user != null) {
-        await firebaseAuthServices.deleteUserAccount();
-      }
+      await deleteUser(user);
       return Left(
         ServerFailure(e.message),
       );
@@ -55,6 +53,12 @@ class AuthRepoImpl extends AuthRepo {
       return Left(
         ServerFailure(authErrorMessages.generalErrorMessage!),
       );
+    }
+  }
+
+  Future<void> deleteUser(User? user) async {
+    if (user != null) {
+      await firebaseAuthServices.deleteUserAccount();
     }
   }
 
@@ -88,18 +92,23 @@ class AuthRepoImpl extends AuthRepo {
   Future<Either<Failure, UserEntity>> signInWithGoogle(
     AuthErrorMessages authErrorMessages,
   ) async {
+    User? user;
     try {
-      var user = await firebaseAuthServices.signInWithGoogle(
+      user = await firebaseAuthServices.signInWithGoogle(
         authErrorMessages: authErrorMessages,
       );
+      var userEntity = UserModel.fromFirebaseUser(user);
+      await insertUserData(user: userEntity);
       return Right(
-        UserModel.fromFirebaseUser(user),
+        userEntity,
       );
     } on CustomException catch (e) {
+      await deleteUser(user);
       return Left(
         ServerFailure(e.message),
       );
     } catch (e) {
+      await deleteUser(user);
       AppLogs.errorLog(
         'AuthRepoImpl.signInWithGoogle Exception: ${e.toString()} ',
         'Auth',
@@ -112,16 +121,21 @@ class AuthRepoImpl extends AuthRepo {
 
   @override
   Future<Either<Failure, UserEntity>> signInWithFacebook() async {
+    User? user;
     try {
-      var user = await firebaseAuthServices.signInWithFacebook();
+      user = await firebaseAuthServices.signInWithFacebook();
+      var userEntity = UserModel.fromFirebaseUser(user);
+      await insertUserData(user: userEntity);
       return Right(
-        UserModel.fromFirebaseUser(user),
+        userEntity,
       );
     } on CustomException catch (e) {
+      await deleteUser(user);
       return Left(
         ServerFailure(e.message),
       );
     } catch (e) {
+      await deleteUser(user);
       AppLogs.errorLog(
         'AuthRepoImpl.signInWithFacebook Exception: ${e.toString()} ',
         'Auth',
@@ -134,16 +148,22 @@ class AuthRepoImpl extends AuthRepo {
 
   @override
   Future<Either<Failure, UserEntity>> signInWithApple() async {
+    User? user;
     try {
-      var user = await firebaseAuthServices.signInWithApple();
+      user = await firebaseAuthServices.signInWithApple();
+
+      var userEntity = UserModel.fromFirebaseUser(user);
+      await insertUserData(user: userEntity);
       return Right(
-        UserModel.fromFirebaseUser(user),
+        userEntity,
       );
     } on CustomException catch (e) {
+      await deleteUser(user);
       return Left(
         ServerFailure(e.message),
       );
     } catch (e) {
+      await deleteUser(user);
       AppLogs.errorLog(
         'AuthRepoImpl.signinWithApple Exception: ${e.toString()} ',
         'Auth',
