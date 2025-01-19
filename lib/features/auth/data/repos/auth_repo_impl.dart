@@ -165,7 +165,15 @@ class AuthRepoImpl extends AuthRepo {
       user = await firebaseAuthServices.signInWithApple();
 
       var userEntity = UserModel.fromFirebaseUser(user);
-      await insertUserData(user: userEntity);
+      var isUserExists = await databaseServices.checkIfDocumentExists(
+        path: FirebaseEndpoints.isUserExists,
+        documentID: userEntity.uId,
+      );
+      if (isUserExists) {
+        await getUserData(userID: user.uid);
+      } else {
+        await insertUserData(user: userEntity);
+      }
       return Right(
         userEntity,
       );
