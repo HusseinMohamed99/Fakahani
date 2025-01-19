@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 import 'package:fakahani/core/helpers/functions/app_logs.dart';
+import 'package:fakahani/core/networking/errors/auth_error_messages.dart';
 import 'package:fakahani/core/networking/errors/exceptions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
@@ -14,15 +15,7 @@ class FirebaseAuthServices {
   Future<User> createUserWithEmailAndPassword({
     required String email,
     required String password,
-    required String weakPasswordMessage,
-    required String emailAlreadyInUseMessage,
-    required String generalErrorMessage,
-    required String internetConnectionMessage,
-    required String internalErrorMessage,
-    required String tooManyRequestsMessage,
-    required String userDisabledMessage,
-    required String operationNotAllowedMessage,
-    required String invalidEmailMessage,
+    required AuthErrorMessages authErrorMessages,
   }) async {
     try {
       final credential = await _firebaseAuth.createUserWithEmailAndPassword(
@@ -36,48 +29,53 @@ class FirebaseAuthServices {
         'Auth',
       );
       if (e.code == 'weak-password') {
-        AppLogs.errorLog(weakPasswordMessage, 'Auth');
-        throw CustomException(message: weakPasswordMessage);
+        AppLogs.errorLog(authErrorMessages.weakPasswordMessage ?? '', 'Auth');
+        throw CustomException(
+            message: authErrorMessages.weakPasswordMessage ?? '');
       } else if (e.code == 'email-already-in-use') {
-        AppLogs.errorLog(emailAlreadyInUseMessage, 'Auth');
-        throw CustomException(message: emailAlreadyInUseMessage);
+        AppLogs.errorLog(
+            authErrorMessages.emailAlreadyInUseMessage ?? '', 'Auth');
+        throw CustomException(
+            message: authErrorMessages.emailAlreadyInUseMessage ?? '');
       } else if (e.code == 'invalid-email') {
-        throw CustomException(message: invalidEmailMessage);
+        throw CustomException(
+            message: authErrorMessages.invalidEmailMessage ?? '');
       } else if (e.code == 'operation-not-allowed') {
-        throw CustomException(message: operationNotAllowedMessage);
+        throw CustomException(
+            message: authErrorMessages.operationNotAllowedMessage ?? '');
       } else if (e.code == 'user-disabled') {
-        throw CustomException(message: userDisabledMessage);
+        throw CustomException(
+            message: authErrorMessages.userDisabledMessage ?? '');
       } else if (e.code == 'network-request-failed') {
-        AppLogs.errorLog(internetConnectionMessage, 'Auth');
-        throw CustomException(message: internetConnectionMessage);
+        AppLogs.errorLog(
+            authErrorMessages.internetConnectionMessage ?? '', 'Auth');
+        throw CustomException(
+            message: authErrorMessages.internetConnectionMessage ?? '');
       } else if (e.code == 'internal-error') {
-        throw CustomException(message: internalErrorMessage);
+        throw CustomException(
+            message: authErrorMessages.internalErrorMessage ?? '');
       } else if (e.code == 'too-many-requests') {
-        throw CustomException(message: tooManyRequestsMessage);
+        throw CustomException(
+            message: authErrorMessages.tooManyRequestsMessage ?? '');
       } else {
-        AppLogs.errorLog(generalErrorMessage, 'Auth');
-        throw CustomException(message: generalErrorMessage);
+        AppLogs.errorLog(authErrorMessages.generalErrorMessage ?? '', 'Auth');
+        throw CustomException(
+            message: authErrorMessages.generalErrorMessage ?? '');
       }
     } catch (e) {
       AppLogs.errorLog(
         'FirebaseAuthServices.createUserWithEmailAndPassword Exception:: ${e.toString()}',
         'Auth',
       );
-      throw CustomException(message: generalErrorMessage);
+      throw CustomException(
+          message: authErrorMessages.generalErrorMessage ?? '');
     }
   }
 
   Future<User> signInWithEmailAndPassword({
     required String email,
     required String password,
-    required String userNotFoundMessage,
-    required String generalErrorMessage,
-    required String internetConnectionMessage,
-    required String internalErrorMessage,
-    required String tooManyRequestsMessage,
-    required String userDisabledMessage,
-    required String operationNotAllowedMessage,
-    required String invalidEmailMessage,
+    required AuthErrorMessages authErrorMessages,
   }) async {
     try {
       final credential = await _firebaseAuth.signInWithEmailAndPassword(
@@ -91,35 +89,47 @@ class FirebaseAuthServices {
         'Auth',
       );
       if (e.code == 'wrong-password') {
-        AppLogs.errorLog(userNotFoundMessage, 'Auth');
-        throw CustomException(message: userNotFoundMessage);
+        AppLogs.errorLog(authErrorMessages.userNotFoundMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.userNotFoundMessage ?? "");
       } else if (e.code == 'user-not-found') {
-        AppLogs.errorLog(userNotFoundMessage, 'Auth');
-        throw CustomException(message: userNotFoundMessage);
+        AppLogs.errorLog(authErrorMessages.userNotFoundMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.userNotFoundMessage ?? "");
       } else if (e.code == 'network-request-failed') {
-        AppLogs.errorLog(internetConnectionMessage, 'Auth');
-        throw CustomException(message: internetConnectionMessage);
+        AppLogs.errorLog(
+            authErrorMessages.internetConnectionMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.internetConnectionMessage ?? "");
       } else if (e.code == 'internal-error') {
-        throw CustomException(message: internalErrorMessage);
+        throw CustomException(
+            message: authErrorMessages.internalErrorMessage ?? "");
       } else if (e.code == 'too-many-requests') {
-        throw CustomException(message: tooManyRequestsMessage);
+        throw CustomException(
+            message: authErrorMessages.tooManyRequestsMessage ?? "");
       } else if (e.code == 'user-disabled') {
-        throw CustomException(message: userDisabledMessage);
+        throw CustomException(
+            message: authErrorMessages.userDisabledMessage ?? "");
       } else if (e.code == 'operation-not-allowed') {
-        throw CustomException(message: operationNotAllowedMessage);
+        throw CustomException(
+            message: authErrorMessages.operationNotAllowedMessage ?? "");
       } else if (e.code == 'invalid-email') {
-        throw CustomException(message: invalidEmailMessage);
+        throw CustomException(
+            message: authErrorMessages.invalidEmailMessage ?? "");
       } else if (e.code == 'invalid-credential') {
-        throw CustomException(message: userNotFoundMessage);
+        throw CustomException(
+            message: authErrorMessages.userNotFoundMessage ?? "");
       } else {
-        AppLogs.errorLog(generalErrorMessage, 'Auth');
-        throw CustomException(message: generalErrorMessage);
+        AppLogs.errorLog(authErrorMessages.generalErrorMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.generalErrorMessage ?? "");
       }
     } catch (e) {
       AppLogs.errorLog(
           'FirebaseAuthServices.signInWithEmailAndPassword Exception: ${e.toString()} ',
           'Auth');
-      throw CustomException(message: generalErrorMessage);
+      throw CustomException(
+          message: authErrorMessages.generalErrorMessage ?? "");
     }
   }
 
