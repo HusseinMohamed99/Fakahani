@@ -29,23 +29,11 @@ class SigninCubit extends Cubit<SigninState> {
   }
 
   Future<void> signInWithGoogle(
-    String accountExistsMessage,
-    String invalidCredentialMessage,
-    String internetConnectionMessage,
-    String generalErrorMessage,
-    String cancelByUserMessage,
-    String userDisabledMessage,
-    String operationNotAllowedMessage,
+    AuthErrorMessages authErrorMessages,
   ) async {
     emit(SigninLoading());
     final result = await authRepo.signInWithGoogle(
-      cancelByUserMessage,
-      accountExistsMessage,
-      invalidCredentialMessage,
-      internetConnectionMessage,
-      generalErrorMessage,
-      userDisabledMessage,
-      operationNotAllowedMessage,
+      authErrorMessages,
     );
     result.fold(
       (failure) => emit(SigninError(error: failure.message)),

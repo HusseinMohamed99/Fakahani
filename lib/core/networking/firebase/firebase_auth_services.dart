@@ -134,13 +134,7 @@ class FirebaseAuthServices {
   }
 
   Future<User> signInWithGoogle({
-    required String accountExistsMessage,
-    required String invalidCredentialMessage,
-    required String internetConnectionMessage,
-    required String generalErrorMessage,
-    required String cancelByUserErrorMessage,
-    required String userDisabledMessage,
-    required String operationNotAllowedMessage,
+    required AuthErrorMessages authErrorMessages,
   }) async {
     try {
       // Trigger the Google Sign-In flow
@@ -162,29 +156,39 @@ class FirebaseAuthServices {
         'Auth',
       );
       if (e.code == 'account-exists-with-different-credential') {
-        AppLogs.errorLog(accountExistsMessage, 'Auth');
-        throw CustomException(message: accountExistsMessage);
+        AppLogs.errorLog(authErrorMessages.accountExistsMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.accountExistsMessage ?? "");
       } else if (e.code == 'invalid-credential') {
-        AppLogs.errorLog(invalidCredentialMessage, 'Auth');
-        throw CustomException(message: invalidCredentialMessage);
+        AppLogs.errorLog(
+            authErrorMessages.invalidCredentialMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.invalidCredentialMessage ?? "");
       } else if (e.code == 'network-request-failed') {
-        AppLogs.errorLog(internetConnectionMessage, 'Auth');
-        throw CustomException(message: internetConnectionMessage);
+        AppLogs.errorLog(
+            authErrorMessages.internetConnectionMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.internetConnectionMessage ?? "");
       } else if (e.code == "user-disabled") {
-        AppLogs.errorLog(userDisabledMessage, 'Auth');
-        throw CustomException(message: userDisabledMessage);
+        AppLogs.errorLog(authErrorMessages.userDisabledMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.userDisabledMessage ?? "");
       } else if (e.code == "operation-not-allowed") {
-        AppLogs.errorLog(operationNotAllowedMessage, 'Auth');
-        throw CustomException(message: operationNotAllowedMessage);
+        AppLogs.errorLog(
+            authErrorMessages.operationNotAllowedMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.operationNotAllowedMessage ?? "");
       } else {
-        AppLogs.errorLog(generalErrorMessage, 'Auth');
-        throw CustomException(message: generalErrorMessage);
+        AppLogs.errorLog(authErrorMessages.generalErrorMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.generalErrorMessage ?? "");
       }
     } catch (e) {
       AppLogs.errorLog(
           'FirebaseAuthServices.signInWithGoogle Exception: ${e.toString()}',
           'Auth');
-      throw CustomException(message: generalErrorMessage);
+      throw CustomException(
+          message: authErrorMessages.generalErrorMessage ?? "");
     }
   }
 

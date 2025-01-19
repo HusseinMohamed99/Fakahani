@@ -82,23 +82,11 @@ class AuthRepoImpl extends AuthRepo {
 
   @override
   Future<Either<Failure, UserEntity>> signInWithGoogle(
-    String accountExistsMessage,
-    String invalidCredentialMessage,
-    String internetConnectionMessage,
-    String generalErrorMessage,
-    String cancelByUserMessage,
-    String userDisabledMessage,
-    String operationNotAllowedMessage,
+    AuthErrorMessages authErrorMessages,
   ) async {
     try {
       var user = await firebaseAuthServices.signInWithGoogle(
-        userDisabledMessage: userDisabledMessage,
-        cancelByUserErrorMessage: cancelByUserMessage,
-        accountExistsMessage: accountExistsMessage,
-        invalidCredentialMessage: invalidCredentialMessage,
-        internetConnectionMessage: internetConnectionMessage,
-        generalErrorMessage: generalErrorMessage,
-        operationNotAllowedMessage: operationNotAllowedMessage,
+        authErrorMessages: authErrorMessages,
       );
       return Right(
         UserModel.fromFirebaseUser(user),

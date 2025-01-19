@@ -17,13 +17,7 @@ abstract class AuthRepo {
     AuthErrorMessages authErrorMessages,
   );
   Future<Either<Failure, UserEntity>> signInWithGoogle(
-    String accountExistsMessage,
-    String invalidCredentialMessage,
-    String internetConnectionMessage,
-    String generalErrorMessage,
-    String cancelByUserMessage,
-    String userDisabledMessage,
-    String operationNotAllowedMessage,
+    AuthErrorMessages authErrorMessages,
   );
   Future<Either<Failure, UserEntity>> signInWithFacebook();
 

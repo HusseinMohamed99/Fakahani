@@ -3,6 +3,7 @@ import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/networking/errors/auth_error_messages.dart';
 import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_cubit.dart';
 import 'package:fakahani/features/auth/presentations/signin/widgets/or_widget.dart';
@@ -63,13 +64,18 @@ class SigninViewBody extends StatelessWidget {
 
   void signinWithGoogleMethod(BuildContext context) {
     context.read<SigninCubit>().signInWithGoogle(
-          context.localization.network_request_failed_message,
-          context.localization.invalid_credential_message,
-          context.localization.cancel_by_user_message,
-          context.localization.general_error,
-          context.localization.account_exists_message,
-          context.localization.user_disabled_message,
-          context.localization.operation_not_allowed_message,
+          AuthErrorMessages(
+            internetConnectionMessage:
+                context.localization.network_request_failed_message,
+            invalidCredentialMessage:
+                context.localization.invalid_credential_message,
+            cancelByUserMessage: context.localization.cancel_by_user_message,
+            generalErrorMessage: context.localization.general_error,
+            accountExistsMessage: context.localization.account_exists_message,
+            userDisabledMessage: context.localization.user_disabled_message,
+            operationNotAllowedMessage:
+                context.localization.operation_not_allowed_message,
+          ),
         );
   }
 }
