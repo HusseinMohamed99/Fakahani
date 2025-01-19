@@ -93,16 +93,8 @@ class AuthRepoImpl extends AuthRepo {
         authErrorMessages: authErrorMessages,
       );
       var userEntity = UserModel.fromFirebaseUser(user);
-      var isUserExists = await databaseServices.checkIfDocumentExists(
-        path: FirebaseEndpoints.isUserExists,
-        documentID: userEntity.uId,
-      );
-      if (isUserExists) {
-        await getUserData(userID: user.uid);
-      } else {
-        await insertUserData(user: userEntity);
-      }
-      await insertUserData(user: userEntity);
+      await checkIfUserExists(userEntity, user);
+
       return Right(
         userEntity,
       );
@@ -129,15 +121,8 @@ class AuthRepoImpl extends AuthRepo {
     try {
       user = await firebaseAuthServices.signInWithFacebook();
       var userEntity = UserModel.fromFirebaseUser(user);
-      var isUserExists = await databaseServices.checkIfDocumentExists(
-        path: FirebaseEndpoints.isUserExists,
-        documentID: userEntity.uId,
-      );
-      if (isUserExists) {
-        await getUserData(userID: user.uid);
-      } else {
-        await insertUserData(user: userEntity);
-      }
+      await checkIfUserExists(userEntity, user);
+
       return Right(
         userEntity,
       );
@@ -165,15 +150,7 @@ class AuthRepoImpl extends AuthRepo {
       user = await firebaseAuthServices.signInWithApple();
 
       var userEntity = UserModel.fromFirebaseUser(user);
-      var isUserExists = await databaseServices.checkIfDocumentExists(
-        path: FirebaseEndpoints.isUserExists,
-        documentID: userEntity.uId,
-      );
-      if (isUserExists) {
-        await getUserData(userID: user.uid);
-      } else {
-        await insertUserData(user: userEntity);
-      }
+      await checkIfUserExists(userEntity, user);
       return Right(
         userEntity,
       );
@@ -191,6 +168,18 @@ class AuthRepoImpl extends AuthRepo {
       return Left(
         ServerFailure(e.toString()),
       );
+    }
+  }
+
+  Future<void> checkIfUserExists(UserModel userEntity, User user) async {
+    var isUserExists = await databaseServices.checkIfDocumentExists(
+      path: FirebaseEndpoints.isUserExists,
+      documentID: userEntity.uId,
+    );
+    if (isUserExists) {
+      await getUserData(userID: user.uid);
+    } else {
+      await insertUserData(user: userEntity);
     }
   }
 
