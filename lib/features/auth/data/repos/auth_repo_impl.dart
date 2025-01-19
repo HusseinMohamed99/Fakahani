@@ -93,6 +93,15 @@ class AuthRepoImpl extends AuthRepo {
         authErrorMessages: authErrorMessages,
       );
       var userEntity = UserModel.fromFirebaseUser(user);
+      var isUserExists = await databaseServices.checkIfDocumentExists(
+        path: FirebaseEndpoints.isUserExists,
+        documentID: userEntity.uId,
+      );
+      if (isUserExists) {
+        await getUserData(userID: user.uid);
+      } else {
+        await insertUserData(user: userEntity);
+      }
       await insertUserData(user: userEntity);
       return Right(
         userEntity,

@@ -9,4 +9,9 @@ abstract class DatabaseServices {
     required String path,
     required String documentID,
   });
+
+  Future<bool> checkIfDocumentExists({
+    required String path,
+    required String documentID,
+  });
 }

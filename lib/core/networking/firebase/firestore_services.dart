@@ -24,4 +24,12 @@ class FirestoreServices implements DatabaseServices {
         await firestore.collection(path).doc(documentID).get();
     return documentResponse.data() as Map<String, dynamic>;
   }
+
+  @override
+  Future<bool> checkIfDocumentExists(
+      {required String path, required String documentID}) async {
+    var documentResponse =
+        await firestore.collection(path).doc(documentID).get();
+    return documentResponse.exists;
+  }
 }
