@@ -10,6 +10,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class FirebaseAuthServices {
+  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
   Future<User> createUserWithEmailAndPassword({
     required String email,
     required String password,
@@ -24,8 +25,7 @@ class FirebaseAuthServices {
     required String invalidEmailMessage,
   }) async {
     try {
-      final credential =
-          await FirebaseAuth.instance.createUserWithEmailAndPassword(
+      final credential = await _firebaseAuth.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
@@ -80,7 +80,7 @@ class FirebaseAuthServices {
     required String invalidEmailMessage,
   }) async {
     try {
-      final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+      final credential = await _firebaseAuth.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
@@ -145,8 +145,7 @@ class FirebaseAuthServices {
         accessToken: googleAuth?.accessToken,
         idToken: googleAuth?.idToken,
       );
-      return (await FirebaseAuth.instance.signInWithCredential(credential))
-          .user!;
+      return (await _firebaseAuth.signInWithCredential(credential)).user!;
     } on FirebaseAuthException catch (e) {
       AppLogs.errorLog(
         'FirebaseAuthServices.signInWithGoogle Exception: ${e.toString()} "Error code: ${e.code}"',
@@ -188,8 +187,7 @@ class FirebaseAuthServices {
         FacebookAuthProvider.credential(loginResult.accessToken!.tokenString);
 
     // Once signed in, return the UserCredential
-    return (await FirebaseAuth.instance
-            .signInWithCredential(facebookAuthCredential))
+    return (await _firebaseAuth.signInWithCredential(facebookAuthCredential))
         .user!;
   }
 
@@ -235,7 +233,6 @@ class FirebaseAuthServices {
 
     // Sign in the user with Firebase. If the nonce we generated earlier does
     // not match the nonce in `appleCredential.identityToken`, sign in will fail.
-    return (await FirebaseAuth.instance.signInWithCredential(oauthCredential))
-        .user!;
+    return (await _firebaseAuth.signInWithCredential(oauthCredential)).user!;
   }
 }
