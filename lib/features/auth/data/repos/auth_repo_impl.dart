@@ -1,7 +1,9 @@
 import 'package:dartz/dartz.dart';
+import 'package:fakahani/core/helpers/constants/firebase_endpoints.dart';
 import 'package:fakahani/core/helpers/functions/app_logs.dart';
 import 'package:fakahani/core/networking/errors/exceptions.dart';
 import 'package:fakahani/core/networking/errors/failures.dart';
+import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/networking/firebase/firebase_auth_services.dart';
 import 'package:fakahani/features/auth/data/models/user_model.dart';
 import 'package:fakahani/features/auth/domain/entities/user_entity.dart';
@@ -9,8 +11,12 @@ import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
 
 class AuthRepoImpl extends AuthRepo {
   final FirebaseAuthServices firebaseAuthServices;
+  final DatabaseServices databaseServices;
 
-  AuthRepoImpl({required this.firebaseAuthServices});
+  AuthRepoImpl({
+    required this.firebaseAuthServices,
+    required this.databaseServices,
+  });
   @override
   Future<Either<Failure, UserEntity>> createUserWithEmailAndPassword(
     String email,
@@ -40,9 +46,10 @@ class AuthRepoImpl extends AuthRepo {
         operationNotAllowedMessage: operationNotAllowedMessage,
         invalidEmailMessage: invalidEmailMessage,
       );
-      return Right(
-        UserModel.fromFirebaseUser(user),
-      );
+      var userEntity = UserModel.fromFirebaseUser(user);
+      await insertUserData(user: userEntity);
+
+      return Right(userEntity);
     } on CustomException catch (e) {
       return Left(
         ServerFailure(e.message),
@@ -174,5 +181,13 @@ class AuthRepoImpl extends AuthRepo {
         ServerFailure(e.toString()),
       );
     }
+  }
+
+  @override
+  Future insertUserData({required UserEntity user}) async {
+    await databaseServices.addData(
+      path: FirebaseEndpoints.insertUserData,
+      data: user.toMap(),
+    );
   }
 }
