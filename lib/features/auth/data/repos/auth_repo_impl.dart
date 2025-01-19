@@ -174,6 +174,7 @@ class AuthRepoImpl extends AuthRepo {
     await databaseServices.addData(
       path: FirebaseEndpoints.insertUserData,
       data: user.toMap(),
+      documentID: user.uId,
     );
   }
 
