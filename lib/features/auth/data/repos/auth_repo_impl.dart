@@ -33,7 +33,11 @@ class AuthRepoImpl extends AuthRepo {
         password: password,
         authErrorMessages: authErrorMessages,
       );
-      var userEntity = UserModel.fromFirebaseUser(user);
+      var userEntity = UserEntity(
+        name: name,
+        email: email,
+        uId: user.uid,
+      );
       await insertUserData(user: userEntity);
 
       return Right(userEntity);
