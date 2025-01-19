@@ -56,12 +56,6 @@ class AuthRepoImpl extends AuthRepo {
     }
   }
 
-  Future<void> deleteUser(User? user) async {
-    if (user != null) {
-      await firebaseAuthServices.deleteUserAccount();
-    }
-  }
-
   @override
   Future<Either<Failure, UserEntity>> signInWithEmailAndPassword(
     String email,
@@ -180,5 +174,11 @@ class AuthRepoImpl extends AuthRepo {
       path: FirebaseEndpoints.insertUserData,
       data: user.toMap(),
     );
+  }
+
+  Future<void> deleteUser(User? user) async {
+    if (user != null) {
+      await firebaseAuthServices.deleteUserAccount();
+    }
   }
 }
