@@ -1,5 +1,7 @@
 name: fakahani
-description: "Fakahani is a mobile application that provides a platform for users to buy and sell products and services. It is a platform that connects buyers and sellers in a secure and easy way."
+description: "Fakahani is a mobile application that provides a platform for
+  users to buy and sell products and services. It is a platform that connects
+  buyers and sellers in a secure and easy way."
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
@@ -10,6 +12,7 @@ environment:
 
 dependencies:
   bloc: ^9.0.0
+  cloud_firestore: ^5.6.1
   crypto: ^3.0.6
   cupertino_icons: ^1.0.8
   dartz: ^0.10.1
