@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 import 'package:fakahani/core/helpers/functions/app_logs.dart';
+import 'package:fakahani/core/networking/errors/auth_error_messages.dart';
 import 'package:fakahani/core/networking/errors/exceptions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
@@ -10,22 +11,14 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class FirebaseAuthServices {
+  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
   Future<User> createUserWithEmailAndPassword({
     required String email,
     required String password,
-    required String weakPasswordMessage,
-    required String emailAlreadyInUseMessage,
-    required String generalErrorMessage,
-    required String internetConnectionMessage,
-    required String internalErrorMessage,
-    required String tooManyRequestsMessage,
-    required String userDisabledMessage,
-    required String operationNotAllowedMessage,
-    required String invalidEmailMessage,
+    required AuthErrorMessages authErrorMessages,
   }) async {
     try {
-      final credential =
-          await FirebaseAuth.instance.createUserWithEmailAndPassword(
+      final credential = await _firebaseAuth.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
@@ -36,51 +29,56 @@ class FirebaseAuthServices {
         'Auth',
       );
       if (e.code == 'weak-password') {
-        AppLogs.errorLog(weakPasswordMessage, 'Auth');
-        throw CustomException(message: weakPasswordMessage);
+        AppLogs.errorLog(authErrorMessages.weakPasswordMessage ?? '', 'Auth');
+        throw CustomException(
+            message: authErrorMessages.weakPasswordMessage ?? '');
       } else if (e.code == 'email-already-in-use') {
-        AppLogs.errorLog(emailAlreadyInUseMessage, 'Auth');
-        throw CustomException(message: emailAlreadyInUseMessage);
+        AppLogs.errorLog(
+            authErrorMessages.emailAlreadyInUseMessage ?? '', 'Auth');
+        throw CustomException(
+            message: authErrorMessages.emailAlreadyInUseMessage ?? '');
       } else if (e.code == 'invalid-email') {
-        throw CustomException(message: invalidEmailMessage);
+        throw CustomException(
+            message: authErrorMessages.invalidEmailMessage ?? '');
       } else if (e.code == 'operation-not-allowed') {
-        throw CustomException(message: operationNotAllowedMessage);
+        throw CustomException(
+            message: authErrorMessages.operationNotAllowedMessage ?? '');
       } else if (e.code == 'user-disabled') {
-        throw CustomException(message: userDisabledMessage);
+        throw CustomException(
+            message: authErrorMessages.userDisabledMessage ?? '');
       } else if (e.code == 'network-request-failed') {
-        AppLogs.errorLog(internetConnectionMessage, 'Auth');
-        throw CustomException(message: internetConnectionMessage);
+        AppLogs.errorLog(
+            authErrorMessages.internetConnectionMessage ?? '', 'Auth');
+        throw CustomException(
+            message: authErrorMessages.internetConnectionMessage ?? '');
       } else if (e.code == 'internal-error') {
-        throw CustomException(message: internalErrorMessage);
+        throw CustomException(
+            message: authErrorMessages.internalErrorMessage ?? '');
       } else if (e.code == 'too-many-requests') {
-        throw CustomException(message: tooManyRequestsMessage);
+        throw CustomException(
+            message: authErrorMessages.tooManyRequestsMessage ?? '');
       } else {
-        AppLogs.errorLog(generalErrorMessage, 'Auth');
-        throw CustomException(message: generalErrorMessage);
+        AppLogs.errorLog(authErrorMessages.generalErrorMessage ?? '', 'Auth');
+        throw CustomException(
+            message: authErrorMessages.generalErrorMessage ?? '');
       }
     } catch (e) {
       AppLogs.errorLog(
         'FirebaseAuthServices.createUserWithEmailAndPassword Exception:: ${e.toString()}',
         'Auth',
       );
-      throw CustomException(message: generalErrorMessage);
+      throw CustomException(
+          message: authErrorMessages.generalErrorMessage ?? '');
     }
   }
 
   Future<User> signInWithEmailAndPassword({
     required String email,
     required String password,
-    required String userNotFoundMessage,
-    required String generalErrorMessage,
-    required String internetConnectionMessage,
-    required String internalErrorMessage,
-    required String tooManyRequestsMessage,
-    required String userDisabledMessage,
-    required String operationNotAllowedMessage,
-    required String invalidEmailMessage,
+    required AuthErrorMessages authErrorMessages,
   }) async {
     try {
-      final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+      final credential = await _firebaseAuth.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
@@ -91,46 +89,52 @@ class FirebaseAuthServices {
         'Auth',
       );
       if (e.code == 'wrong-password') {
-        AppLogs.errorLog(userNotFoundMessage, 'Auth');
-        throw CustomException(message: userNotFoundMessage);
+        AppLogs.errorLog(authErrorMessages.userNotFoundMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.userNotFoundMessage ?? "");
       } else if (e.code == 'user-not-found') {
-        AppLogs.errorLog(userNotFoundMessage, 'Auth');
-        throw CustomException(message: userNotFoundMessage);
+        AppLogs.errorLog(authErrorMessages.userNotFoundMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.userNotFoundMessage ?? "");
       } else if (e.code == 'network-request-failed') {
-        AppLogs.errorLog(internetConnectionMessage, 'Auth');
-        throw CustomException(message: internetConnectionMessage);
+        AppLogs.errorLog(
+            authErrorMessages.internetConnectionMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.internetConnectionMessage ?? "");
       } else if (e.code == 'internal-error') {
-        throw CustomException(message: internalErrorMessage);
+        throw CustomException(
+            message: authErrorMessages.internalErrorMessage ?? "");
       } else if (e.code == 'too-many-requests') {
-        throw CustomException(message: tooManyRequestsMessage);
+        throw CustomException(
+            message: authErrorMessages.tooManyRequestsMessage ?? "");
       } else if (e.code == 'user-disabled') {
-        throw CustomException(message: userDisabledMessage);
+        throw CustomException(
+            message: authErrorMessages.userDisabledMessage ?? "");
       } else if (e.code == 'operation-not-allowed') {
-        throw CustomException(message: operationNotAllowedMessage);
+        throw CustomException(
+            message: authErrorMessages.operationNotAllowedMessage ?? "");
       } else if (e.code == 'invalid-email') {
-        throw CustomException(message: invalidEmailMessage);
+        throw CustomException(
+            message: authErrorMessages.invalidEmailMessage ?? "");
       } else if (e.code == 'invalid-credential') {
-        throw CustomException(message: userNotFoundMessage);
+        throw CustomException(
+            message: authErrorMessages.userNotFoundMessage ?? "");
       } else {
-        AppLogs.errorLog(generalErrorMessage, 'Auth');
-        throw CustomException(message: generalErrorMessage);
+        AppLogs.errorLog(authErrorMessages.generalErrorMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.generalErrorMessage ?? "");
       }
     } catch (e) {
       AppLogs.errorLog(
           'FirebaseAuthServices.signInWithEmailAndPassword Exception: ${e.toString()} ',
           'Auth');
-      throw CustomException(message: generalErrorMessage);
+      throw CustomException(
+          message: authErrorMessages.generalErrorMessage ?? "");
     }
   }
 
   Future<User> signInWithGoogle({
-    required String accountExistsMessage,
-    required String invalidCredentialMessage,
-    required String internetConnectionMessage,
-    required String generalErrorMessage,
-    required String cancelByUserErrorMessage,
-    required String userDisabledMessage,
-    required String operationNotAllowedMessage,
+    required AuthErrorMessages authErrorMessages,
   }) async {
     try {
       // Trigger the Google Sign-In flow
@@ -145,37 +149,46 @@ class FirebaseAuthServices {
         accessToken: googleAuth?.accessToken,
         idToken: googleAuth?.idToken,
       );
-      return (await FirebaseAuth.instance.signInWithCredential(credential))
-          .user!;
+      return (await _firebaseAuth.signInWithCredential(credential)).user!;
     } on FirebaseAuthException catch (e) {
       AppLogs.errorLog(
         'FirebaseAuthServices.signInWithGoogle Exception: ${e.toString()} "Error code: ${e.code}"',
         'Auth',
       );
       if (e.code == 'account-exists-with-different-credential') {
-        AppLogs.errorLog(accountExistsMessage, 'Auth');
-        throw CustomException(message: accountExistsMessage);
+        AppLogs.errorLog(authErrorMessages.accountExistsMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.accountExistsMessage ?? "");
       } else if (e.code == 'invalid-credential') {
-        AppLogs.errorLog(invalidCredentialMessage, 'Auth');
-        throw CustomException(message: invalidCredentialMessage);
+        AppLogs.errorLog(
+            authErrorMessages.invalidCredentialMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.invalidCredentialMessage ?? "");
       } else if (e.code == 'network-request-failed') {
-        AppLogs.errorLog(internetConnectionMessage, 'Auth');
-        throw CustomException(message: internetConnectionMessage);
+        AppLogs.errorLog(
+            authErrorMessages.internetConnectionMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.internetConnectionMessage ?? "");
       } else if (e.code == "user-disabled") {
-        AppLogs.errorLog(userDisabledMessage, 'Auth');
-        throw CustomException(message: userDisabledMessage);
+        AppLogs.errorLog(authErrorMessages.userDisabledMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.userDisabledMessage ?? "");
       } else if (e.code == "operation-not-allowed") {
-        AppLogs.errorLog(operationNotAllowedMessage, 'Auth');
-        throw CustomException(message: operationNotAllowedMessage);
+        AppLogs.errorLog(
+            authErrorMessages.operationNotAllowedMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.operationNotAllowedMessage ?? "");
       } else {
-        AppLogs.errorLog(generalErrorMessage, 'Auth');
-        throw CustomException(message: generalErrorMessage);
+        AppLogs.errorLog(authErrorMessages.generalErrorMessage ?? "", 'Auth');
+        throw CustomException(
+            message: authErrorMessages.generalErrorMessage ?? "");
       }
     } catch (e) {
       AppLogs.errorLog(
           'FirebaseAuthServices.signInWithGoogle Exception: ${e.toString()}',
           'Auth');
-      throw CustomException(message: generalErrorMessage);
+      throw CustomException(
+          message: authErrorMessages.generalErrorMessage ?? "");
     }
   }
 
@@ -188,8 +201,7 @@ class FirebaseAuthServices {
         FacebookAuthProvider.credential(loginResult.accessToken!.tokenString);
 
     // Once signed in, return the UserCredential
-    return (await FirebaseAuth.instance
-            .signInWithCredential(facebookAuthCredential))
+    return (await _firebaseAuth.signInWithCredential(facebookAuthCredential))
         .user!;
   }
 
@@ -235,7 +247,10 @@ class FirebaseAuthServices {
 
     // Sign in the user with Firebase. If the nonce we generated earlier does
     // not match the nonce in `appleCredential.identityToken`, sign in will fail.
-    return (await FirebaseAuth.instance.signInWithCredential(oauthCredential))
-        .user!;
+    return (await _firebaseAuth.signInWithCredential(oauthCredential)).user!;
+  }
+
+  Future deleteUserAccount() async {
+    await _firebaseAuth.currentUser!.delete();
   }
 }

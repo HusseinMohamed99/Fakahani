@@ -1,3 +1,4 @@
+import 'package:fakahani/core/networking/errors/auth_error_messages.dart';
 import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
 import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_state.dart';
 import 'package:flutter/material.dart';
@@ -13,28 +14,13 @@ class SigninCubit extends Cubit<SigninState> {
   AutovalidateMode autovalidateMode = AutovalidateMode.disabled;
 
   Future<void> signInWithEmailAndPassword(
-    String wrongPasswordMessage,
-    String userNotFoundMessage,
-    String generalErrorMessage,
-    String internetConnectionMessage,
-    String internalErrorMessage,
-    String tooManyRequestsMessage,
-    String userDisabledMessage,
-    String operationNotAllowedMessage,
-    String invalidEmailMessage,
+    AuthErrorMessages authErrorMessages,
   ) async {
     emit(SigninLoading());
     final result = await authRepo.signInWithEmailAndPassword(
       emailController.text.trim(),
       passwordController.text.trim(),
-      userNotFoundMessage,
-      generalErrorMessage,
-      internetConnectionMessage,
-      internalErrorMessage,
-      tooManyRequestsMessage,
-      userDisabledMessage,
-      operationNotAllowedMessage,
-      invalidEmailMessage,
+      authErrorMessages,
     );
     result.fold(
       (failure) => emit(SigninError(error: failure.message)),
@@ -43,23 +29,11 @@ class SigninCubit extends Cubit<SigninState> {
   }
 
   Future<void> signInWithGoogle(
-    String accountExistsMessage,
-    String invalidCredentialMessage,
-    String internetConnectionMessage,
-    String generalErrorMessage,
-    String cancelByUserMessage,
-    String userDisabledMessage,
-    String operationNotAllowedMessage,
+    AuthErrorMessages authErrorMessages,
   ) async {
     emit(SigninLoading());
     final result = await authRepo.signInWithGoogle(
-      cancelByUserMessage,
-      accountExistsMessage,
-      invalidCredentialMessage,
-      internetConnectionMessage,
-      generalErrorMessage,
-      userDisabledMessage,
-      operationNotAllowedMessage,
+      authErrorMessages,
     );
     result.fold(
       (failure) => emit(SigninError(error: failure.message)),
