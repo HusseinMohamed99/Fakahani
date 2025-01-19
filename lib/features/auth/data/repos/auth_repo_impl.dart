@@ -68,8 +68,9 @@ class AuthRepoImpl extends AuthRepo {
         password: password,
         authErrorMessages: authErrorMessages,
       );
+      var userEntity = await getUserData(userID: user.uid);
       return Right(
-        UserModel.fromFirebaseUser(user),
+        userEntity,
       );
     } on CustomException catch (e) {
       return Left(
@@ -180,5 +181,14 @@ class AuthRepoImpl extends AuthRepo {
     if (user != null) {
       await firebaseAuthServices.deleteUserAccount();
     }
+  }
+
+  @override
+  Future<UserEntity> getUserData({required String userID}) async {
+    var userData = await databaseServices.getData(
+      path: FirebaseEndpoints.getUserData,
+      documentID: userID,
+    );
+    return UserModel.fromJson(userData);
   }
 }

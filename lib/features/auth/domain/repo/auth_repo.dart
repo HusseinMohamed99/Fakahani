@@ -24,4 +24,5 @@ abstract class AuthRepo {
   Future<Either<Failure, UserEntity>> signInWithApple();
 
   Future insertUserData({required UserEntity user});
+  Future<UserEntity> getUserData({required String userID});
 }
