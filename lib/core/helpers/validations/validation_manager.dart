@@ -70,23 +70,23 @@ class ValidationManager {
     }
 
     if (!hasLowerCase(value)) {
-      return localization
-          .password_missing_lowercase; // "Password must include at least one lowercase letter"
+      // "Password must include at least one lowercase letter"
+      return localization.password_missing_lowercase;
     }
 
     if (!hasUpperCase(value)) {
-      return localization
-          .password_missing_uppercase; // "Password must include at least one uppercase letter"
+      // "Password must include at least one uppercase letter"
+      return localization.password_missing_uppercase;
     }
 
     if (!hasNumber(value)) {
-      return localization
-          .password_missing_number; // "Password must include at least one numeric digit"
+      // "Password must include at least one numeric digit"
+      return localization.password_missing_number;
     }
 
     if (!hasSpecialCharacter(value)) {
-      return localization
-          .password_missing_special; // "Password must include at least one special character"
+      // "Password must include at least one special character"
+      return localization.password_missing_special;
     }
 
     return null; // Password is valid

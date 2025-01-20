@@ -1,3 +1,5 @@
+// ignore_for_file: lines_longer_than_80_chars
+
 import 'package:fakahani/core/helpers/constants/keys.dart';
 import 'package:fakahani/core/routing/app_router.dart';
 import 'package:fakahani/core/routing/routes.dart';
@@ -15,7 +17,7 @@ class FakahaniApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+    // final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
     return ScreenUtilInit(
       designSize: const Size(360, 690),
