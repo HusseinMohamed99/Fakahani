@@ -23,7 +23,7 @@ class SigninViewBody extends StatelessWidget {
       autovalidateMode: context.read<SigninCubit>().autovalidateMode,
       child: CustomScrollView(
         slivers: [
-          SliverToBoxAdapter(child: SigninFormField()),
+          const SliverToBoxAdapter(child: SigninFormField()),
           SliverToBoxAdapter(
             child: HaveAnAccountWidget(
               title1: "${context.localization.do_not_have_account} ",
@@ -34,7 +34,7 @@ class SigninViewBody extends StatelessWidget {
             ),
           ),
           SliverToBoxAdapter(child: verticalSpacing(secondaryVerticalPadding)),
-          SliverToBoxAdapter(child: OrWidget()),
+          const SliverToBoxAdapter(child: OrWidget()),
           SliverToBoxAdapter(child: verticalSpacing(standardVerticalPadding)),
           SliverToBoxAdapter(
             child: SocialAccountWidget(

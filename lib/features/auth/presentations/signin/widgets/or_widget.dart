@@ -16,7 +16,7 @@ class OrWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Expanded(
+        const Expanded(
           child: CustomDivider(),
         ),
         Text(
@@ -27,7 +27,7 @@ class OrWidget extends StatelessWidget {
             color: ColorManager.mediumGrey,
           ),
         ).hPadding(standardHorizontalPadding),
-        Expanded(
+        const Expanded(
           child: CustomDivider(),
         ),
       ],

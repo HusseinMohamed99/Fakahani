@@ -3,9 +3,6 @@ import 'package:fakahani/features/on_boarding/presentation/views/widgets/page_vi
 import 'package:flutter/material.dart';
 
 class PageViewItemWidget extends StatelessWidget {
-  final List<TitlePart> titleParts;
-  final String subTitle, image, backgroundImage;
-  final bool isVisible;
 
   const PageViewItemWidget({
     super.key,
@@ -15,6 +12,9 @@ class PageViewItemWidget extends StatelessWidget {
     required this.backgroundImage,
     required this.isVisible,
   });
+  final List<TitlePart> titleParts;
+  final String subTitle, image, backgroundImage;
+  final bool isVisible;
 
   @override
   Widget build(BuildContext context) {
@@ -34,13 +34,13 @@ class PageViewItemWidget extends StatelessWidget {
 }
 
 class TitlePart {
-  final String text;
-  final Color? color;
 
   const TitlePart({
     required this.text,
     this.color,
   });
+  final String text;
+  final Color? color;
 
   TextSpan toTextSpan(BuildContext context) {
     return TextSpan(

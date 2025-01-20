@@ -27,8 +27,8 @@ class OnBoardingPageView extends StatelessWidget {
                 color: ColorManager.vibrantOrange),
           ],
           subTitle: context.localization.page_view_subTitle1,
-          image: $AssetsImagesGen().pageView1Image,
-          backgroundImage: $AssetsImagesGen().pageView1BackgroundImage,
+          image: const $AssetsImagesGen().pageView1Image,
+          backgroundImage: const $AssetsImagesGen().pageView1BackgroundImage,
           isVisible: true,
         ),
         PageViewItemWidget(
@@ -37,8 +37,8 @@ class OnBoardingPageView extends StatelessWidget {
             TitlePart(text: " ${context.localization.shopping} "),
           ],
           subTitle: context.localization.page_view_subTitle2,
-          image: $AssetsImagesGen().pageView2Image,
-          backgroundImage: $AssetsImagesGen().pageView2BackgroundImage,
+          image: const $AssetsImagesGen().pageView2Image,
+          backgroundImage: const $AssetsImagesGen().pageView2BackgroundImage,
           isVisible: false,
         )
       ],

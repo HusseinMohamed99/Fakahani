@@ -50,9 +50,7 @@ class _SigninFormFieldState extends State<SigninFormField> {
         PasswordFormField(
           isPassword: isPassword,
           suffixIconOnTap: () {
-            setState(() {
-              changePassword();
-            });
+            setState(changePassword);
           },
           visibilityIcon: suffix!,
           passwordController: signinCubit.passwordController,

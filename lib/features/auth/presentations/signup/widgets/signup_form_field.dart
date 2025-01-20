@@ -53,9 +53,7 @@ class _SignupFormFieldState extends State<SignupFormField> {
         RegisterPasswordFormField(
           isPassword: isPassword,
           suffixIconOnTap: () {
-            setState(() {
-              changePassword();
-            });
+            setState(changePassword);
           },
           visibilityIcon: suffix!,
           passwordController: signupCubit.passwordController,

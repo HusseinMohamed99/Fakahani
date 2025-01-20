@@ -12,12 +12,10 @@ class SigninView extends StatelessWidget {
     return Scaffold(
       appBar: customAppBar(
         context,
-        onBackPress: () {
-          SystemNavigator.pop();
-        },
+        onBackPress: SystemNavigator.pop,
         title: context.localization.login,
       ),
-      body: SigninBlocConsumer(),
+      body: const SigninBlocConsumer(),
     );
   }
 }

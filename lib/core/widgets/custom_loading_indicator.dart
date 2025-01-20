@@ -21,12 +21,12 @@ class LoadingIndicator extends StatelessWidget {
         if (isLoading)
           Container(
             color: HexColorExtension('#80000000').toColor(),
-            child: Center(
+            child: const Center(
               child: SpinKitWaveSpinner(
                 color: ColorManager.mediumGreen,
                 waveColor: ColorManager.brightGreen,
                 trackColor: ColorManager.lighterGreen,
-                duration: const Duration(milliseconds: 3000),
+                duration: Duration(milliseconds: 3000),
                 size: 50.0,
               ),
             ),

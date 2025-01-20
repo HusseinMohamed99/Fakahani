@@ -21,18 +21,18 @@ class SocialAccountWidget extends StatelessWidget {
       spacing: standardVerticalPadding,
       children: [
         CustomSocialButton(
-          icon: $AssetsImagesGen().googleIcons,
+          icon: const $AssetsImagesGen().googleIcons,
           title: context.localization.continue_with_google,
           onPressed: signInWithGoogle,
         ),
         if (isIOS)
           CustomSocialButton(
-            icon: $AssetsImagesGen().appleIcons,
+            icon: const $AssetsImagesGen().appleIcons,
             title: context.localization.continue_with_apple,
             onPressed: signInWithApple,
           ),
         CustomSocialButton(
-          icon: $AssetsImagesGen().facebookIcons,
+          icon: const $AssetsImagesGen().facebookIcons,
           title: context.localization.continue_with_facebook,
           onPressed: signInWithFacebook,
         ),

@@ -12,13 +12,13 @@ import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class AuthRepoImpl extends AuthRepo {
-  final FirebaseAuthServices firebaseAuthServices;
-  final DatabaseServices databaseServices;
 
   AuthRepoImpl({
     required this.firebaseAuthServices,
     required this.databaseServices,
   });
+  final FirebaseAuthServices firebaseAuthServices;
+  final DatabaseServices databaseServices;
   @override
   Future<Either<Failure, UserEntity>> createUserWithEmailAndPassword(
     String email,

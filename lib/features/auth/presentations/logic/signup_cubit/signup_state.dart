@@ -7,11 +7,11 @@ class SignupInitial extends SignupState {}
 class SignupLoading extends SignupState {}
 
 class SignupSuccess extends SignupState {
-  final UserEntity userEntity;
   SignupSuccess({required this.userEntity});
+  final UserEntity userEntity;
 }
 
 class SignupError extends SignupState {
-  final String error;
   SignupError({required this.error});
+  final String error;
 }

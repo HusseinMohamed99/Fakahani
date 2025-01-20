@@ -50,9 +50,9 @@ class _OnBoardingViewBodyState extends State<OnBoardingViewBody> {
         DotsIndicator(
           dotsCount: 2,
           decorator: DotsDecorator(
-            activeSize: Size(11, 11),
+            activeSize: const Size(11, 11),
             activeColor: ColorManager.primaryGreen,
-            size: currentPage == 1 ? Size(11, 11) : Size(9, 9),
+            size: currentPage == 1 ? const Size(11, 11) : const Size(9, 9),
             color: currentPage == 1
                 ? ColorManager.primaryGreen
                 : ColorManager.mediumGrey,

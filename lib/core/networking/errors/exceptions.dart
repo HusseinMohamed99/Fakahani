@@ -1,7 +1,7 @@
 class CustomException implements Exception {
-  final String message;
 
   CustomException({required this.message});
+  final String message;
   @override
   String toString() => message;
 }

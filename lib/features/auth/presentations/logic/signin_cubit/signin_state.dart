@@ -7,11 +7,11 @@ class SigninInitial extends SigninState {}
 class SigninLoading extends SigninState {}
 
 class SigninSuccess extends SigninState {
-  final UserEntity userEntity;
   SigninSuccess({required this.userEntity});
+  final UserEntity userEntity;
 }
 
 class SigninError extends SigninState {
-  final String error;
   SigninError({required this.error});
+  final String error;
 }

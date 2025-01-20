@@ -18,7 +18,7 @@ class SignupViewBody extends StatelessWidget {
       autovalidateMode: context.read<SignupCubit>().autovalidateMode,
       child: CustomScrollView(
         slivers: [
-          SliverToBoxAdapter(child: SignupFormField()),
+          const SliverToBoxAdapter(child: SignupFormField()),
           SliverToBoxAdapter(
             child: HaveAnAccountWidget(
               title1: "${context.localization.have_account} ",

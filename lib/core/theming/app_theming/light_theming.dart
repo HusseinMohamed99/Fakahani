@@ -7,7 +7,7 @@ ThemeData buildLightTheming() {
   return ThemeData(
     fontFamily: FontFamilyHelper.standardFont,
     scaffoldBackgroundColor: ColorManager.pureWhite,
-    appBarTheme: AppBarTheme(
+    appBarTheme: const AppBarTheme(
       backgroundColor: ColorManager.pureWhite,
       elevation: 0,
       centerTitle: true,

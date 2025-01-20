@@ -1,17 +1,4 @@
 class AuthErrorMessages {
-  final String? userNotFoundMessage;
-  final String? generalErrorMessage;
-  final String? internetConnectionMessage;
-  final String? internalErrorMessage;
-  final String? tooManyRequestsMessage;
-  final String? userDisabledMessage;
-  final String? operationNotAllowedMessage;
-  final String? invalidEmailMessage;
-  final String? accountExistsMessage;
-  final String? invalidCredentialMessage;
-  final String? cancelByUserMessage;
-  final String? weakPasswordMessage;
-  final String? emailAlreadyInUseMessage;
 
   AuthErrorMessages({
     this.userNotFoundMessage,
@@ -28,4 +15,17 @@ class AuthErrorMessages {
     this.weakPasswordMessage,
     this.emailAlreadyInUseMessage,
   });
+  final String? userNotFoundMessage;
+  final String? generalErrorMessage;
+  final String? internetConnectionMessage;
+  final String? internalErrorMessage;
+  final String? tooManyRequestsMessage;
+  final String? userDisabledMessage;
+  final String? operationNotAllowedMessage;
+  final String? invalidEmailMessage;
+  final String? accountExistsMessage;
+  final String? invalidCredentialMessage;
+  final String? cancelByUserMessage;
+  final String? weakPasswordMessage;
+  final String? emailAlreadyInUseMessage;
 }
