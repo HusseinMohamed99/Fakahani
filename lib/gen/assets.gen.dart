@@ -55,14 +55,17 @@ class $AssetsImagesGen {
   /// File path: assets/images/Apple_Icons.svg
   String get appleIcons => 'assets/images/Apple_Icons.svg';
 
-  /// File path: assets/images/Check.svg
-  String get check => 'assets/images/Check.svg';
+  /// File path: assets/images/Check_icon.svg
+  String get checkIcon => 'assets/images/Check_icon.svg';
 
   /// File path: assets/images/Facebook_Icons.svg
   String get facebookIcons => 'assets/images/Facebook_Icons.svg';
 
   /// File path: assets/images/Google_Icons.svg
   String get googleIcons => 'assets/images/Google_Icons.svg';
+
+  /// File path: assets/images/notification_icon.svg
+  String get notificationIcon => 'assets/images/notification_icon.svg';
 
   /// File path: assets/images/page_view1_background_image.svg
   String get pageView1BackgroundImage =>
@@ -78,8 +81,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/page_view2_image.svg
   String get pageView2Image => 'assets/images/page_view2_image.svg';
 
-  /// File path: assets/images/profile_image.svg
-  String get profileImage => 'assets/images/profile_image.svg';
+  /// File path: assets/images/profile_image.png
+  AssetGenImage get profileImage =>
+      const AssetGenImage('assets/images/profile_image.png');
 
   /// File path: assets/images/splash.png
   AssetGenImage get splash => const AssetGenImage('assets/images/splash.png');
@@ -91,9 +95,10 @@ class $AssetsImagesGen {
   /// List of all assets
   List<dynamic> get values => [
         appleIcons,
-        check,
+        checkIcon,
         facebookIcons,
         googleIcons,
+        notificationIcon,
         pageView1BackgroundImage,
         pageView1Image,
         pageView2BackgroundImage,
