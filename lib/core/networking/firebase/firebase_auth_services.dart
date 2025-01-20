@@ -89,47 +89,47 @@ class FirebaseAuthServices {
         'Auth',
       );
       if (e.code == 'wrong-password') {
-        AppLogs.errorLog(authErrorMessages.userNotFoundMessage ?? "", 'Auth');
+        AppLogs.errorLog(authErrorMessages.userNotFoundMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.userNotFoundMessage ?? "");
+            message: authErrorMessages.userNotFoundMessage ?? '');
       } else if (e.code == 'user-not-found') {
-        AppLogs.errorLog(authErrorMessages.userNotFoundMessage ?? "", 'Auth');
+        AppLogs.errorLog(authErrorMessages.userNotFoundMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.userNotFoundMessage ?? "");
+            message: authErrorMessages.userNotFoundMessage ?? '');
       } else if (e.code == 'network-request-failed') {
         AppLogs.errorLog(
-            authErrorMessages.internetConnectionMessage ?? "", 'Auth');
+            authErrorMessages.internetConnectionMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.internetConnectionMessage ?? "");
+            message: authErrorMessages.internetConnectionMessage ?? '');
       } else if (e.code == 'internal-error') {
         throw CustomException(
-            message: authErrorMessages.internalErrorMessage ?? "");
+            message: authErrorMessages.internalErrorMessage ?? '');
       } else if (e.code == 'too-many-requests') {
         throw CustomException(
-            message: authErrorMessages.tooManyRequestsMessage ?? "");
+            message: authErrorMessages.tooManyRequestsMessage ?? '');
       } else if (e.code == 'user-disabled') {
         throw CustomException(
-            message: authErrorMessages.userDisabledMessage ?? "");
+            message: authErrorMessages.userDisabledMessage ?? '');
       } else if (e.code == 'operation-not-allowed') {
         throw CustomException(
-            message: authErrorMessages.operationNotAllowedMessage ?? "");
+            message: authErrorMessages.operationNotAllowedMessage ?? '');
       } else if (e.code == 'invalid-email') {
         throw CustomException(
-            message: authErrorMessages.invalidEmailMessage ?? "");
+            message: authErrorMessages.invalidEmailMessage ?? '');
       } else if (e.code == 'invalid-credential') {
         throw CustomException(
-            message: authErrorMessages.userNotFoundMessage ?? "");
+            message: authErrorMessages.userNotFoundMessage ?? '');
       } else {
-        AppLogs.errorLog(authErrorMessages.generalErrorMessage ?? "", 'Auth');
+        AppLogs.errorLog(authErrorMessages.generalErrorMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.generalErrorMessage ?? "");
+            message: authErrorMessages.generalErrorMessage ?? '');
       }
     } catch (e) {
       AppLogs.errorLog(
           'FirebaseAuthServices.signInWithEmailAndPassword Exception: ${e.toString()} ',
           'Auth');
       throw CustomException(
-          message: authErrorMessages.generalErrorMessage ?? "");
+          message: authErrorMessages.generalErrorMessage ?? '');
     }
   }
 
@@ -156,39 +156,39 @@ class FirebaseAuthServices {
         'Auth',
       );
       if (e.code == 'account-exists-with-different-credential') {
-        AppLogs.errorLog(authErrorMessages.accountExistsMessage ?? "", 'Auth');
+        AppLogs.errorLog(authErrorMessages.accountExistsMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.accountExistsMessage ?? "");
+            message: authErrorMessages.accountExistsMessage ?? '');
       } else if (e.code == 'invalid-credential') {
         AppLogs.errorLog(
-            authErrorMessages.invalidCredentialMessage ?? "", 'Auth');
+            authErrorMessages.invalidCredentialMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.invalidCredentialMessage ?? "");
+            message: authErrorMessages.invalidCredentialMessage ?? '');
       } else if (e.code == 'network-request-failed') {
         AppLogs.errorLog(
-            authErrorMessages.internetConnectionMessage ?? "", 'Auth');
+            authErrorMessages.internetConnectionMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.internetConnectionMessage ?? "");
-      } else if (e.code == "user-disabled") {
-        AppLogs.errorLog(authErrorMessages.userDisabledMessage ?? "", 'Auth');
+            message: authErrorMessages.internetConnectionMessage ?? '');
+      } else if (e.code == 'user-disabled') {
+        AppLogs.errorLog(authErrorMessages.userDisabledMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.userDisabledMessage ?? "");
-      } else if (e.code == "operation-not-allowed") {
+            message: authErrorMessages.userDisabledMessage ?? '');
+      } else if (e.code == 'operation-not-allowed') {
         AppLogs.errorLog(
-            authErrorMessages.operationNotAllowedMessage ?? "", 'Auth');
+            authErrorMessages.operationNotAllowedMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.operationNotAllowedMessage ?? "");
+            message: authErrorMessages.operationNotAllowedMessage ?? '');
       } else {
-        AppLogs.errorLog(authErrorMessages.generalErrorMessage ?? "", 'Auth');
+        AppLogs.errorLog(authErrorMessages.generalErrorMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.generalErrorMessage ?? "");
+            message: authErrorMessages.generalErrorMessage ?? '');
       }
     } catch (e) {
       AppLogs.errorLog(
           'FirebaseAuthServices.signInWithGoogle Exception: ${e.toString()}',
           'Auth');
       throw CustomException(
-          message: authErrorMessages.generalErrorMessage ?? "");
+          message: authErrorMessages.generalErrorMessage ?? '');
     }
   }
 
@@ -240,7 +240,7 @@ class FirebaseAuthServices {
     );
 
     // Create an `OAuthCredential` from the credential returned by Apple.
-    final oauthCredential = OAuthProvider("apple.com").credential(
+    final oauthCredential = OAuthProvider('apple.com').credential(
       idToken: appleCredential.identityToken,
       rawNonce: rawNonce,
     );

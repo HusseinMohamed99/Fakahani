@@ -12,7 +12,6 @@ import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class AuthRepoImpl extends AuthRepo {
-
   AuthRepoImpl({
     required this.firebaseAuthServices,
     required this.databaseServices,
@@ -78,7 +77,7 @@ class AuthRepoImpl extends AuthRepo {
       );
     } catch (e) {
       return Left(
-        ServerFailure(authErrorMessages.generalErrorMessage ?? ""),
+        ServerFailure(authErrorMessages.generalErrorMessage ?? ''),
       );
     }
   }

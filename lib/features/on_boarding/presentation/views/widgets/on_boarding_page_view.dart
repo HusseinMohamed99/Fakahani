@@ -18,7 +18,7 @@ class OnBoardingPageView extends StatelessWidget {
       children: [
         PageViewItemWidget(
           titleParts: [
-            TitlePart(text: "${context.localization.welcome_to} "),
+            TitlePart(text: '${context.localization.welcome_to} '),
             TitlePart(
                 text: context.localization.fak,
                 color: ColorManager.primaryGreen),
@@ -34,7 +34,7 @@ class OnBoardingPageView extends StatelessWidget {
         PageViewItemWidget(
           titleParts: [
             TitlePart(text: context.localization.search),
-            TitlePart(text: " ${context.localization.shopping} "),
+            TitlePart(text: ' ${context.localization.shopping} '),
           ],
           subTitle: context.localization.page_view_subTitle2,
           image: const $AssetsImagesGen().pageView2Image,

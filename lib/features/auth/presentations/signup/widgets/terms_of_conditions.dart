@@ -34,7 +34,7 @@ class _TermsOfConditionsState extends State<TermsOfConditions> {
             TextSpan(
               children: [
                 TextSpan(
-                  text: "${context.localization.you_agree_to} ",
+                  text: '${context.localization.you_agree_to} ',
                   style: TextStyleManager.semiBold13(
                     context: context,
                     color: ColorManager.mediumGrey,

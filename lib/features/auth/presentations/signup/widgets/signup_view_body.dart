@@ -21,7 +21,7 @@ class SignupViewBody extends StatelessWidget {
           const SliverToBoxAdapter(child: SignupFormField()),
           SliverToBoxAdapter(
             child: HaveAnAccountWidget(
-              title1: "${context.localization.have_account} ",
+              title1: '${context.localization.have_account} ',
               title2: context.localization.login,
               onTap: () {
                 context.pop();

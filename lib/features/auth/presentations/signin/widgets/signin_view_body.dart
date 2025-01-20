@@ -26,7 +26,7 @@ class SigninViewBody extends StatelessWidget {
           const SliverToBoxAdapter(child: SigninFormField()),
           SliverToBoxAdapter(
             child: HaveAnAccountWidget(
-              title1: "${context.localization.do_not_have_account} ",
+              title1: '${context.localization.do_not_have_account} ',
               title2: context.localization.create_account,
               onTap: () {
                 context.pushNamed(Routes.registerView);

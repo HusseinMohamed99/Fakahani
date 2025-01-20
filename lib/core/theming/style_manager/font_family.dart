@@ -1,3 +1,3 @@
 class FontFamilyHelper {
-  static const String standardFont = "Cairo";
+  static const String standardFont = 'Cairo';
 }

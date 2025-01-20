@@ -33,7 +33,7 @@ dependencies:
   flutter_svg: ^2.0.17
   get_it: ^8.0.3
   google_sign_in: ^6.2.2
-  intl: any
+  intl: ^0.20.1
   shared_preferences: ^2.3.5
   sign_in_with_apple: ^6.1.4
   url_launcher: ^6.3.1
