@@ -3,6 +3,8 @@ const double standardHorizontalPadding = 16.0;
 const double standardVerticalPadding = 16.0;
 const double mimiHorizontalPadding = 2.0;
 const double mimiVerticalPadding = 2.0;
+const double medHorizontalPadding = 2.0;
+const double medVerticalPadding = 2.0;
 const double standardAppBarBottomPadding = 24.0;
 
 // Secondary padding values

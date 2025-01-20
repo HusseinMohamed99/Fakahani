@@ -4,6 +4,7 @@ import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomHomeAppBar extends StatelessWidget {
@@ -14,14 +15,18 @@ class CustomHomeAppBar extends StatelessWidget {
     return ListTile(
       trailing: Container(
         padding: const EdgeInsets.symmetric(
-          horizontal: secondaryHorizontalPadding,
-          vertical: secondaryVerticalPadding,
+          horizontal: medHorizontalPadding,
+          vertical: medVerticalPadding,
         ),
         decoration: const ShapeDecoration(
           color: Color(0xFFEEF8ED),
           shape: OvalBorder(),
         ),
-        child: SvgPicture.asset(const $AssetsImagesGen().notificationIcon),
+        child: SvgPicture.asset(
+          const $AssetsImagesGen().notificationIcon,
+          width: defaultWidth.w,
+          height: defaultHeight.h,
+        ),
       ),
       leading: Image.asset(const $AssetsImagesGen().profileImage.path),
       title: Text(
