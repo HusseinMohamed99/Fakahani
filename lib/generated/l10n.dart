@@ -1,7 +1,7 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
-import 'package:fakahani/generated/intl/messages_all.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'intl/messages_all.dart';
 
 // **************************************************************************
 // Generator: Flutter Intl IDE plugin
@@ -705,6 +705,46 @@ class S {
     return Intl.message(
       'Sign-in canceled by the user.',
       name: 'cancel_by_user_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Good Morning !..`
+  String get good_morning {
+    return Intl.message(
+      'Good Morning !..',
+      name: 'good_morning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Good Afternoon !..`
+  String get good_afternoon {
+    return Intl.message(
+      'Good Afternoon !..',
+      name: 'good_afternoon',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Good Evening !..`
+  String get good_evening {
+    return Intl.message(
+      'Good Evening !..',
+      name: 'good_evening',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Good Night !..`
+  String get good_night {
+    return Intl.message(
+      'Good Night !..',
+      name: 'good_night',
       desc: '',
       args: [],
     );

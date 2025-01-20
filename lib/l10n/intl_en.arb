@@ -131,6 +131,13 @@
       "invalid_credential_message": "The Google credential is invalid or expired.",
       "@invalid_credential_message": {},
       "cancel_by_user_message": "Sign-in canceled by the user.",
-      "@cancel_by_user_message": {}
-
+      "@cancel_by_user_message": {},
+      "good_morning":"Good Morning !..",
+      "@good_morning": {},
+      "good_afternoon":"Good Afternoon !..",
+      "@good_afternoon": {},
+      "good_evening":"Good Evening !..",
+      "@good_evening": {},
+      "good_night":"Good Night !..",
+      "@good_night": {}
 }
