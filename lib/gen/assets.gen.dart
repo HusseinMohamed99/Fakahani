@@ -67,6 +67,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/filter_icon.svg
   String get filterIcon => 'assets/images/filter_icon.svg';
 
+  /// File path: assets/images/fruit_test.png
+  AssetGenImage get fruitTest =>
+      const AssetGenImage('assets/images/fruit_test.png');
+
   /// File path: assets/images/notification_icon.svg
   String get notificationIcon => 'assets/images/notification_icon.svg';
 
@@ -91,6 +95,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/search_icon.svg
   String get searchIcon => 'assets/images/search_icon.svg';
 
+  /// File path: assets/images/shape_feature_item.svg
+  String get shapeFeatureItem => 'assets/images/shape_feature_item.svg';
+
   /// File path: assets/images/splash.png
   AssetGenImage get splash => const AssetGenImage('assets/images/splash.png');
 
@@ -105,6 +112,7 @@ class $AssetsImagesGen {
         facebookIcons,
         googleIcons,
         filterIcon,
+        fruitTest,
         notificationIcon,
         pageView1BackgroundImage,
         pageView1Image,
@@ -112,6 +120,7 @@ class $AssetsImagesGen {
         pageView2Image,
         profileImage,
         searchIcon,
+        shapeFeatureItem,
         splash,
         splashAndroid12
       ];

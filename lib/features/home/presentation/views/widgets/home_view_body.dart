@@ -2,6 +2,7 @@ import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_search_text_field.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/custom_home_app_bar.dart';
+import 'package:fakahani/features/home/presentation/views/widgets/featured_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -25,6 +26,12 @@ class HomeViewBody extends StatelessWidget {
           ),
           const SliverToBoxAdapter(
             child: CustomSearchTextField(),
+          ),
+          SliverToBoxAdapter(
+            child: verticalSpacing(medVerticalPadding),
+          ),
+          const SliverToBoxAdapter(
+            child: FeaturedItem(),
           ),
         ],
       ),
