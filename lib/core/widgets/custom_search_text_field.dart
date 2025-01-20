@@ -12,49 +12,69 @@ class CustomSearchTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      // controller: controller,
-      keyboardType: TextInputType.text,
-      textInputAction: TextInputAction.done,
-
-      decoration: InputDecoration(
-        filled: true,
-        fillColor: ColorManager.softWhite,
-        hintText: context.localization.look_for,
-        hintStyle: TextStyleManager.regular13(context: context).copyWith(
-          color: ColorManager.mediumGrey,
-        ),
-        prefixIcon: SizedBox(
-          width: secondaryWidth.w,
-          height: secondaryHeight.h,
-          child: Center(
-            child: SvgPicture.asset(
-              const $AssetsImagesGen().searchIcon,
-            ),
+    return Container(
+      decoration: const BoxDecoration(
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x0A000000),
+            blurRadius: 9,
+            offset: Offset(0, 2),
+            spreadRadius: 0,
+          )
+        ],
+      ),
+      child: TextField(
+        // controller: controller,
+        keyboardType: TextInputType.text,
+        textInputAction: TextInputAction.done,
+        decoration: InputDecoration(
+          filled: true,
+          fillColor: ColorManager.pureWhite,
+          hintText: context.localization.look_for,
+          hintStyle: TextStyleManager.regular13(context: context).copyWith(
+            color: ColorManager.mediumGrey,
           ),
-        ),
-        suffixIcon: SizedBox(
-          width: secondaryWidth.w,
-          height: secondaryHeight.h,
-          child: Center(
-            child: SvgPicture.asset(
-              const $AssetsImagesGen().filterIcon,
-            ),
+          prefixIcon: CustomIconImage(
+            image: const $AssetsImagesGen().searchIcon,
           ),
+          suffixIcon: CustomIconImage(
+            image: const $AssetsImagesGen().filterIcon,
+          ),
+          border: buildOutlineBorder(),
+          enabledBorder: buildOutlineBorder(),
+          focusedBorder: buildOutlineBorder(),
         ),
-        border: buildOutlineBorder(),
-        enabledBorder: buildOutlineBorder(),
-        focusedBorder: buildOutlineBorder(),
       ),
     );
   }
 
-  OutlineInputBorder buildOutlineBorder({Color? color}) {
+  OutlineInputBorder buildOutlineBorder() {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(formFieldBorderRadius).r,
       borderSide: BorderSide(
         width: 1.w,
-        color: color ?? ColorManager.offWhite,
+        color: ColorManager.pureWhite,
+      ),
+    );
+  }
+}
+
+class CustomIconImage extends StatelessWidget {
+  const CustomIconImage({
+    super.key,
+    required this.image,
+  });
+  final String image;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: secondaryWidth.w,
+      height: secondaryHeight.h,
+      child: Center(
+        child: SvgPicture.asset(
+          image,
+        ),
       ),
     );
   }
