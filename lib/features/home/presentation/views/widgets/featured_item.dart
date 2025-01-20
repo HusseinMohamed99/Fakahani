@@ -19,8 +19,18 @@ class FeaturedItem extends StatelessWidget {
       child: AspectRatio(
         aspectRatio: 342 / 158,
         child: Stack(
+          clipBehavior: Clip.none,
           children: [
-            Image.asset(const $AssetsImagesGen().fruitTest.path),
+            Positioned(
+              left: 0,
+              bottom: 0,
+              top: 0,
+              right: context.width * .1,
+              child: Image.asset(
+                const $AssetsImagesGen().fruitTest.path,
+                fit: BoxFit.fitHeight,
+              ),
+            ),
             Container(
               width: context.width * .5,
               decoration: BoxDecoration(
