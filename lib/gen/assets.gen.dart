@@ -88,6 +88,9 @@ class $AssetsImagesGen {
   AssetGenImage get profileImage =>
       const AssetGenImage('assets/images/profile_image.png');
 
+  /// File path: assets/images/search_icon.svg
+  String get searchIcon => 'assets/images/search_icon.svg';
+
   /// File path: assets/images/splash.png
   AssetGenImage get splash => const AssetGenImage('assets/images/splash.png');
 
@@ -108,6 +111,7 @@ class $AssetsImagesGen {
         pageView2BackgroundImage,
         pageView2Image,
         profileImage,
+        searchIcon,
         splash,
         splashAndroid12
       ];

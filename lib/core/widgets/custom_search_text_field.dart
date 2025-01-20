@@ -16,10 +16,7 @@ class CustomSearchTextField extends StatelessWidget {
       // controller: controller,
       keyboardType: TextInputType.text,
       textInputAction: TextInputAction.done,
-      style: TextStyleManager.semiBold16(
-        context: context,
-        color: ColorManager.darkBlack,
-      ),
+
       decoration: InputDecoration(
         filled: true,
         fillColor: ColorManager.softWhite,
@@ -27,12 +24,22 @@ class CustomSearchTextField extends StatelessWidget {
         hintStyle: TextStyleManager.regular13(context: context).copyWith(
           color: ColorManager.mediumGrey,
         ),
-        suffixIcon: IconButton(
-          onPressed: () {},
-          icon: SvgPicture.asset(
-            const $AssetsImagesGen().filterIcon,
-            width: defaultWidth.w,
-            height: defaultHeight.h,
+        prefixIcon: SizedBox(
+          width: secondaryWidth.w,
+          height: secondaryHeight.h,
+          child: Center(
+            child: SvgPicture.asset(
+              const $AssetsImagesGen().searchIcon,
+            ),
+          ),
+        ),
+        suffixIcon: SizedBox(
+          width: secondaryWidth.w,
+          height: secondaryHeight.h,
+          child: Center(
+            child: SvgPicture.asset(
+              const $AssetsImagesGen().filterIcon,
+            ),
           ),
         ),
         border: buildOutlineBorder(),
