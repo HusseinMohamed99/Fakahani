@@ -1,3 +1,4 @@
+import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
@@ -13,12 +14,13 @@ class FeaturedItemButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
+      width: context.width * .35,
       height: secondButtonHeight.h,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: ColorManager.pureWhite,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(buttonBorderRadius).r,
+            borderRadius: BorderRadius.circular(roundedBorderRadius).r,
           ),
         ),
         onPressed: onPressed,

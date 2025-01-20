@@ -27,7 +27,7 @@ const double defaultHeight = 24.0;
 const double secondaryHeight = 20.0;
 
 const double commonBorderRadius = 16.0;
-const double buttonBorderRadius = 4.0;
+const double roundedBorderRadius = 4.0;
 const double secondaryBorderRadius = 8.0;
 const double formFieldBorderRadius = 4.0;
 
