@@ -7,6 +7,7 @@ import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/featured_item_button.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg_provider/flutter_svg_provider.dart' as svg;
 
 class FeaturedItem extends StatelessWidget {
@@ -17,7 +18,7 @@ class FeaturedItem extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(roundedBorderRadius),
       child: SizedBox(
-        width: context.width,
+        width: context.width - 32.w,
         child: AspectRatio(
           aspectRatio: 342 / 158,
           child: Stack(
