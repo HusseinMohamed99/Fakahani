@@ -1,0 +1,30 @@
+import 'package:fakahani/core/theming/color_manager/color_manager.dart';
+import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:flutter/material.dart';
+
+class BestSellingHeader extends StatelessWidget {
+  const BestSellingHeader({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Text(
+          'الأكثر مبيعاً',
+          textAlign: TextAlign.right,
+          style: TextStyleManager.bold16(context: context).copyWith(
+            color: ColorManager.darkBlack,
+          ),
+        ),
+        const Spacer(),
+        Text(
+          'المزيد',
+          textAlign: TextAlign.center,
+          style: TextStyleManager.regular13(context: context).copyWith(
+            color: ColorManager.mediumGrey,
+          ),
+        ),
+      ],
+    );
+  }
+}

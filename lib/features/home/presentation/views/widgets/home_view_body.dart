@@ -1,6 +1,7 @@
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_search_text_field.dart';
+import 'package:fakahani/features/home/presentation/views/widgets/best_selling_header.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/custom_home_app_bar.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/featured_list.dart';
 import 'package:flutter/material.dart';
@@ -32,6 +33,12 @@ class HomeViewBody extends StatelessWidget {
           ),
           const SliverToBoxAdapter(
             child: FeaturedList(),
+          ),
+          SliverToBoxAdapter(
+            child: verticalSpacing(medVerticalPadding),
+          ),
+          const SliverToBoxAdapter(
+            child: BestSellingHeader(),
           ),
         ],
       ),
