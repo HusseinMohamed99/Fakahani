@@ -29,7 +29,8 @@ Future<void> initServices() async {
   await setupGetIt();
   await ScreenUtil.ensureScreenSize();
   Bloc.observer = MyBlocObserver();
-  checkIfOnBoarding();
+  await checkIfOnBoarding();
+  await checkIfLoggedInUser();
 }
 
 checkIfOnBoarding() async {
@@ -38,5 +39,16 @@ checkIfOnBoarding() async {
     isOnBoardingView = true;
   } else {
     isOnBoardingView = false;
+  }
+}
+
+checkIfLoggedInUser() async {
+  String userToken = await CachingHelper.getSecuredString(
+    SharedPrefKeys.userToken,
+  );
+  if (!userToken.isNullOrEmpty()) {
+    isLoggedInUser = true;
+  } else {
+    isLoggedInUser = false;
   }
 }
