@@ -1,24 +1,42 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
-  exclude: [build/ ** , lib/**.freezed.dart]
-
+  errors:
+    unrelated_type_equality_checks: ignore
+  plugins:
+    - custom_lint
 linter:
   rules:
-    public_member_api_docs: false
-    file_names: false
-    lines_longer_than_80_chars: false
-    avoid_equals_and_hash_code_on_mutable_classes: false
-    prefer_relative_imports: false
-    avoid_catches_without_on_clauses: false 
-    type_annotate_public_apis: false
-    avoid_types_on_closure_parameters: false
-    prefer_const_constructors: true
+    avoid_empty_elses: true
+    camel_case_types: true
+    empty_catches: true
+    constant_identifier_names: true
+    control_flow_in_finally: true
+    directives_ordering: true
+    file_names: true
+    implementation_imports: true
+    library_prefixes: true
+    lines_longer_than_80_chars: true
+    non_constant_identifier_names: true
+    prefer_typing_uninitialized_variables: true
     sort_constructors_first: true
-    prefer_generic_function_type_aliases: true
-    unnecessary_lambdas: true
-    use_key_in_widget_constructors: false
+    unnecessary_brace_in_string_interps: true
+    unnecessary_getters_setters: true
     avoid_print: true
+    prefer_single_quotes: true
+    sort_child_properties_last: true
+    unawaited_futures: true
+    no_self_assignments: true 
+    use_enums: true
+    avoid_unused_constructor_parameters: true
+    unnecessary_lambdas: true
+    prefer_const_constructors: true
+    always_use_package_imports: true
+    prefer_final_fields: true
+    annotate_overrides: true
+    sort_pub_dependencies: true
+    avoid_single_cascade_in_expression_statements: true
+
 dart_code_metrics:
   metrics-exclude:
     - test/**
