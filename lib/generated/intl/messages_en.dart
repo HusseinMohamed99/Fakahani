@@ -81,6 +81,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "invalid_email_message": MessageLookupByLibrary.simpleMessage(
             "The email address is badly formatted."),
         "login": MessageLookupByLibrary.simpleMessage("Login"),
+        "look_for": MessageLookupByLibrary.simpleMessage("Look for......."),
         "network_request_failed_message": MessageLookupByLibrary.simpleMessage(
             "Please check your internet connection"),
         "new_account": MessageLookupByLibrary.simpleMessage("New Account"),

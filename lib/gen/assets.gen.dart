@@ -64,6 +64,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/Google_Icons.svg
   String get googleIcons => 'assets/images/Google_Icons.svg';
 
+  /// File path: assets/images/filter_icon.svg
+  String get filterIcon => 'assets/images/filter_icon.svg';
+
   /// File path: assets/images/notification_icon.svg
   String get notificationIcon => 'assets/images/notification_icon.svg';
 
@@ -98,6 +101,7 @@ class $AssetsImagesGen {
         checkIcon,
         facebookIcons,
         googleIcons,
+        filterIcon,
         notificationIcon,
         pageView1BackgroundImage,
         pageView1Image,

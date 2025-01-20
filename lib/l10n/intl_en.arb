@@ -139,5 +139,7 @@
       "good_evening":"Good Evening !..",
       "@good_evening": {},
       "good_night":"Good Night !..",
-      "@good_night": {}
+      "@good_night": {},
+      "look_for":"Look for.......",
+      "@look_for": {}
 }

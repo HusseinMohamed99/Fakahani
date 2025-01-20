@@ -79,6 +79,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "invalid_email_message": MessageLookupByLibrary.simpleMessage(
             "عنوان البريد الإلكتروني بتنسيق غير صحيح."),
         "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
+        "look_for": MessageLookupByLibrary.simpleMessage("ابحث عن......."),
         "network_request_failed_message": MessageLookupByLibrary.simpleMessage(
             "حدث خطأ في الشبكة. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى."),
         "new_account": MessageLookupByLibrary.simpleMessage("حساب جديد"),

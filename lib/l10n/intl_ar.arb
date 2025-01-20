@@ -139,5 +139,7 @@
       "good_evening": "مساء الخير !..",
       "@good_evening": {},
       "good_night": "تصبح على خير !..",
-      "@good_night": {}
+      "@good_night": {},
+      "look_for": "ابحث عن.......",
+      "@look_for": {}
 }

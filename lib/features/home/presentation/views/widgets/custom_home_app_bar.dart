@@ -13,6 +13,7 @@ class CustomHomeAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
+      contentPadding: EdgeInsets.zero,
       trailing: Container(
         padding: const EdgeInsets.symmetric(
           horizontal: medHorizontalPadding,

@@ -749,6 +749,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Look for.......`
+  String get look_for {
+    return Intl.message(
+      'Look for.......',
+      name: 'look_for',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

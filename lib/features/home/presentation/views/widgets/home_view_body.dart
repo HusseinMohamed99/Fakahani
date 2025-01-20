@@ -1,17 +1,33 @@
+import 'package:fakahani/core/helpers/responsive/spacing.dart';
+import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/widgets/custom_search_text_field.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/custom_home_app_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeViewBody extends StatelessWidget {
   const HomeViewBody({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const CustomScrollView(
-      slivers: [
-        SliverToBoxAdapter(
-          child: CustomHomeAppBar(),
-        ),
-      ],
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: standardHorizontalPadding.w,
+        vertical: standardVerticalPadding.h,
+      ),
+      child: CustomScrollView(
+        slivers: [
+          const SliverToBoxAdapter(
+            child: CustomHomeAppBar(),
+          ),
+          SliverToBoxAdapter(
+            child: verticalSpacing(standardVerticalPadding),
+          ),
+          const SliverToBoxAdapter(
+            child: CustomSearchTextField(),
+          ),
+        ],
+      ),
     );
   }
 }
