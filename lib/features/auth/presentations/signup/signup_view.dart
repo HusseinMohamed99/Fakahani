@@ -10,7 +10,7 @@ class SignupView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: customAppBar(context, title: context.localization.new_account),
-      body: const SignupBlocConsumer(),
+      body: SignupBlocConsumer(),
     );
   }
 }
