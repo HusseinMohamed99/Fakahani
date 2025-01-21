@@ -14,7 +14,8 @@ class FruitItem extends StatelessWidget {
       decoration: ShapeDecoration(
         color: ColorManager.cardBackgroundColor,
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(kBorderRadiusRounded).r),
+          borderRadius: BorderRadius.circular(kBorderRadiusRounded).r,
+        ),
       ),
     );
   }
