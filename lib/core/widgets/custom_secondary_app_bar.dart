@@ -5,7 +5,7 @@ import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-AppBar customAppBar(BuildContext context,
+AppBar customSecondaryAppBar(BuildContext context,
     {VoidCallback? onBackPress, required String title}) {
   return AppBar(
     backgroundColor: ColorManager.pureWhite,
