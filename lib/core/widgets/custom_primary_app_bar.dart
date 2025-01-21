@@ -1,4 +1,3 @@
-import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
@@ -8,13 +7,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomPrimaryAppBar extends StatelessWidget {
-  const CustomPrimaryAppBar({super.key});
-  final bool isLeading = true;
+  const CustomPrimaryAppBar(
+      {super.key,
+      this.isLeading = true,
+      this.isTrailing = true,
+      required this.title});
+  final bool isLeading, isTrailing;
+  final String title;
   @override
   Widget build(BuildContext context) {
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      trailing: const CustomNotificationsWidgets(),
+      trailing: isTrailing ? const CustomNotificationsWidgets() : null,
       leading: isLeading
           ? GestureDetector(
               onTap: () {
@@ -29,7 +33,7 @@ class CustomPrimaryAppBar extends StatelessWidget {
           : null,
       title: Center(
         child: Text(
-          context.localization.best_selling,
+          title,
           textAlign: TextAlign.right,
           style: TextStyleManager.bold19(context: context),
         ),

@@ -1,3 +1,4 @@
+import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_primary_app_bar.dart';
@@ -9,10 +10,12 @@ class BestSellingViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const CustomScrollView(
+    return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(
-          child: CustomPrimaryAppBar(),
+          child: CustomPrimaryAppBar(
+            title: context.localization.best_selling,
+          ),
         ),
       ],
     ).allPadding(
