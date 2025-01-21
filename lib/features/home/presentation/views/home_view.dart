@@ -1,3 +1,4 @@
+import 'package:fakahani/features/home/presentation/views/widgets/custom_bottom_navigation_bar.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/home_view_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,9 +11,8 @@ class HomeView extends StatelessWidget {
     return const AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        body: SafeArea(
-          child: HomeViewBody(),
-        ),
+        body: SafeArea(child: HomeViewBody()),
+        bottomNavigationBar: CustomBottomNavigationBar(),
       ),
     );
   }

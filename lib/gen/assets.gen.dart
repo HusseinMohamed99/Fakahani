@@ -64,6 +64,18 @@ class $AssetsImagesGen {
   /// File path: assets/images/Google_Icons.svg
   String get googleIcons => 'assets/images/Google_Icons.svg';
 
+  /// File path: assets/images/cart_active.svg
+  String get cartActive => 'assets/images/cart_active.svg';
+
+  /// File path: assets/images/cart_icon.svg
+  String get cartIcon => 'assets/images/cart_icon.svg';
+
+  /// File path: assets/images/category_active.svg
+  String get categoryActive => 'assets/images/category_active.svg';
+
+  /// File path: assets/images/category_icon.svg
+  String get categoryIcon => 'assets/images/category_icon.svg';
+
   /// File path: assets/images/filter_icon.svg
   String get filterIcon => 'assets/images/filter_icon.svg';
 
@@ -73,6 +85,12 @@ class $AssetsImagesGen {
 
   /// File path: assets/images/heart_icon.svg
   String get heartIcon => 'assets/images/heart_icon.svg';
+
+  /// File path: assets/images/home_active.svg
+  String get homeActive => 'assets/images/home_active.svg';
+
+  /// File path: assets/images/home_icon.svg
+  String get homeIcon => 'assets/images/home_icon.svg';
 
   /// File path: assets/images/image_test.png
   AssetGenImage get imageTest =>
@@ -112,15 +130,27 @@ class $AssetsImagesGen {
   AssetGenImage get splashAndroid12 =>
       const AssetGenImage('assets/images/splash_android12.png');
 
+  /// File path: assets/images/user_active.svg
+  String get userActive => 'assets/images/user_active.svg';
+
+  /// File path: assets/images/user_icon.svg
+  String get userIcon => 'assets/images/user_icon.svg';
+
   /// List of all assets
   List<dynamic> get values => [
         appleIcons,
         checkIcon,
         facebookIcons,
         googleIcons,
+        cartActive,
+        cartIcon,
+        categoryActive,
+        categoryIcon,
         filterIcon,
         fruitTest,
         heartIcon,
+        homeActive,
+        homeIcon,
         imageTest,
         notificationIcon,
         pageView1BackgroundImage,
@@ -131,7 +161,9 @@ class $AssetsImagesGen {
         searchIcon,
         shapeFeatureItem,
         splash,
-        splashAndroid12
+        splashAndroid12,
+        userActive,
+        userIcon
       ];
 }
 
