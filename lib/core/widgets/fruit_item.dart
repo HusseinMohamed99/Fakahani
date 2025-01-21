@@ -44,7 +44,7 @@ class FruitItem extends StatelessWidget {
                   width: 114,
                   height: 105,
                 ),
-                verticalSpacing(kSpacingDefault),
+                verticalSpacing(kSpacingXLarge),
                 ListTile(
                   title: Text(
                     'فراولة',
