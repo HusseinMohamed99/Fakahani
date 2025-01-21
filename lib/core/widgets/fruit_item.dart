@@ -14,7 +14,7 @@ class FruitItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 163,
-      height: 214,
+      height: 250,
       decoration: ShapeDecoration(
         color: ColorManager.cardBackgroundColor,
         shape: RoundedRectangleBorder(
