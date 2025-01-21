@@ -1,6 +1,6 @@
 # Fakahani - E-Commerce Fruit App
 
-Welcome to **Fakahani**, the ultimate E-commerce fruit app! Fakahani makes it easier than ever to browse, purchase, and manage your fruit-related orders with a smooth and user-friendly interface. Experience hassle-free fruit shopping with secure login options, flexible payment methods, real-time order tracking, and much more.
+Welcome to **Fakahani**, the ultimate E-commerce fruit app! Fakahani makes browsing, purchasing, and managing your fruit-related orders easier than ever with a smooth and user-friendly interface. Experience hassle-free fruit shopping with secure login options, flexible payment methods, real-time order tracking, and more.
 
 [![forthebadge](https://forthebadge.com/images/badges/made-with-flutter.svg)](https://flutter.dev/)
 
@@ -22,13 +22,13 @@ Welcome to **Fakahani**, the ultimate E-commerce fruit app! Fakahani makes it ea
 
 ### 2. **Search and Filter**
 
-- Quickly search for your favorite fruits or filter by categories,
+- Quickly search for your favourite fruits or filter by categories,
      price, and more to find exactly what you're looking for.
 
 ### 3. **Notifications**
 
 - Stay updated with real-time notifications for:
-- Order status
+- Order Status
 - New arrivals
 - Special promotions and discounts
 
@@ -50,7 +50,7 @@ Welcome to **Fakahani**, the ultimate E-commerce fruit app! Fakahani makes it ea
 
 ### 7. **Tracking Order**
 
-- Track your order status from purchase to delivery in real-time.
+- Track your order status from purchase to delivery in real time.
 
 ### 8. **Theming**
 
@@ -60,11 +60,11 @@ Welcome to **Fakahani**, the ultimate E-commerce fruit app! Fakahani makes it ea
 
 ### 9. **Localization**
 
-- The app supports multiple languages, making it accessible for users from different regions.
+- The app supports multiple languages, making it accessible to users from different regions.
 
 ### 10. **Wishlist**
 
-- Add your favorite fruits to the wishlist and purchase them later when you are ready.
+- Add your favourite fruits to the wishlist and purchase them later when you are ready.
 
 ## 🛠️ Technologies Used
 
@@ -76,7 +76,7 @@ Welcome to **Fakahani**, the ultimate E-commerce fruit app! Fakahani makes it ea
 - **🔵 Bloc/Cubit**: State management for managing app state.
 - **🌐 Dio** and **Retrofit**: For handling API requests and responses.
 - **🚀 CI/CD**: with Firebase App Distribution, Fastlane, and GitHub Actions: Streamlined the development process by automating workflows and deployments.
-- **🍓 Flutter flavors**: Adapted the app for various environments seamlessly.
+- **🍓 Flutter flavors**: Seamlessly adapted the app for various environments.
 
 ## 📞 Contact
 
