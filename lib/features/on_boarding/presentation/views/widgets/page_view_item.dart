@@ -64,7 +64,7 @@ class PageViewItem extends StatelessWidget {
                         color: ColorManager.mediumGrey,
                       ),
                     ).allPadding(
-                      vPadding: kPaddingStandardHorizontal,
+                      vPadding: kPaddingDefaultHorizontal,
                       hPadding: kPaddingDefaultVertical,
                     ),
                   ),

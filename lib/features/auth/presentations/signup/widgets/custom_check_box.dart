@@ -36,8 +36,8 @@ class CustomCheckBox extends StatelessWidget {
             ? SvgPicture.asset(
                 const $AssetsImagesGen().checkIcon,
               ).allPadding(
-                vPadding: kPaddingSmallVertical,
-                hPadding: kPaddingSmallHorizontal)
+                vPadding: kPaddingSmallerVertical,
+                hPadding: kPaddingSmallerHorizontal)
             : null,
       ),
     );

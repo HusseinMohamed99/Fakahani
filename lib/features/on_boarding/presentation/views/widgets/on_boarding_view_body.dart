@@ -70,7 +70,7 @@ class _OnBoardingViewBodyState extends State<OnBoardingViewBody> {
               CachingHelper.setData(SharedPrefKeys.isOnBoarding, true);
               context.pushReplacementNamed(Routes.loginView);
             },
-          ).hPadding(kPaddingStandardHorizontal),
+          ).hPadding(kPaddingDefaultHorizontal),
         ),
         verticalSpacing(kSizeDefaultHeight),
       ],

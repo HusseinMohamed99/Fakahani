@@ -50,7 +50,7 @@ class SigninViewBody extends StatelessWidget {
             ),
           ),
         ],
-      ).hPadding(kPaddingStandardHorizontal),
+      ).hPadding(kPaddingDefaultHorizontal),
     );
   }
 

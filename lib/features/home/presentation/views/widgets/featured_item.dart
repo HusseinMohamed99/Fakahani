@@ -66,7 +66,7 @@ class FeaturedItem extends StatelessWidget {
                     ),
                     verticalSpacing(kPaddingButtonBottom),
                   ],
-                ).onlyPadding(rightPadding: kPaddingStandardHorizontal),
+                ).onlyPadding(rightPadding: kPaddingDefaultHorizontal),
               )
             ],
           ),
