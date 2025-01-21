@@ -5,6 +5,7 @@ import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_c
 import 'package:fakahani/features/auth/presentations/logic/signup_cubit/signup_cubit.dart';
 import 'package:fakahani/features/auth/presentations/signin/signin_view.dart';
 import 'package:fakahani/features/auth/presentations/signup/signup_view.dart';
+import 'package:fakahani/features/best_selling/presentation/views/best_selling_view.dart';
 import 'package:fakahani/features/home/presentation/views/home_view.dart';
 import 'package:fakahani/features/on_boarding/presentation/views/on_boarding_view.dart';
 import 'package:flutter/material.dart';
@@ -42,6 +43,10 @@ class AppRouters {
       case Routes.homeView:
         return MaterialPageRoute(
           builder: (_) => const HomeView(),
+        );
+      case Routes.bestSellingView:
+        return MaterialPageRoute(
+          builder: (_) => const BestSellingView(),
         );
     }
 
