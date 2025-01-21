@@ -38,9 +38,18 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
         children: bottomNavBarItems(context).asMap().entries.map((entry) {
           var index = entry.key;
           var entity = entry.value;
-          return NavigationBarItem(
-            isSelectedItem: selectedIndex == index,
-            bottomNavigationBarEntity: entity,
+          return Expanded(
+            flex: index == selectedIndex ? 3 : 2,
+            child: GestureDetector(
+              onTap: () {
+                selectedIndex = index;
+                setState(() {});
+              },
+              child: NavigationBarItem(
+                isSelectedItem: selectedIndex == index,
+                bottomNavigationBarEntity: entity,
+              ),
+            ),
           );
         }).toList(),
       ),

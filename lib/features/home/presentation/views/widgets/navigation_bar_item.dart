@@ -12,11 +12,17 @@ class NavigationBarItem extends StatelessWidget {
   final BottomNavigationBarEntity bottomNavigationBarEntity;
   @override
   Widget build(BuildContext context) {
-    return isSelectedItem
-        ? BottomNavItemActive(
-            icon: bottomNavigationBarEntity.activeIcon,
-            title: bottomNavigationBarEntity.title,
-          )
-        : InactiveNavigationItem(icon: bottomNavigationBarEntity.inActiveIcon);
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 300),
+      switchInCurve: Curves.easeIn,
+      switchOutCurve: Curves.easeOutSine,
+      child: isSelectedItem
+          ? BottomNavItemActive(
+              icon: bottomNavigationBarEntity.activeIcon,
+              title: bottomNavigationBarEntity.title,
+            )
+          : InactiveNavigationItem(
+              icon: bottomNavigationBarEntity.inActiveIcon),
+    );
   }
 }

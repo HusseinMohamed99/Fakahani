@@ -12,42 +12,39 @@ class BottomNavItemActive extends StatelessWidget {
   final String icon, title;
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      flex: 3,
-      child: Center(
-        child: Container(
-          padding: EdgeInsets.only(left: kPaddingDefaultHorizontal.w),
-          decoration: ShapeDecoration(
-            color: ColorManager.softGray,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(30).r,
+    return Center(
+      child: Container(
+        padding: EdgeInsets.only(left: kPaddingDefaultHorizontal.w),
+        decoration: ShapeDecoration(
+          color: ColorManager.softGray,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30).r,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              width: 30,
+              height: 30,
+              decoration: ShapeDecoration(
+                color: ColorManager.primaryGreen,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(30).r,
+                ),
+              ),
+              child: Center(child: SvgPicture.asset(icon)),
             ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.end,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                width: 30,
-                height: 30,
-                decoration: ShapeDecoration(
-                  color: ColorManager.primaryGreen,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30).r,
-                  ),
-                ),
-                child: Center(child: SvgPicture.asset(icon)),
+            horizontalSpacing(kSpacingSmaller),
+            Text(
+              title,
+              style: TextStyleManager.semiBold11(context: context).copyWith(
+                color: ColorManager.primaryGreen,
               ),
-              horizontalSpacing(kSpacingSmaller),
-              Text(
-                title,
-                style: TextStyleManager.semiBold11(context: context).copyWith(
-                  color: ColorManager.primaryGreen,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
