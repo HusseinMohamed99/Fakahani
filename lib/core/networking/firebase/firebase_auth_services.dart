@@ -255,4 +255,8 @@ class FirebaseAuthServices {
   Future deleteUserAccount() async {
     await _firebaseAuth.currentUser!.delete();
   }
+
+  bool isLoggedIn() {
+    return _firebaseAuth.currentUser != null;
+  }
 }

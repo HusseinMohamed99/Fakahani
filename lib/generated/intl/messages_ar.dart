@@ -27,6 +27,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "account_exists_message": MessageLookupByLibrary.simpleMessage(
             "يوجد حساب بالفعل ببيانات مختلفة."),
         "app_title": MessageLookupByLibrary.simpleMessage("فكهانى"),
+        "best_selling": MessageLookupByLibrary.simpleMessage("الأكثر مبيعًا"),
         "cancel_by_user_message": MessageLookupByLibrary.simpleMessage(
             "تم إلغاء تسجيل الدخول بواسطة المستخدم."),
         "cart": MessageLookupByLibrary.simpleMessage("سلة التسوق"),
@@ -82,6 +83,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "عنوان البريد الإلكتروني بتنسيق غير صحيح."),
         "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
         "look_for": MessageLookupByLibrary.simpleMessage("ابحث عن......."),
+        "more": MessageLookupByLibrary.simpleMessage("المزيد"),
         "my_account": MessageLookupByLibrary.simpleMessage("حسابي"),
         "network_request_failed_message": MessageLookupByLibrary.simpleMessage(
             "حدث خطأ في الشبكة. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى."),

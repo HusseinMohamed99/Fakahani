@@ -20,7 +20,7 @@ class FakahaniApp extends StatelessWidget {
     // final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
     return ScreenUtilInit(
-      designSize: const Size(360, 690),
+      designSize: const Size(375, 812),
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (_, child) {
@@ -48,12 +48,16 @@ class FakahaniApp extends StatelessWidget {
             // navigatorKey: navigatorKey,
             onGenerateRoute: appRouter.generateRoute,
             title: 'Fakahani',
-            initialRoute: isOnBoardingView
-                ? (isLoggedInUser ? Routes.homeView : Routes.loginView)
-                : Routes.onBoardingView,
+            initialRoute: Routes.onBoardingView,
           ),
         );
       },
     );
+  }
+
+  String getInitialRoute() {
+    return isOnBoardingView
+        ? (isLoggedInUser ? Routes.homeView : Routes.loginView)
+        : Routes.onBoardingView;
   }
 }

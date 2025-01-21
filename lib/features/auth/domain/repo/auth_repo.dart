@@ -25,4 +25,6 @@ abstract class AuthRepo {
 
   Future insertUserData({required UserEntity user});
   Future<UserEntity> getUserData({required String userID});
+
+  Future saveUserData({required UserEntity user});
 }

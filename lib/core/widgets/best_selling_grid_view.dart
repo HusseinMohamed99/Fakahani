@@ -11,7 +11,7 @@ class BestSellingGridView extends StatelessWidget {
     return SliverGrid.builder(
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        childAspectRatio: 163 / 220,
+        childAspectRatio: 163 / 214,
         crossAxisSpacing: kSpacingDefault.w,
         mainAxisSpacing: kSpacingSmall.h,
       ),

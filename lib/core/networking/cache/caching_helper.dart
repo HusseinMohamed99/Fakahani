@@ -30,7 +30,7 @@ class CachingHelper {
   }
 
   /// Saves a value in SharedPreferences with the given [key].
-  static Future<void> setData(String key, dynamic value) async {
+  static setData(String key, dynamic value) async {
     _logAction('Setting data', key, value);
     final prefs = _preferences;
 
@@ -50,7 +50,7 @@ class CachingHelper {
   }
 
   /// Retrieves a value from SharedPreferences based on its type.
-  static Future<T?> getData<T>(String key) async {
+  static getData<T>(String key) {
     _logAction('Getting data', key);
     final prefs = _preferences;
     return prefs.get(key) as T?;
@@ -78,7 +78,7 @@ class CachingHelper {
   }
 
   /// Gets a String value from SharedPreferences with the given [key].
-  static Future<String> getString(String key) async {
+  static getString(String key) {
     AppLogs.debugLog('SharedPrefHelper: Getting String value with key: $key');
     final prefs = _preferences;
     return prefs.getString(key) ?? '';
