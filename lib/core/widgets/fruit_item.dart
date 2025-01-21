@@ -44,6 +44,7 @@ class FruitItem extends StatelessWidget {
                   width: 114,
                   height: 105,
                 ),
+                verticalSpacing(kSpacingDefault),
                 ListTile(
                   title: Text(
                     'فراولة',
@@ -80,6 +81,14 @@ class FruitItem extends StatelessWidget {
                       ],
                     ),
                     textAlign: TextAlign.right,
+                  ),
+                  trailing: CircleAvatar(
+                    backgroundColor: ColorManager.primaryGreen,
+                    child: Icon(
+                      Icons.add,
+                      size: kIconSizeDefault.sp,
+                      color: ColorManager.pureWhite,
+                    ),
                   ),
                 ),
               ],
