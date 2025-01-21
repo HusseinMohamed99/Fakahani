@@ -1,4 +1,5 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/functions/get_user.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_notifications_widgets.dart';
@@ -22,7 +23,7 @@ class CustomHomeAppBar extends StatelessWidget {
         ),
       ),
       subtitle: Text(
-        'أحمد محمد',
+        getUser().name,
         textAlign: TextAlign.right,
         style: TextStyleManager.bold16(context: context).copyWith(
           color: ColorManager.darkBlack,
