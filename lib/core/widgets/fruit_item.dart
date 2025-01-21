@@ -13,8 +13,6 @@ class FruitItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 163,
-      height: 250,
       decoration: ShapeDecoration(
         color: ColorManager.cardBackgroundColor,
         shape: RoundedRectangleBorder(
@@ -41,8 +39,6 @@ class FruitItem extends StatelessWidget {
                 verticalSpacing(kSpacingDefault),
                 Image.asset(
                   const $AssetsImagesGen().imageTest.path,
-                  width: 114,
-                  height: 105,
                 ),
                 verticalSpacing(kSpacingXLarge),
                 ListTile(
