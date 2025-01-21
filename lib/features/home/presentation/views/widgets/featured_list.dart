@@ -15,7 +15,7 @@ class FeaturedList extends StatelessWidget {
         itemCount: 5,
         itemBuilder: (context, index) {
           return const FeaturedItem()
-              .onlyPadding(leftPadding: medHorizontalPadding);
+              .onlyPadding(leftPadding: kPaddingMediumHorizontal);
         },
       ),
     );

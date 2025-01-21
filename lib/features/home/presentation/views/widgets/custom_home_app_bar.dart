@@ -16,8 +16,8 @@ class CustomHomeAppBar extends StatelessWidget {
       contentPadding: EdgeInsets.zero,
       trailing: Container(
         padding: const EdgeInsets.symmetric(
-          horizontal: medHorizontalPadding,
-          vertical: medVerticalPadding,
+          horizontal: kPaddingMediumHorizontal,
+          vertical: kPaddingMediumVertical,
         ),
         decoration: const ShapeDecoration(
           color: Color(0xFFEEF8ED),
@@ -25,8 +25,8 @@ class CustomHomeAppBar extends StatelessWidget {
         ),
         child: SvgPicture.asset(
           const $AssetsImagesGen().notificationIcon,
-          width: defaultWidth.w,
-          height: defaultHeight.h,
+          width: kSizeDefaultWidth.w,
+          height: kSizeDefaultHeight.h,
         ),
       ),
       leading: Image.asset(const $AssetsImagesGen().profileImage.path),

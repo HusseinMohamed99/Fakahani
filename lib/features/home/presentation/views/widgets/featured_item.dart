@@ -16,7 +16,7 @@ class FeaturedItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(roundedBorderRadius),
+      borderRadius: BorderRadius.circular(kBorderRadiusRounded),
       child: SizedBox(
         width: context.width - 32.w,
         child: AspectRatio(
@@ -44,7 +44,7 @@ class FeaturedItem extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    verticalSpacing(standardVerticalPadding),
+                    verticalSpacing(kPaddingDefaultVertical),
                     Text(
                       'عروض العيد',
                       style:
@@ -64,9 +64,9 @@ class FeaturedItem extends StatelessWidget {
                       text: 'تسوق الان',
                       onPressed: () {},
                     ),
-                    verticalSpacing(standardButtonBottomPadding),
+                    verticalSpacing(kPaddingButtonBottom),
                   ],
-                ).onlyPadding(rightPadding: standardHorizontalPadding),
+                ).onlyPadding(rightPadding: kPaddingStandardHorizontal),
               )
             ],
           ),

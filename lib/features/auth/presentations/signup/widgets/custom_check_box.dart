@@ -18,8 +18,8 @@ class CustomCheckBox extends StatelessWidget {
         onChecked(!isChecked);
       },
       child: AnimatedContainer(
-        width: defaultWidth.w,
-        height: defaultHeight.h,
+        width: kSizeDefaultWidth.w,
+        height: kSizeDefaultHeight.h,
         duration: const Duration(milliseconds: 100),
         clipBehavior: Clip.antiAlias,
         decoration: ShapeDecoration(
@@ -29,14 +29,15 @@ class CustomCheckBox extends StatelessWidget {
               width: 1.50.w,
               color: isChecked ? Colors.transparent : ColorManager.lighterGrey,
             ),
-            borderRadius: BorderRadius.circular(secondaryBorderRadius),
+            borderRadius: BorderRadius.circular(kBorderRadiusMedium),
           ),
         ),
         child: isChecked
             ? SvgPicture.asset(
                 const $AssetsImagesGen().checkIcon,
               ).allPadding(
-                vPadding: mimiVerticalPadding, hPadding: mimiHorizontalPadding)
+                vPadding: kPaddingSmallVertical,
+                hPadding: kPaddingSmallHorizontal)
             : null,
       ),
     );

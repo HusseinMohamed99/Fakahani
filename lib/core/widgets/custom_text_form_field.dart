@@ -47,8 +47,8 @@ class CustomTextFormField extends StatelessWidget {
         hintText: hintText,
         hintStyle: TextStyleManager.bold13(context: context),
         contentPadding: EdgeInsets.symmetric(
-          horizontal: contentHorizontalPadding.w,
-          vertical: contentVerticalPadding.h,
+          horizontal: kPaddingContentHorizontal.w,
+          vertical: kPaddingContentVertical.h,
         ),
         suffixIcon: suffixIcon == null
             ? null
@@ -68,7 +68,7 @@ class CustomTextFormField extends StatelessWidget {
 
   OutlineInputBorder buildOutlineBorder({Color? color}) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(formFieldBorderRadius).r,
+      borderRadius: BorderRadius.circular(kBorderRadiusRounded).r,
       borderSide: BorderSide(
         width: 1.w,
         color: color ?? ColorManager.offWhite,

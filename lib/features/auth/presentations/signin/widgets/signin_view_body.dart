@@ -33,9 +33,9 @@ class SigninViewBody extends StatelessWidget {
               },
             ),
           ),
-          SliverToBoxAdapter(child: verticalSpacing(secondaryVerticalPadding)),
+          SliverToBoxAdapter(child: verticalSpacing(kPaddingLargeHorizontal)),
           const SliverToBoxAdapter(child: OrWidget()),
-          SliverToBoxAdapter(child: verticalSpacing(standardVerticalPadding)),
+          SliverToBoxAdapter(child: verticalSpacing(kPaddingDefaultVertical)),
           SliverToBoxAdapter(
             child: SocialAccountWidget(
               signInWithGoogle: () {
@@ -50,7 +50,7 @@ class SigninViewBody extends StatelessWidget {
             ),
           ),
         ],
-      ).hPadding(standardHorizontalPadding),
+      ).hPadding(kPaddingStandardHorizontal),
     );
   }
 

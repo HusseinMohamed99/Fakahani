@@ -42,7 +42,7 @@ class _SignupFormFieldState extends State<SignupFormField> {
   Widget build(BuildContext context) {
     final signupCubit = context.read<SignupCubit>();
     return Column(
-      spacing: standardVerticalPadding,
+      spacing: kPaddingDefaultVertical,
       children: [
         RegisterFullNameFormField(
           fullNameController: signupCubit.nameController,
@@ -70,6 +70,6 @@ class _SignupFormFieldState extends State<SignupFormField> {
           },
         ),
       ],
-    ).vPadding(standardVerticalPadding);
+    ).vPadding(kPaddingDefaultVertical);
   }
 }

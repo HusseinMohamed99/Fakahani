@@ -26,7 +26,7 @@ class OrWidget extends StatelessWidget {
             context: context,
             color: ColorManager.mediumGrey,
           ),
-        ).hPadding(standardHorizontalPadding),
+        ).hPadding(kPaddingStandardHorizontal),
         const Expanded(
           child: CustomDivider(),
         ),

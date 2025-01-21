@@ -35,7 +35,7 @@ class RegisterPasswordFormField extends StatelessWidget {
       suffixIcon: Icon(
         visibilityIcon,
         color: ColorManager.lightGrey,
-        size: defaultIconSize.sp,
+        size: kIconSizeDefault.sp,
       ),
     );
   }

@@ -15,12 +15,12 @@ class FeaturedItemButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: context.width * .35,
-      height: secondButtonHeight.h,
+      height: kButtonHeightSecondary.h,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: ColorManager.pureWhite,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(roundedBorderRadius).r,
+            borderRadius: BorderRadius.circular(kBorderRadiusRounded).r,
           ),
         ),
         onPressed: onPressed,
@@ -31,7 +31,7 @@ class FeaturedItemButton extends StatelessWidget {
             style: TextStyleManager.bold13(context: context).copyWith(
               color: ColorManager.primaryGreen,
             ),
-          ).hPadding(standardTextButtonPadding),
+          ).hPadding(kPaddingTextButton),
         ),
       ),
     );

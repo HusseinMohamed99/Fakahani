@@ -42,7 +42,7 @@ class _SigninFormFieldState extends State<SigninFormField> {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
-      spacing: standardVerticalPadding,
+      spacing: kPaddingDefaultVertical,
       children: [
         EmailFormField(
           emailController: signinCubit.emailController,
@@ -96,6 +96,6 @@ class _SigninFormFieldState extends State<SigninFormField> {
           },
         ),
       ],
-    ).vPadding(standardVerticalPadding);
+    ).vPadding(kPaddingDefaultVertical);
   }
 }

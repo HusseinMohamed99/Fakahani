@@ -29,7 +29,7 @@ class SignupViewBody extends StatelessWidget {
             ),
           ),
         ],
-      ).hPadding(standardHorizontalPadding),
+      ).hPadding(kPaddingStandardHorizontal),
     );
   }
 }

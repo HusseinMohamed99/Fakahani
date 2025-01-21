@@ -50,7 +50,7 @@ class CustomSearchTextField extends StatelessWidget {
 
   OutlineInputBorder buildOutlineBorder() {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(formFieldBorderRadius).r,
+      borderRadius: BorderRadius.circular(kBorderRadiusRounded).r,
       borderSide: BorderSide(
         width: 1.w,
         color: ColorManager.pureWhite,
@@ -69,8 +69,8 @@ class CustomIconImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: secondaryWidth.w,
-      height: secondaryHeight.h,
+      width: kSizeSecondaryWidth.w,
+      height: kSizeSecondaryHeight.h,
       child: Center(
         child: SvgPicture.asset(
           image,

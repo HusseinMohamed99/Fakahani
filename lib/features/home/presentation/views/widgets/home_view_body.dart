@@ -14,8 +14,8 @@ class HomeViewBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: standardHorizontalPadding.w,
-        vertical: standardVerticalPadding.h,
+        horizontal: kPaddingStandardHorizontal.w,
+        vertical: kPaddingDefaultVertical.h,
       ),
       child: CustomScrollView(
         slivers: [
@@ -23,19 +23,19 @@ class HomeViewBody extends StatelessWidget {
             child: CustomHomeAppBar(),
           ),
           SliverToBoxAdapter(
-            child: verticalSpacing(standardVerticalPadding),
+            child: verticalSpacing(kPaddingDefaultVertical),
           ),
           const SliverToBoxAdapter(
             child: CustomSearchTextField(),
           ),
           SliverToBoxAdapter(
-            child: verticalSpacing(medVerticalPadding),
+            child: verticalSpacing(kPaddingMediumVertical),
           ),
           const SliverToBoxAdapter(
             child: FeaturedList(),
           ),
           SliverToBoxAdapter(
-            child: verticalSpacing(medVerticalPadding),
+            child: verticalSpacing(kPaddingMediumVertical),
           ),
           const SliverToBoxAdapter(
             child: BestSellingHeader(),

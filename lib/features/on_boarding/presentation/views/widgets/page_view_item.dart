@@ -64,8 +64,8 @@ class PageViewItem extends StatelessWidget {
                         color: ColorManager.mediumGrey,
                       ),
                     ).allPadding(
-                      vPadding: standardHorizontalPadding,
-                      hPadding: standardVerticalPadding,
+                      vPadding: kPaddingStandardHorizontal,
+                      hPadding: kPaddingDefaultVertical,
                     ),
                   ),
                 ),
@@ -75,7 +75,7 @@ class PageViewItem extends StatelessWidget {
         ),
         verticalSpacing(64),
         title,
-        verticalSpacing(defaultHeight),
+        verticalSpacing(kSizeDefaultHeight),
         Text(
           subTitle,
           style: TextStyleManager.semiBold13(context: context),
