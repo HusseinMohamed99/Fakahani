@@ -78,7 +78,7 @@ class CachingHelper {
   }
 
   /// Gets a String value from SharedPreferences with the given [key].
-  static Future<String> getString(String key) async {
+  static getString(String key) async {
     AppLogs.debugLog('SharedPrefHelper: Getting String value with key: $key');
     final prefs = _preferences;
     return prefs.getString(key) ?? '';

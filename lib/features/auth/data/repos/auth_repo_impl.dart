@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/helpers/constants/firebase_endpoints.dart';
 import 'package:fakahani/core/helpers/constants/keys.dart';
@@ -70,7 +72,7 @@ class AuthRepoImpl extends AuthRepo {
         authErrorMessages: authErrorMessages,
       );
       var userEntity = await getUserData(userID: user.uid);
-      await saveUserToken(userEntity.uId);
+      await saveUserData(user: userEntity);
       return Right(
         userEntity,
       );
@@ -96,7 +98,7 @@ class AuthRepoImpl extends AuthRepo {
       );
       var userEntity = UserModel.fromFirebaseUser(user);
       await checkIfUserExists(userEntity, user);
-      await saveUserToken(userEntity.uId);
+      await saveUserData(user: userEntity);
       return Right(
         userEntity,
       );
@@ -124,7 +126,7 @@ class AuthRepoImpl extends AuthRepo {
       user = await firebaseAuthServices.signInWithFacebook();
       var userEntity = UserModel.fromFirebaseUser(user);
       await checkIfUserExists(userEntity, user);
-      await saveUserToken(userEntity.uId);
+      await saveUserData(user: userEntity);
       return Right(
         userEntity,
       );
@@ -153,7 +155,7 @@ class AuthRepoImpl extends AuthRepo {
 
       var userEntity = UserModel.fromFirebaseUser(user);
       await checkIfUserExists(userEntity, user);
-      await saveUserToken(userEntity.uId);
+      await saveUserData(user: userEntity);
       return Right(
         userEntity,
       );
@@ -190,7 +192,7 @@ class AuthRepoImpl extends AuthRepo {
   Future insertUserData({required UserEntity user}) async {
     await databaseServices.addData(
       path: FirebaseEndpoints.insertUserData,
-      data: user.toMap(),
+      data: UserModel.fromEntity(user).toMap(),
       documentID: user.uId,
     );
   }
@@ -212,5 +214,12 @@ class AuthRepoImpl extends AuthRepo {
 
   Future<void> saveUserToken(String token) async {
     await CachingHelper.setSecuredString(SharedPrefKeys.userToken, token);
+  }
+
+  @override
+  Future saveUserData({required UserEntity user}) async {
+    var jsonData = jsonEncode(UserModel.fromEntity(user).toMap());
+    await saveUserToken(user.uId);
+    await CachingHelper.setData(SharedPrefKeys.userData, jsonData);
   }
 }
