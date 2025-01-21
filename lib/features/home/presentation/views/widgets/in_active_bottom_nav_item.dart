@@ -6,6 +6,9 @@ class InactiveNavigationItem extends StatelessWidget {
   final String icon;
   @override
   Widget build(BuildContext context) {
-    return Expanded(child: SvgPicture.asset(icon));
+    return Expanded(
+      flex: 2,
+      child: SvgPicture.asset(icon),
+    );
   }
 }

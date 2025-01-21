@@ -2,9 +2,16 @@ import 'package:fakahani/features/home/domain/entities/bottom_navigation_bar_ent
 import 'package:fakahani/features/home/presentation/views/widgets/navigation_bar_item.dart';
 import 'package:flutter/material.dart';
 
-class CustomBottomNavigationBar extends StatelessWidget {
+class CustomBottomNavigationBar extends StatefulWidget {
   const CustomBottomNavigationBar({super.key});
 
+  @override
+  State<CustomBottomNavigationBar> createState() =>
+      _CustomBottomNavigationBarState();
+}
+
+class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
+  int selectedIndex = 0;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -28,10 +35,12 @@ class CustomBottomNavigationBar extends StatelessWidget {
         ],
       ),
       child: Row(
-        children: bottomNavBarItems(context).map((e) {
+        children: bottomNavBarItems(context).asMap().entries.map((entry) {
+          var index = entry.key;
+          var entity = entry.value;
           return NavigationBarItem(
-            isSelectedItem: false,
-            bottomNavigationBarEntity: e,
+            isSelectedItem: selectedIndex == index,
+            bottomNavigationBarEntity: entity,
           );
         }).toList(),
       ),
