@@ -18,7 +18,6 @@ class BestSellingGridView extends StatelessWidget {
       itemBuilder: (context, index) {
         return const FruitItem();
       },
-      itemCount: 4,
     );
   }
 }
