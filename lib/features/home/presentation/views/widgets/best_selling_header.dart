@@ -1,3 +1,5 @@
+import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
+import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:flutter/material.dart';
@@ -17,11 +19,16 @@ class BestSellingHeader extends StatelessWidget {
           ),
         ),
         const Spacer(),
-        Text(
-          'المزيد',
-          textAlign: TextAlign.center,
-          style: TextStyleManager.regular13(context: context).copyWith(
-            color: ColorManager.mediumGrey,
+        GestureDetector(
+          onTap: () {
+            context.pushNamed(Routes.bestSellingView);
+          },
+          child: Text(
+            'المزيد',
+            textAlign: TextAlign.center,
+            style: TextStyleManager.regular13(context: context).copyWith(
+              color: ColorManager.mediumGrey,
+            ),
           ),
         ),
       ],
