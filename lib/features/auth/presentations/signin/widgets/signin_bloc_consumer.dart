@@ -1,5 +1,7 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
+import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/widgets/custom_loading_indicator.dart';
 import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_cubit.dart';
 import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_state.dart';
@@ -18,6 +20,7 @@ class SigninBlocConsumer extends StatelessWidget {
       listener: (context, state) {
         if (state is SigninSuccess) {
           context.showSnackBar(context.localization.sign_in_successfully);
+          context.pushReplacementNamed(Routes.homeView);
         }
         if (state is SigninError) {
           context.showSnackBar(state.error);

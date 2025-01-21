@@ -18,7 +18,7 @@ class SocialAccountWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      spacing: standardVerticalPadding,
+      spacing: kPaddingDefaultVertical,
       children: [
         CustomSocialButton(
           icon: const $AssetsImagesGen().googleIcons,

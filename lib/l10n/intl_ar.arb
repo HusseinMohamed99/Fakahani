@@ -131,6 +131,23 @@
       "invalid_credential_message": "بيانات غير صالحة أو منتهيةالصلاحية.",
       "@invalid_credential_message": {},
       "cancel_by_user_message": "تم إلغاء تسجيل الدخول بواسطة المستخدم.",
-      "@cancel_by_user_message": {}
-
+      "@cancel_by_user_message": {},
+      "good_morning": "صباح الخير !..",
+      "@good_morning": {},
+      "good_afternoon": "مساء الخير !..",
+      "@good_afternoon": {},
+      "good_evening": "مساء الخير !..",
+      "@good_evening": {},
+      "good_night": "تصبح على خير !..",
+      "@good_night": {},
+      "look_for": "ابحث عن.......",
+      "@look_for": {},
+      "home": "الرئيسية",
+      "@home": {},
+      "products": "المنتجات",
+      "@products": {},
+      "cart": "سلة التسوق",
+      "@cart": {},
+      "my_account": "حسابي",
+      "@my_account": {}
 }

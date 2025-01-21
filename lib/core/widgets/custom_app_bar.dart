@@ -19,7 +19,7 @@ AppBar customAppBar(BuildContext context,
       child: Icon(
         Icons.arrow_back_ios_new,
         color: ColorManager.pureBlack,
-        size: defaultIconSize.sp,
+        size: kIconSizeDefault.sp,
       ),
     ),
     title: Text(

@@ -11,7 +11,10 @@ class ColorManager {
   static const Color pureWhite = Color(0xFFFFFFFF); // Formerly white
   static const Color softWhite = Color(0xFFF9FAFA); // Formerly secondaryWhite
   static const Color offWhite = Color(0xFFE6E9E9); // Soft, muted white
+  static const Color cardBackgroundColor = Color(0xFFF3F5F7);
   static const Color vibrantOrange = Color(0xFFF4A91F); // Formerly orange
+  static const Color softOrange = Color(0xFFF8C76D); // Formerly lightOrange
+  static const Color softGray = Color(0xFFEEEEEE); // Very light orange
   static const Color darkGrey = Color(0xFF4E5556); // Formerly grey
   static const Color mediumGrey = Color(0xFF949D9E); // Formerly lightGrey
   static const Color lightGrey = Color(0xFFC9CECF); // Formerly lighterGrey

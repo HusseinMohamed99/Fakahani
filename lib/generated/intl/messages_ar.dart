@@ -3,136 +3,149 @@
 // messages from the main program should be duplicated here with the same
 // function name.
 
-// ignore_for_file: lines_longer_than_80_chars
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
+// ignore_for_file:unnecessary_string_interpolations, unnecessary_string_escapes
 
+import 'package:intl/intl.dart';
 import 'package:intl/message_lookup_by_library.dart';
 
-final messages = MessageLookup();
+final messages = new MessageLookup();
 
-typedef MessageIfAbsent = String Function(
-    String messageStr, List<dynamic> args);
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 
 class MessageLookup extends MessageLookupByLibrary {
-  @override
   String get localeName => 'ar';
 
-  @override
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-        'account_created_successfully':
-            MessageLookupByLibrary.simpleMessage('تم إنشاء الحساب بنجاح'),
-        'account_exists_message': MessageLookupByLibrary.simpleMessage(
-            'يوجد حساب بالفعل ببيانات مختلفة.'),
-        'app_title': MessageLookupByLibrary.simpleMessage('فكهانى'),
-        'cancel_by_user_message': MessageLookupByLibrary.simpleMessage(
-            'تم إلغاء تسجيل الدخول بواسطة المستخدم.'),
-        'continue_with_apple':
-            MessageLookupByLibrary.simpleMessage('تسجيل بواسطة أبل'),
-        'continue_with_facebook':
-            MessageLookupByLibrary.simpleMessage('تسجيل بواسطة فيسبوك'),
-        'continue_with_google':
-            MessageLookupByLibrary.simpleMessage('تسجيل بواسطة جوجل'),
-        'create_account':
-            MessageLookupByLibrary.simpleMessage('قم بإنشاء حساب'),
-        'create_new_account':
-            MessageLookupByLibrary.simpleMessage('إنشاء حساب جديد'),
-        'do_not_have_account':
-            MessageLookupByLibrary.simpleMessage('لا تملك حساب؟'),
-        'email': MessageLookupByLibrary.simpleMessage('البريد الإلكترونى'),
-        'email_already_exists': MessageLookupByLibrary.simpleMessage(
-            'البريد الإلكتروني موجود بالفعل'),
-        'email_already_inUse_error': MessageLookupByLibrary.simpleMessage(
-            'عنوان البريد الإلكتروني قيد الاستخدام بالفعل بواسطة حساب آخر.'),
-        'email_empty': MessageLookupByLibrary.simpleMessage(
-            'لا يمكن ترك البريد الإلكترونى فارغًا'),
-        'email_or_password_incorrect': MessageLookupByLibrary.simpleMessage(
-            'البريد الإلكتروني أو كلمة المرور غير صحيحة'),
-        'email_valid': MessageLookupByLibrary.simpleMessage(
-            'الرجاء إدخال عنوان بريد إلكتروني صالح'),
-        'fak': MessageLookupByLibrary.simpleMessage('فكـ'),
-        'forgot_password':
-            MessageLookupByLibrary.simpleMessage('نسيت كلمة المرور؟'),
-        'full_name': MessageLookupByLibrary.simpleMessage('الاسم كامل'),
-        'full_name_empty': MessageLookupByLibrary.simpleMessage(
-            'لا يمكن ترك الاسم الكامل فارغًا'),
-        'full_name_maximum_length': MessageLookupByLibrary.simpleMessage(
-            'يجب أن يحتوي الاسم الكامل على 20 حرفًا كحد أقصى'),
-        'full_name_minimum_length': MessageLookupByLibrary.simpleMessage(
-            'يجب أن يحتوي الاسم الكامل على 3 أحرف على الأقل'),
-        'general_error': MessageLookupByLibrary.simpleMessage(
-            'حدث خطأ غير معروف. يرجى المحاولة لاحقًا.'),
-        'hani': MessageLookupByLibrary.simpleMessage('هانى'),
-        'have_account':
-            MessageLookupByLibrary.simpleMessage('تمتلك حساب بالفعل؟'),
-        'internal_error_message': MessageLookupByLibrary.simpleMessage(
-            'حدث خطأ داخلي. يرجى المحاولة مرة أخرى لاحقًا.'),
-        'invalid_credential_message': MessageLookupByLibrary.simpleMessage(
-            'بيانات غير صالحة أو منتهيةالصلاحية.'),
-        'invalid_email_message': MessageLookupByLibrary.simpleMessage(
-            'عنوان البريد الإلكتروني بتنسيق غير صحيح.'),
-        'login': MessageLookupByLibrary.simpleMessage('تسجيل الدخول'),
-        'network_request_failed_message': MessageLookupByLibrary.simpleMessage(
-            'حدث خطأ في الشبكة. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى.'),
-        'new_account': MessageLookupByLibrary.simpleMessage('حساب جديد'),
-        'operation_not_allowed_message': MessageLookupByLibrary.simpleMessage(
-            'حسابات البريد الإلكتروني/كلمة المرور غير مفعلّة. الرجاء تفعيلها في Firebase.'),
-        'or': MessageLookupByLibrary.simpleMessage('أو'),
-        'otp': MessageLookupByLibrary.simpleMessage('رمز التحقق'),
-        'otp_empty': MessageLookupByLibrary.simpleMessage(
-            'لا يمكن ترك رمز التحقق فارغًا'),
-        'otp_length': MessageLookupByLibrary.simpleMessage(
-            'الرمز التحقق يجب على الأقل 4 رقم'),
-        'otp_valid': MessageLookupByLibrary.simpleMessage(
-            'الرجاء إدخال رمز التحقق صالح'),
-        'page_view_subTitle1': MessageLookupByLibrary.simpleMessage(
-            'اكتشف تجربة تسوق فريدة مع فكهانى. استكشف مجموعتنا الواسعة من الفواكه الطازجة الممتازة واحصل على أفضل العروض والجودة العالية.'),
-        'page_view_subTitle2': MessageLookupByLibrary.simpleMessage(
-            'نقدم لك أفضل الفواكه المختارة بعناية. اطلع على التفاصيل والصور والتقييمات لتتأكد من اختيار الفاكهة المثالية'),
-        'password': MessageLookupByLibrary.simpleMessage('كلمة المرور'),
-        'password_does_not_match':
-            MessageLookupByLibrary.simpleMessage('كلمات المرور لا تتطابق'),
-        'password_empty': MessageLookupByLibrary.simpleMessage(
-            'لا يمكن ترك كلمة المرور فارغة'),
-        'password_length': MessageLookupByLibrary.simpleMessage(
-            'كلمة المرور يجب أن تكون على الأقل 8 حروف'),
-        'password_missing_lowercase': MessageLookupByLibrary.simpleMessage(
-            'كلمة المرور يجب أن تحتوي على حروف صغيرة'),
-        'password_missing_number': MessageLookupByLibrary.simpleMessage(
-            'كلمة المرور يجب أن تحتوي على رقم'),
-        'password_missing_special': MessageLookupByLibrary.simpleMessage(
-            'كلمة المرور يجب أن تحتوي على رمز خاص'),
-        'password_missing_uppercase': MessageLookupByLibrary.simpleMessage(
-            'كلمة المرور يجب أن تحتوي على حروف كبيرة'),
-        'phone_already_exists':
-            MessageLookupByLibrary.simpleMessage('رقم الهاتف موجود بالفعل'),
-        'phone_empty': MessageLookupByLibrary.simpleMessage(
-            'لا يمكن ترك رقم الهاتف فارغًا'),
-        'phone_valid':
-            MessageLookupByLibrary.simpleMessage('الرجاء إدخال رقم هاتف صالح'),
-        'privacy_policy':
-            MessageLookupByLibrary.simpleMessage('سياسة الخصوصية'),
-        'search': MessageLookupByLibrary.simpleMessage('ابحث'),
-        'shopping': MessageLookupByLibrary.simpleMessage('و تسوق'),
-        'sign_in_successfully':
-            MessageLookupByLibrary.simpleMessage('تم تسجيل الدخول بنجاح'),
-        'skip': MessageLookupByLibrary.simpleMessage('تخط'),
-        'start_now': MessageLookupByLibrary.simpleMessage('ابدأ الآن'),
-        'terms_of_conditions_error': MessageLookupByLibrary.simpleMessage(
-            'يجب عليك الموافقة على الشروط والأحكام.'),
-        'terms_of_service':
-            MessageLookupByLibrary.simpleMessage('الشروط والأحكام الخاصة بنا'),
-        'too_many_requests_message': MessageLookupByLibrary.simpleMessage(
-            'تم إرسال العديد من الطلبات. يرجى المحاولة لاحقًا.'),
-        'user_disabled_message': MessageLookupByLibrary.simpleMessage(
-            'تم تعطيل حساب هذا المستخدم بواسطة المسؤول.'),
-        'user_not_found_message': MessageLookupByLibrary.simpleMessage(
-            'لم يتم العثور على حساب باستخدام هذا البريد الإلكتروني.'),
-        'weak_password_error': MessageLookupByLibrary.simpleMessage(
-            'كلمة المرور ضعيفة جدًا. يرجى تقديم كلمة مرور أقوى.'),
-        'welcome_to': MessageLookupByLibrary.simpleMessage('مرحبًا بك في'),
-        'wrong_password_message': MessageLookupByLibrary.simpleMessage(
-            'كلمة المرور خاطئة. يرجى المحاولة مرة أخرى.'),
-        'you_agree_to': MessageLookupByLibrary.simpleMessage(
-            'من خلال إنشاء حساب، فإنك توافق على')
+        "account_created_successfully":
+            MessageLookupByLibrary.simpleMessage("تم إنشاء الحساب بنجاح"),
+        "account_exists_message": MessageLookupByLibrary.simpleMessage(
+            "يوجد حساب بالفعل ببيانات مختلفة."),
+        "app_title": MessageLookupByLibrary.simpleMessage("فكهانى"),
+        "cancel_by_user_message": MessageLookupByLibrary.simpleMessage(
+            "تم إلغاء تسجيل الدخول بواسطة المستخدم."),
+        "cart": MessageLookupByLibrary.simpleMessage("سلة التسوق"),
+        "continue_with_apple":
+            MessageLookupByLibrary.simpleMessage("تسجيل بواسطة أبل"),
+        "continue_with_facebook":
+            MessageLookupByLibrary.simpleMessage("تسجيل بواسطة فيسبوك"),
+        "continue_with_google":
+            MessageLookupByLibrary.simpleMessage("تسجيل بواسطة جوجل"),
+        "create_account":
+            MessageLookupByLibrary.simpleMessage("قم بإنشاء حساب"),
+        "create_new_account":
+            MessageLookupByLibrary.simpleMessage("إنشاء حساب جديد"),
+        "do_not_have_account":
+            MessageLookupByLibrary.simpleMessage("لا تملك حساب؟"),
+        "email": MessageLookupByLibrary.simpleMessage("البريد الإلكترونى"),
+        "email_already_exists": MessageLookupByLibrary.simpleMessage(
+            "البريد الإلكتروني موجود بالفعل"),
+        "email_already_inUse_error": MessageLookupByLibrary.simpleMessage(
+            "عنوان البريد الإلكتروني قيد الاستخدام بالفعل بواسطة حساب آخر."),
+        "email_empty": MessageLookupByLibrary.simpleMessage(
+            "لا يمكن ترك البريد الإلكترونى فارغًا"),
+        "email_or_password_incorrect": MessageLookupByLibrary.simpleMessage(
+            "البريد الإلكتروني أو كلمة المرور غير صحيحة"),
+        "email_valid": MessageLookupByLibrary.simpleMessage(
+            "الرجاء إدخال عنوان بريد إلكتروني صالح"),
+        "fak": MessageLookupByLibrary.simpleMessage("فكـ"),
+        "forgot_password":
+            MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور؟"),
+        "full_name": MessageLookupByLibrary.simpleMessage("الاسم كامل"),
+        "full_name_empty": MessageLookupByLibrary.simpleMessage(
+            "لا يمكن ترك الاسم الكامل فارغًا"),
+        "full_name_maximum_length": MessageLookupByLibrary.simpleMessage(
+            "يجب أن يحتوي الاسم الكامل على 20 حرفًا كحد أقصى"),
+        "full_name_minimum_length": MessageLookupByLibrary.simpleMessage(
+            "يجب أن يحتوي الاسم الكامل على 3 أحرف على الأقل"),
+        "general_error": MessageLookupByLibrary.simpleMessage(
+            "حدث خطأ غير معروف. يرجى المحاولة لاحقًا."),
+        "good_afternoon":
+            MessageLookupByLibrary.simpleMessage("مساء الخير !.."),
+        "good_evening": MessageLookupByLibrary.simpleMessage("مساء الخير !.."),
+        "good_morning": MessageLookupByLibrary.simpleMessage("صباح الخير !.."),
+        "good_night": MessageLookupByLibrary.simpleMessage("تصبح على خير !.."),
+        "hani": MessageLookupByLibrary.simpleMessage("هانى"),
+        "have_account":
+            MessageLookupByLibrary.simpleMessage("تمتلك حساب بالفعل؟"),
+        "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+        "internal_error_message": MessageLookupByLibrary.simpleMessage(
+            "حدث خطأ داخلي. يرجى المحاولة مرة أخرى لاحقًا."),
+        "invalid_credential_message": MessageLookupByLibrary.simpleMessage(
+            "بيانات غير صالحة أو منتهيةالصلاحية."),
+        "invalid_email_message": MessageLookupByLibrary.simpleMessage(
+            "عنوان البريد الإلكتروني بتنسيق غير صحيح."),
+        "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
+        "look_for": MessageLookupByLibrary.simpleMessage("ابحث عن......."),
+        "my_account": MessageLookupByLibrary.simpleMessage("حسابي"),
+        "network_request_failed_message": MessageLookupByLibrary.simpleMessage(
+            "حدث خطأ في الشبكة. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى."),
+        "new_account": MessageLookupByLibrary.simpleMessage("حساب جديد"),
+        "operation_not_allowed_message": MessageLookupByLibrary.simpleMessage(
+            "حسابات البريد الإلكتروني/كلمة المرور غير مفعلّة. الرجاء تفعيلها في Firebase."),
+        "or": MessageLookupByLibrary.simpleMessage("أو"),
+        "otp": MessageLookupByLibrary.simpleMessage("رمز التحقق"),
+        "otp_empty": MessageLookupByLibrary.simpleMessage(
+            "لا يمكن ترك رمز التحقق فارغًا"),
+        "otp_length": MessageLookupByLibrary.simpleMessage(
+            "الرمز التحقق يجب على الأقل 4 رقم"),
+        "otp_valid": MessageLookupByLibrary.simpleMessage(
+            "الرجاء إدخال رمز التحقق صالح"),
+        "page_view_subTitle1": MessageLookupByLibrary.simpleMessage(
+            "اكتشف تجربة تسوق فريدة مع فكهانى. استكشف مجموعتنا الواسعة من الفواكه الطازجة الممتازة واحصل على أفضل العروض والجودة العالية."),
+        "page_view_subTitle2": MessageLookupByLibrary.simpleMessage(
+            "نقدم لك أفضل الفواكه المختارة بعناية. اطلع على التفاصيل والصور والتقييمات لتتأكد من اختيار الفاكهة المثالية"),
+        "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
+        "password_does_not_match":
+            MessageLookupByLibrary.simpleMessage("كلمات المرور لا تتطابق"),
+        "password_empty": MessageLookupByLibrary.simpleMessage(
+            "لا يمكن ترك كلمة المرور فارغة"),
+        "password_length": MessageLookupByLibrary.simpleMessage(
+            "كلمة المرور يجب أن تكون على الأقل 8 حروف"),
+        "password_missing_lowercase": MessageLookupByLibrary.simpleMessage(
+            "كلمة المرور يجب أن تحتوي على حروف صغيرة"),
+        "password_missing_number": MessageLookupByLibrary.simpleMessage(
+            "كلمة المرور يجب أن تحتوي على رقم"),
+        "password_missing_special": MessageLookupByLibrary.simpleMessage(
+            "كلمة المرور يجب أن تحتوي على رمز خاص"),
+        "password_missing_uppercase": MessageLookupByLibrary.simpleMessage(
+            "كلمة المرور يجب أن تحتوي على حروف كبيرة"),
+        "phone_already_exists":
+            MessageLookupByLibrary.simpleMessage("رقم الهاتف موجود بالفعل"),
+        "phone_empty": MessageLookupByLibrary.simpleMessage(
+            "لا يمكن ترك رقم الهاتف فارغًا"),
+        "phone_valid":
+            MessageLookupByLibrary.simpleMessage("الرجاء إدخال رقم هاتف صالح"),
+        "privacy_policy":
+            MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
+        "products": MessageLookupByLibrary.simpleMessage("المنتجات"),
+        "search": MessageLookupByLibrary.simpleMessage("ابحث"),
+        "shopping": MessageLookupByLibrary.simpleMessage("و تسوق"),
+        "sign_in_successfully":
+            MessageLookupByLibrary.simpleMessage("تم تسجيل الدخول بنجاح"),
+        "skip": MessageLookupByLibrary.simpleMessage("تخط"),
+        "start_now": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
+        "terms_of_conditions_error": MessageLookupByLibrary.simpleMessage(
+            "يجب عليك الموافقة على الشروط والأحكام."),
+        "terms_of_service":
+            MessageLookupByLibrary.simpleMessage("الشروط والأحكام الخاصة بنا"),
+        "too_many_requests_message": MessageLookupByLibrary.simpleMessage(
+            "تم إرسال العديد من الطلبات. يرجى المحاولة لاحقًا."),
+        "user_disabled_message": MessageLookupByLibrary.simpleMessage(
+            "تم تعطيل حساب هذا المستخدم بواسطة المسؤول."),
+        "user_not_found_message": MessageLookupByLibrary.simpleMessage(
+            "لم يتم العثور على حساب باستخدام هذا البريد الإلكتروني."),
+        "weak_password_error": MessageLookupByLibrary.simpleMessage(
+            "كلمة المرور ضعيفة جدًا. يرجى تقديم كلمة مرور أقوى."),
+        "welcome_to": MessageLookupByLibrary.simpleMessage("مرحبًا بك في"),
+        "wrong_password_message": MessageLookupByLibrary.simpleMessage(
+            "كلمة المرور خاطئة. يرجى المحاولة مرة أخرى."),
+        "you_agree_to": MessageLookupByLibrary.simpleMessage(
+            "من خلال إنشاء حساب، فإنك توافق على")
       };
 }

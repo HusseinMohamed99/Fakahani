@@ -15,12 +15,12 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: context.width,
-      height: buttonHeight.h,
+      height: kButtonHeightPrimary.h,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: ColorManager.primaryGreen,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(commonBorderRadius).r,
+            borderRadius: BorderRadius.circular(kBorderRadiusDefault).r,
           ),
         ),
         onPressed: onPressed,

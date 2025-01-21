@@ -1,0 +1,97 @@
+import 'package:fakahani/core/helpers/responsive/spacing.dart';
+import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/theming/color_manager/color_manager.dart';
+import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/gen/assets.gen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+class FruitItem extends StatelessWidget {
+  const FruitItem({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: ShapeDecoration(
+        color: ColorManager.cardBackgroundColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(kBorderRadiusRounded).r,
+        ),
+      ),
+      child: Stack(
+        children: [
+          Positioned(
+            top: 0,
+            right: 0,
+            child: IconButton(
+              onPressed: () {},
+              icon: SvgPicture.asset(
+                const $AssetsImagesGen().heartIcon,
+                width: kSizeMediumWidth.w,
+                height: kSizeMediumHeight.h,
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: Column(
+              children: [
+                verticalSpacing(kSpacingDefault),
+                Image.asset(
+                  const $AssetsImagesGen().imageTest.path,
+                ),
+                verticalSpacing(kSpacingXLarge),
+                ListTile(
+                  title: Text(
+                    'فراولة',
+                    textAlign: TextAlign.right,
+                    style:
+                        TextStyleManager.semiBold13(context: context).copyWith(
+                      color: ColorManager.darkBlack,
+                    ),
+                  ),
+                  subtitle: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: '30 جنية',
+                          style: TextStyleManager.bold13(context: context)
+                              .copyWith(
+                            color: ColorManager.vibrantOrange,
+                          ),
+                        ),
+                        TextSpan(
+                          text: ' / ',
+                          style: TextStyleManager.semiBold13(context: context)
+                              .copyWith(
+                            color: ColorManager.softOrange,
+                          ),
+                        ),
+                        TextSpan(
+                          text: 'الكيلو',
+                          style: TextStyleManager.semiBold13(context: context)
+                              .copyWith(
+                            color: ColorManager.softOrange,
+                          ),
+                        ),
+                      ],
+                    ),
+                    textAlign: TextAlign.right,
+                  ),
+                  trailing: CircleAvatar(
+                    backgroundColor: ColorManager.primaryGreen,
+                    child: Icon(
+                      Icons.add,
+                      size: kIconSizeDefault.sp,
+                      color: ColorManager.pureWhite,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

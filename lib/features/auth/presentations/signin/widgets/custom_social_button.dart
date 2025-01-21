@@ -20,14 +20,14 @@ class CustomSocialButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: context.width,
-      height: buttonHeight.h,
+      height: kButtonHeightPrimary.h,
       child: TextButton(
         style: TextButton.styleFrom(
-          minimumSize: Size(context.width, buttonHeight.h),
-          maximumSize: Size(context.width, buttonHeight.h),
+          minimumSize: Size(context.width, kButtonHeightPrimary.h),
+          maximumSize: Size(context.width, kButtonHeightPrimary.h),
           backgroundColor: ColorManager.softWhite,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(commonBorderRadius).r,
+            borderRadius: BorderRadius.circular(kBorderRadiusDefault).r,
             side: BorderSide(
               color: ColorManager.lighterGrey,
               width: 1.w,
@@ -40,7 +40,7 @@ class CustomSocialButton extends StatelessWidget {
             vertical: VisualDensity.minimumDensity,
           ),
           leading: SvgPicture.asset(icon,
-              width: secondaryWidth.w, height: secondaryHeight.h),
+              width: kSizeSecondaryWidth.w, height: kSizeSecondaryHeight.h),
           title: Text(
             title,
             textAlign: TextAlign.center,
