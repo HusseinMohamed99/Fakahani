@@ -45,4 +45,4 @@ const double kSpacingLarge = 20.0;
 const double kSpacingDefault = 16.0;
 const double kSpacingMedium = 12.0;
 const double kSpacingSmall = 8.0;
-const double kSpacingSmaller = 2.0;
+const double kSpacingSmaller = 4.0;

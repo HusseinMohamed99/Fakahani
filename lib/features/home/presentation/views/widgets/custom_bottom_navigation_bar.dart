@@ -1,4 +1,4 @@
-import 'package:fakahani/features/home/domin/entites/bottom_navigation_bar_entity.dart';
+import 'package:fakahani/features/home/domain/entities/bottom_navigation_bar_entity.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/navigation_bar_item.dart';
 import 'package:flutter/material.dart';
 

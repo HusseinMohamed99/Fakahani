@@ -1,4 +1,4 @@
-import 'package:fakahani/features/home/domin/entites/bottom_navigation_bar_entity.dart';
+import 'package:fakahani/features/home/domain/entities/bottom_navigation_bar_entity.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/active_bottom_nav_item.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/in_active_bottom_nav_item.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +13,10 @@ class NavigationBarItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return isSelectedItem
-        ? BottomNavItemActive(icon: bottomNavigationBarEntity.activeIcon)
+        ? BottomNavItemActive(
+            icon: bottomNavigationBarEntity.activeIcon,
+            title: bottomNavigationBarEntity.title,
+          )
         : InactiveNavigationItem(icon: bottomNavigationBarEntity.inActiveIcon);
   }
 }
