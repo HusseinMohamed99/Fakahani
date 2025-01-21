@@ -1,3 +1,5 @@
+import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/features/best_selling/presentation/views/best_selling_view.dart';
 import 'package:flutter/material.dart';
 
 class BestSellingViewBody extends StatelessWidget {
@@ -5,8 +7,15 @@ class BestSellingViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
-      children: [],
+    return const CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: EdgeInsets.only(top: kPaddingDefaultVertical),
+          sliver: SliverToBoxAdapter(
+            child: CustomAppBar(),
+          ),
+        ),
+      ],
     );
   }
 }

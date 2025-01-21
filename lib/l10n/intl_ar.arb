@@ -149,5 +149,9 @@
       "cart": "سلة التسوق",
       "@cart": {},
       "my_account": "حسابي",
-      "@my_account": {}
+      "@my_account": {},
+      "best_selling": "الأكثر مبيعًا",
+      "@best_selling": {},
+      "more": "المزيد",
+      "@more": {}
 }

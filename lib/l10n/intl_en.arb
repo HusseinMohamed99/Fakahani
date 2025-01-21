@@ -149,5 +149,9 @@
       "cart":"Cart",
       "@cart": {},
       "my_account":"My Account",
-      "@my_account": {}
+      "@my_account": {},
+      "best_selling":"Best Selling",
+      "@best_selling": {},
+      "more":"More",
+      "@more": {}
 }

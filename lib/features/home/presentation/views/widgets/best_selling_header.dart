@@ -1,3 +1,4 @@
+import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
@@ -12,7 +13,7 @@ class BestSellingHeader extends StatelessWidget {
     return Row(
       children: [
         Text(
-          'الأكثر مبيعاً',
+          context.localization.best_selling,
           textAlign: TextAlign.right,
           style: TextStyleManager.bold16(context: context).copyWith(
             color: ColorManager.darkBlack,
@@ -24,7 +25,7 @@ class BestSellingHeader extends StatelessWidget {
             context.pushNamed(Routes.bestSellingView);
           },
           child: Text(
-            'المزيد',
+            context.localization.more,
             textAlign: TextAlign.center,
             style: TextStyleManager.regular13(context: context).copyWith(
               color: ColorManager.mediumGrey,

@@ -27,6 +27,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "account_exists_message": MessageLookupByLibrary.simpleMessage(
             "An account already exists with a different credential."),
         "app_title": MessageLookupByLibrary.simpleMessage("Fakahani"),
+        "best_selling": MessageLookupByLibrary.simpleMessage("Best Selling"),
         "cancel_by_user_message": MessageLookupByLibrary.simpleMessage(
             "Sign-in canceled by the user."),
         "cart": MessageLookupByLibrary.simpleMessage("Cart"),
@@ -84,6 +85,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "The email address is badly formatted."),
         "login": MessageLookupByLibrary.simpleMessage("Login"),
         "look_for": MessageLookupByLibrary.simpleMessage("Look for......."),
+        "more": MessageLookupByLibrary.simpleMessage("More"),
         "my_account": MessageLookupByLibrary.simpleMessage("My Account"),
         "network_request_failed_message": MessageLookupByLibrary.simpleMessage(
             "Please check your internet connection"),
