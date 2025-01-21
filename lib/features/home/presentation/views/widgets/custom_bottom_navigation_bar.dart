@@ -1,6 +1,6 @@
-import 'package:fakahani/gen/assets.gen.dart';
+import 'package:fakahani/features/home/domin/entites/bottom_navigation_bar_entity.dart';
+import 'package:fakahani/features/home/presentation/views/widgets/navigation_bar_item.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomBottomNavigationBar extends StatelessWidget {
   const CustomBottomNavigationBar({super.key});
@@ -27,40 +27,14 @@ class CustomBottomNavigationBar extends StatelessWidget {
           )
         ],
       ),
-      child: const Row(
-        children: [
-          NavigationBarItem(isSelectedItem: true),
-        ],
+      child: Row(
+        children: bottomNavBarItems(context).map((e) {
+          return NavigationBarItem(
+            isSelectedItem: false,
+            bottomNavigationBarEntity: e,
+          );
+        }).toList(),
       ),
     );
-  }
-}
-
-class InActiveItem extends StatelessWidget {
-  const InActiveItem({super.key, required this.icon});
-  final String icon;
-  @override
-  Widget build(BuildContext context) {
-    return SvgPicture.asset(icon);
-  }
-}
-
-class ActiveItem extends StatelessWidget {
-  const ActiveItem({super.key, required this.icon});
-  final String icon;
-  @override
-  Widget build(BuildContext context) {
-    return SvgPicture.asset(icon);
-  }
-}
-
-class NavigationBarItem extends StatelessWidget {
-  const NavigationBarItem({super.key, required this.isSelectedItem});
-  final bool isSelectedItem;
-  @override
-  Widget build(BuildContext context) {
-    return isSelectedItem
-        ? ActiveItem(icon: const $AssetsImagesGen().homeActive)
-        : InActiveItem(icon: const $AssetsImagesGen().homeInActive);
   }
 }
