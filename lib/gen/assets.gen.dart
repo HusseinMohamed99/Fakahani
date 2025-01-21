@@ -67,14 +67,8 @@ class $AssetsImagesGen {
   /// File path: assets/images/cart_active.svg
   String get cartActive => 'assets/images/cart_active.svg';
 
-  /// File path: assets/images/cart_icon.svg
-  String get cartIcon => 'assets/images/cart_icon.svg';
-
-  /// File path: assets/images/category_active.svg
-  String get categoryActive => 'assets/images/category_active.svg';
-
-  /// File path: assets/images/category_icon.svg
-  String get categoryIcon => 'assets/images/category_icon.svg';
+  /// File path: assets/images/cart_in_active.svg
+  String get cartInActive => 'assets/images/cart_in_active.svg';
 
   /// File path: assets/images/filter_icon.svg
   String get filterIcon => 'assets/images/filter_icon.svg';
@@ -89,8 +83,8 @@ class $AssetsImagesGen {
   /// File path: assets/images/home_active.svg
   String get homeActive => 'assets/images/home_active.svg';
 
-  /// File path: assets/images/home_icon.svg
-  String get homeIcon => 'assets/images/home_icon.svg';
+  /// File path: assets/images/home_in_active.svg
+  String get homeInActive => 'assets/images/home_in_active.svg';
 
   /// File path: assets/images/image_test.png
   AssetGenImage get imageTest =>
@@ -113,9 +107,21 @@ class $AssetsImagesGen {
   /// File path: assets/images/page_view2_image.svg
   String get pageView2Image => 'assets/images/page_view2_image.svg';
 
+  /// File path: assets/images/product_active.svg
+  String get productActive => 'assets/images/product_active.svg';
+
+  /// File path: assets/images/product_in_active.svg
+  String get productInActive => 'assets/images/product_in_active.svg';
+
+  /// File path: assets/images/profile_active.svg
+  String get profileActive => 'assets/images/profile_active.svg';
+
   /// File path: assets/images/profile_image.png
   AssetGenImage get profileImage =>
       const AssetGenImage('assets/images/profile_image.png');
+
+  /// File path: assets/images/profile_in_active.svg
+  String get profileInActive => 'assets/images/profile_in_active.svg';
 
   /// File path: assets/images/search_icon.svg
   String get searchIcon => 'assets/images/search_icon.svg';
@@ -130,12 +136,6 @@ class $AssetsImagesGen {
   AssetGenImage get splashAndroid12 =>
       const AssetGenImage('assets/images/splash_android12.png');
 
-  /// File path: assets/images/user_active.svg
-  String get userActive => 'assets/images/user_active.svg';
-
-  /// File path: assets/images/user_icon.svg
-  String get userIcon => 'assets/images/user_icon.svg';
-
   /// List of all assets
   List<dynamic> get values => [
         appleIcons,
@@ -143,27 +143,27 @@ class $AssetsImagesGen {
         facebookIcons,
         googleIcons,
         cartActive,
-        cartIcon,
-        categoryActive,
-        categoryIcon,
+        cartInActive,
         filterIcon,
         fruitTest,
         heartIcon,
         homeActive,
-        homeIcon,
+        homeInActive,
         imageTest,
         notificationIcon,
         pageView1BackgroundImage,
         pageView1Image,
         pageView2BackgroundImage,
         pageView2Image,
+        productActive,
+        productInActive,
+        profileActive,
         profileImage,
+        profileInActive,
         searchIcon,
         shapeFeatureItem,
         splash,
-        splashAndroid12,
-        userActive,
-        userIcon
+        splashAndroid12
       ];
 }
 

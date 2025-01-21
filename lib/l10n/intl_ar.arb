@@ -141,5 +141,13 @@
       "good_night": "تصبح على خير !..",
       "@good_night": {},
       "look_for": "ابحث عن.......",
-      "@look_for": {}
+      "@look_for": {},
+      "home": "الرئيسية",
+      "@home": {},
+      "products": "المنتجات",
+      "@products": {},
+      "cart": "سلة التسوق",
+      "@cart": {},
+      "my_account": "حسابي",
+      "@my_account": {}
 }

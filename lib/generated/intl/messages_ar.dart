@@ -29,6 +29,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "app_title": MessageLookupByLibrary.simpleMessage("فكهانى"),
         "cancel_by_user_message": MessageLookupByLibrary.simpleMessage(
             "تم إلغاء تسجيل الدخول بواسطة المستخدم."),
+        "cart": MessageLookupByLibrary.simpleMessage("سلة التسوق"),
         "continue_with_apple":
             MessageLookupByLibrary.simpleMessage("تسجيل بواسطة أبل"),
         "continue_with_facebook":
@@ -72,6 +73,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hani": MessageLookupByLibrary.simpleMessage("هانى"),
         "have_account":
             MessageLookupByLibrary.simpleMessage("تمتلك حساب بالفعل؟"),
+        "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
         "internal_error_message": MessageLookupByLibrary.simpleMessage(
             "حدث خطأ داخلي. يرجى المحاولة مرة أخرى لاحقًا."),
         "invalid_credential_message": MessageLookupByLibrary.simpleMessage(
@@ -80,6 +82,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "عنوان البريد الإلكتروني بتنسيق غير صحيح."),
         "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
         "look_for": MessageLookupByLibrary.simpleMessage("ابحث عن......."),
+        "my_account": MessageLookupByLibrary.simpleMessage("حسابي"),
         "network_request_failed_message": MessageLookupByLibrary.simpleMessage(
             "حدث خطأ في الشبكة. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى."),
         "new_account": MessageLookupByLibrary.simpleMessage("حساب جديد"),
@@ -120,6 +123,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("الرجاء إدخال رقم هاتف صالح"),
         "privacy_policy":
             MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
+        "products": MessageLookupByLibrary.simpleMessage("المنتجات"),
         "search": MessageLookupByLibrary.simpleMessage("ابحث"),
         "shopping": MessageLookupByLibrary.simpleMessage("و تسوق"),
         "sign_in_successfully":

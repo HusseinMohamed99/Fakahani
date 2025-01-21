@@ -29,6 +29,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "app_title": MessageLookupByLibrary.simpleMessage("Fakahani"),
         "cancel_by_user_message": MessageLookupByLibrary.simpleMessage(
             "Sign-in canceled by the user."),
+        "cart": MessageLookupByLibrary.simpleMessage("Cart"),
         "continue_with_apple":
             MessageLookupByLibrary.simpleMessage("Continue with Apple"),
         "continue_with_facebook":
@@ -74,6 +75,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hani": MessageLookupByLibrary.simpleMessage("Hani"),
         "have_account":
             MessageLookupByLibrary.simpleMessage("Already have an account?"),
+        "home": MessageLookupByLibrary.simpleMessage("Home"),
         "internal_error_message": MessageLookupByLibrary.simpleMessage(
             "An internal error occurred. Please try again later."),
         "invalid_credential_message": MessageLookupByLibrary.simpleMessage(
@@ -82,6 +84,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "The email address is badly formatted."),
         "login": MessageLookupByLibrary.simpleMessage("Login"),
         "look_for": MessageLookupByLibrary.simpleMessage("Look for......."),
+        "my_account": MessageLookupByLibrary.simpleMessage("My Account"),
         "network_request_failed_message": MessageLookupByLibrary.simpleMessage(
             "Please check your internet connection"),
         "new_account": MessageLookupByLibrary.simpleMessage("New Account"),
@@ -123,6 +126,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please enter a valid phone number"),
         "privacy_policy":
             MessageLookupByLibrary.simpleMessage("Privacy Policy"),
+        "products": MessageLookupByLibrary.simpleMessage("Products"),
         "search": MessageLookupByLibrary.simpleMessage("Search"),
         "shopping": MessageLookupByLibrary.simpleMessage("And Shopping"),
         "sign_in_successfully":
