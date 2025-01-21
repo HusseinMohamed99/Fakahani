@@ -20,7 +20,7 @@ class FakahaniApp extends StatelessWidget {
     // final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
     return ScreenUtilInit(
-      designSize: const Size(360, 690),
+      designSize: const Size(375, 812),
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (_, child) {
