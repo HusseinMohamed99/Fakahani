@@ -71,6 +71,13 @@ class $AssetsImagesGen {
   AssetGenImage get fruitTest =>
       const AssetGenImage('assets/images/fruit_test.png');
 
+  /// File path: assets/images/heart_icon.svg
+  String get heartIcon => 'assets/images/heart_icon.svg';
+
+  /// File path: assets/images/image_test.png
+  AssetGenImage get imageTest =>
+      const AssetGenImage('assets/images/image_test.png');
+
   /// File path: assets/images/notification_icon.svg
   String get notificationIcon => 'assets/images/notification_icon.svg';
 
@@ -113,6 +120,8 @@ class $AssetsImagesGen {
         googleIcons,
         filterIcon,
         fruitTest,
+        heartIcon,
+        imageTest,
         notificationIcon,
         pageView1BackgroundImage,
         pageView1Image,

@@ -27,12 +27,21 @@ const double kButtonHeightSecondary = 32.0;
 const double kIconSizeDefault = 24.0;
 
 // General Dimensions
+const double kSizeDefaultHeight = 24.0;
 const double kSizeDefaultWidth = 24.0;
 const double kSizeSecondaryWidth = 20.0;
-const double kSizeDefaultHeight = 24.0;
 const double kSizeSecondaryHeight = 20.0;
+const double kSizeMediumWidth = 16.0;
+const double kSizeMediumHeight = 16.0;
 
 // Border Radius Values
 const double kBorderRadiusDefault = 16.0;
 const double kBorderRadiusMedium = 8.0;
 const double kBorderRadiusRounded = 4.0;
+
+// Spacing Values
+const double kSpacingLarge = 20.0;
+const double kSpacingDefault = 16.0;
+const double kSpacingMedium = 12.0;
+const double kSpacingSmall = 8.0;
+const double kSpacingSmaller = 2.0;
