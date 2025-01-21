@@ -7,11 +7,6 @@ class BestSellingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      // appBar: customAppBar(
-      //   context,
-      //   title: context.localization.best_selling,
-      //   isAction: true,
-      // ),
       body: SafeArea(
         child: BestSellingViewBody(),
       ),
