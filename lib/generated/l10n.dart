@@ -2,6 +2,10 @@
 import 'package:fakahani/generated/intl/messages_all.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+<<<<<<< HEAD
+=======
+import 'intl/messages_all.dart';
+>>>>>>> 0d6d7e06876321c43a5e881369d5e2f4356f5fc0
 
 // **************************************************************************
 // Generator: Flutter Intl IDE plugin
