@@ -13,7 +13,9 @@ platform :android do
       android_artifact_type: "APK",
       android_artifact_path: "../build/app/outputs/flutter-apk/app-release.apk",
       testers: "hussein.mohmed1907@gmail.com",
-      release_notes: "Testing 2 Release v1.0.1 ✅"
+      release_notes: "Testing 2 Release v1.0.1"
     )
+    rescue => e
+    UI.error("Error: #{e.message}")
   end
 end
