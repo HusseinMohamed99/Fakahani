@@ -18,12 +18,6 @@ import 'package:intl/intl.dart';
 import 'package:intl/message_lookup_by_library.dart';
 import 'package:intl/src/intl_helpers.dart';
 
-<<<<<<< HEAD
-=======
-import 'messages_ar.dart' as messages_ar;
-import 'messages_en.dart' as messages_en;
-
->>>>>>> 0d6d7e06876321c43a5e881369d5e2f4356f5fc0
 typedef Future<dynamic> LibraryLoader();
 Map<String, LibraryLoader> _deferredLibraries = {
   'ar': () => new SynchronousFuture(null),
@@ -51,7 +45,7 @@ Future<bool> initializeMessages(String localeName) {
   }
   var lib = _deferredLibraries[availableLocale];
   lib == null ? new SynchronousFuture(false) : lib();
-  initializeInternalMessageLookup(() => new CompositeMessageLookup());
+  initializeInternalMessageLookup(CompositeMessageLookup.new);
   messageLookup.addLocale(availableLocale, _findGeneratedMessagesFor);
   return new SynchronousFuture(true);
 }
