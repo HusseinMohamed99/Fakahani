@@ -6,7 +6,7 @@ platform :android do
   desc "Lane for Android Firebase App Distribution"
   lane :firebase_distribution do
     sh ("flutter clean")
-    sh ("flutter build apk --release")
+    sh ("flutter build apk --release --no-tree-shake-icons")
     firebase_app_distribution(
       app: "1:993626480061:android:a73e2f88dc6701ee0d06d4",
       firebase_cli_token: ENV["FIREBASE_CLI_TOKEN"],
