@@ -1,25 +1,28 @@
 import 'dart:io';
 
-import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/models/review_model.dart';
 
 class ProductModel {
-  factory ProductModel.fromEntity(ProductEntity productEntity) {
+  factory ProductModel.fromJson(Map<String, dynamic> json) {
     return ProductModel(
-      name: productEntity.name,
-      code: productEntity.code,
-      description: productEntity.description,
-      price: productEntity.price,
-      isFeaturedItem: productEntity.isFeaturedItem,
-      image: productEntity.image,
-      imageURL: productEntity.imageURL,
-      expiryMonth: productEntity.expiryMonth,
-      numberOfCalories: productEntity.numberOfCalories,
-      uintAmount: productEntity.uintAmount,
-      isOrganic: productEntity.isOrganic,
-      avgRating: productEntity.avgRating,
-      ratingCount: productEntity.ratingCount,
-      reviews: productEntity.reviews.map(ReviewModel.fromEntity).toList(),
+      name: json['name'],
+      code: json['code'],
+      description: json['description'],
+      price: json['price'],
+      isFeaturedItem: json['isFeaturedItem'],
+      image: File(json['image']),
+      imageURL: json['imageURL'],
+      expiryMonth: json['expiryMonth'],
+      numberOfCalories: json['numberOfCalories'],
+      uintAmount: json['uintAmount'],
+      isOrganic: json['isOrganic'],
+      avgRating: json['avgRating'],
+      ratingCount: json['ratingCount'],
+      sellingCount: json['sellingCount'],
+      reviews: json['reviews'] != null
+          ? List<ReviewModel>.from(
+              json['reviews'].map((e) => ReviewModel.fromJson(e)))
+          : [],
     );
   }
   ProductModel({
@@ -36,6 +39,7 @@ class ProductModel {
     this.isOrganic = false,
     this.avgRating = 0,
     this.ratingCount = 0,
+    required this.sellingCount,
     required this.reviews,
   });
 
@@ -52,6 +56,7 @@ class ProductModel {
   final bool isOrganic;
   final num avgRating;
   final int ratingCount;
+  final num sellingCount;
   final List<ReviewModel> reviews;
   toJson() => {
         'name': name,
@@ -67,5 +72,6 @@ class ProductModel {
         'avgRating': avgRating,
         'ratingCount': ratingCount,
         'reviews': reviews.map((e) => e.toJson()).toList(),
+        'sellingCount': sellingCount,
       };
 }
