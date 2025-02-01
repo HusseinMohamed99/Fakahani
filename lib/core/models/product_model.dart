@@ -1,8 +1,26 @@
 import 'dart:io';
 
+import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/models/review_model.dart';
 
 class ProductModel {
+  ProductModel({
+    required this.name,
+    required this.code,
+    required this.description,
+    required this.price,
+    required this.isFeaturedItem,
+    required this.image,
+    this.imageURL,
+    required this.expiryMonth,
+    required this.numberOfCalories,
+    required this.uintAmount,
+    this.isOrganic = false,
+    this.avgRating = 0,
+    this.ratingCount = 0,
+    required this.sellingCount,
+    required this.reviews,
+  });
   factory ProductModel.fromJson(Map<String, dynamic> json) {
     return ProductModel(
       name: json['name'],
@@ -25,23 +43,24 @@ class ProductModel {
           : [],
     );
   }
-  ProductModel({
-    required this.name,
-    required this.code,
-    required this.description,
-    required this.price,
-    required this.isFeaturedItem,
-    required this.image,
-    this.imageURL,
-    required this.expiryMonth,
-    required this.numberOfCalories,
-    required this.uintAmount,
-    this.isOrganic = false,
-    this.avgRating = 0,
-    this.ratingCount = 0,
-    required this.sellingCount,
-    required this.reviews,
-  });
+  ProductEntity toEntity() {
+    return ProductEntity(
+      name: name,
+      code: code,
+      description: description,
+      price: price,
+      isFeaturedItem: isFeaturedItem,
+      image: image,
+      imageURL: imageURL,
+      expiryMonth: expiryMonth,
+      numberOfCalories: numberOfCalories,
+      uintAmount: uintAmount,
+      isOrganic: isOrganic,
+      avgRating: avgRating,
+      ratingCount: ratingCount,
+      reviews: reviews.map((e) => e.toEntity()).toList(),
+    );
+  }
 
   final String name;
   final String code;

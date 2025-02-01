@@ -1,6 +1,13 @@
 import 'package:fakahani/core/entities/review_entity.dart';
 
 class ReviewModel {
+  ReviewModel({
+    required this.name,
+    required this.image,
+    required this.ratting,
+    required this.date,
+    required this.reviewDescription,
+  });
   factory ReviewModel.fromEntity(ReviewEntity reviewEntity) {
     return ReviewModel(
       name: reviewEntity.name,
@@ -19,13 +26,15 @@ class ReviewModel {
       reviewDescription: json['reviewDescription'],
     );
   }
-  ReviewModel({
-    required this.name,
-    required this.image,
-    required this.ratting,
-    required this.date,
-    required this.reviewDescription,
-  });
+  ReviewEntity toEntity() {
+    return ReviewEntity(
+      name: name,
+      image: image,
+      ratting: ratting,
+      date: date,
+      reviewDescription: reviewDescription,
+    );
+  }
 
   final String name;
   final String image;
