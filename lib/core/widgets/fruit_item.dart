@@ -41,8 +41,7 @@ class FruitItem extends StatelessWidget {
                 verticalSpacing(kSpacingDefault),
                 Flexible(
                   child: CustomCachedNetworkImageWidget(
-                    imageURL: productEntity.imageURL!,
-                  ),
+                      imageURL: productEntity.imageURL),
                 ),
                 verticalSpacing(kSpacingXLarge),
                 ListTile(

@@ -9,12 +9,14 @@ class CustomCachedNetworkImageWidget extends StatelessWidget {
     required this.imageURL,
   });
 
-  final String imageURL;
+  final String? imageURL;
 
   @override
   Widget build(BuildContext context) {
     return CachedNetworkImage(
-      imageUrl: imageURL,
+      imageUrl: imageURL?.isNotEmpty == true
+          ? imageURL!
+          : 'https://firebasestorage.googleapis.com/v0/b/fakahani-73130.firebasestorage.app/o/Dummy%2Fic_launcher_foreground.png?alt=media&token=27151728-8028-4ad8-91e1-459f7d2095b2',
       placeholder: (context, url) => const Center(
         child: SpinKitWaveSpinner(
           color: ColorManager.mediumGreen,
