@@ -20,7 +20,7 @@ class SigninBlocConsumer extends StatelessWidget {
       listener: (context, state) {
         if (state is SigninSuccess) {
           context.showSnackBar(context.localization.sign_in_successfully);
-          context.pushReplacementNamed(Routes.homeView);
+          context.pushReplacementNamed(Routes.mainView);
         }
         if (state is SigninError) {
           context.showSnackBar(state.error);

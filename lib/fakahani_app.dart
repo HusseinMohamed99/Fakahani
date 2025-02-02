@@ -48,7 +48,7 @@ class FakahaniApp extends StatelessWidget {
             // navigatorKey: navigatorKey,
             onGenerateRoute: appRouter.generateRoute,
             title: 'Fakahani',
-            initialRoute: Routes.onBoardingView,
+            initialRoute: getInitialRoute(),
           ),
         );
       },
@@ -57,7 +57,7 @@ class FakahaniApp extends StatelessWidget {
 
   String getInitialRoute() {
     return isOnBoardingView
-        ? (isLoggedInUser ? Routes.homeView : Routes.loginView)
+        ? (isLoggedInUser ? Routes.mainView : Routes.loginView)
         : Routes.onBoardingView;
   }
 }
