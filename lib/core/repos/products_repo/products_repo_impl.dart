@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/helpers/constants/firebase_endpoints.dart';
+import 'package:fakahani/core/helpers/constants/firebase_keys.dart';
 import 'package:fakahani/core/models/product_model.dart';
 import 'package:fakahani/core/networking/errors/failures.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
@@ -16,9 +17,9 @@ class ProductsRepoImpl extends ProductsRepo {
       var data = await databaseServices.getData(
         path: FirebaseEndpoints.getProducts,
         query: {
-          'limit': 10,
-          'orderBy': 'sellingCount',
-          'descending': true,
+          FirebaseKeys.limit: 10,
+          FirebaseKeys.orderBy: 'sellingCount',
+          FirebaseKeys.descending: true,
         },
       ) as List<Map<String, dynamic>>;
       List<ProductModel> products = data.map(ProductModel.fromJson).toList();

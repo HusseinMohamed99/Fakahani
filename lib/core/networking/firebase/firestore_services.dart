@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:fakahani/core/helpers/constants/firebase_keys.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
 
 class FirestoreServices implements DatabaseServices {
@@ -30,14 +31,14 @@ class FirestoreServices implements DatabaseServices {
     } else {
       Query<Map<String, dynamic>> documentResponse = firestore.collection(path);
       if (query != null) {
-        if (query['orderBy'] != null) {
-          var orderByField = query['orderBy'];
-          var descending = query['descending'];
+        if (query[FirebaseKeys.orderBy] != null) {
+          var orderByField = query[FirebaseKeys.orderBy];
+          var descending = query[FirebaseKeys.descending];
           documentResponse =
               documentResponse.orderBy(orderByField, descending: descending);
         }
-        if (query['limit'] != null) {
-          var limit = query['limit'];
+        if (query[FirebaseKeys.limit] != null) {
+          var limit = query[FirebaseKeys.limit];
           documentResponse = documentResponse.limit(limit);
         }
         var result = await documentResponse.get();
