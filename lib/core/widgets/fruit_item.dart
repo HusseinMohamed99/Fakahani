@@ -1,3 +1,4 @@
+import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
@@ -8,8 +9,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class FruitItem extends StatelessWidget {
-  const FruitItem({super.key});
-
+  const FruitItem({super.key, required this.productEntity});
+  final ProductEntity productEntity;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -43,7 +44,7 @@ class FruitItem extends StatelessWidget {
                 verticalSpacing(kSpacingXLarge),
                 ListTile(
                   title: Text(
-                    'فراولة',
+                    productEntity.name,
                     textAlign: TextAlign.right,
                     style:
                         TextStyleManager.semiBold13(context: context).copyWith(

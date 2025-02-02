@@ -18,8 +18,11 @@ class BestSellingGridView extends StatelessWidget {
         mainAxisSpacing: kSpacingSmall.h,
       ),
       itemBuilder: (context, index) {
-        return const FruitItem();
+        return FruitItem(
+          productEntity: products[index],
+        );
       },
+      itemCount: products.length,
     );
   }
 }

@@ -21,7 +21,9 @@ class BestSellingGridViewBlocBuilder extends StatelessWidget {
             products: state.products,
           );
         } else if (state is ProductsError) {
-          return CustomErrorWidget(errorMessage: state.message);
+          return SliverToBoxAdapter(
+            child: CustomErrorWidget(errorMessage: state.message),
+          );
         } else {
           return Skeletonizer.sliver(
             enabled: true,
