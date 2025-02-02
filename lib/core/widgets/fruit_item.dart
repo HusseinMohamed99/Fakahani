@@ -78,12 +78,16 @@ class FruitItem extends StatelessWidget {
                     ),
                     textAlign: TextAlign.right,
                   ),
-                  trailing: CircleAvatar(
-                    backgroundColor: ColorManager.primaryGreen,
-                    child: Icon(
+                  trailing: IconButton(
+                    style: IconButton.styleFrom(
+                      backgroundColor: ColorManager.primaryGreen,
+                      shape: const CircleBorder(),
+                    ),
+                    onPressed: () {},
+                    icon: Icon(
                       Icons.add,
-                      size: kIconSizeDefault.sp,
                       color: ColorManager.pureWhite,
+                      size: kIconSizeDefault.sp,
                     ),
                   ),
                 ),

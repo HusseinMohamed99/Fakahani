@@ -31,7 +31,9 @@ class BestSellingViewBody extends StatelessWidget {
           ),
         ),
         SliverToBoxAdapter(child: verticalSpacing(kSpacingSmall)),
-        const BestSellingGridView(),
+        const BestSellingGridView(
+          products: [],
+        ),
       ],
     ).allPadding(
         vPadding: kPaddingDefaultVertical, hPadding: kPaddingDefaultHorizontal);
