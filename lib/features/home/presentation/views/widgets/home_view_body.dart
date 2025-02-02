@@ -21,8 +21,8 @@ class HomeViewBody extends StatefulWidget {
 
 class _HomeViewBodyState extends State<HomeViewBody> {
   void intiState() {
-    context.read<ProductsCubit>().getBestSellingProducts();
     super.initState();
+    context.read<ProductsCubit>().getBestSellingProducts();
   }
 
   @override

@@ -38,7 +38,7 @@ class ReviewModel {
 
   final String name;
   final String image;
-  final String ratting;
+  final num ratting;
   final String date;
   final String reviewDescription;
   toJson() {

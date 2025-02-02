@@ -6,8 +6,8 @@ final class ProductsInitial extends ProductsState {}
 
 final class ProductsLoading extends ProductsState {}
 
-final class ProductsLoaded extends ProductsState {
-  ProductsLoaded(this.products);
+final class ProductsSuccess extends ProductsState {
+  ProductsSuccess(this.products);
   final List<ProductEntity> products;
 }
 

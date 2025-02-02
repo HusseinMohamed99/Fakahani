@@ -1,27 +1,28 @@
-import 'dart:io';
-
 import 'package:fakahani/core/entities/product_entity.dart';
 
 ProductEntity getDummyProduct() {
   return ProductEntity(
-    name: 'Organic Apple',
-    code: 'APL123',
-    description: 'Fresh organic apples from local farms.',
-    price: 3.99,
-    isFeaturedItem: true,
-    image: File(''),
-    expiryMonth: 12,
-    numberOfCalories: 95,
-    uintAmount: 5,
-    isOrganic: true,
-    avgRating: 4.5,
-    ratingCount: 20,
+    name: 'Apple',
+    code: '123',
+    description: 'Fresh apple',
+    price: 2.5,
     reviews: [],
+    expiryMonth: 6,
+    numberOfCalories: 100,
+    uintAmount: 1,
+    isOrganic: true,
+    isFeaturedItem: true,
     imageURL:
-        'https://i5.walmartimages.com/seo/Fresh-Gala-Apple-Each_f46d4fa7-6108-4450-a610-cc95a1ca28c5_3.38c2c5b2f003a0aafa618f3b4dc3cbbd.jpeg',
+        'https://i.pinimg.com/736x/3e/da/ed/3edaede70d2984f7be1420fbc50d5eb3.jpg',
   );
 }
 
 List<ProductEntity> getDummyProducts() {
-  return List.generate(10, (index) => getDummyProduct());
+  return [
+    getDummyProduct(),
+    getDummyProduct(),
+    getDummyProduct(),
+    getDummyProduct(),
+    getDummyProduct(),
+  ];
 }

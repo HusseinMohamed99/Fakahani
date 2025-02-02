@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:fakahani/core/entities/review_entity.dart';
 
 class ProductEntity {
@@ -9,7 +7,6 @@ class ProductEntity {
     required this.description,
     required this.price,
     required this.isFeaturedItem,
-    required this.image,
     this.imageURL,
     required this.expiryMonth,
     required this.numberOfCalories,
@@ -25,7 +22,6 @@ class ProductEntity {
   final String description;
   final num price;
   final bool isFeaturedItem;
-  final File image;
   String? imageURL;
   final int expiryMonth;
   final int numberOfCalories;

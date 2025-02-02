@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/models/review_model.dart';
 
@@ -10,7 +8,6 @@ class ProductModel {
     required this.description,
     required this.price,
     required this.isFeaturedItem,
-    required this.image,
     this.imageURL,
     required this.expiryMonth,
     required this.numberOfCalories,
@@ -28,7 +25,6 @@ class ProductModel {
       description: json['description'],
       price: json['price'],
       isFeaturedItem: json['isFeaturedItem'],
-      image: File(json['image']),
       imageURL: json['imageURL'],
       expiryMonth: json['expiryMonth'],
       numberOfCalories: json['numberOfCalories'],
@@ -50,7 +46,6 @@ class ProductModel {
       description: description,
       price: price,
       isFeaturedItem: isFeaturedItem,
-      image: image,
       imageURL: imageURL,
       expiryMonth: expiryMonth,
       numberOfCalories: numberOfCalories,
@@ -67,7 +62,6 @@ class ProductModel {
   final String description;
   final num price;
   final bool isFeaturedItem;
-  final File image;
   String? imageURL;
   final int expiryMonth;
   final int numberOfCalories;

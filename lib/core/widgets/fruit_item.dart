@@ -38,24 +38,27 @@ class FruitItem extends StatelessWidget {
             child: Column(
               children: [
                 verticalSpacing(kSpacingDefault),
-                Image.asset(
-                  const $AssetsImagesGen().imageTest.path,
+                Image.network(
+                  productEntity.imageURL ?? '',
+                  width: 100.w,
+                  height: 80.h,
+                  fit: BoxFit.fitWidth,
                 ),
                 verticalSpacing(kSpacingXLarge),
                 ListTile(
                   title: Text(
                     productEntity.name,
                     textAlign: TextAlign.right,
-                    style:
-                        TextStyleManager.semiBold13(context: context).copyWith(
-                      color: ColorManager.darkBlack,
-                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyleManager.semiBold13(context: context)
+                        .copyWith(color: ColorManager.darkBlack),
                   ),
                   subtitle: Text.rich(
                     TextSpan(
                       children: [
                         TextSpan(
-                          text: '30 جنية',
+                          text: productEntity.price.toString(),
                           style: TextStyleManager.bold13(context: context)
                               .copyWith(
                             color: ColorManager.vibrantOrange,
