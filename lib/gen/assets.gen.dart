@@ -70,6 +70,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/cart_in_active.svg
   String get cartInActive => 'assets/images/cart_in_active.svg';
 
+  /// File path: assets/images/error.svg
+  String get error => 'assets/images/error.svg';
+
   /// File path: assets/images/filter_icon.svg
   String get filterIcon => 'assets/images/filter_icon.svg';
 
@@ -144,6 +147,7 @@ class $AssetsImagesGen {
         googleIcons,
         cartActive,
         cartInActive,
+        error,
         filterIcon,
         fruitTest,
         heartIcon,
