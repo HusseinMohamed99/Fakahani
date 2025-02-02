@@ -39,9 +39,9 @@ class FruitItem extends StatelessWidget {
             child: Column(
               children: [
                 verticalSpacing(kSpacingDefault),
-                const Flexible(
+                Flexible(
                   child: CustomCachedNetworkImageWidget(
-                    imageURL: 'https://via.placeholder.com/200x150',
+                    imageURL: productEntity.imageURL!,
                   ),
                 ),
                 verticalSpacing(kSpacingXLarge),
