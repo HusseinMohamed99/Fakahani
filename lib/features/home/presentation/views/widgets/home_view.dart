@@ -11,9 +11,8 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => ProductsCubit(
-        getIt.get<ProductsRepo>(),
-      ),
+      create: (context) =>
+          ProductsCubit(getIt.get<ProductsRepo>())..getBestSellingProducts(),
       child: const HomeViewBody(),
     );
   }

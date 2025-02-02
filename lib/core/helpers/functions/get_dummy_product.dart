@@ -12,8 +12,7 @@ ProductEntity getDummyProduct() {
     uintAmount: 1,
     isOrganic: true,
     isFeaturedItem: true,
-    imageURL:
-        'https://i.pinimg.com/736x/3e/da/ed/3edaede70d2984f7be1420fbc50d5eb3.jpg',
+    imageURL: null,
   );
 }
 

@@ -3,6 +3,7 @@ import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -38,19 +39,16 @@ class FruitItem extends StatelessWidget {
             child: Column(
               children: [
                 verticalSpacing(kSpacingDefault),
-                Image.network(
-                  productEntity.imageURL ?? '',
-                  width: 100.w,
-                  height: 80.h,
-                  fit: BoxFit.fitWidth,
+                const Flexible(
+                  child: CustomCachedNetworkImageWidget(
+                    imageURL: 'https://via.placeholder.com/200x150',
+                  ),
                 ),
                 verticalSpacing(kSpacingXLarge),
                 ListTile(
                   title: Text(
                     productEntity.name,
                     textAlign: TextAlign.right,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: TextStyleManager.semiBold13(context: context)
                         .copyWith(color: ColorManager.darkBlack),
                   ),
@@ -58,7 +56,7 @@ class FruitItem extends StatelessWidget {
                     TextSpan(
                       children: [
                         TextSpan(
-                          text: productEntity.price.toString(),
+                          text: '${productEntity.price} جنيه',
                           style: TextStyleManager.bold13(context: context)
                               .copyWith(
                             color: ColorManager.vibrantOrange,

@@ -1,0 +1,33 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:fakahani/core/theming/color_manager/color_manager.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+
+class CustomCachedNetworkImageWidget extends StatelessWidget {
+  const CustomCachedNetworkImageWidget({
+    super.key,
+    required this.imageURL,
+  });
+
+  final String imageURL;
+
+  @override
+  Widget build(BuildContext context) {
+    return CachedNetworkImage(
+      imageUrl: imageURL,
+      placeholder: (context, url) => const Center(
+        child: SpinKitWaveSpinner(
+          color: ColorManager.mediumGreen,
+          waveColor: ColorManager.brightGreen,
+          trackColor: ColorManager.lighterGreen,
+          duration: Duration(milliseconds: 3000),
+          size: 50.0,
+        ),
+      ),
+      errorWidget: (context, url, error) => const Icon(
+        Icons.error,
+        color: Colors.red,
+      ),
+    );
+  }
+}

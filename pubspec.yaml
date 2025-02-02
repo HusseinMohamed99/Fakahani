@@ -8,6 +8,7 @@ description: Fakahani is a mobile application that provides a platform for users
   and sellers in a secure and easy way.
 dependencies:
   bloc: ^9.0.0
+  cached_network_image: ^3.4.1
   cloud_firestore: ^5.6.2
   cloud_functions: ^5.3.1
   crypto: ^3.0.6

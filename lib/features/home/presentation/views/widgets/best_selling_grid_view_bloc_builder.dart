@@ -14,7 +14,6 @@ class BestSellingGridViewBlocBuilder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.read<ProductsCubit>().getBestSellingProducts();
     return BlocBuilder<ProductsCubit, ProductsState>(
       builder: (context, state) {
         if (state is ProductsSuccess) {
