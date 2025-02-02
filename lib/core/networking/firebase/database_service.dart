@@ -8,6 +8,7 @@ abstract class DatabaseServices {
   Future<dynamic> getData({
     required String path,
     String? documentID,
+    Map<String, dynamic>? query,
   });
 
   Future<bool> checkIfDocumentExists({

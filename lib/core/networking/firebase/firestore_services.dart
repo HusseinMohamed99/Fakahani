@@ -18,14 +18,31 @@ class FirestoreServices implements DatabaseServices {
   }
 
   @override
-  Future<dynamic> getData({required String path, String? documentID}) async {
+  Future<dynamic> getData({
+    required String path,
+    String? documentID,
+    Map<String, dynamic>? query,
+  }) async {
     if (documentID != null) {
       var documentResponse =
           await firestore.collection(path).doc(documentID).get();
       return documentResponse.data();
     } else {
-      var documentResponse = await firestore.collection(path).get();
-      return documentResponse.docs.map((e) => e.data()).toList();
+      Query<Map<String, dynamic>> documentResponse = firestore.collection(path);
+      if (query != null) {
+        if (query['orderBy'] != null) {
+          var orderByField = query['orderBy'];
+          var descending = query['descending'];
+          documentResponse =
+              documentResponse.orderBy(orderByField, descending: descending);
+        }
+        if (query['limit'] != null) {
+          var limit = query['limit'];
+          documentResponse = documentResponse.limit(limit);
+        }
+        var result = await documentResponse.get();
+        return result.docs.map((e) => e.data()).toList();
+      }
     }
   }
 
