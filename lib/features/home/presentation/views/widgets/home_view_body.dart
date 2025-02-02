@@ -1,17 +1,29 @@
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
 import 'package:fakahani/core/widgets/best_selling_grid_view.dart';
 import 'package:fakahani/core/widgets/custom_search_text_field.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/best_selling_header.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/custom_home_app_bar.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/featured_list.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-class HomeViewBody extends StatelessWidget {
+class HomeViewBody extends StatefulWidget {
   const HomeViewBody({
     super.key,
   });
+
+  @override
+  State<HomeViewBody> createState() => _HomeViewBodyState();
+}
+
+class _HomeViewBodyState extends State<HomeViewBody> {
+  void intiState() {
+    context.read<ProductsCubit>().getBestSellingProducts();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
