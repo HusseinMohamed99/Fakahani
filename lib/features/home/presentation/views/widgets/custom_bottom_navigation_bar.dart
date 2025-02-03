@@ -3,7 +3,8 @@ import 'package:fakahani/features/home/presentation/views/widgets/navigation_bar
 import 'package:flutter/material.dart';
 
 class CustomBottomNavigationBar extends StatefulWidget {
-  const CustomBottomNavigationBar({super.key});
+  const CustomBottomNavigationBar({super.key, required this.onItemTapped});
+  final ValueChanged<int> onItemTapped;
 
   @override
   State<CustomBottomNavigationBar> createState() =>
@@ -42,8 +43,10 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
             flex: index == selectedIndex ? 3 : 2,
             child: GestureDetector(
               onTap: () {
-                selectedIndex = index;
-                setState(() {});
+                setState(() {
+                  selectedIndex = index;
+                  widget.onItemTapped(index);
+                });
               },
               child: NavigationBarItem(
                 isSelectedItem: selectedIndex == index,

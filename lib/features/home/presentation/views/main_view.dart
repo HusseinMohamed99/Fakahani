@@ -3,16 +3,36 @@ import 'package:fakahani/features/home/presentation/views/widgets/home_view.dart
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-class MainView extends StatelessWidget {
+class MainView extends StatefulWidget {
   const MainView({super.key});
 
   @override
+  State<MainView> createState() => _MainViewState();
+}
+
+class _MainViewState extends State<MainView> {
+  int currentViewIndex = 0;
+
+  @override
   Widget build(BuildContext context) {
-    return const AnnotatedRegion<SystemUiOverlayStyle>(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        body: SafeArea(child: HomeView()),
-        bottomNavigationBar: CustomBottomNavigationBar(),
+        body: SafeArea(
+          child: IndexedStack(
+            index: currentViewIndex,
+            children: [
+              const HomeView(),
+            ],
+          ),
+        ),
+        bottomNavigationBar: CustomBottomNavigationBar(
+          onItemTapped: (index) {
+            currentViewIndex = index;
+
+            setState(() {});
+          },
+        ),
       ),
     );
   }
