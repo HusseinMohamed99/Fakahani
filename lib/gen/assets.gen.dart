@@ -139,6 +139,9 @@ class $AssetsImagesGen {
   AssetGenImage get splashAndroid12 =>
       const AssetGenImage('assets/images/splash_android12.png');
 
+  /// File path: assets/images/swapHorizontal.svg
+  String get swapHorizontal => 'assets/images/swapHorizontal.svg';
+
   /// List of all assets
   List<dynamic> get values => [
         appleIcons,
@@ -167,7 +170,8 @@ class $AssetsImagesGen {
         searchIcon,
         shapeFeatureItem,
         splash,
-        splashAndroid12
+        splashAndroid12,
+        swapHorizontal
       ];
 }
 

@@ -9,13 +9,18 @@ class CustomCachedNetworkImageWidget extends StatelessWidget {
   const CustomCachedNetworkImageWidget({
     super.key,
     required this.imageURL,
+    this.width,
+    this.height,
   });
 
   final String? imageURL;
+  final double? width, height;
 
   @override
   Widget build(BuildContext context) {
     return CachedNetworkImage(
+      width: width,
+      height: height,
       imageUrl: imageURL?.isNotEmpty == true
           ? imageURL!
           : 'https://firebasestorage.googleapis.com/v0/b/fakahani-73130.firebasestorage.app/o/Dummy%2Fic_launcher_foreground.png?alt=media&token=27151728-8028-4ad8-91e1-459f7d2095b2',
