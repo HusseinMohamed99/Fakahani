@@ -20,10 +20,8 @@ class CustomCachedNetworkImageWidget extends StatelessWidget {
           ? imageURL!
           : 'https://firebasestorage.googleapis.com/v0/b/fakahani-73130.firebasestorage.app/o/Dummy%2Fic_launcher_foreground.png?alt=media&token=27151728-8028-4ad8-91e1-459f7d2095b2',
       placeholder: (context, url) => const Center(
-        child: SpinKitWaveSpinner(
+        child: SpinKitFoldingCube(
           color: ColorManager.mediumGreen,
-          waveColor: ColorManager.brightGreen,
-          trackColor: ColorManager.lighterGreen,
           duration: Duration(milliseconds: 3000),
           size: 50.0,
         ),
