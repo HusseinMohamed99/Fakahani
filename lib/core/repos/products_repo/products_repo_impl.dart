@@ -34,10 +34,13 @@ class ProductsRepoImpl extends ProductsRepo {
   Future<Either<Failure, List<ProductEntity>>> getProducts() async {
     try {
       var data = await databaseServices.getData(
-          path: FirebaseEndpoints.getProducts) as List<Map<String, dynamic>>;
-      List<ProductEntity> products =
-          data.map((e) => ProductModel.fromJson(e).toEntity()).toList();
-      return right(products);
+        path: FirebaseEndpoints.getProducts,
+        query: {},
+      ) as List<Map<String, dynamic>>;
+      List<ProductModel> products = data.map(ProductModel.fromJson).toList();
+      List<ProductEntity> productsEntity =
+          products.map((e) => e.toEntity()).toList();
+      return right(productsEntity);
     } catch (e) {
       return left(ServerFailure(e.toString()));
     }

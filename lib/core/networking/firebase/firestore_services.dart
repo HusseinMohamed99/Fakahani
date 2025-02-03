@@ -31,15 +31,17 @@ class FirestoreServices implements DatabaseServices {
     } else {
       Query<Map<String, dynamic>> documentResponse = firestore.collection(path);
       if (query != null) {
-        if (query[FirebaseKeys.orderBy] != null) {
+        if (query.containsKey(FirebaseKeys.orderBy)) {
           var orderByField = query[FirebaseKeys.orderBy];
           var descending = query[FirebaseKeys.descending];
           documentResponse =
               documentResponse.orderBy(orderByField, descending: descending);
         }
-        if (query[FirebaseKeys.limit] != null) {
+        if (query.containsKey(FirebaseKeys.limit)) {
           var limit = query[FirebaseKeys.limit];
-          documentResponse = documentResponse.limit(limit);
+          if (limit is int) {
+            documentResponse = documentResponse.limit(limit);
+          }
         }
         var result = await documentResponse.get();
         return result.docs.map((e) => e.data()).toList();
