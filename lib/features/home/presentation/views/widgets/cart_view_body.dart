@@ -17,18 +17,19 @@ class CartViewBody extends StatelessWidget {
           child: CustomPrimaryAppBar(
             title: context.localization.cart_title,
             isTrailing: false,
+          ).onlyPadding(
+            leftPadding: kPaddingDefaultHorizontal,
+            rightPadding: kPaddingDefaultHorizontal,
+            topPadding: kPaddingDefaultVertical,
           ),
         ),
         SliverToBoxAdapter(
           child: verticalSpacing(kSpacingDefault),
         ),
         const SliverToBoxAdapter(
-          child: IntrinsicWidth(child: CartHeader()),
+          child: CartHeader(),
         ),
       ],
-    ).allPadding(
-      vPadding: kPaddingDefaultVertical,
-      hPadding: kPaddingDefaultHorizontal,
     );
   }
 }
