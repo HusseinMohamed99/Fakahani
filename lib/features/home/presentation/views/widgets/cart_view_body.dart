@@ -1,7 +1,9 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/core/widgets/custom_primary_app_bar.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/cart_header.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/cart_list_view.dart';
@@ -12,28 +14,41 @@ class CartViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: [
-        SliverToBoxAdapter(
-          child: CustomPrimaryAppBar(
-            title: context.localization.cart_title,
-            isTrailing: false,
-          ).onlyPadding(
-            leftPadding: kPaddingDefaultHorizontal,
-            rightPadding: kPaddingDefaultHorizontal,
-          ),
+    return Stack(
+      children: [
+        CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(
+              child: CustomPrimaryAppBar(
+                title: context.localization.cart_title,
+                isTrailing: false,
+              ).onlyPadding(
+                leftPadding: kPaddingDefaultHorizontal,
+                rightPadding: kPaddingDefaultHorizontal,
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: verticalSpacing(kSpacingDefault),
+            ),
+            const SliverToBoxAdapter(
+              child: CartHeader(),
+            ),
+            SliverToBoxAdapter(
+              child: verticalSpacing(kSpacingXLarge),
+            ),
+            const CartListView(),
+          ],
+        ).vPadding(kPaddingDefaultVertical),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: context.height * 0.05,
+          child: CustomButton(
+            text: 'الدفع 120جنيه',
+            onPressed: () {},
+          ).hPadding(kPaddingDefaultHorizontal),
         ),
-        SliverToBoxAdapter(
-          child: verticalSpacing(kSpacingDefault),
-        ),
-        const SliverToBoxAdapter(
-          child: CartHeader(),
-        ),
-        SliverToBoxAdapter(
-          child: verticalSpacing(kSpacingXLarge),
-        ),
-        const CartListView(),
       ],
-    ).vPadding(kPaddingDefaultVertical);
+    );
   }
 }
