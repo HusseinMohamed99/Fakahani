@@ -1,5 +1,6 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
+import 'package:fakahani/core/helpers/functions/get_dummy_product.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
@@ -31,8 +32,8 @@ class BestSellingViewBody extends StatelessWidget {
           ),
         ),
         SliverToBoxAdapter(child: verticalSpacing(kSpacingSmall)),
-        const ProductsGridView(
-          products: [],
+        ProductsGridView(
+          products: getDummyProducts(),
         ),
       ],
     ).allPadding(
