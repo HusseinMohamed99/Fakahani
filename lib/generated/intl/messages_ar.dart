@@ -31,6 +31,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "cancel_by_user_message": MessageLookupByLibrary.simpleMessage(
             "تم إلغاء تسجيل الدخول بواسطة المستخدم."),
         "cart": MessageLookupByLibrary.simpleMessage("سلة التسوق"),
+        "cart_title": MessageLookupByLibrary.simpleMessage("السلة"),
         "continue_with_apple":
             MessageLookupByLibrary.simpleMessage("تسجيل بواسطة أبل"),
         "continue_with_facebook":

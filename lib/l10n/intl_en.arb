@@ -148,6 +148,8 @@
       "@products": {},
       "cart":"Cart",
       "@cart": {},
+      "cart_title":"Cart",
+      "@cart_title": {},
       "my_account":"My Account",
       "@my_account": {},
       "best_selling":"Best Selling",

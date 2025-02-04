@@ -148,6 +148,8 @@
       "@products": {},
       "cart": "سلة التسوق",
       "@cart": {},
+      "cart_title": "السلة",
+      "@cart_title": {},
       "my_account": "حسابي",
       "@my_account": {},
       "best_selling": "الأكثر مبيعًا",
