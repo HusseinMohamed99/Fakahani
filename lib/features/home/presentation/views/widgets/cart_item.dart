@@ -38,7 +38,7 @@ class CartItem extends StatelessWidget {
               decoration: const BoxDecoration(color: ColorManager.lighterBlue),
               child: const CustomCachedNetworkImageWidget(
                 imageURL: Constants.imageTestUrl,
-                fit: BoxFit.fitWidth,
+                fit: BoxFit.fill,
               ),
             ),
             horizontalSpacing(kSpacingDefault),
@@ -50,7 +50,7 @@ class CartItem extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        'بطيخ',
+                        'موز',
                         style:
                             TextStyleManager.bold13(context: context).copyWith(
                           color: ColorManager.darkBlack,
