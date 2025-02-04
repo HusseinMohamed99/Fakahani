@@ -1,5 +1,4 @@
 import 'package:fakahani/core/helpers/constants/constants.dart';
-import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
@@ -43,7 +42,7 @@ class OurProductsHorizontalListView extends StatelessWidget {
                   fit: BoxFit.cover,
                 ),
               ),
-              verticalSpacing(kPaddingSmallerVertical),
+              const Spacer(),
               Text(
                 'موز',
                 textAlign: TextAlign.center,

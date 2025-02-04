@@ -1,4 +1,5 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
@@ -9,7 +10,6 @@ import 'package:fakahani/features/home/presentation/views/widgets/our_products_h
 import 'package:fakahani/features/home/presentation/views/widgets/products_grid_view_bloc_builder.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/products_header.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProductsViewBody extends StatelessWidget {
   const ProductsViewBody({super.key});
@@ -36,7 +36,7 @@ class ProductsViewBody extends StatelessWidget {
         ),
         SliverToBoxAdapter(
           child: SizedBox(
-            height: 110.h,
+            height: context.height * 0.11,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               itemBuilder: (context, index) {
