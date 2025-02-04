@@ -1,3 +1,4 @@
+import 'package:fakahani/core/helpers/constants/constants.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
@@ -17,8 +18,7 @@ class OurProductsHorizontalListView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         CustomCachedNetworkImageWidget(
-          imageURL:
-              'https://i5.walmartimages.com/seo/Fresh-Banana-Fruit-Each_5939a6fa-a0d6-431c-88c6-b4f21608e4be.f7cd0cc487761d74c69b7731493c1581.jpeg',
+          imageURL: Constants.imageTestUrl,
           width: 64.w,
           height: 64.h,
         ),
