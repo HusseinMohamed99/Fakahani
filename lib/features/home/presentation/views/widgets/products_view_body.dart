@@ -4,6 +4,7 @@ import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_primary_app_bar.dart';
 import 'package:fakahani/core/widgets/custom_search_text_field.dart';
+import 'package:fakahani/features/home/presentation/views/widgets/best_selling_header.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/our_products_horizontal_list_view.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/products_grid_view_bloc_builder.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/products_header.dart';
@@ -47,6 +48,12 @@ class ProductsViewBody extends StatelessWidget {
         ),
         SliverToBoxAdapter(
           child: verticalSpacing(kSpacingDefault),
+        ),
+        const SliverToBoxAdapter(
+          child: BestSellingHeader(),
+        ),
+        SliverToBoxAdapter(
+          child: verticalSpacing(kSpacingSmall),
         ),
         const ProductsGridViewBlocBuilder(),
       ],
