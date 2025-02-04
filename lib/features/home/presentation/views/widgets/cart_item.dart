@@ -15,61 +15,73 @@ class CartItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return IntrinsicHeight(
-      child: Row(
-        children: [
-          Container(
-            width: 73.w,
-            height: 92.h,
-            decoration: const BoxDecoration(color: ColorManager.lighterBlue),
-            child: const CustomCachedNetworkImageWidget(
-              imageURL: Constants.imageTestUrl,
-              fit: BoxFit.fill,
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: kPaddingDefaultHorizontal.w),
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: ColorManager.errorRed,
+          width: 1,
+        ),
+      ),
+      child: IntrinsicHeight(
+        child: Row(
+          children: [
+            Container(
+              width: 73.w,
+              height: 92.h,
+              decoration: const BoxDecoration(color: ColorManager.lighterBlue),
+              child: const CustomCachedNetworkImageWidget(
+                imageURL: Constants.imageTestUrl,
+                fit: BoxFit.fitWidth,
+              ),
             ),
-          ),
-          horizontalSpacing(kSpacingDefault),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      'بطيخ',
-                      style: TextStyleManager.bold13(context: context).copyWith(
-                        color: ColorManager.darkBlack,
+            horizontalSpacing(kSpacingDefault),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        'بطيخ',
+                        style:
+                            TextStyleManager.bold13(context: context).copyWith(
+                          color: ColorManager.darkBlack,
+                        ),
                       ),
-                    ),
-                    const Spacer(),
-                    GestureDetector(
-                        onTap: () {},
-                        child: SvgPicture.asset(Assets.images.trash)),
-                  ],
-                ),
-                Text(
-                  '3 كم',
-                  textAlign: TextAlign.right,
-                  style: TextStyleManager.regular13(context: context).copyWith(
-                    color: ColorManager.vibrantOrange,
+                      const Spacer(),
+                      GestureDetector(
+                          onTap: () {},
+                          child: SvgPicture.asset(Assets.images.trash)),
+                    ],
                   ),
-                ),
-                Row(
-                  children: [
-                    const CartItemActionButtons(),
-                    const Spacer(),
-                    Text(
-                      '60 جنيه',
-                      style: TextStyleManager.bold16(context: context).copyWith(
-                        color: ColorManager.vibrantOrange,
-                      ),
+                  Text(
+                    '3 كم',
+                    textAlign: TextAlign.right,
+                    style:
+                        TextStyleManager.regular13(context: context).copyWith(
+                      color: ColorManager.vibrantOrange,
                     ),
-                  ],
-                ),
-              ],
+                  ),
+                  Row(
+                    children: [
+                      const CartItemActionButtons(),
+                      const Spacer(),
+                      Text(
+                        '60 جنيه',
+                        style:
+                            TextStyleManager.bold16(context: context).copyWith(
+                          color: ColorManager.vibrantOrange,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
