@@ -3,6 +3,7 @@ import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/core/widgets/custom_action_button.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
@@ -67,17 +68,9 @@ class FruitItem extends StatelessWidget {
                     ),
                     textAlign: TextAlign.right,
                   ),
-                  trailing: IconButton(
-                    style: IconButton.styleFrom(
-                      backgroundColor: ColorManager.primaryGreen,
-                      shape: const CircleBorder(),
-                    ),
+                  trailing: CustomActionButton(
+                    icon: Icons.add,
                     onPressed: () {},
-                    icon: Icon(
-                      Icons.add,
-                      color: ColorManager.pureWhite,
-                      size: kIconSizeDefault.sp,
-                    ),
                   ),
                 ),
               ],

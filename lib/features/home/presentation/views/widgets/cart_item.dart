@@ -4,6 +4,7 @@ import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
+import 'package:fakahani/features/home/presentation/views/widgets/custom_item_action_button.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -14,36 +15,51 @@ class CartItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          width: 73.w,
-          height: 92.h,
-          decoration: const BoxDecoration(color: ColorManager.lighterBlue),
-          child: const CustomCachedNetworkImageWidget(
-            imageURL: Constants.imageTestUrl,
-            fit: BoxFit.fill,
+    return IntrinsicHeight(
+      child: Row(
+        children: [
+          Container(
+            width: 73.w,
+            height: 92.h,
+            decoration: const BoxDecoration(color: ColorManager.lighterBlue),
+            child: const CustomCachedNetworkImageWidget(
+              imageURL: Constants.imageTestUrl,
+              fit: BoxFit.fill,
+            ),
           ),
-        ),
-        horizontalSpacing(kSpacingDefault),
-        Column(
-          children: [
-            Row(
+          horizontalSpacing(kSpacingDefault),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Row(
+                  children: [
+                    Text(
+                      'بطيخ',
+                      style: TextStyleManager.bold13(context: context).copyWith(
+                        color: ColorManager.darkBlack,
+                      ),
+                    ),
+                    const Spacer(),
+                    IconButton(
+                        onPressed: () {},
+                        icon: SvgPicture.asset(Assets.images.trash)),
+                  ],
+                ),
                 Text(
-                  'بطيخ',
-                  style: TextStyleManager.bold13(context: context).copyWith(
-                    color: ColorManager.darkBlack,
+                  '3 كم',
+                  textAlign: TextAlign.right,
+                  style: TextStyleManager.regular13(context: context).copyWith(
+                    color: ColorManager.vibrantOrange,
                   ),
                 ),
-                IconButton(
-                    onPressed: () {},
-                    icon: SvgPicture.asset(Assets.images.trash)),
+                const CartItemActionButtons(),
               ],
-            )
-          ],
-        ),
-      ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
