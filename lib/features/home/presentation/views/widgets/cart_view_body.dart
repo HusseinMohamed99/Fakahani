@@ -21,7 +21,6 @@ class CartViewBody extends StatelessWidget {
           ).onlyPadding(
             leftPadding: kPaddingDefaultHorizontal,
             rightPadding: kPaddingDefaultHorizontal,
-            topPadding: kPaddingDefaultVertical,
           ),
         ),
         SliverToBoxAdapter(
@@ -35,6 +34,6 @@ class CartViewBody extends StatelessWidget {
         ),
         const CartListView(),
       ],
-    );
+    ).vPadding(kPaddingDefaultVertical);
   }
 }
