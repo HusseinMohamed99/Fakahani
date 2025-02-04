@@ -142,6 +142,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/swapHorizontal.svg
   String get swapHorizontal => 'assets/images/swapHorizontal.svg';
 
+  /// File path: assets/images/trash.svg
+  String get trash => 'assets/images/trash.svg';
+
   /// List of all assets
   List<dynamic> get values => [
         appleIcons,
@@ -171,7 +174,8 @@ class $AssetsImagesGen {
         shapeFeatureItem,
         splash,
         splashAndroid12,
-        swapHorizontal
+        swapHorizontal,
+        trash
       ];
 }
 
