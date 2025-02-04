@@ -30,7 +30,7 @@ class CartItem extends StatelessWidget {
           horizontalSpacing(kSpacingDefault),
           Expanded(
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
@@ -42,9 +42,9 @@ class CartItem extends StatelessWidget {
                       ),
                     ),
                     const Spacer(),
-                    IconButton(
-                        onPressed: () {},
-                        icon: SvgPicture.asset(Assets.images.trash)),
+                    GestureDetector(
+                        onTap: () {},
+                        child: SvgPicture.asset(Assets.images.trash)),
                   ],
                 ),
                 Text(
@@ -54,7 +54,18 @@ class CartItem extends StatelessWidget {
                     color: ColorManager.vibrantOrange,
                   ),
                 ),
-                const CartItemActionButtons(),
+                Row(
+                  children: [
+                    const CartItemActionButtons(),
+                    const Spacer(),
+                    Text(
+                      '60 جنيه',
+                      style: TextStyleManager.bold16(context: context).copyWith(
+                        color: ColorManager.vibrantOrange,
+                      ),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
