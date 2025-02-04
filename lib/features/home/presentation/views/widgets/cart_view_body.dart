@@ -4,7 +4,7 @@ import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_primary_app_bar.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/cart_header.dart';
-import 'package:fakahani/features/home/presentation/views/widgets/cart_item.dart';
+import 'package:fakahani/features/home/presentation/views/widgets/cart_list_view.dart';
 import 'package:flutter/material.dart';
 
 class CartViewBody extends StatelessWidget {
@@ -33,9 +33,7 @@ class CartViewBody extends StatelessWidget {
         SliverToBoxAdapter(
           child: verticalSpacing(kSpacingXLarge),
         ),
-        const SliverToBoxAdapter(
-          child: CartItem(),
-        ),
+        const CartListView(),
       ],
     );
   }
