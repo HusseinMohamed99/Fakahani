@@ -7,7 +7,7 @@ import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
 import 'package:fakahani/core/widgets/custom_primary_app_bar.dart';
 import 'package:fakahani/core/widgets/custom_search_text_field.dart';
-import 'package:fakahani/features/home/presentation/views/widgets/best_selling_grid_view_bloc_builder.dart';
+import 'package:fakahani/features/home/presentation/views/widgets/products_grid_view_bloc_builder.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -51,7 +51,7 @@ class ProductsViewBody extends StatelessWidget {
         SliverToBoxAdapter(
           child: verticalSpacing(kSpacingDefault),
         ),
-        const BestSellingGridViewBlocBuilder(),
+        const ProductsGridViewBlocBuilder(),
       ],
     ).allPadding(
       vPadding: kPaddingDefaultVertical,
