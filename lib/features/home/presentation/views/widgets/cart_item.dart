@@ -16,11 +16,17 @@ class CartItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: kPaddingDefaultHorizontal.w),
-      decoration: BoxDecoration(
-        border: Border.all(
-          color: ColorManager.errorRed,
-          width: 1,
+      padding: EdgeInsets.symmetric(
+        horizontal: kPaddingDefaultHorizontal.w,
+        vertical: kPaddingSmallVertical.h,
+      ),
+      decoration: const ShapeDecoration(
+        shape: RoundedRectangleBorder(
+          side: BorderSide(
+            width: 1,
+            strokeAlign: BorderSide.strokeAlignCenter,
+            color: ColorManager.softGray,
+          ),
         ),
       ),
       child: IntrinsicHeight(
