@@ -12,7 +12,7 @@ class CartHeader extends StatelessWidget {
     return Container(
       height: 41.h,
       alignment: Alignment.center,
-      padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 91, vertical: 10),
       clipBehavior: Clip.antiAlias,
       decoration: const BoxDecoration(color: ColorManager.lighterGreen),
       child: Row(
