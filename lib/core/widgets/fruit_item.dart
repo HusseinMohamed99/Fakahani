@@ -23,18 +23,6 @@ class FruitItem extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          Positioned(
-            top: 0,
-            right: 0,
-            child: IconButton(
-              onPressed: () {},
-              icon: SvgPicture.asset(
-                const $AssetsImagesGen().heartIcon,
-                width: kSizeMediumWidth.w,
-                height: kSizeMediumHeight.h,
-              ),
-            ),
-          ),
           Positioned.fill(
             child: Column(
               children: [
@@ -93,6 +81,18 @@ class FruitItem extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+          ),
+          Positioned(
+            top: 0,
+            right: 0,
+            child: IconButton(
+              onPressed: () {},
+              icon: SvgPicture.asset(
+                const $AssetsImagesGen().heartIcon,
+                width: kSizeMediumWidth.w,
+                height: kSizeMediumHeight.h,
+              ),
             ),
           ),
         ],

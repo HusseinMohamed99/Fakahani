@@ -18,19 +18,23 @@ class CustomPrimaryAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      trailing: isTrailing ? const CustomNotificationsWidgets() : null,
-      leading: isLeading
-          ? GestureDetector(
-              onTap: () {
-                context.pop();
-              },
-              child: Icon(
-                Icons.arrow_back_ios_new,
-                color: ColorManager.pureBlack,
-                size: kIconSizeDefault.sp,
-              ),
-            )
-          : null,
+      trailing: Visibility(
+        visible: isTrailing,
+        child: const CustomNotificationsWidgets(),
+      ),
+      leading: Visibility(
+        visible: isLeading,
+        child: GestureDetector(
+          onTap: () {
+            context.pop();
+          },
+          child: Icon(
+            Icons.arrow_back_ios_new,
+            color: ColorManager.pureBlack,
+            size: kIconSizeDefault.sp,
+          ),
+        ),
+      ),
       title: Center(
         child: Text(
           title,
