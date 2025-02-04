@@ -127,6 +127,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "privacy_policy":
             MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
         "products": MessageLookupByLibrary.simpleMessage("المنتجات"),
+        "products_item":
+            MessageLookupByLibrary.simpleMessage("منتجات في سله التسوق"),
         "search": MessageLookupByLibrary.simpleMessage("ابحث"),
         "shopping": MessageLookupByLibrary.simpleMessage("و تسوق"),
         "sign_in_successfully":
@@ -149,6 +151,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "wrong_password_message": MessageLookupByLibrary.simpleMessage(
             "كلمة المرور خاطئة. يرجى المحاولة مرة أخرى."),
         "you_agree_to": MessageLookupByLibrary.simpleMessage(
-            "من خلال إنشاء حساب، فإنك توافق على")
+            "من خلال إنشاء حساب، فإنك توافق على"),
+        "you_have": MessageLookupByLibrary.simpleMessage("لديك")
       };
 }

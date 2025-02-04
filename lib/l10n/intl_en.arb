@@ -155,5 +155,9 @@
       "best_selling":"Best Selling",
       "@best_selling": {},
       "more":"More",
-      "@more": {}
+      "@more": {},
+      "you_have":"You have",
+      "@you_have": {},
+      "products_item":"products in your shopping cart",
+      "@products_item": {}
 }

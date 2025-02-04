@@ -829,6 +829,26 @@ class S {
       args: [],
     );
   }
+
+  /// `You have`
+  String get you_have {
+    return Intl.message(
+      'You have',
+      name: 'you_have',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `products in your shopping cart`
+  String get products_item {
+    return Intl.message(
+      'products in your shopping cart',
+      name: 'products_item',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

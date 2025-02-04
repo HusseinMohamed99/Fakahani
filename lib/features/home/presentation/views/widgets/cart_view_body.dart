@@ -23,7 +23,7 @@ class CartViewBody extends StatelessWidget {
           child: verticalSpacing(kSpacingDefault),
         ),
         const SliverToBoxAdapter(
-          child: CartHeader(),
+          child: IntrinsicWidth(child: CartHeader()),
         ),
       ],
     ).allPadding(

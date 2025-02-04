@@ -155,5 +155,9 @@
       "best_selling": "الأكثر مبيعًا",
       "@best_selling": {},
       "more": "المزيد",
-      "@more": {}
+      "@more": {},
+      "you_have": "لديك",
+      "@you_have": {},
+      "products_item": "منتجات في سله التسوق",
+      "@products_item": {}
 }

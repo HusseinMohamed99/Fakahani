@@ -130,6 +130,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "privacy_policy":
             MessageLookupByLibrary.simpleMessage("Privacy Policy"),
         "products": MessageLookupByLibrary.simpleMessage("Products"),
+        "products_item": MessageLookupByLibrary.simpleMessage(
+            "products in your shopping cart"),
         "search": MessageLookupByLibrary.simpleMessage("Search"),
         "shopping": MessageLookupByLibrary.simpleMessage("And Shopping"),
         "sign_in_successfully":
@@ -152,6 +154,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "wrong_password_message": MessageLookupByLibrary.simpleMessage(
             "Incorrect password. Please try again."),
         "you_agree_to": MessageLookupByLibrary.simpleMessage(
-            "By creating an account, you agree to:")
+            "By creating an account, you agree to:"),
+        "you_have": MessageLookupByLibrary.simpleMessage("You have")
       };
 }
