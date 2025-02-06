@@ -3,6 +3,7 @@ import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
+import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/custom_item_action_button.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
@@ -10,8 +11,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class CartItem extends StatelessWidget {
-  const CartItem({super.key});
-
+  const CartItem({super.key, required this.cartItemEntity});
+  final CartItemEntity cartItemEntity;
   @override
   Widget build(BuildContext context) {
     return Container(
