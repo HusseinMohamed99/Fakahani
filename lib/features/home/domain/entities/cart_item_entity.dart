@@ -18,11 +18,11 @@ class CartItemEntity extends Equatable {
     return productEntity.uintAmount * count;
   }
 
-  increaseCount() {
+  increaseQuantity() {
     count++;
   }
 
-  decreaseCount() {
+  decrementQuantity() {
     count--;
   }
 
