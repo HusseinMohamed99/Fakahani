@@ -12,4 +12,8 @@ class CartItemEntity {
   num calculateTotalPrice() {
     return productEntity.price * count;
   }
+
+  num calculateTotalWeight() {
+    return productEntity.uintAmount * count;
+  }
 }

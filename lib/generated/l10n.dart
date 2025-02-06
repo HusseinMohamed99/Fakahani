@@ -859,6 +859,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Kg`
+  String get kg {
+    return Intl.message(
+      'Kg',
+      name: 'kg',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

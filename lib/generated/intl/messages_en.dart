@@ -85,6 +85,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "The Google credential is invalid or expired."),
         "invalid_email_message": MessageLookupByLibrary.simpleMessage(
             "The email address is badly formatted."),
+        "kg": MessageLookupByLibrary.simpleMessage("Kg"),
         "login": MessageLookupByLibrary.simpleMessage("Login"),
         "look_for": MessageLookupByLibrary.simpleMessage("Look for......."),
         "more": MessageLookupByLibrary.simpleMessage("More"),

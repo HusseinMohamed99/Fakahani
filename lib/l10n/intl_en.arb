@@ -161,5 +161,7 @@
       "products_item":"products in your shopping cart",
       "@products_item": {},
       "egp":"EGP",
-      "@egp": {}
+      "@egp": {},
+      "kg":"Kg",
+      "@kg": {}
 }
