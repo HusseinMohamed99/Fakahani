@@ -1,6 +1,7 @@
+import 'package:equatable/equatable.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
 
-class ProductEntity {
+class ProductEntity extends Equatable {
   ProductEntity({
     required this.name,
     required this.code,
@@ -30,4 +31,7 @@ class ProductEntity {
   final num avgRating;
   final int ratingCount;
   final List<ReviewEntity> reviews;
+
+  @override
+  List<Object?> get props => [code, name];
 }

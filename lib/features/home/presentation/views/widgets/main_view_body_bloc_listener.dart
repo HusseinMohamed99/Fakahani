@@ -18,7 +18,7 @@ class MainViewBodyBlocListener extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocListener<CartCubit, CartState>(
       listener: (context, state) {
-        if (state is CartProductAdded) {
+        if (state is CartItemAdded) {
           context.showSnackBar(
             context.localization.product_added_successfully,
           );
