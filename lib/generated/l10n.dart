@@ -860,11 +860,11 @@ class S {
     );
   }
 
-  /// `Kg`
-  String get kg {
+  /// `KiLo`
+  String get kilo {
     return Intl.message(
-      'Kg',
-      name: 'kg',
+      'KiLo',
+      name: 'kilo',
       desc: '',
       args: [],
     );

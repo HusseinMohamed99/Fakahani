@@ -5,9 +5,11 @@ import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/core/widgets/custom_primary_app_bar.dart';
+import 'package:fakahani/features/home/presentation/logic/cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/cart_header.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/cart_list_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CartViewBody extends StatelessWidget {
   const CartViewBody({super.key});
@@ -30,8 +32,11 @@ class CartViewBody extends StatelessWidget {
             SliverToBoxAdapter(
               child: verticalSpacing(kSpacingDefault),
             ),
-            const SliverToBoxAdapter(
-              child: CartHeader(),
+            SliverToBoxAdapter(
+              child: CartHeader(
+                itemCount:
+                    context.read<CartCubit>().cartEntity.cartItems.length,
+              ),
             ),
             SliverToBoxAdapter(
               child: verticalSpacing(kSpacingXLarge),

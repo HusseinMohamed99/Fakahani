@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CartHeader extends StatelessWidget {
-  const CartHeader({super.key});
-
+  const CartHeader({super.key, required this.itemCount});
+  final num itemCount;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -26,7 +26,7 @@ class CartHeader extends StatelessWidget {
             ),
           ),
           Text(
-            ' 3 ${context.localization.products_item}',
+            ' $itemCount ${context.localization.products_item}',
             style: TextStyleManager.regular13(context: context).copyWith(
               color: ColorManager.primaryGreen,
             ),

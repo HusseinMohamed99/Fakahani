@@ -1,3 +1,4 @@
+import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 
 class CartEntity {
@@ -6,5 +7,14 @@ class CartEntity {
 
   addCartItem(CartItemEntity cartItemEntity) {
     cartItems.add(cartItemEntity);
+  }
+
+  bool isExist(ProductEntity product) {
+    for (var cartItem in cartItems) {
+      if (cartItem.productEntity == product) {
+        return true;
+      }
+    }
+    return false;
   }
 }

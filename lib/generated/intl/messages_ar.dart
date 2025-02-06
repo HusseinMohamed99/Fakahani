@@ -83,7 +83,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "بيانات غير صالحة أو منتهيةالصلاحية."),
         "invalid_email_message": MessageLookupByLibrary.simpleMessage(
             "عنوان البريد الإلكتروني بتنسيق غير صحيح."),
-        "kg": MessageLookupByLibrary.simpleMessage("كجم"),
+        "kilo": MessageLookupByLibrary.simpleMessage("كيلو"),
         "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
         "look_for": MessageLookupByLibrary.simpleMessage("ابحث عن......."),
         "more": MessageLookupByLibrary.simpleMessage("المزيد"),

@@ -64,7 +64,7 @@ class CartItem extends StatelessWidget {
                     ],
                   ),
                   Text(
-                    '${cartItemEntity.calculateTotalWeight()} ${context.localization.kg}',
+                    '${cartItemEntity.calculateTotalWeight()} ${context.localization.kilo}',
                     textAlign: TextAlign.right,
                     style:
                         TextStyleManager.regular13(context: context).copyWith(

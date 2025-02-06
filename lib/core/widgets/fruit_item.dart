@@ -1,12 +1,15 @@
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_action_button.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
+import 'package:fakahani/features/home/presentation/logic/cubit/cart_cubit.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -44,7 +47,8 @@ class FruitItem extends StatelessWidget {
                     TextSpan(
                       children: [
                         TextSpan(
-                          text: '${productEntity.price} جنيه',
+                          text:
+                              '${productEntity.price} ${context.localization.egp}',
                           style: TextStyleManager.bold13(context: context)
                               .copyWith(
                             color: ColorManager.vibrantOrange,
@@ -58,7 +62,7 @@ class FruitItem extends StatelessWidget {
                           ),
                         ),
                         TextSpan(
-                          text: 'الكيلو',
+                          text: context.localization.kilo,
                           style: TextStyleManager.semiBold13(context: context)
                               .copyWith(
                             color: ColorManager.softOrange,
@@ -70,7 +74,9 @@ class FruitItem extends StatelessWidget {
                   ),
                   trailing: CustomActionButton(
                     icon: Icons.add,
-                    onPressed: () {},
+                    onPressed: () {
+                      context.read<CartCubit>().addProduct(productEntity);
+                    },
                   ),
                 ),
               ],

@@ -162,6 +162,6 @@
       "@products_item": {},
       "egp":"EGP",
       "@egp": {},
-      "kg":"Kg",
-      "@kg": {}
+      "kilo":"KiLo",
+      "@kilo": {}
 }
