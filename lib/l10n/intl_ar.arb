@@ -148,10 +148,27 @@
       "@products": {},
       "cart": "سلة التسوق",
       "@cart": {},
+      "cart_title": "السلة",
+      "@cart_title": {},
       "my_account": "حسابي",
       "@my_account": {},
       "best_selling": "الأكثر مبيعًا",
       "@best_selling": {},
       "more": "المزيد",
-      "@more": {}
+      "@more": {},
+      "you_have": "لديك",
+      "@you_have": {},
+      "products_item": "منتجات في سله التسوق",
+      "@products_item": {},
+      "egp": "جنيه",
+      "@egp": {},
+      "kilo": "كيلو",
+      "@kilo": {},
+      "product_added_successfully": "تمت اضافة المنتج بنجاح",
+      "@product_added_successfully": {},
+      "product_removed_successfully": "تمت ازالة المنتج بنجاح",
+      "@product_removed_successfully": {},
+      "payment": "الدفع",
+      "@payment": {}
+    
 }

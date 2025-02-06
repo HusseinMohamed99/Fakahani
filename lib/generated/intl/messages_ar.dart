@@ -31,6 +31,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "cancel_by_user_message": MessageLookupByLibrary.simpleMessage(
             "تم إلغاء تسجيل الدخول بواسطة المستخدم."),
         "cart": MessageLookupByLibrary.simpleMessage("سلة التسوق"),
+        "cart_title": MessageLookupByLibrary.simpleMessage("السلة"),
         "continue_with_apple":
             MessageLookupByLibrary.simpleMessage("تسجيل بواسطة أبل"),
         "continue_with_facebook":
@@ -43,6 +44,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("إنشاء حساب جديد"),
         "do_not_have_account":
             MessageLookupByLibrary.simpleMessage("لا تملك حساب؟"),
+        "egp": MessageLookupByLibrary.simpleMessage("جنيه"),
         "email": MessageLookupByLibrary.simpleMessage("البريد الإلكترونى"),
         "email_already_exists": MessageLookupByLibrary.simpleMessage(
             "البريد الإلكتروني موجود بالفعل"),
@@ -81,6 +83,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "بيانات غير صالحة أو منتهيةالصلاحية."),
         "invalid_email_message": MessageLookupByLibrary.simpleMessage(
             "عنوان البريد الإلكتروني بتنسيق غير صحيح."),
+        "kilo": MessageLookupByLibrary.simpleMessage("كيلو"),
         "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
         "look_for": MessageLookupByLibrary.simpleMessage("ابحث عن......."),
         "more": MessageLookupByLibrary.simpleMessage("المزيد"),
@@ -117,6 +120,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "كلمة المرور يجب أن تحتوي على رمز خاص"),
         "password_missing_uppercase": MessageLookupByLibrary.simpleMessage(
             "كلمة المرور يجب أن تحتوي على حروف كبيرة"),
+        "payment": MessageLookupByLibrary.simpleMessage("الدفع"),
         "phone_already_exists":
             MessageLookupByLibrary.simpleMessage("رقم الهاتف موجود بالفعل"),
         "phone_empty": MessageLookupByLibrary.simpleMessage(
@@ -125,7 +129,13 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("الرجاء إدخال رقم هاتف صالح"),
         "privacy_policy":
             MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
+        "product_added_successfully":
+            MessageLookupByLibrary.simpleMessage("تمت اضافة المنتج بنجاح"),
+        "product_removed_successfully":
+            MessageLookupByLibrary.simpleMessage("تمت ازالة المنتج بنجاح"),
         "products": MessageLookupByLibrary.simpleMessage("المنتجات"),
+        "products_item":
+            MessageLookupByLibrary.simpleMessage("منتجات في سله التسوق"),
         "search": MessageLookupByLibrary.simpleMessage("ابحث"),
         "shopping": MessageLookupByLibrary.simpleMessage("و تسوق"),
         "sign_in_successfully":
@@ -148,6 +158,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "wrong_password_message": MessageLookupByLibrary.simpleMessage(
             "كلمة المرور خاطئة. يرجى المحاولة مرة أخرى."),
         "you_agree_to": MessageLookupByLibrary.simpleMessage(
-            "من خلال إنشاء حساب، فإنك توافق على")
+            "من خلال إنشاء حساب، فإنك توافق على"),
+        "you_have": MessageLookupByLibrary.simpleMessage("لديك")
       };
 }

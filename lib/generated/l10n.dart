@@ -1,7 +1,7 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:fakahani/generated/intl/messages_all.dart';
+import 'intl/messages_all.dart';
 
 // **************************************************************************
 // Generator: Flutter Intl IDE plugin
@@ -790,6 +790,16 @@ class S {
     );
   }
 
+  /// `Cart`
+  String get cart_title {
+    return Intl.message(
+      'Cart',
+      name: 'cart_title',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `My Account`
   String get my_account {
     return Intl.message(
@@ -815,6 +825,76 @@ class S {
     return Intl.message(
       'More',
       name: 'more',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You have`
+  String get you_have {
+    return Intl.message(
+      'You have',
+      name: 'you_have',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `products in your shopping cart`
+  String get products_item {
+    return Intl.message(
+      'products in your shopping cart',
+      name: 'products_item',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `EGP`
+  String get egp {
+    return Intl.message(
+      'EGP',
+      name: 'egp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `KiLo`
+  String get kilo {
+    return Intl.message(
+      'KiLo',
+      name: 'kilo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Product added successfully`
+  String get product_added_successfully {
+    return Intl.message(
+      'Product added successfully',
+      name: 'product_added_successfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Product removed successfully`
+  String get product_removed_successfully {
+    return Intl.message(
+      'Product removed successfully',
+      name: 'product_removed_successfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment`
+  String get payment {
+    return Intl.message(
+      'Payment',
+      name: 'payment',
       desc: '',
       args: [],
     );

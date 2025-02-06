@@ -4,7 +4,8 @@ class ColorManager {
   /// Primary Color For App
   static const Color primaryGreen = Color(0xFF1B5E37); // Formerly green
   static const Color brightGreen = Color(0xFF5DB957); // Formerly lightGreen
-  static const Color lighterGreen = Color(0xff9ED8A9); // Very light green
+  static const Color lightGreen = Color(0xff9ED8A9); // Very light green
+  static const Color lighterGreen = Color(0xFFEBF9F1); // Very light green
   static const Color mediumGreen = Color(0xFF2D9F5D); // Formerly darkGreen
   static const Color pureBlack = Color(0xFF000000); // Formerly black
   static const Color darkBlack = Color(0xFF0C0D0D); // Formerly secondaryBlack
@@ -22,4 +23,5 @@ class ColorManager {
   static const Color brightRed = Color(0xFFF30202); // Formerly red
   static const Color errorRed = Color(0xFFB00020); // Red color for error text
   static const Color notificationShape = Color(0xFFEEF8ED);
+  static const Color lighterBlue = Color(0xFFF3F5F7);
 }

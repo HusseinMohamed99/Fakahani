@@ -36,6 +36,7 @@ linter:
     annotate_overrides: true
     sort_pub_dependencies: true
     avoid_single_cascade_in_expression_statements: true
+    prefer_const_declarations: true
 
 dart_code_metrics:
   metrics-exclude:

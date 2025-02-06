@@ -25,7 +25,7 @@ class LoadingIndicator extends StatelessWidget {
               child: SpinKitWaveSpinner(
                 color: ColorManager.mediumGreen,
                 waveColor: ColorManager.brightGreen,
-                trackColor: ColorManager.lighterGreen,
+                trackColor: ColorManager.lightGreen,
                 duration: Duration(milliseconds: 3000),
                 size: 50.0,
               ),

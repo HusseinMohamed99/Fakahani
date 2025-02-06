@@ -7,10 +7,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomButton extends StatelessWidget {
   const CustomButton(
-      {super.key, required this.text, required this.onPressed, this.textStyle});
+      {super.key,
+      required this.text,
+      required this.onPressed,
+      this.textStyle,
+      this.backgroundColor});
   final String text;
   final VoidCallback onPressed;
   final TextStyle? textStyle;
+  final Color? backgroundColor;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -18,7 +23,7 @@ class CustomButton extends StatelessWidget {
       height: kButtonHeightPrimary.h,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: ColorManager.primaryGreen,
+          backgroundColor: backgroundColor ?? ColorManager.primaryGreen,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(kBorderRadiusDefault).r,
           ),

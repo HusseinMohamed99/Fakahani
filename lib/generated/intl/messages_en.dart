@@ -31,6 +31,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "cancel_by_user_message": MessageLookupByLibrary.simpleMessage(
             "Sign-in canceled by the user."),
         "cart": MessageLookupByLibrary.simpleMessage("Cart"),
+        "cart_title": MessageLookupByLibrary.simpleMessage("Cart"),
         "continue_with_apple":
             MessageLookupByLibrary.simpleMessage("Continue with Apple"),
         "continue_with_facebook":
@@ -43,6 +44,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Create New Account"),
         "do_not_have_account":
             MessageLookupByLibrary.simpleMessage("Don\'t have an account?"),
+        "egp": MessageLookupByLibrary.simpleMessage("EGP"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "email_already_exists":
             MessageLookupByLibrary.simpleMessage("Email already exists"),
@@ -83,6 +85,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "The Google credential is invalid or expired."),
         "invalid_email_message": MessageLookupByLibrary.simpleMessage(
             "The email address is badly formatted."),
+        "kilo": MessageLookupByLibrary.simpleMessage("KiLo"),
         "login": MessageLookupByLibrary.simpleMessage("Login"),
         "look_for": MessageLookupByLibrary.simpleMessage("Look for......."),
         "more": MessageLookupByLibrary.simpleMessage("More"),
@@ -119,6 +122,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Password must contain at least one special character"),
         "password_missing_uppercase": MessageLookupByLibrary.simpleMessage(
             "Password must contain at least one uppercase letter"),
+        "payment": MessageLookupByLibrary.simpleMessage("Payment"),
         "phone_already_exists":
             MessageLookupByLibrary.simpleMessage("Phone number already exists"),
         "phone_empty": MessageLookupByLibrary.simpleMessage(
@@ -128,7 +132,13 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please enter a valid phone number"),
         "privacy_policy":
             MessageLookupByLibrary.simpleMessage("Privacy Policy"),
+        "product_added_successfully":
+            MessageLookupByLibrary.simpleMessage("Product added successfully"),
+        "product_removed_successfully": MessageLookupByLibrary.simpleMessage(
+            "Product removed successfully"),
         "products": MessageLookupByLibrary.simpleMessage("Products"),
+        "products_item": MessageLookupByLibrary.simpleMessage(
+            "products in your shopping cart"),
         "search": MessageLookupByLibrary.simpleMessage("Search"),
         "shopping": MessageLookupByLibrary.simpleMessage("And Shopping"),
         "sign_in_successfully":
@@ -151,6 +161,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "wrong_password_message": MessageLookupByLibrary.simpleMessage(
             "Incorrect password. Please try again."),
         "you_agree_to": MessageLookupByLibrary.simpleMessage(
-            "By creating an account, you agree to:")
+            "By creating an account, you agree to:"),
+        "you_have": MessageLookupByLibrary.simpleMessage("You have")
       };
 }
