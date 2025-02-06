@@ -869,6 +869,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Product added successfully`
+  String get product_added_successfully {
+    return Intl.message(
+      'Product added successfully',
+      name: 'product_added_successfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Product removed successfully`
+  String get product_removed_successfully {
+    return Intl.message(
+      'Product removed successfully',
+      name: 'product_removed_successfully',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -128,6 +128,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("الرجاء إدخال رقم هاتف صالح"),
         "privacy_policy":
             MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
+        "product_added_successfully":
+            MessageLookupByLibrary.simpleMessage("تمت اضافة المنتج بنجاح"),
+        "product_removed_successfully":
+            MessageLookupByLibrary.simpleMessage("تمت ازالة المنتج بنجاح"),
         "products": MessageLookupByLibrary.simpleMessage("المنتجات"),
         "products_item":
             MessageLookupByLibrary.simpleMessage("منتجات في سله التسوق"),

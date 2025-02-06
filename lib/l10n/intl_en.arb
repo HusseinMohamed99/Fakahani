@@ -163,5 +163,9 @@
       "egp":"EGP",
       "@egp": {},
       "kilo":"KiLo",
-      "@kilo": {}
+      "@kilo": {},
+      "product_added_successfully":"Product added successfully",
+      "@product_added_successfully": {},
+      "product_removed_successfully":"Product removed successfully",
+      "@product_removed_successfully": {}
 }

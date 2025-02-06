@@ -131,6 +131,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please enter a valid phone number"),
         "privacy_policy":
             MessageLookupByLibrary.simpleMessage("Privacy Policy"),
+        "product_added_successfully":
+            MessageLookupByLibrary.simpleMessage("Product added successfully"),
+        "product_removed_successfully": MessageLookupByLibrary.simpleMessage(
+            "Product removed successfully"),
         "products": MessageLookupByLibrary.simpleMessage("Products"),
         "products_item": MessageLookupByLibrary.simpleMessage(
             "products in your shopping cart"),

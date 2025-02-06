@@ -1,7 +1,5 @@
-import 'package:fakahani/features/home/presentation/views/cart_view.dart';
-import 'package:fakahani/features/home/presentation/views/products_view.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/custom_bottom_navigation_bar.dart';
-import 'package:fakahani/features/home/presentation/views/widgets/home_view.dart';
+import 'package:fakahani/features/home/presentation/views/widgets/main_view_body_bloc_listener.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -21,14 +19,7 @@ class _MainViewState extends State<MainView> {
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
         body: SafeArea(
-          child: IndexedStack(
-            index: currentViewIndex,
-            children: [
-              const HomeView(),
-              const ProductsView(),
-              const CartView(),
-            ],
-          ),
+          child: MainViewBodyBlocListener(currentViewIndex: currentViewIndex),
         ),
         bottomNavigationBar: CustomBottomNavigationBar(
           onItemTapped: (index) {
