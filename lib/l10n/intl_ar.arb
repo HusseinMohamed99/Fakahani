@@ -167,6 +167,8 @@
       "product_added_successfully": "تمت اضافة المنتج بنجاح",
       "@product_added_successfully": {},
       "product_removed_successfully": "تمت ازالة المنتج بنجاح",
-      "@product_removed_successfully": {}
+      "@product_removed_successfully": {},
+      "payment": "الدفع",
+      "@payment": {}
     
 }

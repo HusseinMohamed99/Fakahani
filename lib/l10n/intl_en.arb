@@ -167,5 +167,7 @@
       "product_added_successfully":"Product added successfully",
       "@product_added_successfully": {},
       "product_removed_successfully":"Product removed successfully",
-      "@product_removed_successfully": {}
+      "@product_removed_successfully": {},
+      "payment":"Payment",
+      "@payment": {}
 }

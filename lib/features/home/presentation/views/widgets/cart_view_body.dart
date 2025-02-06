@@ -3,6 +3,7 @@ import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart'
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/core/widgets/custom_primary_app_bar.dart';
 import 'package:fakahani/features/home/presentation/logic/cubit/cart_cubit.dart';
@@ -16,6 +17,8 @@ class CartViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isCartItemsNotEmpty =
+        context.watch<CartCubit>().cartEntity.cartItems.isNotEmpty;
     return Stack(
       children: [
         CustomScrollView(
@@ -35,7 +38,7 @@ class CartViewBody extends StatelessWidget {
             SliverToBoxAdapter(
               child: CartHeader(
                 itemCount:
-                    context.read<CartCubit>().cartEntity.cartItems.length,
+                    context.watch<CartCubit>().cartEntity.cartItems.length,
               ),
             ),
             SliverToBoxAdapter(
@@ -51,8 +54,12 @@ class CartViewBody extends StatelessWidget {
           right: 0,
           bottom: context.height * 0.05,
           child: CustomButton(
-            text: 'الدفع 120جنيه',
+            text:
+                '${context.localization.payment} 120 ${context.localization.egp}',
             onPressed: () {},
+            backgroundColor: isCartItemsNotEmpty
+                ? ColorManager.mediumGrey
+                : ColorManager.primaryGreen,
           ).hPadding(kPaddingDefaultHorizontal),
         ),
       ],

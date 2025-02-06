@@ -120,6 +120,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "كلمة المرور يجب أن تحتوي على رمز خاص"),
         "password_missing_uppercase": MessageLookupByLibrary.simpleMessage(
             "كلمة المرور يجب أن تحتوي على حروف كبيرة"),
+        "payment": MessageLookupByLibrary.simpleMessage("الدفع"),
         "phone_already_exists":
             MessageLookupByLibrary.simpleMessage("رقم الهاتف موجود بالفعل"),
         "phone_empty": MessageLookupByLibrary.simpleMessage(

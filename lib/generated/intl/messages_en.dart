@@ -122,6 +122,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Password must contain at least one special character"),
         "password_missing_uppercase": MessageLookupByLibrary.simpleMessage(
             "Password must contain at least one uppercase letter"),
+        "payment": MessageLookupByLibrary.simpleMessage("Payment"),
         "phone_already_exists":
             MessageLookupByLibrary.simpleMessage("Phone number already exists"),
         "phone_empty": MessageLookupByLibrary.simpleMessage(
