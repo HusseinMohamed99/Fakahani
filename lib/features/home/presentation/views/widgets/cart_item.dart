@@ -1,3 +1,4 @@
+import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
@@ -36,8 +37,8 @@ class CartItem extends StatelessWidget {
               width: 73.w,
               height: 92.h,
               decoration: const BoxDecoration(color: ColorManager.lighterBlue),
-              child: const CustomCachedNetworkImageWidget(
-                imageURL: '',
+              child: CustomCachedNetworkImageWidget(
+                imageURL: cartItemEntity.productEntity.imageURL!,
                 fit: BoxFit.fitWidth,
               ),
             ),
@@ -50,7 +51,7 @@ class CartItem extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        'موز',
+                        cartItemEntity.productEntity.name,
                         style:
                             TextStyleManager.bold13(context: context).copyWith(
                           color: ColorManager.darkBlack,
@@ -75,7 +76,7 @@ class CartItem extends StatelessWidget {
                       const CartItemActionButtons(),
                       const Spacer(),
                       Text(
-                        '60 جنيه',
+                        '${cartItemEntity.calculateTotalPrice()} ${context.localization.egp}',
                         style:
                             TextStyleManager.bold16(context: context).copyWith(
                           color: ColorManager.vibrantOrange,

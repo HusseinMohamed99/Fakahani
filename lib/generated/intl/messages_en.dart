@@ -44,6 +44,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Create New Account"),
         "do_not_have_account":
             MessageLookupByLibrary.simpleMessage("Don\'t have an account?"),
+        "egp": MessageLookupByLibrary.simpleMessage("EGP"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "email_already_exists":
             MessageLookupByLibrary.simpleMessage("Email already exists"),

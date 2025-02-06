@@ -159,5 +159,7 @@
       "you_have": "لديك",
       "@you_have": {},
       "products_item": "منتجات في سله التسوق",
-      "@products_item": {}
+      "@products_item": {},
+      "egp": "جنيه",
+      "@egp": {}
 }

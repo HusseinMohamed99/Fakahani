@@ -8,4 +8,8 @@ class CartItemEntity {
 
   final ProductEntity productEntity;
   int count;
+
+  num calculateTotalPrice() {
+    return productEntity.price * count;
+  }
 }

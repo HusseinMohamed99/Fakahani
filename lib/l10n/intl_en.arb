@@ -159,5 +159,7 @@
       "you_have":"You have",
       "@you_have": {},
       "products_item":"products in your shopping cart",
-      "@products_item": {}
+      "@products_item": {},
+      "egp":"EGP",
+      "@egp": {}
 }
