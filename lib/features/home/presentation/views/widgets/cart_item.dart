@@ -1,4 +1,3 @@
-import 'package:fakahani/core/helpers/constants/constants.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
@@ -37,8 +36,8 @@ class CartItem extends StatelessWidget {
               height: 92.h,
               decoration: const BoxDecoration(color: ColorManager.lighterBlue),
               child: const CustomCachedNetworkImageWidget(
-                imageURL: Constants.imageTestUrl,
-                fit: BoxFit.fill,
+                imageURL: '',
+                fit: BoxFit.fitWidth,
               ),
             ),
             horizontalSpacing(kSpacingDefault),
