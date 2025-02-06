@@ -21,6 +21,14 @@ class CartItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<CartItemCubit, CartItemState>(
+      buildWhen: (previous, current) {
+        if (current is CartItemUpdated) {
+          if (current.cartItemEntity == cartItemEntity) {
+            return true;
+          }
+        }
+        return false;
+      },
       builder: (context, state) {
         return Container(
           padding: EdgeInsets.symmetric(
