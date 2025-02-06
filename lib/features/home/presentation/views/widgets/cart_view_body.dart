@@ -52,16 +52,30 @@ class CartViewBody extends StatelessWidget {
           left: 0,
           right: 0,
           bottom: context.height * 0.05,
-          child: CustomButton(
-            text:
-                '${context.localization.payment} ${context.watch<CartCubit>().cartEntity.calculateTotalPrice()} ${context.localization.egp}',
-            onPressed: () {},
-            backgroundColor: isCartEmpty
-                ? ColorManager.mediumGrey
-                : ColorManager.primaryGreen,
-          ).hPadding(kPaddingDefaultHorizontal),
+          child: CartCheckoutButton(isCartEmpty: isCartEmpty)
+              .hPadding(kPaddingDefaultHorizontal),
         ),
       ],
+    );
+  }
+}
+
+class CartCheckoutButton extends StatelessWidget {
+  const CartCheckoutButton({
+    super.key,
+    required this.isCartEmpty,
+  });
+
+  final bool isCartEmpty;
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomButton(
+      text:
+          '${context.localization.payment} ${context.watch<CartCubit>().cartEntity.calculateTotalPrice()} ${context.localization.egp}',
+      onPressed: () {},
+      backgroundColor:
+          isCartEmpty ? ColorManager.mediumGrey : ColorManager.primaryGreen,
     );
   }
 }

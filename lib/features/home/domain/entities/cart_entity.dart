@@ -30,11 +30,15 @@ class CartEntity {
     );
   }
 
-  double calculateTotalPrice() {
+  num calculateTotalPrice() {
     double totalPrice = 0;
     for (var cartItem in cartItems) {
       totalPrice += cartItem.calculateTotalPrice();
     }
-    return totalPrice;
+
+    // Format the total price to 2 decimal places
+    totalPrice = double.parse(totalPrice.toStringAsFixed(2));
+
+    return totalPrice % 1 == 0 ? totalPrice.toInt().toDouble() : totalPrice;
   }
 }
