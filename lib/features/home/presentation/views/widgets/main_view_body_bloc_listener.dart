@@ -23,6 +23,11 @@ class MainViewBodyBlocListener extends StatelessWidget {
             context.localization.product_added_successfully,
           );
         }
+        if (state is CartItemRemoved) {
+          context.showSnackBar(
+            context.localization.product_removed_successfully,
+          );
+        }
       },
       child: MainViewBody(currentViewIndex: currentViewIndex),
     );
