@@ -17,8 +17,7 @@ class CartViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool isCartItemsNotEmpty =
-        context.watch<CartCubit>().cartEntity.cartItems.isNotEmpty;
+    bool isCartEmpty = context.watch<CartCubit>().cartEntity.cartItems.isEmpty;
     return Stack(
       children: [
         CustomScrollView(
@@ -55,9 +54,9 @@ class CartViewBody extends StatelessWidget {
           bottom: context.height * 0.05,
           child: CustomButton(
             text:
-                '${context.localization.payment} 120 ${context.localization.egp}',
+                '${context.localization.payment} ${context.watch<CartCubit>().cartEntity.calculateTotalPrice()} ${context.localization.egp}',
             onPressed: () {},
-            backgroundColor: isCartItemsNotEmpty
+            backgroundColor: isCartEmpty
                 ? ColorManager.mediumGrey
                 : ColorManager.primaryGreen,
           ).hPadding(kPaddingDefaultHorizontal),
