@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -36,6 +37,9 @@ class CustomCachedNetworkImageWidget extends StatelessWidget {
       ),
       errorWidget: (context, url, error) => SvgPicture.asset(
         Assets.images.error,
+        fit: BoxFit.fitWidth,
+        width: width,
+        height: height ?? 90.h,
       ),
     );
   }
