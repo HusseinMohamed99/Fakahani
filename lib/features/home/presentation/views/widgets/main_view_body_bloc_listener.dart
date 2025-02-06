@@ -1,7 +1,7 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
-import 'package:fakahani/features/home/presentation/logic/cubit/cart_cubit.dart';
-import 'package:fakahani/features/home/presentation/logic/cubit/cart_state.dart';
+import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
+import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_state.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/main_view_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

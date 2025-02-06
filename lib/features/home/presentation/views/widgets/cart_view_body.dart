@@ -6,7 +6,7 @@ import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/core/widgets/custom_primary_app_bar.dart';
-import 'package:fakahani/features/home/presentation/logic/cubit/cart_cubit.dart';
+import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/cart_header.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/cart_list_view.dart';
 import 'package:flutter/material.dart';
