@@ -20,7 +20,7 @@ class CartItemActionButtons extends StatelessWidget {
           iconColor: ColorManager.pureWhite,
           icon: Icons.add,
           color: ColorManager.primaryGreen,
-          onPressed: () {},
+          onPressed: cartItemEntity.increaseCount,
         ),
         Text(
           cartItemEntity.count.toString(),
@@ -33,7 +33,7 @@ class CartItemActionButtons extends StatelessWidget {
           iconColor: ColorManager.darkGrey,
           icon: Icons.remove,
           color: ColorManager.lighterBlue,
-          onPressed: () {},
+          onPressed: cartItemEntity.decreaseCount,
         )
       ],
     );
