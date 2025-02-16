@@ -173,5 +173,7 @@
       "full_name_no_special_characters":"Name can only contain letters",
       "@full_name_no_special_characters": {},
       "full_name_cannot_be_only_numbers":"Name cannot be only numbers",
-      "@full_name_cannot_be_only_numbers": {}
+      "@full_name_cannot_be_only_numbers": {},
+      "phone_invalid_format":"Please enter a valid Egyptian mobile number.",
+      "@phone_invalid_format": {}
 }

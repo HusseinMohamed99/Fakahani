@@ -2,6 +2,7 @@ import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:flutter/material.dart';
 
 class ValidationManager {
+  // Validates display name
   static String? displayNameValidator(
     BuildContext context,
     String? displayName,
@@ -17,14 +18,12 @@ class ValidationManager {
     }
 
     // Check if the displayName contains only numbers
-    final RegExp onlyNumbersRegex = RegExp(r'^[0-9]+$');
-    if (onlyNumbersRegex.hasMatch(displayName)) {
+    if (_containsOnlyNumbers(displayName)) {
       return localization.full_name_cannot_be_only_numbers;
     }
 
     // Check if the displayName contains only letters, numbers, and spaces
-    final RegExp validCharactersRegex = RegExp(r'^[a-zA-Z0-9 ]+$');
-    if (!validCharactersRegex.hasMatch(displayName)) {
+    if (!_containsValidCharacters(displayName)) {
       return localization.full_name_no_special_characters;
     }
 
@@ -42,17 +41,44 @@ class ValidationManager {
     return null;
   }
 
+  // Validates Egyptian phone numbers
   static String? phoneValidator(BuildContext context, String? phone) {
     final localization = context.localization;
 
-    if (phone == null || phone.isEmpty || phone.trim().isEmpty) {
+    // Trim the phone number to remove leading/trailing spaces
+    phone = phone?.trim();
+
+    // Check if the phone number is null, empty, or contains only whitespace
+    if (phone == null || phone.isEmpty) {
       return localization.phone_empty;
     }
-    RegExp regex = RegExp(r'^(010|011|012|015)[0-9]{8}$');
-    if (!regex.hasMatch(phone)) {
-      return localization.phone_valid;
+
+    // Check if the phone number matches the Egyptian phone number format
+    if (!_isValidEgyptianPhoneNumber(phone)) {
+      return localization.phone_invalid_format;
     }
-    return null; // Valid phone number
+
+    // If all checks pass, return null (no error)
+    return null;
+  }
+
+  // Helper method to check if a string contains only numbers
+  static bool _containsOnlyNumbers(String input) {
+    final RegExp onlyNumbersRegex = RegExp(r'^[0-9]+$');
+    return onlyNumbersRegex.hasMatch(input);
+  }
+
+  // Helper method to check if a string contains
+  // only letters, numbers, and spaces
+  static bool _containsValidCharacters(String input) {
+    final RegExp validCharactersRegex = RegExp(r'^[a-zA-Z0-9 ]+$');
+    return validCharactersRegex.hasMatch(input);
+  }
+
+  // Helper method to check if a phone number is a valid Egyptian mobile number
+  static bool _isValidEgyptianPhoneNumber(String phone) {
+    final RegExp regex = RegExp(r'^(010|011|012|015|016|017)[0-9]{8}$');
+    return regex.hasMatch(phone);
   }
 
   static String? emailValidator(BuildContext context, String? value) {

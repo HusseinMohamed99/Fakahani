@@ -173,6 +173,8 @@
       "full_name_no_special_characters": "الاسم يجب أن يحتوي فقط على حروف",
       "@full_name_no_special_characters": {},
       "full_name_cannot_be_only_numbers": "لا يمكن أن يكون الاسم مكونًا فقط من الأرقام",
-      "@full_name_cannot_be_only_numbers": {}
+      "@full_name_cannot_be_only_numbers": {},
+      "phone_invalid_format": "الرجاء إدخال رقم هاتف مصرى صالح",
+      "@phone_invalid_format": {}
     
 }

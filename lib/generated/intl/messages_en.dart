@@ -163,6 +163,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "phone_empty": MessageLookupByLibrary.simpleMessage(
       "Phone number can\'t be empty",
     ),
+    "phone_invalid_format": MessageLookupByLibrary.simpleMessage(
+      "Please enter a valid Egyptian mobile number.",
+    ),
     "phone_number": MessageLookupByLibrary.simpleMessage("Phone Number"),
     "phone_valid": MessageLookupByLibrary.simpleMessage(
       "Please enter a valid phone number",

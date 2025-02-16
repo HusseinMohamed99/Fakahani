@@ -799,6 +799,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Please enter a valid Egyptian mobile number.`
+  String get phone_invalid_format {
+    return Intl.message(
+      'Please enter a valid Egyptian mobile number.',
+      name: 'phone_invalid_format',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
