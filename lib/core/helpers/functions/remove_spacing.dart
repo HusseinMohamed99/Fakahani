@@ -1,16 +1,16 @@
 //Remove space from the input text
 import 'package:flutter/material.dart';
 
-TextEditingController _controller = TextEditingController();
-void onTextChanged(String value) {
+void onTextChanged({
+  required String value,
+  required TextEditingController controller,
+}) {
   String newValue = value.replaceAll(' ', '');
   if (newValue != value) {
-    _controller.value = _controller.value.copyWith(
+    controller.value = controller.value.copyWith(
       text: newValue,
       selection: TextSelection.fromPosition(
-        TextPosition(
-          offset: newValue.length,
-        ),
+        TextPosition(offset: newValue.length),
       ),
     );
   }
