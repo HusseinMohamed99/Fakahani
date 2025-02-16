@@ -175,6 +175,9 @@
       "full_name_cannot_be_only_numbers": "لا يمكن أن يكون الاسم مكونًا فقط من الأرقام",
       "@full_name_cannot_be_only_numbers": {},
       "phone_invalid_format": "الرجاء إدخال رقم هاتف مصرى صالح",
-      "@phone_invalid_format": {}
-    
+      "@phone_invalid_format": {},
+      "email_invalid_format":"الرجاء إدخال عنوان بريد إلكتروني صحيح.",
+      "@email_invalid_format": {},
+      "otp_invalid_format":"رمز التحقق يجب أن يحتوي على أرقام فقط.",
+      "@otp_invalid_format": {}
 }

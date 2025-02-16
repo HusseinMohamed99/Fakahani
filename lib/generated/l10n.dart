@@ -809,6 +809,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Please enter a valid email address.`
+  String get email_invalid_format {
+    return Intl.message(
+      'Please enter a valid email address.',
+      name: 'email_invalid_format',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `OTP must contain only numbers.`
+  String get otp_invalid_format {
+    return Intl.message(
+      'OTP must contain only numbers.',
+      name: 'otp_invalid_format',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

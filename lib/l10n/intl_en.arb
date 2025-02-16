@@ -175,5 +175,9 @@
       "full_name_cannot_be_only_numbers":"Name cannot be only numbers",
       "@full_name_cannot_be_only_numbers": {},
       "phone_invalid_format":"Please enter a valid Egyptian mobile number.",
-      "@phone_invalid_format": {}
+      "@phone_invalid_format": {},
+      "email_invalid_format":"Please enter a valid email address.",
+      "@email_invalid_format": {},
+      "otp_invalid_format":"OTP must contain only numbers.",
+      "@otp_invalid_format": {}
 }

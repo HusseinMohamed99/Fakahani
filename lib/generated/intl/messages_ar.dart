@@ -62,6 +62,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "email_empty": MessageLookupByLibrary.simpleMessage(
       "لا يمكن ترك البريد الإلكترونى فارغًا",
     ),
+    "email_invalid_format": MessageLookupByLibrary.simpleMessage(
+      "الرجاء إدخال عنوان بريد إلكتروني صحيح.",
+    ),
     "email_or_password_incorrect": MessageLookupByLibrary.simpleMessage(
       "البريد الإلكتروني أو كلمة المرور غير صحيحة",
     ),
@@ -123,6 +126,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "otp": MessageLookupByLibrary.simpleMessage("رمز التحقق"),
     "otp_empty": MessageLookupByLibrary.simpleMessage(
       "لا يمكن ترك رمز التحقق فارغًا",
+    ),
+    "otp_invalid_format": MessageLookupByLibrary.simpleMessage(
+      "رمز التحقق يجب أن يحتوي على أرقام فقط.",
     ),
     "otp_length": MessageLookupByLibrary.simpleMessage(
       "الرمز التحقق يجب على الأقل 4 رقم",

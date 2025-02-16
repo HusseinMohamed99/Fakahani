@@ -62,6 +62,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "email_empty": MessageLookupByLibrary.simpleMessage(
       "Email can\'t be empty",
     ),
+    "email_invalid_format": MessageLookupByLibrary.simpleMessage(
+      "Please enter a valid email address.",
+    ),
     "email_or_password_incorrect": MessageLookupByLibrary.simpleMessage(
       "Email or password is incorrect",
     ),
@@ -124,6 +127,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "or": MessageLookupByLibrary.simpleMessage("Or"),
     "otp": MessageLookupByLibrary.simpleMessage("OTP"),
     "otp_empty": MessageLookupByLibrary.simpleMessage("OTP can\'t be empty"),
+    "otp_invalid_format": MessageLookupByLibrary.simpleMessage(
+      "OTP must contain only numbers.",
+    ),
     "otp_length": MessageLookupByLibrary.simpleMessage("OTP must be 4 digits"),
     "otp_valid": MessageLookupByLibrary.simpleMessage(
       "Please enter a valid OTP",

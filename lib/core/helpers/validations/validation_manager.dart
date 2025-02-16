@@ -62,14 +62,108 @@ class ValidationManager {
     return null;
   }
 
+  // Validates email addresses
+  static String? emailValidator(BuildContext context, String? value) {
+    final localization = context.localization;
+
+    // Trim the email to remove leading/trailing spaces
+    value = value?.trim();
+
+    // Check if the email is null, empty, or contains only whitespace
+    if (value == null || value.isEmpty) {
+      return localization.email_empty;
+    }
+
+    // Check if the email matches a robust regex pattern
+    if (!_isValidEmail(value)) {
+      return localization.email_invalid_format;
+    }
+
+    // If all checks pass, return null (no error)
+    return null;
+  }
+
+  // Validates OTP codes
+  static String? otpValidator(BuildContext context, String? value) {
+    final localization = context.localization;
+
+    // Trim the OTP to remove leading/trailing spaces
+    value = value?.trim();
+
+    // Check if the OTP is null, empty, or contains only whitespace
+    if (value == null || value.isEmpty) {
+      return localization.otp_empty;
+    }
+
+    // Check if the OTP contains only numbers
+    if (!_containsOnlyNumbers(value)) {
+      return localization.otp_invalid_format;
+    }
+
+    // If all checks pass, return null (no error)
+    return null;
+  }
+
+  // Validates passwords
+  static String? passwordValidator(BuildContext context, String? value) {
+    final localization = context.localization;
+
+    // Trim the password to remove leading/trailing spaces
+    value = value?.trim();
+
+    // Check if the password is null, empty, or contains only whitespace
+    if (value == null || value.isEmpty) {
+      return localization.password_empty;
+    }
+
+    // Check if the password meets all requirements
+    if (!_isPasswordValid(value)) {
+      if (!hasMinLength(value)) {
+        return localization.password_length;
+      }
+      if (!hasLowerCase(value)) {
+        return localization.password_missing_lowercase;
+      }
+      if (!hasUpperCase(value)) {
+        return localization.password_missing_uppercase;
+      }
+      if (!hasNumber(value)) {
+        return localization.password_missing_number;
+      }
+      if (!hasSpecialCharacter(value)) {
+        return localization.password_missing_special;
+      }
+    }
+
+    // If all checks pass, return null (no error)
+    return null;
+  }
+
+  // Validates repeated passwords
+  static String? repeatPasswordValidator(
+    BuildContext context, {
+    String? value,
+    String? password,
+  }) {
+    final localization = context.localization;
+
+    // Check if the repeated password matches the original password
+    if (value != password) {
+      return localization.password_does_not_match;
+    }
+
+    // If all checks pass, return null (no error)
+    return null;
+  }
+
   // Helper method to check if a string contains only numbers
   static bool _containsOnlyNumbers(String input) {
     final RegExp onlyNumbersRegex = RegExp(r'^[0-9]+$');
     return onlyNumbersRegex.hasMatch(input);
   }
 
-  // Helper method to check if a string contains
-  // only letters, numbers, and spaces
+  // Helper method to check if a string
+  // contains only letters, numbers, and spaces
   static bool _containsValidCharacters(String input) {
     final RegExp validCharactersRegex = RegExp(r'^[a-zA-Z0-9 ]+$');
     return validCharactersRegex.hasMatch(input);
@@ -81,107 +175,43 @@ class ValidationManager {
     return regex.hasMatch(phone);
   }
 
-  static String? emailValidator(BuildContext context, String? value) {
-    final localization = context.localization;
-
-    if (value == null || value.isEmpty || value.trim().isEmpty) {
-      return localization.email_empty;
-    }
-    if (!RegExp(
-      r'^.+@[a-zA-Z]+\.{1}[a-zA-Z]+(\.{0,1}[a-zA-Z]+)$',
-    ).hasMatch(value)) {
-      return localization.email_valid;
-    }
-    return null;
+  // Helper method to check if an email is valid
+  static bool _isValidEmail(String email) {
+    return RegExp(r'^[a-zA-Z0-9.]+@[a-zA-Z0-9]+\.[a-zA-Z]+').hasMatch(email);
   }
 
-  static String? otpValidator(BuildContext context, String? value) {
-    final localization = context.localization;
-    if (value == null || value.isEmpty || value.trim().isEmpty) {
-      return localization.otp_empty;
-    }
-    if (!RegExp(r'^(?=.*?[0-9])').hasMatch(value)) {
-      return localization.otp_valid;
-    }
-    return null;
+  // Helper method to check if a password is valid
+  static bool _isPasswordValid(String password) {
+    return hasMinLength(password) &&
+        hasLowerCase(password) &&
+        hasUpperCase(password) &&
+        hasNumber(password) &&
+        hasSpecialCharacter(password);
   }
 
-  static String? passwordValidator(BuildContext context, String? value) {
-    final localization = context.localization;
-
-    if (value == null || value.isEmpty || value.trim().isEmpty) {
-      return localization.password_empty; // "Password cannot be empty"
-    }
-
-    if (!hasMinLength(value)) {
-      return localization
-          .password_length; // "Password must be at least 8 characters long"
-    }
-
-    if (!hasLowerCase(value)) {
-      // "Password must include at least one lowercase letter"
-      return localization.password_missing_lowercase;
-    }
-
-    if (!hasUpperCase(value)) {
-      // "Password must include at least one uppercase letter"
-      return localization.password_missing_uppercase;
-    }
-
-    if (!hasNumber(value)) {
-      // "Password must include at least one numeric digit"
-      return localization.password_missing_number;
-    }
-
-    if (!hasSpecialCharacter(value)) {
-      // "Password must include at least one special character"
-      return localization.password_missing_special;
-    }
-
-    return null; // Password is valid
-  }
-
-  static bool isEmailValid(String email) {
-    return RegExp(
-      r'^.+@[a-zA-Z]+\.{1}[a-zA-Z]+(\.{0,1}[a-zA-Z]+)$',
-    ).hasMatch(email);
-  }
-
-  static bool isPasswordValid(String password) {
-    return RegExp(
-      r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])[A-Za-z\d@$!%*?&]{8,}$#',
-    ).hasMatch(password);
-  }
-
-  static String? repeatPasswordValidator(
-    BuildContext context, {
-    String? value,
-    String? password,
-  }) {
-    final localization = context.localization;
-    if (value != password) {
-      return localization.password_does_not_match;
-    }
-    return null;
-  }
-
-  static bool hasLowerCase(String password) {
-    return RegExp(r'^(?=.*[a-z])').hasMatch(password);
-  }
-
-  static bool hasUpperCase(String password) {
-    return RegExp(r'^(?=.*[A-Z])').hasMatch(password);
-  }
-
-  static bool hasNumber(String password) {
-    return RegExp(r'^(?=.*?[0-9])').hasMatch(password);
-  }
-
-  static bool hasSpecialCharacter(String password) {
-    return RegExp(r'^(?=.*?[#?!@$%^&*-])').hasMatch(password);
-  }
-
+  // Helper method to check if a password has a minimum length of 8 characters
   static bool hasMinLength(String password) {
-    return RegExp(r'^(?=.{8,})').hasMatch(password);
+    return password.length >= 8;
+  }
+
+  // Helper method to check if a password contains at least one lowercase letter
+  static bool hasLowerCase(String password) {
+    return RegExp(r'[a-z]').hasMatch(password);
+  }
+
+  // Helper method to check if a password contains at least one uppercase letter
+  static bool hasUpperCase(String password) {
+    return RegExp(r'[A-Z]').hasMatch(password);
+  }
+
+  // Helper method to check if a password contains at least one number
+  static bool hasNumber(String password) {
+    return RegExp(r'[0-9]').hasMatch(password);
+  }
+
+  // Helper method to check if a password
+  // contains at least one special character
+  static bool hasSpecialCharacter(String password) {
+    return RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(password);
   }
 }
