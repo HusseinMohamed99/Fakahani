@@ -1,4 +1,5 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/functions/remove_spacing.dart';
 import 'package:fakahani/core/helpers/validations/validation_manager.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
@@ -37,6 +38,9 @@ class RegisterPasswordFormField extends StatelessWidget {
         color: ColorManager.lightGrey,
         size: kIconSizeDefault.sp,
       ),
+      onChanged: (value) {
+         onTextChanged(controller: passwordController, value: value);
+      },
     );
   }
 }

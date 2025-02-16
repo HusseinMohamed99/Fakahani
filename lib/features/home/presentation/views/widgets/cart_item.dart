@@ -38,7 +38,6 @@ class CartItem extends StatelessWidget {
           decoration: const ShapeDecoration(
             shape: RoundedRectangleBorder(
               side: BorderSide(
-                width: 1,
                 strokeAlign: BorderSide.strokeAlignCenter,
                 color: ColorManager.softGray,
               ),

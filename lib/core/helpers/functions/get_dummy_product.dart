@@ -6,13 +6,12 @@ ProductEntity getDummyProduct() {
     code: '123',
     description: 'Fresh apple',
     price: 2.5,
-    reviews: [],
+    reviews: const [],
     expiryMonth: 6,
     numberOfCalories: 100,
     uintAmount: 1,
     isOrganic: true,
     isFeaturedItem: true,
-    imageURL: null,
   );
 }
 

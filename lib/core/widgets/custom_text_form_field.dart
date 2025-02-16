@@ -16,6 +16,7 @@ class CustomTextFormField extends StatelessWidget {
     this.onSaved,
     this.validator,
     this.suffixIconOnTap,
+    this.onChanged,
   });
   final String hintText;
   final TextInputType? textInputType;
@@ -26,10 +27,12 @@ class CustomTextFormField extends StatelessWidget {
   final void Function(String?)? onSaved;
   final String? Function(String?)? validator;
   final Function()? suffixIconOnTap;
+ final void Function(String)? onChanged;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      onChanged: onChanged,
       obscuringCharacter: '*',
       controller: controller,
       keyboardType: textInputType ?? TextInputType.text,
@@ -50,12 +53,10 @@ class CustomTextFormField extends StatelessWidget {
           horizontal: kPaddingContentHorizontal.w,
           vertical: kPaddingContentVertical.h,
         ),
-        suffixIcon: suffixIcon == null
-            ? null
-            : IconButton(
-                onPressed: suffixIconOnTap,
-                icon: suffixIcon!,
-              ),
+        suffixIcon:
+            suffixIcon == null
+                ? null
+                : IconButton(onPressed: suffixIconOnTap, icon: suffixIcon!),
         border: buildOutlineBorder(),
         enabledBorder: buildOutlineBorder(),
         focusedBorder: buildOutlineBorder(),
@@ -69,10 +70,7 @@ class CustomTextFormField extends StatelessWidget {
   OutlineInputBorder buildOutlineBorder({Color? color}) {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(kBorderRadiusRounded).r,
-      borderSide: BorderSide(
-        width: 1.w,
-        color: color ?? ColorManager.offWhite,
-      ),
+      borderSide: BorderSide(width: 1.w, color: color ?? ColorManager.offWhite),
     );
   }
 }

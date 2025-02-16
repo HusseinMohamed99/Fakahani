@@ -15,10 +15,10 @@ class MainViewBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return IndexedStack(
       index: currentViewIndex,
-      children: [
-        const HomeView(),
-        const ProductsView(),
-        const CartView(),
+      children: const [
+        HomeView(),
+        ProductsView(),
+        CartView(),
       ],
     );
   }
