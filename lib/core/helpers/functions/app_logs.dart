@@ -16,7 +16,6 @@ class AppLogs {
       log(
         '\x1B[32m$tag ✅✅✅✅✅✅✅✅✅✅✅✅✅:  $message\x1B[0m',
         name: 'Success $_getCurrentTime',
-        level: 0,
       );
     }
   }

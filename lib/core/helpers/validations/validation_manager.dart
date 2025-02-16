@@ -3,20 +3,42 @@ import 'package:flutter/material.dart';
 
 class ValidationManager {
   static String? displayNameValidator(
-      BuildContext context, String? displayName) {
+    BuildContext context,
+    String? displayName,
+  ) {
     final localization = context.localization;
 
-    if (displayName == null ||
-        displayName.isEmpty ||
-        displayName.trim().isEmpty) {
+    // Trim the displayName to remove leading/trailing spaces
+    displayName = displayName?.trim();
+
+    // Check if the displayName is null, empty, or contains only whitespace
+    if (displayName == null || displayName.isEmpty) {
       return localization.full_name_empty;
     }
+
+    // Check if the displayName contains only numbers
+    final RegExp onlyNumbersRegex = RegExp(r'^[0-9]+$');
+    if (onlyNumbersRegex.hasMatch(displayName)) {
+      return localization.full_name_cannot_be_only_numbers;
+    }
+
+    // Check if the displayName contains only letters, numbers, and spaces
+    final RegExp validCharactersRegex = RegExp(r'^[a-zA-Z0-9 ]+$');
+    if (!validCharactersRegex.hasMatch(displayName)) {
+      return localization.full_name_no_special_characters;
+    }
+
+    // Check if the displayName is at least 3 characters long
     if (displayName.length < 3) {
       return localization.full_name_minimum_length;
     }
+
+    // Check if the displayName is no longer than 20 characters
     if (displayName.length > 20) {
       return localization.full_name_maximum_length;
     }
+
+    // If all checks pass, return null (no error)
     return null;
   }
 
@@ -39,8 +61,9 @@ class ValidationManager {
     if (value == null || value.isEmpty || value.trim().isEmpty) {
       return localization.email_empty;
     }
-    if (!RegExp(r'^.+@[a-zA-Z]+\.{1}[a-zA-Z]+(\.{0,1}[a-zA-Z]+)$')
-        .hasMatch(value)) {
+    if (!RegExp(
+      r'^.+@[a-zA-Z]+\.{1}[a-zA-Z]+(\.{0,1}[a-zA-Z]+)$',
+    ).hasMatch(value)) {
       return localization.email_valid;
     }
     return null;
@@ -93,18 +116,22 @@ class ValidationManager {
   }
 
   static bool isEmailValid(String email) {
-    return RegExp(r'^.+@[a-zA-Z]+\.{1}[a-zA-Z]+(\.{0,1}[a-zA-Z]+)$')
-        .hasMatch(email);
+    return RegExp(
+      r'^.+@[a-zA-Z]+\.{1}[a-zA-Z]+(\.{0,1}[a-zA-Z]+)$',
+    ).hasMatch(email);
   }
 
   static bool isPasswordValid(String password) {
     return RegExp(
-            r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])[A-Za-z\d@$!%*?&]{8,}$#')
-        .hasMatch(password);
+      r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])[A-Za-z\d@$!%*?&]{8,}$#',
+    ).hasMatch(password);
   }
 
-  static String? repeatPasswordValidator(BuildContext context,
-      {String? value, String? password}) {
+  static String? repeatPasswordValidator(
+    BuildContext context, {
+    String? value,
+    String? password,
+  }) {
     final localization = context.localization;
     if (value != password) {
       return localization.password_does_not_match;

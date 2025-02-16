@@ -38,15 +38,15 @@ class $AssetsFontsGen {
 
   /// List of all assets
   List<String> get values => [
-        cairoBlack,
-        cairoBold,
-        cairoExtraBold,
-        cairoExtraLight,
-        cairoLight,
-        cairoMedium,
-        cairoRegular,
-        cairoSemiBold
-      ];
+    cairoBlack,
+    cairoBold,
+    cairoExtraBold,
+    cairoExtraLight,
+    cairoLight,
+    cairoMedium,
+    cairoRegular,
+    cairoSemiBold,
+  ];
 }
 
 class $AssetsImagesGen {
@@ -147,51 +147,47 @@ class $AssetsImagesGen {
 
   /// List of all assets
   List<dynamic> get values => [
-        appleIcons,
-        checkIcon,
-        facebookIcons,
-        googleIcons,
-        cartActive,
-        cartInActive,
-        error,
-        filterIcon,
-        fruitTest,
-        heartIcon,
-        homeActive,
-        homeInActive,
-        imageTest,
-        notificationIcon,
-        pageView1BackgroundImage,
-        pageView1Image,
-        pageView2BackgroundImage,
-        pageView2Image,
-        productActive,
-        productInActive,
-        profileActive,
-        profileImage,
-        profileInActive,
-        searchIcon,
-        shapeFeatureItem,
-        splash,
-        splashAndroid12,
-        swapHorizontal,
-        trash
-      ];
+    appleIcons,
+    checkIcon,
+    facebookIcons,
+    googleIcons,
+    cartActive,
+    cartInActive,
+    error,
+    filterIcon,
+    fruitTest,
+    heartIcon,
+    homeActive,
+    homeInActive,
+    imageTest,
+    notificationIcon,
+    pageView1BackgroundImage,
+    pageView1Image,
+    pageView2BackgroundImage,
+    pageView2Image,
+    productActive,
+    productInActive,
+    profileActive,
+    profileImage,
+    profileInActive,
+    searchIcon,
+    shapeFeatureItem,
+    splash,
+    splashAndroid12,
+    swapHorizontal,
+    trash,
+  ];
 }
 
 class Assets {
-  Assets._();
+  const Assets._();
 
   static const $AssetsFontsGen fonts = $AssetsFontsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
 }
 
 class AssetGenImage {
-  const AssetGenImage(
-    this._assetName, {
-    this.size,
-    this.flavors = const {},
-  });
+  const AssetGenImage(this._assetName, {this.size, this.flavors = const {}});
 
   final String _assetName;
 
@@ -219,7 +215,7 @@ class AssetGenImage {
     bool gaplessPlayback = true,
     bool isAntiAlias = false,
     String? package,
-    FilterQuality filterQuality = FilterQuality.low,
+    FilterQuality filterQuality = FilterQuality.medium,
     int? cacheWidth,
     int? cacheHeight,
   }) {
@@ -251,15 +247,8 @@ class AssetGenImage {
     );
   }
 
-  ImageProvider provider({
-    AssetBundle? bundle,
-    String? package,
-  }) {
-    return AssetImage(
-      _assetName,
-      bundle: bundle,
-      package: package,
-    );
+  ImageProvider provider({AssetBundle? bundle, String? package}) {
+    return AssetImage(_assetName, bundle: bundle, package: package);
   }
 
   String get path => _assetName;

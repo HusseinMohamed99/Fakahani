@@ -1,4 +1,3 @@
-// ignore_for_file: lines_longer_than_80_chars
 
 import 'package:fakahani/core/helpers/constants/keys.dart';
 import 'package:fakahani/core/routing/app_router.dart';
@@ -37,7 +36,7 @@ class FakahaniApp extends StatelessWidget {
             locale: const Locale('ar'),
             debugShowCheckedModeBanner: false,
 
-            localizationsDelegates: [
+            localizationsDelegates: const [
               S.delegate,
               GlobalMaterialLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,

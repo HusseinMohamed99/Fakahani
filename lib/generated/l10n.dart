@@ -1,7 +1,7 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:fakahani/generated/intl/messages_all.dart';
+import 'intl/messages_all.dart';
 
 // **************************************************************************
 // Generator: Flutter Intl IDE plugin
@@ -18,17 +18,20 @@ class S {
   static S? _current;
 
   static S get current {
-    assert(_current != null,
-        'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.');
+    assert(
+      _current != null,
+      'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.',
+    );
     return _current!;
   }
 
   static const AppLocalizationDelegate delegate = AppLocalizationDelegate();
 
   static Future<S> load(Locale locale) {
-    final name = (locale.countryCode?.isEmpty ?? false)
-        ? locale.languageCode
-        : locale.toString();
+    final name =
+        (locale.countryCode?.isEmpty ?? false)
+            ? locale.languageCode
+            : locale.toString();
     final localeName = Intl.canonicalizedLocale(name);
     return initializeMessages(localeName).then((_) {
       Intl.defaultLocale = localeName;
@@ -41,8 +44,10 @@ class S {
 
   static S of(BuildContext context) {
     final instance = S.maybeOf(context);
-    assert(instance != null,
-        'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?');
+    assert(
+      instance != null,
+      'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?',
+    );
     return instance!;
   }
 
@@ -52,52 +57,27 @@ class S {
 
   /// `Fakahani`
   String get app_title {
-    return Intl.message(
-      'Fakahani',
-      name: 'app_title',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Fakahani', name: 'app_title', desc: '', args: []);
   }
 
   /// `Faka`
   String get fak {
-    return Intl.message(
-      'Faka',
-      name: 'fak',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Faka', name: 'fak', desc: '', args: []);
   }
 
   /// `Hani`
   String get hani {
-    return Intl.message(
-      'Hani',
-      name: 'hani',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Hani', name: 'hani', desc: '', args: []);
   }
 
   /// `skip`
   String get skip {
-    return Intl.message(
-      'skip',
-      name: 'skip',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('skip', name: 'skip', desc: '', args: []);
   }
 
   /// `Welcome to`
   String get welcome_to {
-    return Intl.message(
-      'Welcome to',
-      name: 'welcome_to',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Welcome to', name: 'welcome_to', desc: '', args: []);
   }
 
   /// `Discover a unique shopping experience with Fakahani. Explore our wide range of premium fresh fruits and get the best offers and high quality.`
@@ -122,62 +102,32 @@ class S {
 
   /// `Search`
   String get search {
-    return Intl.message(
-      'Search',
-      name: 'search',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Search', name: 'search', desc: '', args: []);
   }
 
   /// `And Shopping`
   String get shopping {
-    return Intl.message(
-      'And Shopping',
-      name: 'shopping',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('And Shopping', name: 'shopping', desc: '', args: []);
   }
 
   /// `Start Now`
   String get start_now {
-    return Intl.message(
-      'Start Now',
-      name: 'start_now',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Start Now', name: 'start_now', desc: '', args: []);
   }
 
   /// `Login`
   String get login {
-    return Intl.message(
-      'Login',
-      name: 'login',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Login', name: 'login', desc: '', args: []);
   }
 
   /// `Email`
   String get email {
-    return Intl.message(
-      'Email',
-      name: 'email',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Email', name: 'email', desc: '', args: []);
   }
 
   /// `Password`
   String get password {
-    return Intl.message(
-      'Password',
-      name: 'password',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Password', name: 'password', desc: '', args: []);
   }
 
   /// `Forgot Password?`
@@ -212,12 +162,7 @@ class S {
 
   /// `Or`
   String get or {
-    return Intl.message(
-      'Or',
-      name: 'or',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Or', name: 'or', desc: '', args: []);
   }
 
   /// `Continue with Facebook`
@@ -252,12 +197,7 @@ class S {
 
   /// `New Account`
   String get new_account {
-    return Intl.message(
-      'New Account',
-      name: 'new_account',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('New Account', name: 'new_account', desc: '', args: []);
   }
 
   /// `Create New Account`
@@ -272,12 +212,7 @@ class S {
 
   /// `Full Name`
   String get full_name {
-    return Intl.message(
-      'Full Name',
-      name: 'full_name',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Full Name', name: 'full_name', desc: '', args: []);
   }
 
   /// `Already have an account?`
@@ -512,12 +447,7 @@ class S {
 
   /// `OTP`
   String get otp {
-    return Intl.message(
-      'OTP',
-      name: 'otp',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('OTP', name: 'otp', desc: '', args: []);
   }
 
   /// `Phone Number`
@@ -762,52 +692,27 @@ class S {
 
   /// `Home`
   String get home {
-    return Intl.message(
-      'Home',
-      name: 'home',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Home', name: 'home', desc: '', args: []);
   }
 
   /// `Products`
   String get products {
-    return Intl.message(
-      'Products',
-      name: 'products',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Products', name: 'products', desc: '', args: []);
   }
 
   /// `Cart`
   String get cart {
-    return Intl.message(
-      'Cart',
-      name: 'cart',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Cart', name: 'cart', desc: '', args: []);
   }
 
   /// `Cart`
   String get cart_title {
-    return Intl.message(
-      'Cart',
-      name: 'cart_title',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Cart', name: 'cart_title', desc: '', args: []);
   }
 
   /// `My Account`
   String get my_account {
-    return Intl.message(
-      'My Account',
-      name: 'my_account',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('My Account', name: 'my_account', desc: '', args: []);
   }
 
   /// `Best Selling`
@@ -822,22 +727,12 @@ class S {
 
   /// `More`
   String get more {
-    return Intl.message(
-      'More',
-      name: 'more',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('More', name: 'more', desc: '', args: []);
   }
 
   /// `You have`
   String get you_have {
-    return Intl.message(
-      'You have',
-      name: 'you_have',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('You have', name: 'you_have', desc: '', args: []);
   }
 
   /// `products in your shopping cart`
@@ -852,22 +747,12 @@ class S {
 
   /// `EGP`
   String get egp {
-    return Intl.message(
-      'EGP',
-      name: 'egp',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('EGP', name: 'egp', desc: '', args: []);
   }
 
   /// `KiLo`
   String get kilo {
-    return Intl.message(
-      'KiLo',
-      name: 'kilo',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('KiLo', name: 'kilo', desc: '', args: []);
   }
 
   /// `Product added successfully`
@@ -892,9 +777,24 @@ class S {
 
   /// `Payment`
   String get payment {
+    return Intl.message('Payment', name: 'payment', desc: '', args: []);
+  }
+
+  /// `Name can only contain letters`
+  String get full_name_no_special_characters {
     return Intl.message(
-      'Payment',
-      name: 'payment',
+      'Name can only contain letters',
+      name: 'full_name_no_special_characters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Name cannot be only numbers`
+  String get full_name_cannot_be_only_numbers {
+    return Intl.message(
+      'Name cannot be only numbers',
+      name: 'full_name_cannot_be_only_numbers',
       desc: '',
       args: [],
     );

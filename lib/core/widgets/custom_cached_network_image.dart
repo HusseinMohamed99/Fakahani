@@ -32,7 +32,6 @@ class CustomCachedNetworkImageWidget extends StatelessWidget {
         child: SpinKitDoubleBounce(
           color: ColorManager.mediumGreen,
           duration: Duration(milliseconds: 3000),
-          size: 50.0,
         ),
       ),
       errorWidget: (context, url, error) => SvgPicture.asset(

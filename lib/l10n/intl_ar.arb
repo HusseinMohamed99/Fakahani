@@ -169,6 +169,10 @@
       "product_removed_successfully": "تمت ازالة المنتج بنجاح",
       "@product_removed_successfully": {},
       "payment": "الدفع",
-      "@payment": {}
+      "@payment": {},
+      "full_name_no_special_characters": "الاسم يجب أن يحتوي فقط على حروف",
+      "@full_name_no_special_characters": {},
+      "full_name_cannot_be_only_numbers": "لا يمكن أن يكون الاسم مكونًا فقط من الأرقام",
+      "@full_name_cannot_be_only_numbers": {}
     
 }

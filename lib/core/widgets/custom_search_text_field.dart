@@ -19,7 +19,6 @@ class CustomSearchTextField extends StatelessWidget {
             color: Color(0x0A000000),
             blurRadius: 9,
             offset: Offset(0, 2),
-            spreadRadius: 0,
           )
         ],
       ),
