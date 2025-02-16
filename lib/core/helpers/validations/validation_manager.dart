@@ -105,11 +105,10 @@ class ValidationManager {
     return null; // No error
   }
 
-static  bool isValidEmail(String email) {
+  static bool isValidEmail(String email) {
     final regex = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
     return regex.hasMatch(email);
   }
-  
 
   // Validates OTP codes
   static String? otpValidator(BuildContext context, String? value) {
@@ -202,8 +201,6 @@ static  bool isValidEmail(String email) {
     final RegExp regex = RegExp(r'^(010|011|012|015|016|017)[0-9]{8}$');
     return regex.hasMatch(phone);
   }
-
-
 
   // Helper method to check if a password is valid
   static bool _isPasswordValid(String password) {
