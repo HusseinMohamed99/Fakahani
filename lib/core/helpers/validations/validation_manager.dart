@@ -66,22 +66,50 @@ class ValidationManager {
   static String? emailValidator(BuildContext context, String? value) {
     final localization = context.localization;
 
-    // Trim the email to remove leading/trailing spaces
+    // Trim leading/trailing spaces
     value = value?.trim();
 
-    // Check if the email is null, empty, or contains only whitespace
     if (value == null || value.isEmpty) {
       return localization.email_empty;
     }
 
-    // Check if the email matches a robust regex pattern
-    if (!_isValidEmail(value)) {
+    // Check minimum length (6) and maximum length (320)
+    if (value.length < 6) {
+      return localization.email_too_short;
+    }
+    if (value.length > 320) {
+      return localization.email_too_long;
+    }
+
+    // No consecutive dots
+    if (value.contains('..')) {
+      return localization.email_no_consecutive_dots;
+    }
+
+    // No leading or trailing special characters
+    if (RegExp(r'^[\.\-_]|[\.\-_]$').hasMatch(value)) {
+      return localization.email_invalid_start_end;
+    }
+
+    // Validate domain part (no consecutive dots or invalid format)
+    final parts = value.split('@');
+    if (parts.length != 2 || parts[1].contains('..')) {
+      return localization.email_invalid_domain;
+    }
+
+    // Validate using regex
+    if (!isValidEmail(value)) {
       return localization.email_invalid_format;
     }
 
-    // If all checks pass, return null (no error)
-    return null;
+    return null; // No error
   }
+
+static  bool isValidEmail(String email) {
+    final regex = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
+    return regex.hasMatch(email);
+  }
+  
 
   // Validates OTP codes
   static String? otpValidator(BuildContext context, String? value) {
@@ -175,10 +203,7 @@ class ValidationManager {
     return regex.hasMatch(phone);
   }
 
-  // Helper method to check if an email is valid
-  static bool _isValidEmail(String email) {
-    return RegExp(r'^[a-zA-Z0-9.]+@[a-zA-Z0-9]+\.[a-zA-Z]+').hasMatch(email);
-  }
+
 
   // Helper method to check if a password is valid
   static bool _isPasswordValid(String password) {

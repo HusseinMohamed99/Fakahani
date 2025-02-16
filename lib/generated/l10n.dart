@@ -100,16 +100,6 @@ class S {
     );
   }
 
-  /// `Search`
-  String get search {
-    return Intl.message('Search', name: 'search', desc: '', args: []);
-  }
-
-  /// `And Shopping`
-  String get shopping {
-    return Intl.message('And Shopping', name: 'shopping', desc: '', args: []);
-  }
-
   /// `Start Now`
   String get start_now {
     return Intl.message('Start Now', name: 'start_now', desc: '', args: []);
@@ -255,6 +245,21 @@ class S {
     );
   }
 
+  /// `Phone Number`
+  String get phone_number {
+    return Intl.message(
+      'Phone Number',
+      name: 'phone_number',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `OTP`
+  String get otp {
+    return Intl.message('OTP', name: 'otp', desc: '', args: []);
+  }
+
   /// `Email can't be empty`
   String get email_empty {
     return Intl.message(
@@ -280,6 +285,66 @@ class S {
     return Intl.message(
       'Email already exists',
       name: 'email_already_exists',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Email must be at least 6 characters.`
+  String get email_too_short {
+    return Intl.message(
+      'Email must be at least 6 characters.',
+      name: 'email_too_short',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Email must be less than 320 characters.`
+  String get email_too_long {
+    return Intl.message(
+      'Email must be less than 320 characters.',
+      name: 'email_too_long',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Email cannot contain consecutive dots.`
+  String get email_no_consecutive_dots {
+    return Intl.message(
+      'Email cannot contain consecutive dots.',
+      name: 'email_no_consecutive_dots',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Email cannot start or end with special characters.`
+  String get email_invalid_start_end {
+    return Intl.message(
+      'Email cannot start or end with special characters.',
+      name: 'email_invalid_start_end',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Invalid domain format.`
+  String get email_invalid_domain {
+    return Intl.message(
+      'Invalid domain format.',
+      name: 'email_invalid_domain',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter a valid email address.`
+  String get email_invalid_format {
+    return Intl.message(
+      'Enter a valid email address.',
+      name: 'email_invalid_format',
       desc: '',
       args: [],
     );
@@ -385,6 +450,26 @@ class S {
     );
   }
 
+  /// `Name can only contain letters`
+  String get full_name_no_special_characters {
+    return Intl.message(
+      'Name can only contain letters',
+      name: 'full_name_no_special_characters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Name cannot be only numbers`
+  String get full_name_cannot_be_only_numbers {
+    return Intl.message(
+      'Name cannot be only numbers',
+      name: 'full_name_cannot_be_only_numbers',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Phone number can't be empty`
   String get phone_empty {
     return Intl.message(
@@ -410,6 +495,16 @@ class S {
     return Intl.message(
       'Phone number already exists',
       name: 'phone_already_exists',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter a valid Egyptian mobile number.`
+  String get phone_invalid_format {
+    return Intl.message(
+      'Please enter a valid Egyptian mobile number.',
+      name: 'phone_invalid_format',
       desc: '',
       args: [],
     );
@@ -445,16 +540,11 @@ class S {
     );
   }
 
-  /// `OTP`
-  String get otp {
-    return Intl.message('OTP', name: 'otp', desc: '', args: []);
-  }
-
-  /// `Phone Number`
-  String get phone_number {
+  /// `OTP must contain only numbers.`
+  String get otp_invalid_format {
     return Intl.message(
-      'Phone Number',
-      name: 'phone_number',
+      'OTP must contain only numbers.',
+      name: 'otp_invalid_format',
       desc: '',
       args: [],
     );
@@ -495,16 +585,6 @@ class S {
     return Intl.message(
       'You must agree to the terms of conditions.',
       name: 'terms_of_conditions_error',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Account created successfully`
-  String get account_created_successfully {
-    return Intl.message(
-      'Account created successfully',
-      name: 'account_created_successfully',
       desc: '',
       args: [],
     );
@@ -600,16 +680,6 @@ class S {
     );
   }
 
-  /// `Sign in successfully`
-  String get sign_in_successfully {
-    return Intl.message(
-      'Sign in successfully',
-      name: 'sign_in_successfully',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `An account already exists with a different credential.`
   String get account_exists_message {
     return Intl.message(
@@ -700,16 +770,6 @@ class S {
     return Intl.message('Products', name: 'products', desc: '', args: []);
   }
 
-  /// `Cart`
-  String get cart {
-    return Intl.message('Cart', name: 'cart', desc: '', args: []);
-  }
-
-  /// `Cart`
-  String get cart_title {
-    return Intl.message('Cart', name: 'cart_title', desc: '', args: []);
-  }
-
   /// `My Account`
   String get my_account {
     return Intl.message('My Account', name: 'my_account', desc: '', args: []);
@@ -728,6 +788,21 @@ class S {
   /// `More`
   String get more {
     return Intl.message('More', name: 'more', desc: '', args: []);
+  }
+
+  /// `Search`
+  String get search {
+    return Intl.message('Search', name: 'search', desc: '', args: []);
+  }
+
+  /// `Cart`
+  String get cart {
+    return Intl.message('Cart', name: 'cart', desc: '', args: []);
+  }
+
+  /// `Cart`
+  String get cart_title {
+    return Intl.message('Cart', name: 'cart_title', desc: '', args: []);
   }
 
   /// `You have`
@@ -780,51 +855,26 @@ class S {
     return Intl.message('Payment', name: 'payment', desc: '', args: []);
   }
 
-  /// `Name can only contain letters`
-  String get full_name_no_special_characters {
+  /// `And Shopping`
+  String get shopping {
+    return Intl.message('And Shopping', name: 'shopping', desc: '', args: []);
+  }
+
+  /// `Sign in successfully`
+  String get sign_in_successfully {
     return Intl.message(
-      'Name can only contain letters',
-      name: 'full_name_no_special_characters',
+      'Sign in successfully',
+      name: 'sign_in_successfully',
       desc: '',
       args: [],
     );
   }
 
-  /// `Name cannot be only numbers`
-  String get full_name_cannot_be_only_numbers {
+  /// `Account created successfully`
+  String get account_created_successfully {
     return Intl.message(
-      'Name cannot be only numbers',
-      name: 'full_name_cannot_be_only_numbers',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Please enter a valid Egyptian mobile number.`
-  String get phone_invalid_format {
-    return Intl.message(
-      'Please enter a valid Egyptian mobile number.',
-      name: 'phone_invalid_format',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Please enter a valid email address.`
-  String get email_invalid_format {
-    return Intl.message(
-      'Please enter a valid email address.',
-      name: 'email_invalid_format',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `OTP must contain only numbers.`
-  String get otp_invalid_format {
-    return Intl.message(
-      'OTP must contain only numbers.',
-      name: 'otp_invalid_format',
+      'Account created successfully',
+      name: 'account_created_successfully',
       desc: '',
       args: [],
     );

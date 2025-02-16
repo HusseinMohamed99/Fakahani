@@ -62,11 +62,26 @@ class MessageLookup extends MessageLookupByLibrary {
     "email_empty": MessageLookupByLibrary.simpleMessage(
       "Email can\'t be empty",
     ),
+    "email_invalid_domain": MessageLookupByLibrary.simpleMessage(
+      "Invalid domain format.",
+    ),
     "email_invalid_format": MessageLookupByLibrary.simpleMessage(
-      "Please enter a valid email address.",
+      "Enter a valid email address.",
+    ),
+    "email_invalid_start_end": MessageLookupByLibrary.simpleMessage(
+      "Email cannot start or end with special characters.",
+    ),
+    "email_no_consecutive_dots": MessageLookupByLibrary.simpleMessage(
+      "Email cannot contain consecutive dots.",
     ),
     "email_or_password_incorrect": MessageLookupByLibrary.simpleMessage(
       "Email or password is incorrect",
+    ),
+    "email_too_long": MessageLookupByLibrary.simpleMessage(
+      "Email must be less than 320 characters.",
+    ),
+    "email_too_short": MessageLookupByLibrary.simpleMessage(
+      "Email must be at least 6 characters.",
     ),
     "email_valid": MessageLookupByLibrary.simpleMessage(
       "Please enter a valid email address",
