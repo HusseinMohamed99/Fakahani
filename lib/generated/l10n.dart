@@ -260,6 +260,26 @@ class S {
     return Intl.message('OTP', name: 'otp', desc: '', args: []);
   }
 
+  /// `Sign in successfully`
+  String get sign_in_successfully {
+    return Intl.message(
+      'Sign in successfully',
+      name: 'sign_in_successfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account created successfully`
+  String get account_created_successfully {
+    return Intl.message(
+      'Account created successfully',
+      name: 'account_created_successfully',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Email can't be empty`
   String get email_empty {
     return Intl.message(
@@ -795,6 +815,11 @@ class S {
     return Intl.message('Search', name: 'search', desc: '', args: []);
   }
 
+  /// `And Shopping`
+  String get shopping {
+    return Intl.message('And Shopping', name: 'shopping', desc: '', args: []);
+  }
+
   /// `Cart`
   String get cart {
     return Intl.message('Cart', name: 'cart', desc: '', args: []);
@@ -853,31 +878,6 @@ class S {
   /// `Payment`
   String get payment {
     return Intl.message('Payment', name: 'payment', desc: '', args: []);
-  }
-
-  /// `And Shopping`
-  String get shopping {
-    return Intl.message('And Shopping', name: 'shopping', desc: '', args: []);
-  }
-
-  /// `Sign in successfully`
-  String get sign_in_successfully {
-    return Intl.message(
-      'Sign in successfully',
-      name: 'sign_in_successfully',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Account created successfully`
-  String get account_created_successfully {
-    return Intl.message(
-      'Account created successfully',
-      name: 'account_created_successfully',
-      desc: '',
-      args: [],
-    );
   }
 }
 

@@ -58,6 +58,10 @@
   "@phone_number": {},
   "otp": "OTP",
   "@otp": {},
+  "sign_in_successfully": "Sign in successfully",
+  "@sign_in_successfully": {},
+  "account_created_successfully": "Account created successfully",
+  "@account_created_successfully": {},
 
   "email_empty": "Email can't be empty",
   "@email_empty": {},
@@ -161,6 +165,7 @@
   "@good_night": {},
   "look_for": "Look for.......",
   "@look_for": {},
+
   "home": "Home",
   "@home": {},
   "products": "Products",
@@ -173,7 +178,8 @@
   "@more": {},
   "search": "Search",
   "@search": {},
-
+  "shopping": "And Shopping",
+  "@shopping": {},
   "cart": "Cart",
   "@cart": {},
   "cart_title": "Cart",
@@ -192,13 +198,5 @@
   "@product_removed_successfully": {},
 
   "payment": "Payment",
-  "@payment": {},
-
-  "shopping": "And Shopping",
-  "@shopping": {},
-  "sign_in_successfully": "Sign in successfully",
-  "@sign_in_successfully": {},
-  "account_created_successfully": "Account created successfully",
-  "@account_created_successfully": {}
-
+  "@payment": {}
 }

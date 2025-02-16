@@ -62,11 +62,26 @@ class MessageLookup extends MessageLookupByLibrary {
     "email_empty": MessageLookupByLibrary.simpleMessage(
       "لا يمكن ترك البريد الإلكترونى فارغًا",
     ),
+    "email_invalid_domain": MessageLookupByLibrary.simpleMessage(
+      "تنسيق النطاق غير صالح.",
+    ),
     "email_invalid_format": MessageLookupByLibrary.simpleMessage(
       "الرجاء إدخال عنوان بريد إلكتروني صحيح.",
     ),
+    "email_invalid_start_end": MessageLookupByLibrary.simpleMessage(
+      "لا يمكن أن يبدأ أو ينتهي البريد الإلكتروني بأحرف خاصة.",
+    ),
+    "email_no_consecutive_dots": MessageLookupByLibrary.simpleMessage(
+      "البريد الإلكتروني لا يمكن أن يحتوي على نقاط متتالية.",
+    ),
     "email_or_password_incorrect": MessageLookupByLibrary.simpleMessage(
       "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+    ),
+    "email_too_long": MessageLookupByLibrary.simpleMessage(
+      "البريد الإلكتروني يجب أن يكون أقل من 320 حرفًا.",
+    ),
+    "email_too_short": MessageLookupByLibrary.simpleMessage(
+      "البريد الإلكتروني يجب أن يحتوي على 6 أحرف على الأقل.",
     ),
     "email_valid": MessageLookupByLibrary.simpleMessage(
       "الرجاء إدخال عنوان بريد إلكتروني صالح",
@@ -174,6 +189,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "phone_invalid_format": MessageLookupByLibrary.simpleMessage(
       "الرجاء إدخال رقم هاتف مصرى صالح",
     ),
+    "phone_number": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
     "phone_valid": MessageLookupByLibrary.simpleMessage(
       "الرجاء إدخال رقم هاتف صالح",
     ),
