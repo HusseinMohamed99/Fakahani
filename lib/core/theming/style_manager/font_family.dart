@@ -1,3 +1,5 @@
+import 'package:fakahani/gen/fonts.gen.dart';
+
 class FontFamilyHelper {
-  static const String standardFont = 'Cairo';
+  static  String standardFont = FontFamily.cairo;
 }

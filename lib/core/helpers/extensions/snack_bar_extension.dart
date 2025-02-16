@@ -1,11 +1,17 @@
+import 'package:fakahani/core/theming/color_manager/color_manager.dart';
+import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:flutter/material.dart';
 
 extension SnackBarExtension on BuildContext {
   void showSnackBar(String message) {
     ScaffoldMessenger.of(this).showSnackBar(
-      SnackBar(
-        content: Text(message),
+     SnackBar(
+      backgroundColor: ColorManager.darkGrey,
+      content: Text(
+        message,
+        style: TextStyleManager.bold13(context: this),
       ),
+    ),
     );
   }
 }
@@ -16,8 +22,12 @@ onTap(BuildContext context) {
 
   // Instead Of
   ScaffoldMessenger.of(context).showSnackBar(
-    const SnackBar(
-      content: Text('Tapped'),
+     SnackBar(
+      backgroundColor: ColorManager.darkGrey,
+      content: Text(
+        'Tapped',
+        style: TextStyleManager.bold13(context: context),
+      ),
     ),
   );
 }
