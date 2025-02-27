@@ -16,17 +16,11 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initServices();
 
-  runApp(
-    FakahaniApp(
-      appRouter: AppRouters(),
-    ),
-  );
+  runApp(FakahaniApp(appRouter: AppRouters()));
 }
 
 Future<void> initServices() async {
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await setupGetIt();
   await ScreenUtil.ensureScreenSize();
   Bloc.observer = MyBlocObserver();
