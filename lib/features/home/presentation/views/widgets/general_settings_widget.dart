@@ -11,27 +11,31 @@ class GeneralSettingsWidget extends StatelessWidget {
     super.key,
     required this.title,
     required this.leadingIcon,
-    this.trailing,
+    this.trailing, this.onPressed,
   });
   final String title, leadingIcon;
   final Widget? trailing;
+  final VoidCallback? onPressed;
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: EdgeInsets.zero,
-      color: ColorManager.lighterBackground,
-      elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(kBorderRadiusDefault),
-      ),
-      child: ListTile(
-        leading: SvgPicture.asset(leadingIcon),
-        title: Text(
-          title,
-          style: TextStyleManager.semiBold13(context: context),
+    return GestureDetector(
+      onTap: onPressed,
+      child: Card(
+        margin: EdgeInsets.zero,
+        color: ColorManager.lighterBackground,
+        elevation: 2,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(kBorderRadiusDefault),
         ),
-        trailing: trailing ?? const Icon(Icons.arrow_forward_ios),
-      ),
-    ).onlyPadding(bottomPadding: kPaddingSmallVertical.h);
+        child: ListTile(
+          leading: SvgPicture.asset(leadingIcon),
+          title: Text(
+            title,
+            style: TextStyleManager.semiBold13(context: context),
+          ),
+          trailing: trailing ?? const Icon(Icons.arrow_forward_ios),
+        ),
+      ).onlyPadding(bottomPadding: kPaddingSmallVertical.h),
+    );
   }
 }

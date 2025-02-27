@@ -9,6 +9,7 @@ import 'package:fakahani/features/best_selling/presentation/views/best_selling_v
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/main_view.dart';
 import 'package:fakahani/features/on_boarding/presentation/views/on_boarding_view.dart';
+import 'package:fakahani/features/profile/presentation/views/personal_profile_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -48,10 +49,12 @@ class AppRouters {
             child: const MainView(),
           ),
         );
-
       case Routes.bestSellingView:
         return MaterialPageRoute(
           builder: (_) => const BestSellingView(),
+        );   case Routes.personalProfileView:
+        return MaterialPageRoute(
+          builder: (_) => const PersonalProfileView(),
         );
     }
 

@@ -1,6 +1,8 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/general_settings_widget.dart';
@@ -18,6 +20,9 @@ List<Widget> generalSettingsList(
   GeneralSettingsWidget(
     title: context.localization.personal_profile,
     leadingIcon: Assets.images.user,
+    onPressed: () {
+      context.pushNamed(Routes.personalProfileView);
+    },
   ),
   GeneralSettingsWidget(
     title: context.localization.my_orders,
