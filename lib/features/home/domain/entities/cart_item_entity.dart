@@ -2,13 +2,17 @@ import 'package:equatable/equatable.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 
 class CartItemEntity extends Equatable {
-  CartItemEntity({
-    required this.productEntity,
-    this.count = 0,
-  });
+  const CartItemEntity({required this.productEntity, required this.count});
 
   final ProductEntity productEntity;
-  int count;
+  final int count;
+
+  CartItemEntity copyWith({ProductEntity? productEntity, int? count}) {
+    return CartItemEntity(
+      productEntity: productEntity ?? this.productEntity,
+      count: count ?? this.count,
+    );
+  }
 
   num calculateTotalPrice() {
     return productEntity.price * count;
@@ -18,14 +22,14 @@ class CartItemEntity extends Equatable {
     return productEntity.uintAmount * count;
   }
 
-  increaseQuantity() {
-    count++;
+  CartItemEntity increaseQuantity() {
+    return copyWith(count: count + 1);
   }
 
-  decrementQuantity() {
-    count--;
+  CartItemEntity decrementQuantity() {
+    return copyWith(count: count > 0 ? count - 1 : 0);
   }
 
   @override
-  List<Object?> get props => [productEntity];
+  List<Object?> get props => [productEntity, count];
 }

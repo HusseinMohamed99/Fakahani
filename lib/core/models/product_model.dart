@@ -34,9 +34,9 @@ class ProductModel {
       ratingCount: json['ratingCount'],
       sellingCount: json['sellingCount'],
       reviews: json['reviews'] != null
-          ? List<ReviewModel>.from(
-              json['reviews'].map(ReviewModel.fromJson))
-          : [],
+          ?List<ReviewModel>.from(
+              json['reviews'].map((e) => ReviewModel.fromJson(e)))
+          : []
     );
   }
   ProductEntity toEntity() {
