@@ -22,6 +22,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "about_us": MessageLookupByLibrary.simpleMessage("About Us"),
     "account_created_successfully": MessageLookupByLibrary.simpleMessage(
       "Account created successfully",
     ),
@@ -29,6 +30,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "An account already exists with a different credential.",
     ),
     "app_title": MessageLookupByLibrary.simpleMessage("Fakahani"),
+    "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
     "best_selling": MessageLookupByLibrary.simpleMessage("Best Selling"),
     "cancel_by_user_message": MessageLookupByLibrary.simpleMessage(
       "Sign-in canceled by the user.",
@@ -86,7 +88,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "email_valid": MessageLookupByLibrary.simpleMessage(
       "Please enter a valid email address",
     ),
+    "english": MessageLookupByLibrary.simpleMessage("English"),
     "fak": MessageLookupByLibrary.simpleMessage("Faka"),
+    "favorites": MessageLookupByLibrary.simpleMessage("Favorites"),
     "forgot_password": MessageLookupByLibrary.simpleMessage("Forgot Password?"),
     "full_name": MessageLookupByLibrary.simpleMessage("Full Name"),
     "full_name_cannot_be_only_numbers": MessageLookupByLibrary.simpleMessage(
@@ -104,6 +108,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "full_name_no_special_characters": MessageLookupByLibrary.simpleMessage(
       "Name can only contain letters",
     ),
+    "general": MessageLookupByLibrary.simpleMessage("General"),
     "general_error": MessageLookupByLibrary.simpleMessage(
       "An error occurred, please try again later.",
     ),
@@ -117,6 +122,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "have_account": MessageLookupByLibrary.simpleMessage(
       "Already have an account?",
     ),
+    "help": MessageLookupByLibrary.simpleMessage("Help"),
     "home": MessageLookupByLibrary.simpleMessage("Home"),
     "internal_error_message": MessageLookupByLibrary.simpleMessage(
       "An internal error occurred. Please try again later.",
@@ -128,14 +134,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "The email address is badly formatted.",
     ),
     "kilo": MessageLookupByLibrary.simpleMessage("KiLo"),
+    "language": MessageLookupByLibrary.simpleMessage("Language"),
     "login": MessageLookupByLibrary.simpleMessage("Login"),
+    "logout": MessageLookupByLibrary.simpleMessage("Logout"),
     "look_for": MessageLookupByLibrary.simpleMessage("Look for......."),
     "more": MessageLookupByLibrary.simpleMessage("More"),
     "my_account": MessageLookupByLibrary.simpleMessage("My Account"),
+    "my_orders": MessageLookupByLibrary.simpleMessage("My Orders"),
     "network_request_failed_message": MessageLookupByLibrary.simpleMessage(
       "Please check your internet connection",
     ),
     "new_account": MessageLookupByLibrary.simpleMessage("New Account"),
+    "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
     "operation_not_allowed_message": MessageLookupByLibrary.simpleMessage(
       "Email/password accounts are not enabled. Please enable it in Firebase.",
     ),
@@ -178,6 +188,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Password must contain at least one uppercase letter",
     ),
     "payment": MessageLookupByLibrary.simpleMessage("Payment"),
+    "payments": MessageLookupByLibrary.simpleMessage("Payments"),
+    "personal_profile": MessageLookupByLibrary.simpleMessage(
+      "Personal Profile",
+    ),
     "phone_already_exists": MessageLookupByLibrary.simpleMessage(
       "Phone number already exists",
     ),
@@ -203,6 +217,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "products in your shopping cart",
     ),
     "search": MessageLookupByLibrary.simpleMessage("Search"),
+    "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "shopping": MessageLookupByLibrary.simpleMessage("And Shopping"),
     "sign_in_successfully": MessageLookupByLibrary.simpleMessage(
       "Sign in successfully",
@@ -215,6 +230,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms_of_service": MessageLookupByLibrary.simpleMessage(
       "Terms of Service",
     ),
+    "theme_mode": MessageLookupByLibrary.simpleMessage("Theme Mode"),
     "too_many_requests_message": MessageLookupByLibrary.simpleMessage(
       "Too many requests. Please try again later.",
     ),
