@@ -226,5 +226,19 @@
       "arabic":"Arabic",
       "@arabic": {},
       "theme_mode":"Theme Mode",
-      "@theme_mode": {}
+      "@theme_mode": {},
+      "personal_account":"Personal Account",
+      "@personal_account": {},
+      "personal_information":"Personal Information",
+      "@personal_information": {},
+      "change_password":"Change Password",
+      "@change_password": {},
+      "current_password":"Current Password",
+      "@current_password": {},
+      "new_password":"New Password",
+      "@new_password": {},
+      "confirm_password":"Confirm Password",
+      "@confirm_password": {},
+      "save_changes":"Save Changes",
+      "@save_changes": {}
 }

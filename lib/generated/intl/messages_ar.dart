@@ -37,6 +37,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "cart": MessageLookupByLibrary.simpleMessage("سلة التسوق"),
     "cart_title": MessageLookupByLibrary.simpleMessage("السلة"),
+    "change_password": MessageLookupByLibrary.simpleMessage(
+      "تغيير كلمة المرور",
+    ),
+    "confirm_password": MessageLookupByLibrary.simpleMessage(
+      "تأكيد كلمة المرور الجديدة",
+    ),
     "continue_with_apple": MessageLookupByLibrary.simpleMessage(
       "تسجيل بواسطة أبل",
     ),
@@ -49,6 +55,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "create_account": MessageLookupByLibrary.simpleMessage("قم بإنشاء حساب"),
     "create_new_account": MessageLookupByLibrary.simpleMessage(
       "إنشاء حساب جديد",
+    ),
+    "current_password": MessageLookupByLibrary.simpleMessage(
+      "كلمة المرور الحالية",
     ),
     "do_not_have_account": MessageLookupByLibrary.simpleMessage(
       "لا تملك حساب؟",
@@ -143,6 +152,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "حدث خطأ في الشبكة. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى.",
     ),
     "new_account": MessageLookupByLibrary.simpleMessage("حساب جديد"),
+    "new_password": MessageLookupByLibrary.simpleMessage("كلمة المرور الجديدة"),
     "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
     "operation_not_allowed_message": MessageLookupByLibrary.simpleMessage(
       "حسابات البريد الإلكتروني/كلمة المرور غير مفعلّة. الرجاء تفعيلها في Firebase.",
@@ -191,6 +201,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "payment": MessageLookupByLibrary.simpleMessage("الدفع"),
     "payments": MessageLookupByLibrary.simpleMessage("المدفوعات"),
+    "personal_account": MessageLookupByLibrary.simpleMessage("الملف الشخصى"),
+    "personal_information": MessageLookupByLibrary.simpleMessage(
+      "المعلومات الشخصية",
+    ),
     "personal_profile": MessageLookupByLibrary.simpleMessage("الملف الشخصى"),
     "phone_already_exists": MessageLookupByLibrary.simpleMessage(
       "رقم الهاتف موجود بالفعل",
@@ -216,6 +230,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "products_item": MessageLookupByLibrary.simpleMessage(
       "منتجات في سله التسوق",
     ),
+    "save_changes": MessageLookupByLibrary.simpleMessage("حفظ التغييرات"),
     "search": MessageLookupByLibrary.simpleMessage("ابحث"),
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
     "shopping": MessageLookupByLibrary.simpleMessage("و تسوق"),

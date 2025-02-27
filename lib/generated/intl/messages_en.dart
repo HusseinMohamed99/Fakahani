@@ -37,6 +37,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "cart": MessageLookupByLibrary.simpleMessage("Cart"),
     "cart_title": MessageLookupByLibrary.simpleMessage("Cart"),
+    "change_password": MessageLookupByLibrary.simpleMessage("Change Password"),
+    "confirm_password": MessageLookupByLibrary.simpleMessage(
+      "Confirm Password",
+    ),
     "continue_with_apple": MessageLookupByLibrary.simpleMessage(
       "Continue with Apple",
     ),
@@ -49,6 +53,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "create_account": MessageLookupByLibrary.simpleMessage("Create an Account"),
     "create_new_account": MessageLookupByLibrary.simpleMessage(
       "Create New Account",
+    ),
+    "current_password": MessageLookupByLibrary.simpleMessage(
+      "Current Password",
     ),
     "do_not_have_account": MessageLookupByLibrary.simpleMessage(
       "Don\'t have an account?",
@@ -145,6 +152,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please check your internet connection",
     ),
     "new_account": MessageLookupByLibrary.simpleMessage("New Account"),
+    "new_password": MessageLookupByLibrary.simpleMessage("New Password"),
     "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
     "operation_not_allowed_message": MessageLookupByLibrary.simpleMessage(
       "Email/password accounts are not enabled. Please enable it in Firebase.",
@@ -189,6 +197,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "payment": MessageLookupByLibrary.simpleMessage("Payment"),
     "payments": MessageLookupByLibrary.simpleMessage("Payments"),
+    "personal_account": MessageLookupByLibrary.simpleMessage(
+      "Personal Account",
+    ),
+    "personal_information": MessageLookupByLibrary.simpleMessage(
+      "Personal Information",
+    ),
     "personal_profile": MessageLookupByLibrary.simpleMessage(
       "Personal Profile",
     ),
@@ -216,6 +230,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "products_item": MessageLookupByLibrary.simpleMessage(
       "products in your shopping cart",
     ),
+    "save_changes": MessageLookupByLibrary.simpleMessage("Save Changes"),
     "search": MessageLookupByLibrary.simpleMessage("Search"),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "shopping": MessageLookupByLibrary.simpleMessage("And Shopping"),
