@@ -25,23 +25,20 @@ class CartViewBody extends StatelessWidget {
               child: CustomPrimaryAppBar(
                 title: context.localization.cart_title,
                 isTrailing: false,
+                isLeading: false,
               ).onlyPadding(
                 leftPadding: kPaddingDefaultHorizontal,
                 rightPadding: kPaddingDefaultHorizontal,
               ),
             ),
-            SliverToBoxAdapter(
-              child: verticalSpacing(kSpacingDefault),
-            ),
+            SliverToBoxAdapter(child: verticalSpacing(kSpacingDefault)),
             SliverToBoxAdapter(
               child: CartHeader(
                 itemCount:
                     context.watch<CartCubit>().cartEntity.cartItems.length,
               ),
             ),
-            SliverToBoxAdapter(
-              child: verticalSpacing(kSpacingXLarge),
-            ),
+            SliverToBoxAdapter(child: verticalSpacing(kSpacingXLarge)),
             CartListView(
               cartItems: context.watch<CartCubit>().cartEntity.cartItems,
             ),
@@ -51,8 +48,9 @@ class CartViewBody extends StatelessWidget {
           left: 0,
           right: 0,
           bottom: context.height * 0.05,
-          child: CartCheckoutButton(isCartEmpty: isCartEmpty)
-              .hPadding(kPaddingDefaultHorizontal),
+          child: CartCheckoutButton(
+            isCartEmpty: isCartEmpty,
+          ).hPadding(kPaddingDefaultHorizontal),
         ),
       ],
     );

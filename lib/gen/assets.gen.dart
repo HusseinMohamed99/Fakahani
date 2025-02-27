@@ -55,6 +55,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/Apple_Icons.svg
   String get appleIcons => 'assets/images/Apple_Icons.svg';
 
+  /// File path: assets/images/Camera.svg
+  String get camera => 'assets/images/Camera.svg';
+
   /// File path: assets/images/Check_icon.svg
   String get checkIcon => 'assets/images/Check_icon.svg';
 
@@ -148,6 +151,7 @@ class $AssetsImagesGen {
   /// List of all assets
   List<dynamic> get values => [
     appleIcons,
+    camera,
     checkIcon,
     facebookIcons,
     googleIcons,
