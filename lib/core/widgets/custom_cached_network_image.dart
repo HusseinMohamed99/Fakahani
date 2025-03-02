@@ -27,7 +27,7 @@ class CustomCachedNetworkImageWidget extends StatelessWidget {
       fit: fit,
       imageUrl: imageURL?.isNotEmpty == true
           ? imageURL!
-          : 'https://firebasestorage.googleapis.com/v0/b/fakahani-73130.firebasestorage.app/o/Dummy%2Fic_launcher_foreground.png?alt=media&token=27151728-8028-4ad8-91e1-459f7d2095b2',
+          : 'https://firebasestorage.googleapis.com/v0/b/fakahani-73130.firebasestorage.app/o/Dummy%2Fic_launcher_foreground.png?alt=media&token=bdb0f62e-0b2e-47bb-b4f8-be6e19b5a808',
       placeholder: (context, url) => const Center(
         child: SpinKitDoubleBounce(
           color: ColorManager.mediumGreen,
