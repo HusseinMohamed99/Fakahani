@@ -6,56 +6,53 @@ import 'package:fakahani/features/auth/presentations/logic/signup_cubit/signup_c
 import 'package:fakahani/features/auth/presentations/signin/signin_view.dart';
 import 'package:fakahani/features/auth/presentations/signup/signup_view.dart';
 import 'package:fakahani/features/best_selling/presentation/views/best_selling_view.dart';
+import 'package:fakahani/features/general_settings/presentation/views/my_order_view.dart';
+import 'package:fakahani/features/general_settings/presentation/views/personal_profile_view.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/main_view.dart';
 import 'package:fakahani/features/on_boarding/presentation/views/on_boarding_view.dart';
-import 'package:fakahani/features/profile/presentation/views/personal_profile_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AppRouters {
   Route? generateRoute(RouteSettings settings) {
-// This arguments to be passed in any screen like this (arguments as ClassName)
+    // This arguments to be passed in any screen like this (arguments as ClassName)
     // final arguments = settings.arguments;
 
     switch (settings.name) {
       case Routes.onBoardingView:
-        return MaterialPageRoute(
-          builder: (_) => const OnBoardingView(),
-        );
+        return MaterialPageRoute(builder: (_) => const OnBoardingView());
 
       case Routes.loginView:
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (context) => SigninCubit(
-              getIt<AuthRepo>(),
-            ),
-            child: const SigninView(),
-          ),
+          builder:
+              (_) => BlocProvider(
+                create: (context) => SigninCubit(getIt<AuthRepo>()),
+                child: const SigninView(),
+              ),
         );
       case Routes.registerView:
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (context) => SignupCubit(
-              getIt<AuthRepo>(),
-            ),
-            child: const SignupView(),
-          ),
+          builder:
+              (_) => BlocProvider(
+                create: (context) => SignupCubit(getIt<AuthRepo>()),
+                child: const SignupView(),
+              ),
         );
       case Routes.mainView:
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (context) => CartCubit(),
-            child: const MainView(),
-          ),
+          builder:
+              (_) => BlocProvider(
+                create: (context) => CartCubit(),
+                child: const MainView(),
+              ),
         );
       case Routes.bestSellingView:
-        return MaterialPageRoute(
-          builder: (_) => const BestSellingView(),
-        );   case Routes.personalProfileView:
-        return MaterialPageRoute(
-          builder: (_) => const PersonalProfileView(),
-        );
+        return MaterialPageRoute(builder: (_) => const BestSellingView());
+      case Routes.personalProfileView:
+        return MaterialPageRoute(builder: (_) => const PersonalProfileView());
+      case Routes.myOrderView:
+        return MaterialPageRoute(builder: (_) => const MyOrderView());
     }
 
     return null;

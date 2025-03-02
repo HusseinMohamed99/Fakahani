@@ -1,4 +1,4 @@
-import 'package:fakahani/features/profile/presentation/views/personal_profile_view.dart';
+import 'package:fakahani/features/general_settings/presentation/views/personal_profile_view.dart';
 
 class Routes {
   static const onBoardingView = '/onBoardingView';
@@ -7,4 +7,5 @@ class Routes {
   static const mainView = '/mainView';
   static const bestSellingView = '/bestSellingView';
   static const personalProfileView = '/personalProfileView';
+  static const myOrderView = '/myOrderView';
 }

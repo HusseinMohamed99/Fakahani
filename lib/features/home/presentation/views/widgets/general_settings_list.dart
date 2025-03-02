@@ -27,6 +27,9 @@ List<Widget> generalSettingsList(
   GeneralSettingsWidget(
     title: context.localization.my_orders,
     leadingIcon: Assets.images.box,
+    onPressed: () {
+      context.pushNamed(Routes.myOrderView);
+    },
   ),
   GeneralSettingsWidget(
     title: context.localization.payments,
