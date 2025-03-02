@@ -21,6 +21,7 @@ class MyWishlistViewBody extends StatelessWidget {
           ),
           itemBuilder: (context, index) {
             return FruitItem(
+              isFavorite: true,
               productEntity: ProductEntity(
                 name: '',
                 price: 0.0,
@@ -33,6 +34,7 @@ class MyWishlistViewBody extends StatelessWidget {
                 code: '#456123',
                 reviews: const [],
               ),
+            
             );
           },
           itemCount: 8,

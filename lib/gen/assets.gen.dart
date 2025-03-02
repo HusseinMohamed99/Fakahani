@@ -104,6 +104,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/heart.svg
   String get heart => 'assets/images/heart.svg';
 
+  /// File path: assets/images/heartFill.svg
+  String get heartFill => 'assets/images/heartFill.svg';
+
   /// File path: assets/images/heart_icon.svg
   String get heartIcon => 'assets/images/heart_icon.svg';
 
@@ -200,6 +203,7 @@ class $AssetsImagesGen {
     fruitTest,
     global,
     heart,
+    heartFill,
     heartIcon,
     homeActive,
     homeInActive,
