@@ -4,6 +4,7 @@ import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/features/general_settings/presentation/views/widgets/my_order_item.dart';
+import 'package:fakahani/features/general_settings/presentation/views/widgets/my_orders_list_view.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -14,13 +15,9 @@ class MyOrdersViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
+    return const CustomScrollView(
       slivers: [
-        SliverList.separated(
-          itemBuilder: (context, index) => const MyOrderItem(),
-          separatorBuilder: (context, index) => verticalSpacing(kSpacingSmall),
-          itemCount: 10,
-        ),
+        MyOrdersListView(),
       ],
     ).allPadding(
       vPadding: kPaddingDefaultVertical.h,
@@ -28,4 +25,3 @@ class MyOrdersViewBody extends StatelessWidget {
     );
   }
 }
-
