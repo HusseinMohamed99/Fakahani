@@ -1,5 +1,8 @@
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
+import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/theming/color_manager/color_manager.dart';
+import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,8 +13,14 @@ class MyOrdersViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const CustomScrollView(
-      slivers: [SliverToBoxAdapter(child: MyOrderItem())],
+    return CustomScrollView(
+      slivers: [
+        SliverList.separated(
+          itemBuilder: (context, index) => const MyOrderItem(),
+          separatorBuilder: (context, index) => verticalSpacing(kSpacingSmall),
+          itemCount: 10,
+        ),
+      ],
     ).allPadding(
       vPadding: kPaddingDefaultVertical.h,
       hPadding: kPaddingDefaultHorizontal.w,
@@ -28,7 +37,7 @@ class MyOrderItem extends StatelessWidget {
       width: 342,
       height: 110,
       clipBehavior: Clip.antiAlias,
-      decoration: const BoxDecoration(color: Color(0x7FF2F3F3)),
+      decoration: const BoxDecoration(color: ColorManager.secondaryBackground),
       padding: EdgeInsets.only(left: 32.w, right: 5.w, top: 19.h, bottom: 19.h),
       child: Row(
         children: [
@@ -36,7 +45,7 @@ class MyOrderItem extends StatelessWidget {
             width: 66,
             height: 66,
             decoration: const ShapeDecoration(
-              color: Color(0xFFEBF9F1),
+              color: ColorManager.notificationShape,
               shape: OvalBorder(),
             ),
             child: Center(
@@ -48,80 +57,58 @@ class MyOrderItem extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 15),
-          const Column(
+          Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 'طلب رقم: 1234567#',
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 13,
-                  fontFamily: 'Cairo',
-                  fontWeight: FontWeight.w700,
+                style: TextStyleManager.bold13(
+                  context: context,
+                  color: ColorManager.darkBlack,
                 ),
               ),
               Text(
                 'تم الطلب :22 مارس ,2024',
-                style: TextStyle(
-                  color: Color(0xFF949D9E),
-                  fontSize: 11,
-                  fontFamily: 'Cairo',
-                  fontWeight: FontWeight.w400,
-                  height: 1.40,
+                style: TextStyleManager.regular11(
+                  context: context,
+                  color: ColorManager.mediumGrey,
                 ),
               ),
-              SizedBox(height: 6),
+              const SizedBox(height: 6),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.end,
-
                 children: [
                   Text.rich(
                     textAlign: TextAlign.center,
                     TextSpan(
                       children: [
                         TextSpan(
-                          text: 'عدد الطلبات',
-                          style: TextStyle(
-                            color: Color(0xFF949D9E),
-                            fontSize: 13,
-                            fontFamily: 'Cairo',
-                            fontWeight: FontWeight.w400,
-                            height: 1.60,
+                          text: 'عدد الطلبات : ',
+                          style: TextStyleManager.regular13(
+                            context: context,
+                            color: ColorManager.mediumGrey,
                           ),
                         ),
-                        TextSpan(
-                          text: ' : ',
-                          style: TextStyle(
-                            color: Colors.black,
-                            fontSize: 10,
-                            fontFamily: 'Poppins',
-                            fontWeight: FontWeight.w400,
-                            letterSpacing: 0.30,
-                          ),
-                        ),
-                        TextSpan(
+
+                         TextSpan(
                           text: '10',
-                          style: TextStyle(
-                            color: Color(0xFF0C0D0D),
-                            fontSize: 13,
-                            fontFamily: 'Cairo',
-                            fontWeight: FontWeight.w700,
+                          style:  TextStyleManager.bold13(
+                            context: context,
+                            color: ColorManager.darkBlack,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  SizedBox(width: 15),
-                  Text(
+                  const SizedBox(width: 15),
+                   Text(
                     '250 جنية',
-                    style: TextStyle(
-                      color: Color(0xFF0C0D0D),
-                      fontSize: 13,
-                      fontFamily: 'Cairo',
-                      fontWeight: FontWeight.w700,
+                    style:  TextStyleManager.bold13(
+                      context: context,
+                      color: ColorManager.darkBlack,
                     ),
                   ),
                 ],
@@ -131,7 +118,14 @@ class MyOrderItem extends StatelessWidget {
           const Spacer(),
           Align(
             alignment: Alignment.topLeft,
-            child: SvgPicture.asset(Assets.images.arrowDown, width: 20.w, height: 20.h,),
+            child: GestureDetector(
+              onTap: () {},
+              child: SvgPicture.asset(
+                Assets.images.arrowDown,
+                width: 20.w,
+                height: 20.h,
+              ),
+            ),
           ),
         ],
       ),

@@ -87,9 +87,9 @@ abstract class TextStyleManager {
     );
   }
 
-  static TextStyle bold13({required BuildContext context}) {
+  static TextStyle bold13({required BuildContext context, Color? color}) {
     return TextStyle(
-      color: ColorManager.mediumGrey,
+      color:color ?? ColorManager.mediumGrey,
       fontSize: getResponsiveFontSize(context, fontSize: FontSizeHelper.s13),
       fontWeight: FontWeightHelper.bold,
       fontFamily: FontFamilyHelper.standardFont,

@@ -27,4 +27,5 @@ class ColorManager {
   static const Color notificationShape = Color(0xFFEEF8ED);
   static const Color lighterBlue = Color(0xFFF3F5F7);
   static const Color lighterBackground = Color(0xFFF2F3F3);
+  static const Color secondaryBackground = Color(0x7FF2F3F3);
 }
