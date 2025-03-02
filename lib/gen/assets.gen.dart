@@ -70,8 +70,14 @@ class $AssetsImagesGen {
   /// File path: assets/images/Google_Icons.svg
   String get googleIcons => 'assets/images/Google_Icons.svg';
 
+  /// File path: assets/images/arrow-down.svg
+  String get arrowDown => 'assets/images/arrow-down.svg';
+
   /// File path: assets/images/box.svg
   String get box => 'assets/images/box.svg';
+
+  /// File path: assets/images/boxing.svg
+  String get boxing => 'assets/images/boxing.svg';
 
   /// File path: assets/images/cart_active.svg
   String get cartActive => 'assets/images/cart_active.svg';
@@ -183,7 +189,9 @@ class $AssetsImagesGen {
     edit,
     facebookIcons,
     googleIcons,
+    arrowDown,
     box,
+    boxing,
     cartActive,
     cartInActive,
     emptyWallet,
