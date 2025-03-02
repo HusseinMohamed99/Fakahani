@@ -61,6 +61,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/Check_icon.svg
   String get checkIcon => 'assets/images/Check_icon.svg';
 
+  /// File path: assets/images/Edit.svg
+  String get edit => 'assets/images/Edit.svg';
+
   /// File path: assets/images/Facebook_Icons.svg
   String get facebookIcons => 'assets/images/Facebook_Icons.svg';
 
@@ -177,6 +180,7 @@ class $AssetsImagesGen {
     appleIcons,
     camera,
     checkIcon,
+    edit,
     facebookIcons,
     googleIcons,
     box,
