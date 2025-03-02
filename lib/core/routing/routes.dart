@@ -1,5 +1,3 @@
-import 'package:fakahani/features/general_settings/presentation/views/personal_profile_view.dart';
-
 class Routes {
   static const onBoardingView = '/onBoardingView';
   static const loginView = '/loginView';
@@ -8,4 +6,5 @@ class Routes {
   static const bestSellingView = '/bestSellingView';
   static const personalProfileView = '/personalProfileView';
   static const myOrderView = '/myOrderView';
+  static const myWishlistView = '/myWishlistView';
 }

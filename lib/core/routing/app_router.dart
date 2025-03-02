@@ -7,6 +7,7 @@ import 'package:fakahani/features/auth/presentations/signin/signin_view.dart';
 import 'package:fakahani/features/auth/presentations/signup/signup_view.dart';
 import 'package:fakahani/features/best_selling/presentation/views/best_selling_view.dart';
 import 'package:fakahani/features/general_settings/presentation/views/my_order_view.dart';
+import 'package:fakahani/features/general_settings/presentation/views/my_wishlist_view.dart';
 import 'package:fakahani/features/general_settings/presentation/views/personal_profile_view.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/main_view.dart';
@@ -53,6 +54,8 @@ class AppRouters {
         return MaterialPageRoute(builder: (_) => const PersonalProfileView());
       case Routes.myOrderView:
         return MaterialPageRoute(builder: (_) => const MyOrderView());
+      case Routes.myWishlistView:
+        return MaterialPageRoute(builder: (_) => const MyWishlistView());
     }
 
     return null;

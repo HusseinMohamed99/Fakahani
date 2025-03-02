@@ -38,6 +38,9 @@ List<Widget> generalSettingsList(
   GeneralSettingsWidget(
     title: context.localization.favorites,
     leadingIcon: Assets.images.heart,
+    onPressed: () {
+      context.pushNamed(Routes.myWishlistView);
+    },
   ),
   GeneralSettingsWidget(
     title: context.localization.notifications,
