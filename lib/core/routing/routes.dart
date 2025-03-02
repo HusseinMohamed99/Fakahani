@@ -7,4 +7,5 @@ class Routes {
   static const personalProfileView = '/personalProfileView';
   static const myOrderView = '/myOrderView';
   static const myWishlistView = '/myWishlistView';
+  static const aboutUsView = '/aboutUsView';
 }

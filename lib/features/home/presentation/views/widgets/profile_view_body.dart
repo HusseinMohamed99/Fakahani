@@ -1,6 +1,8 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/avatar_image_widget.dart';
@@ -37,26 +39,31 @@ class ProfileViewBody extends StatelessWidget {
                       ).vPadding(kPaddingDefaultVertical.h),
                     ),
                     SliverToBoxAdapter(
-                      child: Card(
-                        margin: EdgeInsets.only(
-                          bottom: kPaddingDefaultVertical.h,
-                        ),
-                        color: ColorManager.lighterBackground,
-                        elevation: 2,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(
-                            kBorderRadiusDefault,
+                      child: GestureDetector(
+                        onTap: () {
+                          context.pushNamed(Routes.aboutUsView);
+                        },
+                        child: Card(
+                          margin: EdgeInsets.only(
+                            bottom: kPaddingDefaultVertical.h,
                           ),
-                        ),
-                        child: ListTile(
-                          leading: SvgPicture.asset(Assets.images.infoCircle),
-                          title: Text(
-                            context.localization.about_us,
-                            style: TextStyleManager.semiBold13(
-                              context: context,
+                          color: ColorManager.lighterBackground,
+                          elevation: 2,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              kBorderRadiusDefault,
                             ),
                           ),
-                          trailing: const Icon(Icons.arrow_forward_ios),
+                          child: ListTile(
+                            leading: SvgPicture.asset(Assets.images.infoCircle),
+                            title: Text(
+                              context.localization.about_us,
+                              style: TextStyleManager.semiBold13(
+                                context: context,
+                              ),
+                            ),
+                            trailing: const Icon(Icons.arrow_forward_ios),
+                          ),
                         ),
                       ),
                     ),
