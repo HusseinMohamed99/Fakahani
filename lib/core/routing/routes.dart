@@ -8,4 +8,5 @@ class Routes {
   static const myOrderView = '/myOrderView';
   static const myWishlistView = '/myWishlistView';
   static const aboutUsView = '/aboutUsView';
+  static const productDetailsView = '/productDetailsView';
 }

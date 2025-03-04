@@ -12,6 +12,7 @@ import 'package:fakahani/features/general_settings/presentation/views/my_wishlis
 import 'package:fakahani/features/general_settings/presentation/views/personal_profile_view.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/main_view.dart';
+import 'package:fakahani/features/home/presentation/views/products_details_view.dart';
 import 'package:fakahani/features/on_boarding/presentation/views/on_boarding_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -57,8 +58,11 @@ class AppRouters {
         return MaterialPageRoute(builder: (_) => const MyOrderView());
       case Routes.myWishlistView:
         return MaterialPageRoute(builder: (_) => const MyWishlistView());
-        case Routes.aboutUsView:
+      case Routes.aboutUsView:
         return MaterialPageRoute(builder: (_) => const AboutUsView());
+      case Routes.productDetailsView:
+        return MaterialPageRoute(builder: (_) => const ProductsDetailsView());
+      // return MaterialPageRoute(builder: (_) => ProductDetailsView(productEntity: arguments as ProductEntity));
     }
 
     return null;
