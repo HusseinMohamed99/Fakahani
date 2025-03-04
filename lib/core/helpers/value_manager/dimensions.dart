@@ -22,6 +22,7 @@ const double kPaddingContentVertical = 15.0;
 // Button Dimensions
 const double kButtonHeightPrimary = 54.0;
 const double kButtonHeightSecondary = 32.0;
+const double kButtonMaxHeight = 74.0;
 
 // Icon Dimensions
 const double kIconSizeDefault = 24.0;

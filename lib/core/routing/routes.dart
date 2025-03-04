@@ -4,4 +4,8 @@ class Routes {
   static const registerView = '/registerView';
   static const mainView = '/mainView';
   static const bestSellingView = '/bestSellingView';
+  static const personalProfileView = '/personalProfileView';
+  static const myOrderView = '/myOrderView';
+  static const myWishlistView = '/myWishlistView';
+  static const aboutUsView = '/aboutUsView';
 }

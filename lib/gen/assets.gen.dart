@@ -55,8 +55,14 @@ class $AssetsImagesGen {
   /// File path: assets/images/Apple_Icons.svg
   String get appleIcons => 'assets/images/Apple_Icons.svg';
 
+  /// File path: assets/images/Camera.svg
+  String get camera => 'assets/images/Camera.svg';
+
   /// File path: assets/images/Check_icon.svg
   String get checkIcon => 'assets/images/Check_icon.svg';
+
+  /// File path: assets/images/Edit.svg
+  String get edit => 'assets/images/Edit.svg';
 
   /// File path: assets/images/Facebook_Icons.svg
   String get facebookIcons => 'assets/images/Facebook_Icons.svg';
@@ -64,11 +70,23 @@ class $AssetsImagesGen {
   /// File path: assets/images/Google_Icons.svg
   String get googleIcons => 'assets/images/Google_Icons.svg';
 
+  /// File path: assets/images/arrow-down.svg
+  String get arrowDown => 'assets/images/arrow-down.svg';
+
+  /// File path: assets/images/box.svg
+  String get box => 'assets/images/box.svg';
+
+  /// File path: assets/images/boxing.svg
+  String get boxing => 'assets/images/boxing.svg';
+
   /// File path: assets/images/cart_active.svg
   String get cartActive => 'assets/images/cart_active.svg';
 
   /// File path: assets/images/cart_in_active.svg
   String get cartInActive => 'assets/images/cart_in_active.svg';
+
+  /// File path: assets/images/empty-wallet.svg
+  String get emptyWallet => 'assets/images/empty-wallet.svg';
 
   /// File path: assets/images/error.svg
   String get error => 'assets/images/error.svg';
@@ -79,6 +97,15 @@ class $AssetsImagesGen {
   /// File path: assets/images/fruit_test.png
   AssetGenImage get fruitTest =>
       const AssetGenImage('assets/images/fruit_test.png');
+
+  /// File path: assets/images/global.svg
+  String get global => 'assets/images/global.svg';
+
+  /// File path: assets/images/heart.svg
+  String get heart => 'assets/images/heart.svg';
+
+  /// File path: assets/images/heartFill.svg
+  String get heartFill => 'assets/images/heartFill.svg';
 
   /// File path: assets/images/heart_icon.svg
   String get heartIcon => 'assets/images/heart_icon.svg';
@@ -92,6 +119,15 @@ class $AssetsImagesGen {
   /// File path: assets/images/image_test.png
   AssetGenImage get imageTest =>
       const AssetGenImage('assets/images/image_test.png');
+
+  /// File path: assets/images/info-circle.svg
+  String get infoCircle => 'assets/images/info-circle.svg';
+
+  /// File path: assets/images/logout.svg
+  String get logout => 'assets/images/logout.svg';
+
+  /// File path: assets/images/magicpen.svg
+  String get magicpen => 'assets/images/magicpen.svg';
 
   /// File path: assets/images/notification_icon.svg
   String get notificationIcon => 'assets/images/notification_icon.svg';
@@ -145,21 +181,36 @@ class $AssetsImagesGen {
   /// File path: assets/images/trash.svg
   String get trash => 'assets/images/trash.svg';
 
+  /// File path: assets/images/user.svg
+  String get user => 'assets/images/user.svg';
+
   /// List of all assets
   List<dynamic> get values => [
     appleIcons,
+    camera,
     checkIcon,
+    edit,
     facebookIcons,
     googleIcons,
+    arrowDown,
+    box,
+    boxing,
     cartActive,
     cartInActive,
+    emptyWallet,
     error,
     filterIcon,
     fruitTest,
+    global,
+    heart,
+    heartFill,
     heartIcon,
     homeActive,
     homeInActive,
     imageTest,
+    infoCircle,
+    logout,
+    magicpen,
     notificationIcon,
     pageView1BackgroundImage,
     pageView1Image,
@@ -176,6 +227,7 @@ class $AssetsImagesGen {
     splashAndroid12,
     swapHorizontal,
     trash,
+    user,
   ];
 }
 

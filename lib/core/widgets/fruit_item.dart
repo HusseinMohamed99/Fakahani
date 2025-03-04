@@ -14,8 +14,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class FruitItem extends StatelessWidget {
-  const FruitItem({super.key, required this.productEntity});
+  const FruitItem({
+    super.key,
+    required this.productEntity,
+    this.isFavorite = false,
+  });
   final ProductEntity productEntity;
+  final bool isFavorite;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -33,15 +38,17 @@ class FruitItem extends StatelessWidget {
                 verticalSpacing(kSpacingDefault),
                 Flexible(
                   child: CustomCachedNetworkImageWidget(
-                      imageURL: productEntity.imageURL),
+                    imageURL: productEntity.imageURL,
+                  ),
                 ),
                 verticalSpacing(kSpacingXLarge),
                 ListTile(
                   title: Text(
                     productEntity.name,
                     textAlign: TextAlign.right,
-                    style: TextStyleManager.semiBold13(context: context)
-                        .copyWith(color: ColorManager.darkBlack),
+                    style: TextStyleManager.semiBold13(
+                      context: context,
+                    ).copyWith(color: ColorManager.darkBlack),
                   ),
                   subtitle: Text.rich(
                     TextSpan(
@@ -49,24 +56,21 @@ class FruitItem extends StatelessWidget {
                         TextSpan(
                           text:
                               '${productEntity.price} ${context.localization.egp}',
-                          style: TextStyleManager.bold13(context: context)
-                              .copyWith(
-                            color: ColorManager.vibrantOrange,
-                          ),
+                          style: TextStyleManager.bold13(
+                            context: context,
+                          ).copyWith(color: ColorManager.vibrantOrange),
                         ),
                         TextSpan(
                           text: ' / ',
-                          style: TextStyleManager.semiBold13(context: context)
-                              .copyWith(
-                            color: ColorManager.softOrange,
-                          ),
+                          style: TextStyleManager.semiBold13(
+                            context: context,
+                          ).copyWith(color: ColorManager.softOrange),
                         ),
                         TextSpan(
                           text: context.localization.kilo,
-                          style: TextStyleManager.semiBold13(context: context)
-                              .copyWith(
-                            color: ColorManager.softOrange,
-                          ),
+                          style: TextStyleManager.semiBold13(
+                            context: context,
+                          ).copyWith(color: ColorManager.softOrange),
                         ),
                       ],
                     ),
@@ -88,7 +92,7 @@ class FruitItem extends StatelessWidget {
             child: IconButton(
               onPressed: () {},
               icon: SvgPicture.asset(
-                const $AssetsImagesGen().heartIcon,
+                isFavorite ? Assets.images.heartFill : Assets.images.heartIcon,
                 width: kSizeMediumWidth.w,
                 height: kSizeMediumHeight.h,
               ),

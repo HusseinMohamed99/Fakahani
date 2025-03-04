@@ -1,4 +1,4 @@
 class Constants {
   static const String imageTestUrl =
-      'https://i5.walmartimages.com/seo/Fresh-Banana-Fruit-Each_5939a6fa-a0d6-431c-88c6-b4f21608e4be.f7cd0cc487761d74c69b7731493c1581.jpeg';
+      'https://firebasestorage.googleapis.com/v0/b/fakahani-73130.firebasestorage.app/o/Dummy%2Fic_launcher_foreground.png?alt=media&token=bdb0f62e-0b2e-47bb-b4f8-be6e19b5a808';
 }
