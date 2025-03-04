@@ -9,16 +9,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CartItemActionButtons extends StatelessWidget {
-  const CartItemActionButtons({
-    super.key,
-    required this.cartItemEntity,
-  });
+  const CartItemActionButtons({super.key, required this.cartItemEntity});
   final CartItemEntity cartItemEntity;
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        CartItemActionButton(
+        CustomShoppingActionButton(
           iconColor: ColorManager.pureWhite,
           icon: Icons.add,
           color: ColorManager.primaryGreen,
@@ -30,11 +27,11 @@ class CartItemActionButtons extends StatelessWidget {
         Text(
           cartItemEntity.count.toString(),
           textAlign: TextAlign.center,
-          style: TextStyleManager.bold16(context: context).copyWith(
-            color: ColorManager.darkBlack,
-          ),
+          style: TextStyleManager.bold16(
+            context: context,
+          ).copyWith(color: ColorManager.darkBlack),
         ).hPadding(kPaddingDefaultHorizontal),
-        CartItemActionButton(
+        CustomShoppingActionButton(
           iconColor: ColorManager.darkGrey,
           icon: Icons.remove,
           color: ColorManager.lighterBlue,
@@ -42,7 +39,7 @@ class CartItemActionButtons extends StatelessWidget {
             cartItemEntity.decrementQuantity();
             context.read<CartItemCubit>().updateCartItem(cartItemEntity);
           },
-        )
+        ),
       ],
     );
   }
