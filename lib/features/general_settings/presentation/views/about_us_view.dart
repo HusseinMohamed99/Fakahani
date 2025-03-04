@@ -13,7 +13,7 @@ class AboutUsView extends StatelessWidget {
         context,
         title: context.localization.about_us,
       ),
-      body: AboutUsViewBody(),
+      body: const AboutUsViewBody(),
     );
   }
 }
