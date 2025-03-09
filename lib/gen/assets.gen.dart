@@ -55,6 +55,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/Apple_Icons.svg
   String get appleIcons => 'assets/images/Apple_Icons.svg';
 
+  /// File path: assets/images/Calory.svg
+  String get calory => 'assets/images/Calory.svg';
+
   /// File path: assets/images/Camera.svg
   String get camera => 'assets/images/Camera.svg';
 
@@ -70,6 +73,12 @@ class $AssetsImagesGen {
   /// File path: assets/images/Google_Icons.svg
   String get googleIcons => 'assets/images/Google_Icons.svg';
 
+  /// File path: assets/images/Organic.svg
+  String get organic => 'assets/images/Organic.svg';
+
+  /// File path: assets/images/Star.svg
+  String get star => 'assets/images/Star.svg';
+
   /// File path: assets/images/arrow-down.svg
   String get arrowDown => 'assets/images/arrow-down.svg';
 
@@ -78,6 +87,9 @@ class $AssetsImagesGen {
 
   /// File path: assets/images/boxing.svg
   String get boxing => 'assets/images/boxing.svg';
+
+  /// File path: assets/images/calendar.svg
+  String get calendar => 'assets/images/calendar.svg';
 
   /// File path: assets/images/cart_active.svg
   String get cartActive => 'assets/images/cart_active.svg';
@@ -187,14 +199,18 @@ class $AssetsImagesGen {
   /// List of all assets
   List<dynamic> get values => [
     appleIcons,
+    calory,
     camera,
     checkIcon,
     edit,
     facebookIcons,
     googleIcons,
+    organic,
+    star,
     arrowDown,
     box,
     boxing,
+    calendar,
     cartActive,
     cartInActive,
     emptyWallet,

@@ -28,4 +28,8 @@ class ColorManager {
   static const Color lighterBlue = Color(0xFFF3F5F7);
   static const Color lighterBackground = Color(0xFFF2F3F3);
   static const Color secondaryBackground = Color(0x7FF2F3F3);
+  static const Color lightGreyishBrown = Color(0xFF9796A1);
+  static const Color yellowishBrown = Color(0xFFFFC529);
+  static const Color greyishBlue = Color(0xFF969899);
+  static const Color forestGreen = Color(0xFF23AA49);
 }
