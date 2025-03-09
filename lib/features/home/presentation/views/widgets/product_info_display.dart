@@ -4,6 +4,7 @@ import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/features/home/data/model/product_attributes.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/cart_item_action_button.dart';
 import 'package:flutter/material.dart';
@@ -68,6 +69,8 @@ class ProductInfoDisplay extends StatelessWidget {
             );
           },
         ),
+        verticalSpacing(kSpacingDefault),
+        CustomButton(text: context.localization.add_to_cart, onPressed: () {}),
       ],
     );
   }
@@ -91,7 +94,7 @@ class ProductInfoCard extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
       decoration: ShapeDecoration(
         shape: RoundedRectangleBorder(
-          side: const BorderSide(color: Color(0xFFF1F1F5)),
+          side: const BorderSide(color: ColorManager.lighterGrey),
           borderRadius: BorderRadius.circular(16),
         ),
       ),

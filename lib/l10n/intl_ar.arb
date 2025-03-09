@@ -194,6 +194,10 @@
       "@product_added_successfully": {},
       "product_removed_successfully": "تمت ازالة المنتج بنجاح",
       "@product_removed_successfully": {},
+      "add_to_cart":"اضافة الى السلة",
+      "@add_to_cart": {},
+      "remove_from_cart":"ازالة من السلة",
+      "@remove_from_cart": {},
 
       "payment": "الدفع",
       "@payment": {},

@@ -875,6 +875,21 @@ class S {
     );
   }
 
+  /// `Add to Cart`
+  String get add_to_cart {
+    return Intl.message('Add to Cart', name: 'add_to_cart', desc: '', args: []);
+  }
+
+  /// `Remove from Cart`
+  String get remove_from_cart {
+    return Intl.message(
+      'Remove from Cart',
+      name: 'remove_from_cart',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Payment`
   String get payment {
     return Intl.message('Payment', name: 'payment', desc: '', args: []);

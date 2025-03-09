@@ -196,6 +196,10 @@
   "@product_added_successfully": {},
   "product_removed_successfully": "Product removed successfully",
   "@product_removed_successfully": {},
+  "add_to_cart":"Add to Cart",
+  "@add_to_cart": {},
+  "remove_from_cart":"Remove from Cart",
+  "@remove_from_cart": {},
 
   "payment": "Payment",
   "@payment": {},

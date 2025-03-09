@@ -15,10 +15,16 @@ class ProductsDetailsViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  CustomScrollView(
+    return CustomScrollView(
       slivers: [
-        SliverToBoxAdapter(child: CustomCachedNetworkImageWidget(imageURL: '',height: context.height * 0.35,),),
-        SliverToBoxAdapter(child: ProductInfoDisplay()),
+        SliverToBoxAdapter(
+          child: CustomCachedNetworkImageWidget(
+            imageURL: '',
+            height: context.height * 0.3,
+            fit: BoxFit.fitWidth,
+          ),
+        ),
+        const SliverToBoxAdapter(child: ProductInfoDisplay()),
       ],
     ).allPadding(
       vPadding: kPaddingDefaultVertical.h,
@@ -27,4 +33,3 @@ class ProductsDetailsViewBody extends StatelessWidget {
     );
   }
 }
-

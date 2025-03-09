@@ -29,6 +29,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "account_exists_message": MessageLookupByLibrary.simpleMessage(
       "يوجد حساب بالفعل ببيانات مختلفة.",
     ),
+    "add_to_cart": MessageLookupByLibrary.simpleMessage("اضافة الى السلة"),
     "app_title": MessageLookupByLibrary.simpleMessage("فكهانى"),
     "arabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "best_selling": MessageLookupByLibrary.simpleMessage("الأكثر مبيعًا"),
@@ -230,6 +231,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "products_item": MessageLookupByLibrary.simpleMessage(
       "منتجات في سله التسوق",
     ),
+    "remove_from_cart": MessageLookupByLibrary.simpleMessage("ازالة من السلة"),
     "save_changes": MessageLookupByLibrary.simpleMessage("حفظ التغييرات"),
     "search": MessageLookupByLibrary.simpleMessage("ابحث"),
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
