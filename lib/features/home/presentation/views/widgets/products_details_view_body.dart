@@ -1,11 +1,8 @@
-import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
+import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
-import 'package:fakahani/core/theming/color_manager/color_manager.dart';
-import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
-import 'package:fakahani/features/home/presentation/views/widgets/cart_item_action_button.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/product_info_display.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -24,6 +21,7 @@ class ProductsDetailsViewBody extends StatelessWidget {
             fit: BoxFit.fitWidth,
           ),
         ),
+        SliverToBoxAdapter(child: verticalSpacing(kSpacingDefault)),
         const SliverToBoxAdapter(child: ProductInfoDisplay()),
       ],
     ).allPadding(
