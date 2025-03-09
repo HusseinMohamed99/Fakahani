@@ -6,7 +6,7 @@ List<String> productAttributes = ['عام', '100%', '80 كالوري', ];
 /// List of product sub attributes
 List<String> productSubAttributes = [
   'الصلاحيه',
-  'اوجانيك',
+  'اورجانيك',
   '100 جرام',
   'Reviews',
 ];
