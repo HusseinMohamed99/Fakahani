@@ -29,7 +29,9 @@ Future<void> initServices() async {
 }
 
 checkIfOnBoarding() async {
-  bool onBoarding = await CachingHelper.getBool(SharedPrefKeys.isOnBoarding);
+  final bool onBoarding = await CachingHelper.getBool(
+    SharedPrefKeys.isOnBoarding,
+  );
   if (!onBoarding.isNullOrEmpty()) {
     isOnBoardingView = true;
   } else {
@@ -38,10 +40,10 @@ checkIfOnBoarding() async {
 }
 
 checkIfLoggedInUser() async {
-  String userToken = await CachingHelper.getSecuredString(
+  final String userToken = await CachingHelper.getSecuredString(
     SharedPrefKeys.userToken,
   );
-  var isLoggedIn = FirebaseAuthServices().isLoggedIn();
+  final isLoggedIn = FirebaseAuthServices().isLoggedIn();
   if (!userToken.isNullOrEmpty() && isLoggedIn) {
     isLoggedInUser = true;
   } else {

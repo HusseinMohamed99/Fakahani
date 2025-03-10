@@ -9,8 +9,8 @@ class CartCubit extends Cubit<CartState> {
 
   CartEntity cartEntity = CartEntity([]);
   void addProduct(ProductEntity productEntity) {
-    bool isProductExist = cartEntity.isExist(productEntity);
-    var cartItem = cartEntity.getCartItem(productEntity);
+    final bool isProductExist = cartEntity.isExist(productEntity);
+    final cartItem = cartEntity.getCartItem(productEntity);
     if (isProductExist) {
       cartItem.increaseQuantity();
     } else {

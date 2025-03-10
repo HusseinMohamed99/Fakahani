@@ -25,25 +25,25 @@ class FirestoreServices implements DatabaseServices {
     Map<String, dynamic>? query,
   }) async {
     if (documentID != null) {
-      var documentResponse =
+      final documentResponse =
           await firestore.collection(path).doc(documentID).get();
       return documentResponse.data();
     } else {
       Query<Map<String, dynamic>> documentResponse = firestore.collection(path);
       if (query != null) {
         if (query.containsKey(FirebaseKeys.orderBy)) {
-          var orderByField = query[FirebaseKeys.orderBy];
-          var descending = query[FirebaseKeys.descending];
+          final orderByField = query[FirebaseKeys.orderBy];
+          final descending = query[FirebaseKeys.descending];
           documentResponse =
               documentResponse.orderBy(orderByField, descending: descending);
         }
         if (query.containsKey(FirebaseKeys.limit)) {
-          var limit = query[FirebaseKeys.limit];
+          final limit = query[FirebaseKeys.limit];
           if (limit is int) {
             documentResponse = documentResponse.limit(limit);
           }
         }
-        var result = await documentResponse.get();
+        final result = await documentResponse.get();
         return result.docs.map((e) => e.data()).toList();
       }
     }
@@ -52,7 +52,7 @@ class FirestoreServices implements DatabaseServices {
   @override
   Future<bool> checkIfDocumentExists(
       {required String path, required String documentID}) async {
-    var documentResponse =
+    final documentResponse =
         await firestore.collection(path).doc(documentID).get();
     return documentResponse.exists;
   }

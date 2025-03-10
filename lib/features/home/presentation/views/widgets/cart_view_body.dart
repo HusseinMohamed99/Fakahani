@@ -16,7 +16,7 @@ class CartViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool isCartEmpty = context.watch<CartCubit>().cartEntity.cartItems.isEmpty;
+    final bool isCartEmpty = context.watch<CartCubit>().cartEntity.cartItems.isEmpty;
     return Stack(
       children: [
         CustomScrollView(

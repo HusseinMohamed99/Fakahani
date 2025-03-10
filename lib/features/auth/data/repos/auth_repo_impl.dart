@@ -36,7 +36,7 @@ class AuthRepoImpl extends AuthRepo {
         password: password,
         authErrorMessages: authErrorMessages,
       );
-      var userEntity = UserEntity(
+      final userEntity = UserEntity(
         name: name,
         email: email,
         uId: user.uid,
@@ -66,12 +66,12 @@ class AuthRepoImpl extends AuthRepo {
     AuthErrorMessages authErrorMessages,
   ) async {
     try {
-      var user = await firebaseAuthServices.signInWithEmailAndPassword(
+      final user = await firebaseAuthServices.signInWithEmailAndPassword(
         email: email,
         password: password,
         authErrorMessages: authErrorMessages,
       );
-      var userEntity = await getUserData(userID: user.uid);
+      final userEntity = await getUserData(userID: user.uid);
       await saveUserData(user: userEntity);
       return Right(
         userEntity,
@@ -96,7 +96,7 @@ class AuthRepoImpl extends AuthRepo {
       user = await firebaseAuthServices.signInWithGoogle(
         authErrorMessages: authErrorMessages,
       );
-      var userEntity = UserModel.fromFirebaseUser(user);
+      final userEntity = UserModel.fromFirebaseUser(user);
       await checkIfUserExists(userEntity, user);
       await saveUserData(user: userEntity);
       return Right(
@@ -124,7 +124,7 @@ class AuthRepoImpl extends AuthRepo {
     User? user;
     try {
       user = await firebaseAuthServices.signInWithFacebook();
-      var userEntity = UserModel.fromFirebaseUser(user);
+      final userEntity = UserModel.fromFirebaseUser(user);
       await checkIfUserExists(userEntity, user);
       await saveUserData(user: userEntity);
       return Right(
@@ -153,7 +153,7 @@ class AuthRepoImpl extends AuthRepo {
     try {
       user = await firebaseAuthServices.signInWithApple();
 
-      var userEntity = UserModel.fromFirebaseUser(user);
+      final userEntity = UserModel.fromFirebaseUser(user);
       await checkIfUserExists(userEntity, user);
       await saveUserData(user: userEntity);
       return Right(
@@ -177,7 +177,7 @@ class AuthRepoImpl extends AuthRepo {
   }
 
   Future<void> checkIfUserExists(UserModel userEntity, User user) async {
-    var isUserExists = await databaseServices.checkIfDocumentExists(
+    final isUserExists = await databaseServices.checkIfDocumentExists(
       path: FirebaseEndpoints.isUserExists,
       documentID: userEntity.uId,
     );
@@ -205,7 +205,7 @@ class AuthRepoImpl extends AuthRepo {
 
   @override
   Future<UserEntity> getUserData({required String userID}) async {
-    var userData = await databaseServices.getData(
+    final userData = await databaseServices.getData(
       path: FirebaseEndpoints.getUserData,
       documentID: userID,
     );
@@ -218,7 +218,7 @@ class AuthRepoImpl extends AuthRepo {
 
   @override
   Future saveUserData({required UserEntity user}) async {
-    var jsonData = jsonEncode(UserModel.fromEntity(user).toMap());
+    final jsonData = jsonEncode(UserModel.fromEntity(user).toMap());
     await saveUserToken(user.uId);
     await CachingHelper.setData(SharedPrefKeys.userData, jsonData);
   }

@@ -44,7 +44,7 @@ abstract class TextStyleManager {
 
   static TextStyle bold16({required BuildContext context, Color? color}) {
     return TextStyle(
-      color: color?? ColorManager.pureWhite,
+      color: color ?? ColorManager.pureWhite,
       fontSize: getResponsiveFontSize(context, fontSize: FontSizeHelper.s16),
       fontWeight: FontWeightHelper.bold,
       fontFamily: FontFamilyHelper.standardFont,
@@ -87,14 +87,17 @@ abstract class TextStyleManager {
     );
   }
 
-  static TextStyle bold13({required BuildContext context, Color? color,TextDecoration? decoration}) {
+  static TextStyle bold13({
+    required BuildContext context,
+    Color? color,
+    TextDecoration? decoration,
+  }) {
     return TextStyle(
-      color:color ?? ColorManager.mediumGrey,
+      color: color ?? ColorManager.mediumGrey,
       fontSize: getResponsiveFontSize(context, fontSize: FontSizeHelper.s13),
       fontWeight: FontWeightHelper.bold,
       fontFamily: FontFamilyHelper.standardFont,
-                      decoration: decoration??TextDecoration.none,
-
+      decoration: decoration ?? TextDecoration.none,
     );
   }
 

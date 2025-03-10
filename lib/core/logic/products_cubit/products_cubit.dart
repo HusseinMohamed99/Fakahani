@@ -8,7 +8,7 @@ class ProductsCubit extends Cubit<ProductsState> {
 
   Future<void> getProducts() async {
     emit(ProductsLoading());
-    var result = await productsRepo.getProducts();
+    final result = await productsRepo.getProducts();
 
     result.fold(
       (failure) => emit(
