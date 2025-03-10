@@ -18,9 +18,7 @@ class ProductsGridView extends StatelessWidget {
         mainAxisSpacing: kSpacingSmall.h,
       ),
       itemBuilder: (context, index) {
-        return FruitItem(
-          productEntity: products[index],
-        );
+        return FruitItem(productEntity: products[index], index: index);
       },
       itemCount: products.length,
     );
