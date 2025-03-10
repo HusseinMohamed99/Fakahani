@@ -21,14 +21,17 @@ class FruitItem extends StatelessWidget {
     super.key,
     required this.productEntity,
     this.isFavorite = false,
+    required this.index,
   });
   final ProductEntity productEntity;
   final bool isFavorite;
+  final int index ;
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-      context.pushNamed(Routes.productDetailsView);
+        context.pushNamed(Routes.productDetailsView);
+        AppLogs.infoLog('Product Item Pressed index: $index');
       },
       child: Container(
         decoration: ShapeDecoration(
@@ -68,13 +71,7 @@ class FruitItem extends StatelessWidget {
                             ).copyWith(color: ColorManager.vibrantOrange),
                           ),
                           TextSpan(
-                            text: ' / ',
-                            style: TextStyleManager.semiBold13(
-                              context: context,
-                            ).copyWith(color: ColorManager.softOrange),
-                          ),
-                          TextSpan(
-                            text: context.localization.kilo,
+                            text: ' / ${context.localization.kilo}',
                             style: TextStyleManager.semiBold13(
                               context: context,
                             ).copyWith(color: ColorManager.softOrange),
@@ -101,7 +98,9 @@ class FruitItem extends StatelessWidget {
                   AppLogs.infoLog('Favorite Button Pressed');
                 },
                 icon: SvgPicture.asset(
-                  isFavorite ? Assets.images.heartFill : Assets.images.heartIcon,
+                  isFavorite
+                      ? Assets.images.heartFill
+                      : Assets.images.heartIcon,
                   width: kSizeMediumWidth.w,
                   height: kSizeMediumHeight.h,
                 ),
