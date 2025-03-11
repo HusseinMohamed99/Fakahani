@@ -30,7 +30,7 @@ class FruitItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        context.pushNamed(Routes.productDetailsView);
+        context.pushNamed(Routes.productDetailsView, arguments: productEntity);
         AppLogs.infoLog('Product Item Pressed index: $index');
       },
       child: Container(

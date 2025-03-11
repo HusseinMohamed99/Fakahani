@@ -1,4 +1,5 @@
 import 'package:fakahani/core/di/dependency_injection.dart';
+import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
 import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_cubit.dart';
@@ -20,7 +21,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class AppRouters {
   Route? generateRoute(RouteSettings settings) {
     // This arguments to be passed in any screen like this (arguments as ClassName)
-    // final arguments = settings.arguments;
+    final arguments = settings.arguments;
 
     switch (settings.name) {
       case Routes.onBoardingView:
@@ -61,8 +62,12 @@ class AppRouters {
       case Routes.aboutUsView:
         return MaterialPageRoute(builder: (_) => const AboutUsView());
       case Routes.productDetailsView:
-        return MaterialPageRoute(builder: (_) => const ProductsDetailsView());
-      // return MaterialPageRoute(builder: (_) => ProductDetailsView(productEntity: arguments as ProductEntity));
+        return MaterialPageRoute(
+          builder:
+              (_) => ProductsDetailsView(
+                productEntity: arguments as ProductEntity,
+              ),
+        );
     }
 
     return null;

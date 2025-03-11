@@ -1,3 +1,4 @@
+import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
@@ -8,7 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProductsDetailsViewBody extends StatelessWidget {
-  const ProductsDetailsViewBody({super.key});
+  const ProductsDetailsViewBody({super.key, required this.productEntity});
+  final ProductEntity productEntity;
 
   @override
   Widget build(BuildContext context) {
@@ -16,13 +18,15 @@ class ProductsDetailsViewBody extends StatelessWidget {
       slivers: [
         SliverToBoxAdapter(
           child: CustomCachedNetworkImageWidget(
-            imageURL: '',
+            imageURL: productEntity.imageURL ?? '',
             height: context.height * 0.3,
             fit: BoxFit.fitWidth,
           ),
         ),
         SliverToBoxAdapter(child: verticalSpacing(kSpacingDefault)),
-        const SliverToBoxAdapter(child: ProductInfoDisplay()),
+        SliverToBoxAdapter(
+          child: ProductInfoDisplay(productEntity: productEntity),
+        ),
       ],
     ).allPadding(
       vPadding: kPaddingDefaultVertical.h,

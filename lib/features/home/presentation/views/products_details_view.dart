@@ -1,3 +1,4 @@
+import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
@@ -6,8 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProductsDetailsView extends StatelessWidget {
-  const ProductsDetailsView({super.key});
-
+  const ProductsDetailsView({super.key, required this. productEntity});
+final ProductEntity productEntity;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -23,7 +24,9 @@ class ProductsDetailsView extends StatelessWidget {
           ),
         ),
       ),
-      body: const ProductsDetailsViewBody(),
+      body: ProductsDetailsViewBody(
+        productEntity: productEntity,
+      ),
     );
   }
 }
