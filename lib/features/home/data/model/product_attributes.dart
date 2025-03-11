@@ -1,7 +1,7 @@
 import 'package:fakahani/gen/assets.gen.dart';
 
 /// List of product attributes
-List<String> productAttributes = ['عام', '100%', '80 كالوري', ];
+List<String> productAttributes = ['شهر', '100%', '80 كالوري'];
 
 /// List of product sub attributes
 List<String> productSubAttributes = [

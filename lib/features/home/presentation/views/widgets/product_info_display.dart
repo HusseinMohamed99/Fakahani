@@ -24,11 +24,11 @@ class ProductInfoDisplay extends StatelessWidget {
       children: [
         ProductInfoCardDiscription(productEntity: productEntity),
         ReviewWidget(productEntity: productEntity),
-         TextDiscription(
-          description: productEntity.description
-        ),
+        TextDiscription(description: productEntity.description),
         verticalSpacing(kSpacingSmall),
-        const ProductInfoGridView(),
+         ProductInfoCard(
+          productEntity: productEntity,
+         ),
         verticalSpacing(kSpacingDefault),
         CustomButton(text: context.localization.add_to_cart, onPressed: () {}),
       ],
@@ -148,6 +148,7 @@ class ReviewWidget extends StatelessWidget {
     );
   }
 }
+
 class TextDiscription extends StatelessWidget {
   const TextDiscription({super.key, required this.description});
   final String description;
@@ -164,46 +165,51 @@ class TextDiscription extends StatelessWidget {
   }
 }
 
-class ProductInfoGridView extends StatelessWidget {
-  const ProductInfoGridView({super.key});
+class ProductInfoCard extends StatelessWidget {
+  const ProductInfoCard({super.key, required this.productEntity});
+  final ProductEntity productEntity;
+
   @override
   Widget build(BuildContext context) {
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: kSpacingDefault.h,
-        mainAxisSpacing: kSpacingDefault.w,
-        childAspectRatio: 363 / 214,
-      ),
-      itemCount: productImages.length,
-      itemBuilder: (context, index) {
-        return ProductInfoCard(
-          title: productAttributes,
-          subTitle: productSubAttributes,
-          images: productImages,
-          index: index,
-        );
-      },
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _buildRow(context, [
+          _buildExpiryCard(context),
+          _buildOrganicCard(context),
+        ]),
+        SizedBox(height: kSpacingDefault.h),
+        _buildRow(context, [
+          _buildCaloriesCard(context),
+          _buildRatingCard(context),
+        ]),
+      ],
     );
   }
-}
 
-class ProductInfoCard extends StatelessWidget {
-  const ProductInfoCard({
-    super.key,
-    required this.index,
-    required this.title,
-    required this.subTitle,
-    required this.images,
-  });
-  final int index;
-  final List<String> title;
-  final List<String> subTitle;
-  final List<String> images;
-  @override
-  Widget build(BuildContext context) {
+  Widget _buildRow(BuildContext context, List<Widget> children) {
+    return Row(
+      children:
+          children
+              .map(
+                (child) => Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: kSpacingDefault.w / 2,
+                    ),
+                    child: child,
+                  ),
+                ),
+              )
+              .toList(),
+    );
+  }
+
+  Widget _buildInfoContainer({
+    required BuildContext context,
+    required List<Widget> textWidgets,
+    required String iconPath,
+  }) {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
       decoration: ShapeDecoration(
@@ -218,51 +224,122 @@ class ProductInfoCard extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (index == 3)
-                  Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: '(256)',
-                          style: TextStyleManager.semiBold13(
-                            context: context,
-                            color: ColorManager.greyishBlue,
-                          ),
-                        ),
-                        TextSpan(
-                          text: ' 4.8',
-                          style: TextStyleManager.bold16(
-                            context: context,
-                            color: ColorManager.forestGreen,
-                          ),
-                        ),
-                      ],
-                    ),
-                    textAlign: TextAlign.right,
-                  )
-                else
-                  Text(
-                    title[index],
-                    style: TextStyleManager.bold16(
-                      context: context,
-                      color: ColorManager.forestGreen,
-                    ),
-                  ),
-                verticalSpacing(kSpacingSmaller),
-                Text(
-                  subTitle[index],
-                  style: TextStyleManager.semiBold13(
-                    context: context,
-                    color: ColorManager.greyishBlue,
-                  ),
-                ),
-              ],
+              children: textWidgets,
             ),
           ),
-          SvgPicture.asset(images[index], width: 35.w, height: 35.h),
+          SvgPicture.asset(iconPath, width: 35.w, height: 35.h),
         ],
       ),
+    );
+  }
+
+  Widget _buildExpiryCard(BuildContext context) {
+    return _buildInfoContainer(
+      context: context,
+      iconPath: productImages[0],
+      textWidgets: [
+        Text(
+          '${productEntity.expiryMonth} شهر',
+          style: TextStyleManager.bold16(
+            context: context,
+            color: ColorManager.forestGreen,
+          ),
+        ),
+        verticalSpacing(kSpacingSmaller),
+        Text(
+          'الصلاحية',
+          style: TextStyleManager.semiBold13(
+            context: context,
+            color: ColorManager.greyishBlue,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildOrganicCard(BuildContext context) {
+    return _buildInfoContainer(
+      context: context,
+      iconPath: productImages[1],
+      textWidgets: [
+        Text(
+          '100%',
+          style: TextStyleManager.bold16(
+            context: context,
+            color: ColorManager.forestGreen,
+          ),
+        ),
+        verticalSpacing(kSpacingSmaller),
+        Text(
+          productEntity.isOrganic ? 'اورجانيك' : 'غير اورجانيك',
+          style: TextStyleManager.semiBold13(
+            context: context,
+            color: ColorManager.greyishBlue,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCaloriesCard(BuildContext context) {
+    return _buildInfoContainer(
+      context: context,
+      iconPath: productImages[2],
+      textWidgets: [
+        Text(
+          '${productEntity.numberOfCalories} كالورى',
+          style: TextStyleManager.bold16(
+            context: context,
+            color: ColorManager.forestGreen,
+          ),
+        ),
+        verticalSpacing(kSpacingSmaller),
+        Text(
+          '${productEntity.uintAmount} جرام',
+          style: TextStyleManager.semiBold13(
+            context: context,
+            color: ColorManager.greyishBlue,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildRatingCard(BuildContext context) {
+    return _buildInfoContainer(
+      context: context,
+      iconPath: productImages[3],
+      textWidgets: [
+        Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(
+                text: '(${productEntity.ratingCount}) ',
+                style: TextStyleManager.semiBold13(
+                  context: context,
+                  color: ColorManager.greyishBlue,
+                ),
+              ),
+              TextSpan(
+                text: '${productEntity.avgRating}',
+                style: TextStyleManager.bold16(
+                  context: context,
+                  color: ColorManager.forestGreen,
+                ),
+              ),
+            ],
+          ),
+          textAlign: TextAlign.right,
+        ),
+        verticalSpacing(kSpacingSmaller),
+        Text(
+          'Reviews',
+          style: TextStyleManager.semiBold13(
+            context: context,
+            color: ColorManager.greyishBlue,
+          ),
+        ),
+      ],
     );
   }
 }
