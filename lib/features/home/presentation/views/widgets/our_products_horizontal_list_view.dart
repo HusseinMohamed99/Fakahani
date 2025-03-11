@@ -1,3 +1,4 @@
+import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/helpers/constants/constants.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
@@ -7,10 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class OurProductsHorizontalListView extends StatelessWidget {
-  const OurProductsHorizontalListView({
-    super.key,
-  });
-
+  const OurProductsHorizontalListView({super.key, required this.productEntity,});
+  final ProductEntity productEntity;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -19,9 +18,7 @@ class OurProductsHorizontalListView extends StatelessWidget {
           width: 64.w,
           height: 89.h,
           alignment: Alignment.center,
-          margin: EdgeInsets.symmetric(
-            horizontal: kPaddingSmallHorizontal.w,
-          ),
+          margin: EdgeInsets.symmetric(horizontal: kPaddingSmallHorizontal.w),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
@@ -35,7 +32,7 @@ class OurProductsHorizontalListView extends StatelessWidget {
                   shape: OvalBorder(),
                 ),
                 child: CustomCachedNetworkImageWidget(
-                  imageURL: Constants.imageTestUrl,
+                  imageURL: productEntity.imageURL,
                   width: 41.w,
                   height: 38.h,
                   fit: BoxFit.cover,
@@ -43,11 +40,11 @@ class OurProductsHorizontalListView extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                'موز',
+               productEntity.name,
                 textAlign: TextAlign.center,
-                style: TextStyleManager.semiBold13(context: context).copyWith(
-                  color: ColorManager.darkBlack,
-                ),
+                style: TextStyleManager.semiBold13(
+                  context: context,
+                ).copyWith(color: ColorManager.darkBlack),
               ),
             ],
           ),
