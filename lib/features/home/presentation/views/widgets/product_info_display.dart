@@ -3,12 +3,17 @@ import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
+import 'package:fakahani/core/logic/products_cubit/products_state.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/features/home/data/model/product_attributes.dart';
+import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
+import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_state.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/cart_item_action_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -18,21 +23,27 @@ class ProductInfoDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      spacing: kSpacingSmall.h,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ProductInfoCardDiscription(productEntity: productEntity),
-        ReviewWidget(productEntity: productEntity),
-        TextDiscription(description: productEntity.description),
-        verticalSpacing(kSpacingSmall),
-         ProductInfoCard(
-          productEntity: productEntity,
-         ),
-        verticalSpacing(kSpacingDefault),
-        CustomButton(text: context.localization.add_to_cart, onPressed: () {}),
-      ],
-    );
+    return 
+         Column(
+          spacing: kSpacingSmall.h,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ProductInfoCardDiscription(productEntity: productEntity),
+            ReviewWidget(productEntity: productEntity),
+            TextDiscription(description: productEntity.description),
+            verticalSpacing(kSpacingSmall),
+            ProductInfoCard(productEntity: productEntity),
+            verticalSpacing(kSpacingDefault),
+            CustomButton(
+              text: context.localization.add_to_cart,
+              onPressed: () {
+                context.read<CartCubit>().addProduct(productEntity);
+              },
+            ),
+          ],
+        );
+   
+
   }
 }
 
@@ -84,7 +95,10 @@ class ProductInfoCardDiscription extends StatelessWidget {
           iconWidth: 36.w,
           iconSize: 28.sp,
           icon: Icons.add,
-          onPressed: () {},
+          onPressed: () {
+                            context.read<CartCubit>().addProduct(productEntity);
+
+          },
           color: ColorManager.primaryGreen,
           iconColor: ColorManager.pureWhite,
         ),

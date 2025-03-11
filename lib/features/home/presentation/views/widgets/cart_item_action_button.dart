@@ -34,7 +34,7 @@ class CustomShoppingActionButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(100),
           ),
         ),
-        child: Icon(icon, color: iconColor, size: iconSize ?? 24.sp),
+        child: FittedBox(child: Icon(icon, color: iconColor, size: iconSize)),
       ),
     );
   }
