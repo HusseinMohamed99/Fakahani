@@ -14,6 +14,7 @@ import 'package:fakahani/features/general_settings/presentation/views/personal_p
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/main_view.dart';
 import 'package:fakahani/features/home/presentation/views/products_details_view.dart';
+import 'package:fakahani/features/notifications/presentation/views/notifications_view.dart';
 import 'package:fakahani/features/on_boarding/presentation/views/on_boarding_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -68,6 +69,8 @@ class AppRouters {
                 productEntity: arguments as ProductEntity,
               ),
         );
+        case Routes.notificationView:
+        return MaterialPageRoute(builder: (_) => const NotificationsView());
     }
 
     return null;
