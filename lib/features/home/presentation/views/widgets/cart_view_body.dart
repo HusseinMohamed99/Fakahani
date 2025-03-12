@@ -1,8 +1,10 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/widgets/custom_primary_app_bar.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/cart_checkout_button.dart';
@@ -50,6 +52,9 @@ class CartViewBody extends StatelessWidget {
           bottom: context.height * 0.05,
           child: CartCheckoutButton(
             isCartEmpty: isCartEmpty,
+            onPressed: () {
+              context.pushNamed(Routes.checkoutView);
+            },
           ).hPadding(kPaddingDefaultHorizontal),
         ),
       ],

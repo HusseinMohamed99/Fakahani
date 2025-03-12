@@ -11,4 +11,6 @@ class Routes {
   static const aboutUsView = '/aboutUsView';
   static const productDetailsView = '/productDetailsView';
   static const notificationView = '/notificationView';
+  static const checkoutView = '/checkoutView';
+
 }

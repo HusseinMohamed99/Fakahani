@@ -10,10 +10,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class CartCheckoutButton extends StatelessWidget {
   const CartCheckoutButton({
     super.key,
-    required this.isCartEmpty,
+    required this.isCartEmpty, required this.onPressed,
   });
 
   final bool isCartEmpty;
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +23,7 @@ class CartCheckoutButton extends StatelessWidget {
         return CustomButton(
           text:
               '${context.localization.payment} ${context.watch<CartCubit>().cartEntity.calculateTotalPrice()} ${context.localization.egp}',
-          onPressed: () {},
+          onPressed: onPressed,
           backgroundColor:
               isCartEmpty ? ColorManager.mediumGrey : ColorManager.primaryGreen,
         );
