@@ -4,12 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class NotificationsNumberAndReading extends StatelessWidget {
-  const NotificationsNumberAndReading({super.key});
-
+  const NotificationsNumberAndReading({super.key, required this.title, required this.messageNumber});
+  final String title, messageNumber;
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(
@@ -17,7 +16,7 @@ class NotificationsNumberAndReading extends StatelessWidget {
           spacing: 6,
           children: [
             Text(
-              'جديد',
+              title,
               textAlign: TextAlign.right,
               style: TextStyleManager.bold16(
                 context: context,
@@ -27,13 +26,13 @@ class NotificationsNumberAndReading extends StatelessWidget {
             Container(
               width: 22.w,
               height: 22.h,
-              decoration:  const ShapeDecoration(
+              decoration: const ShapeDecoration(
                 color: ColorManager.notificationShape,
                 shape: OvalBorder(),
               ),
               child: FittedBox(
                 child: Text(
-                  '2',
+                 messageNumber,
                   textAlign: TextAlign.right,
                   style: TextStyleManager.bold13(
                     context: context,
