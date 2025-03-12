@@ -235,6 +235,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "save_changes": MessageLookupByLibrary.simpleMessage("حفظ التغييرات"),
     "search": MessageLookupByLibrary.simpleMessage("ابحث"),
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
+    "shipping": MessageLookupByLibrary.simpleMessage("الشحن"),
     "shopping": MessageLookupByLibrary.simpleMessage("و تسوق"),
     "sign_in_successfully": MessageLookupByLibrary.simpleMessage(
       "تم تسجيل الدخول بنجاح",

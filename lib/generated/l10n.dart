@@ -890,6 +890,11 @@ class S {
     );
   }
 
+  /// `Shipping`
+  String get shipping {
+    return Intl.message('Shipping', name: 'shipping', desc: '', args: []);
+  }
+
   /// `Payment`
   String get payment {
     return Intl.message('Payment', name: 'payment', desc: '', args: []);

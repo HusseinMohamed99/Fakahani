@@ -200,6 +200,8 @@
   "@add_to_cart": {},
   "remove_from_cart":"Remove from Cart",
   "@remove_from_cart": {},
+  "shipping":"Shipping",
+  "@shipping": {},
 
   "payment": "Payment",
   "@payment": {},

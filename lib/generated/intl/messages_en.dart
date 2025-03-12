@@ -237,6 +237,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "save_changes": MessageLookupByLibrary.simpleMessage("Save Changes"),
     "search": MessageLookupByLibrary.simpleMessage("Search"),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
+    "shipping": MessageLookupByLibrary.simpleMessage("Shipping"),
     "shopping": MessageLookupByLibrary.simpleMessage("And Shopping"),
     "sign_in_successfully": MessageLookupByLibrary.simpleMessage(
       "Sign in successfully",

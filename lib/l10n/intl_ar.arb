@@ -198,6 +198,8 @@
       "@add_to_cart": {},
       "remove_from_cart":"ازالة من السلة",
       "@remove_from_cart": {},
+      "shipping":"الشحن",
+      "@shipping": {},
 
       "payment": "الدفع",
       "@payment": {},
