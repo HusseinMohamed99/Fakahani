@@ -11,16 +11,20 @@ class CustomPrimaryAppBar extends StatelessWidget {
       {super.key,
       this.isLeading = true,
       this.isTrailing = true,
-      required this.title});
+      required this.title,
+    this.isNotifications = true,
+  });
   final bool isLeading, isTrailing;
   final String title;
+    final bool isNotifications;
+
   @override
   Widget build(BuildContext context) {
     return ListTile(
       contentPadding: EdgeInsets.zero,
       trailing: Visibility(
         visible: isTrailing,
-        child: const CustomNotificationsWidgets(),
+        child:  CustomNotificationsWidgets(isNotifications: isNotifications,),
       ),
       leading: Visibility(
         visible: isLeading,

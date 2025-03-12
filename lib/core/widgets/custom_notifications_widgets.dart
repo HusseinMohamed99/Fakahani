@@ -8,13 +8,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomNotificationsWidgets extends StatelessWidget {
-  const CustomNotificationsWidgets({super.key});
-
+  const CustomNotificationsWidgets({super.key,  this.isNotifications = true});
+  final bool isNotifications;
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        context.pushNamed(Routes.notificationView);
+        if (isNotifications) {
+          context.pushNamed(Routes.notificationView);
+        }
       },
       child: Container(
         padding: const EdgeInsets.symmetric(
