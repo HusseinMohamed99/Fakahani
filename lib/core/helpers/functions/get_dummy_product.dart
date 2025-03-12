@@ -1,12 +1,12 @@
 import 'package:fakahani/core/entities/product_entity.dart';
 
 ProductEntity getDummyProduct() {
-  return ProductEntity(
+  return const ProductEntity(
     name: 'Apple',
     code: '123',
     description: 'Fresh apple',
     price: 2.5,
-    reviews: const [],
+    reviews: [],
     expiryMonth: 6,
     numberOfCalories: 100,
     uintAmount: 1,
