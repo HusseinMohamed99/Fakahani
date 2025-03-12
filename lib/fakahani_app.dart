@@ -16,7 +16,6 @@ class FakahaniApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
     return AdaptiveLayout(
       mobileLayout:
@@ -44,8 +43,6 @@ class FakahaniApp extends StatelessWidget {
                     GlobalCupertinoLocalizations.delegate,
                   ],
                   supportedLocales: S.delegate.supportedLocales,
-                  // Using "navigatorKey.currentState?.pushNamed(route, arguments: arguments);"
-                  // navigatorKey: navigatorKey,
                   onGenerateRoute: appRouter.generateRoute,
                   title: 'Fakahani',
                   initialRoute: getInitialRoute(),
