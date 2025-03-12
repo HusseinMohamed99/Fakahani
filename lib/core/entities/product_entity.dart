@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
 
 class ProductEntity extends Equatable {
-  ProductEntity({
+  const ProductEntity({
     required this.name,
     required this.code,
     required this.description,
@@ -23,7 +23,7 @@ class ProductEntity extends Equatable {
   final String description;
   final num price;
   final bool isFeaturedItem;
-  String? imageURL;
+  final String? imageURL; // Marked as final
   final int expiryMonth;
   final int numberOfCalories;
   final int uintAmount;
