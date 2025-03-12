@@ -27,8 +27,8 @@ class NotificationsNumberAndReading extends StatelessWidget {
             Container(
               width: 22.w,
               height: 22.h,
-              decoration: const ShapeDecoration(
-                color: Color(0xFFEBF9F1),
+              decoration:  const ShapeDecoration(
+                color: ColorManager.notificationShape,
                 shape: OvalBorder(),
               ),
               child: FittedBox(
