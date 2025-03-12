@@ -9,10 +9,7 @@ class CheckOutView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: const CheckOutViewBody().allPadding(
-          vPadding: kPaddingDefaultVertical,
-          hPadding: kPaddingDefaultHorizontal,
-        ),
+        child: const CheckOutViewBody()
       ),
     );
   }
