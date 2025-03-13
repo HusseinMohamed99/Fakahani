@@ -7,9 +7,9 @@ class CheckOutView extends StatelessWidget {
   const CheckOutView({super.key});
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return const Scaffold(
       body: SafeArea(
-        child: const CheckOutViewBody()
+        child: CheckOutViewBody()
       ),
     );
   }
