@@ -200,6 +200,12 @@
       "@remove_from_cart": {},
       "shipping":"الشحن",
       "@shipping": {},
+      "address":"العنوان",
+      "@address": {},
+      "revision":"المراجعة",
+      "@revision": {},
+      "review":"المراجعة",
+      "@review": {},
 
       "payment": "الدفع",
       "@payment": {},

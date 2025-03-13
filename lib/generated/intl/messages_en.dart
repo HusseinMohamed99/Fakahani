@@ -30,6 +30,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "An account already exists with a different credential.",
     ),
     "add_to_cart": MessageLookupByLibrary.simpleMessage("Add to Cart"),
+    "address": MessageLookupByLibrary.simpleMessage("Address"),
     "app_title": MessageLookupByLibrary.simpleMessage("Fakahani"),
     "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
     "best_selling": MessageLookupByLibrary.simpleMessage("Best Selling"),
@@ -234,6 +235,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "remove_from_cart": MessageLookupByLibrary.simpleMessage(
       "Remove from Cart",
     ),
+    "review": MessageLookupByLibrary.simpleMessage("Review"),
+    "revision": MessageLookupByLibrary.simpleMessage("Revision"),
     "save_changes": MessageLookupByLibrary.simpleMessage("Save Changes"),
     "search": MessageLookupByLibrary.simpleMessage("Search"),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
