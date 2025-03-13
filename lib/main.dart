@@ -10,11 +10,14 @@ import 'package:fakahani/fakahani_app.dart';
 import 'package:fakahani/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  final WidgetsBinding  widgetsBinding=WidgetsFlutterBinding.ensureInitialized();
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   await initServices();
+  FlutterNativeSplash.remove();
 
   runApp(FakahaniApp(appRouter: AppRouters()));
 }
