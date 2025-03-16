@@ -9,7 +9,6 @@ class TextDiscription extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       description,
-
       style: TextStyleManager.regular13(
         context: context,
         color: ColorManager.greyishBlue,

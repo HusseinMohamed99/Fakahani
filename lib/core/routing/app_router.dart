@@ -17,12 +17,13 @@ import 'package:fakahani/features/home/presentation/views/main_view.dart';
 import 'package:fakahani/features/home/presentation/views/products_details_view.dart';
 import 'package:fakahani/features/notifications/presentation/views/notifications_view.dart';
 import 'package:fakahani/features/on_boarding/presentation/views/on_boarding_view.dart';
+import 'package:fakahani/features/review/presentation/view/review_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AppRouters {
   Route? generateRoute(RouteSettings settings) {
-    // This arguments to be passed 
+    // This arguments to be passed
     // in any screen like this (arguments as ClassName)
     final arguments = settings.arguments;
 
@@ -71,9 +72,12 @@ class AppRouters {
                 productEntity: arguments as ProductEntity,
               ),
         );
-        case Routes.notificationView:
-        return MaterialPageRoute(builder: (_) => const NotificationsView());   case Routes.checkoutView:
+      case Routes.notificationView:
+        return MaterialPageRoute(builder: (_) => const NotificationsView());
+      case Routes.checkoutView:
         return MaterialPageRoute(builder: (_) => const CheckOutView());
+      case Routes.reviewView:
+        return MaterialPageRoute(builder: (_) => const ReviewView());
     }
 
     return null;

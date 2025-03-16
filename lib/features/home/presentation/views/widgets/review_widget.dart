@@ -1,5 +1,7 @@
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:flutter/material.dart';
@@ -31,7 +33,9 @@ class ReviewWidget extends StatelessWidget {
           ),
         ),
         GestureDetector(
-          onTap: () {},
+          onTap: () {
+            context.pushNamed(Routes.reviewView);
+          },
           child: Text(
             'المراجعه',
             style: TextStyleManager.bold13(
