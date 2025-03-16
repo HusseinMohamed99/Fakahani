@@ -21,7 +21,7 @@ class ProductInfoCard extends StatelessWidget {
           _buildExpiryCard(context),
           _buildOrganicCard(context),
         ]),
-        SizedBox(height: kSpacingDefault.h),
+        verticalSpacing( kSpacingDefault.h),
         _buildRow(context, [
           _buildCaloriesCard(context),
           _buildRatingCard(context),
