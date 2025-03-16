@@ -7,16 +7,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomPrimaryAppBar extends StatelessWidget {
-  const CustomPrimaryAppBar(
-      {super.key,
-      this.isLeading = true,
-      this.isTrailing = true,
-      required this.title,
+  const CustomPrimaryAppBar({
+    super.key,
+    this.isLeading = true,
+    this.isTrailing = true,
+    required this.title,
     this.isNotifications = true,
   });
   final bool isLeading, isTrailing;
   final String title;
-    final bool isNotifications;
+  final bool isNotifications;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +24,7 @@ class CustomPrimaryAppBar extends StatelessWidget {
       contentPadding: EdgeInsets.zero,
       trailing: Visibility(
         visible: isTrailing,
-        child:  CustomNotificationsWidgets(isNotifications: isNotifications,),
+        child: CustomNotificationsWidgets(isNotifications: isNotifications),
       ),
       leading: Visibility(
         visible: isLeading,

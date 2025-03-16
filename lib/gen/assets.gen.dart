@@ -128,6 +128,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/home_in_active.svg
   String get homeInActive => 'assets/images/home_in_active.svg';
 
+  /// File path: assets/images/image_avatr.png
+  AssetGenImage get imageAvatr =>
+      const AssetGenImage('assets/images/image_avatr.png');
+
   /// File path: assets/images/image_test.png
   AssetGenImage get imageTest =>
       const AssetGenImage('assets/images/image_test.png');
@@ -223,6 +227,7 @@ class $AssetsImagesGen {
     heartIcon,
     homeActive,
     homeInActive,
+    imageAvatr,
     imageTest,
     infoCircle,
     logout,

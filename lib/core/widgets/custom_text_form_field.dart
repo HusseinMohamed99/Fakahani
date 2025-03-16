@@ -17,17 +17,19 @@ class CustomTextFormField extends StatelessWidget {
     this.validator,
     this.suffixIconOnTap,
     this.onChanged,
+    this.prefixIcon,
   });
   final String hintText;
   final TextInputType? textInputType;
   final TextEditingController controller;
   final TextInputAction? textInputAction;
   final Widget? suffixIcon;
+  final Widget? prefixIcon;
   final bool? isPassword;
   final void Function(String?)? onSaved;
   final String? Function(String?)? validator;
   final Function()? suffixIconOnTap;
- final void Function(String)? onChanged;
+  final void Function(String)? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +59,10 @@ class CustomTextFormField extends StatelessWidget {
             suffixIcon == null
                 ? null
                 : IconButton(onPressed: suffixIconOnTap, icon: suffixIcon!),
+                     prefixIcon:
+            prefixIcon == null
+                ? null
+                : IconButton(onPressed: (){}, icon: prefixIcon!),
         border: buildOutlineBorder(),
         enabledBorder: buildOutlineBorder(),
         focusedBorder: buildOutlineBorder(),
