@@ -1,6 +1,7 @@
 // Standard padding values
 const double kPaddingLargeHorizontal = 33.0;
 const double kPaddingLargeVertical = 33.0;
+const double kPaddingXLargeVertical = 120.0;
 const double kPaddingDefaultHorizontal = 16.0;
 const double kPaddingDefaultVertical = 16.0;
 const double kPaddingMediumHorizontal = 12.0;

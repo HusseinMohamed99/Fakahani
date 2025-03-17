@@ -1,4 +1,6 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
+import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/address_widget.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/custom_stepper_style.dart';
@@ -28,7 +30,7 @@ class _CustomStepperWidgetState extends State<CustomStepperWidget> {
         controlsDetails.onStepContinue!();
       },
       text: context.localization.next,
-    );
+    ).vPadding(kPaddingXLargeVertical);
   }
 
   void _onStepContinue() {
