@@ -40,6 +40,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "cart": MessageLookupByLibrary.simpleMessage("Cart"),
     "cart_title": MessageLookupByLibrary.simpleMessage("Cart"),
     "change_password": MessageLookupByLibrary.simpleMessage("Change Password"),
+    "city": MessageLookupByLibrary.simpleMessage("City"),
     "confirm_password": MessageLookupByLibrary.simpleMessage(
       "Confirm Password",
     ),
@@ -100,6 +101,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "english": MessageLookupByLibrary.simpleMessage("English"),
     "fak": MessageLookupByLibrary.simpleMessage("Faka"),
     "favorites": MessageLookupByLibrary.simpleMessage("Favorites"),
+    "floor_number": MessageLookupByLibrary.simpleMessage("Flour Number"),
     "forgot_password": MessageLookupByLibrary.simpleMessage("Forgot Password?"),
     "full_name": MessageLookupByLibrary.simpleMessage("Full Name"),
     "full_name_cannot_be_only_numbers": MessageLookupByLibrary.simpleMessage(
@@ -133,6 +135,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "help": MessageLookupByLibrary.simpleMessage("Help"),
     "home": MessageLookupByLibrary.simpleMessage("Home"),
+    "house_number": MessageLookupByLibrary.simpleMessage("House Number"),
     "internal_error_message": MessageLookupByLibrary.simpleMessage(
       "An internal error occurred. Please try again later.",
     ),
@@ -238,6 +241,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "review": MessageLookupByLibrary.simpleMessage("Review"),
     "revision": MessageLookupByLibrary.simpleMessage("Revision"),
+    "save_address": MessageLookupByLibrary.simpleMessage("Save Address"),
     "save_changes": MessageLookupByLibrary.simpleMessage("Save Changes"),
     "search": MessageLookupByLibrary.simpleMessage("Search"),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),

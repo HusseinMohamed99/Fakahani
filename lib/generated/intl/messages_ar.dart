@@ -42,6 +42,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "change_password": MessageLookupByLibrary.simpleMessage(
       "تغيير كلمة المرور",
     ),
+    "city": MessageLookupByLibrary.simpleMessage("المدينة"),
     "confirm_password": MessageLookupByLibrary.simpleMessage(
       "تأكيد كلمة المرور الجديدة",
     ),
@@ -102,6 +103,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "english": MessageLookupByLibrary.simpleMessage("الإنجليزية"),
     "fak": MessageLookupByLibrary.simpleMessage("فكـ"),
     "favorites": MessageLookupByLibrary.simpleMessage("المفضلة"),
+    "floor_number": MessageLookupByLibrary.simpleMessage("رقم الطابق"),
     "forgot_password": MessageLookupByLibrary.simpleMessage(
       "نسيت كلمة المرور؟",
     ),
@@ -133,6 +135,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "have_account": MessageLookupByLibrary.simpleMessage("تمتلك حساب بالفعل؟"),
     "help": MessageLookupByLibrary.simpleMessage("المساعدة"),
     "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+    "house_number": MessageLookupByLibrary.simpleMessage("رقم الشقة"),
     "internal_error_message": MessageLookupByLibrary.simpleMessage(
       "حدث خطأ داخلي. يرجى المحاولة مرة أخرى لاحقًا.",
     ),
@@ -236,6 +239,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "remove_from_cart": MessageLookupByLibrary.simpleMessage("ازالة من السلة"),
     "review": MessageLookupByLibrary.simpleMessage("المراجعة"),
     "revision": MessageLookupByLibrary.simpleMessage("المراجعة"),
+    "save_address": MessageLookupByLibrary.simpleMessage("حفظ العنوان"),
     "save_changes": MessageLookupByLibrary.simpleMessage("حفظ التغييرات"),
     "search": MessageLookupByLibrary.simpleMessage("ابحث"),
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),

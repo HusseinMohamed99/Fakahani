@@ -915,6 +915,41 @@ class S {
     return Intl.message('Next', name: 'next', desc: '', args: []);
   }
 
+  /// `City`
+  String get city {
+    return Intl.message('City', name: 'city', desc: '', args: []);
+  }
+
+  /// `Flour Number`
+  String get floor_number {
+    return Intl.message(
+      'Flour Number',
+      name: 'floor_number',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `House Number`
+  String get house_number {
+    return Intl.message(
+      'House Number',
+      name: 'house_number',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save Address`
+  String get save_address {
+    return Intl.message(
+      'Save Address',
+      name: 'save_address',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Payment`
   String get payment {
     return Intl.message('Payment', name: 'payment', desc: '', args: []);
