@@ -910,6 +910,11 @@ class S {
     return Intl.message('Revision', name: 'revision', desc: '', args: []);
   }
 
+  /// `Next`
+  String get next {
+    return Intl.message('Next', name: 'next', desc: '', args: []);
+  }
+
   /// `Payment`
   String get payment {
     return Intl.message('Payment', name: 'payment', desc: '', args: []);

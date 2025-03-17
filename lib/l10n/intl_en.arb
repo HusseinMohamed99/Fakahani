@@ -208,6 +208,8 @@
   "@review": {},
   "revision":"Revision",
   "@revision": {},
+  "next":"Next",
+  "@next": {},
 
   "payment": "Payment",
   "@payment": {},

@@ -32,4 +32,5 @@ class ColorManager {
   static const Color yellowishBrown = Color(0xFFFFC529);
   static const Color greyishBlue = Color(0xFF969899);
   static const Color forestGreen = Color(0xFF23AA49);
+  static const Color transparentGreen = Color(0x33D9D9D9);
 }

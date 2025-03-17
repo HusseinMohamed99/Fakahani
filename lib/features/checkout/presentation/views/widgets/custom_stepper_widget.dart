@@ -1,4 +1,5 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/address_widget.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/custom_stepper_style.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/payment_widget.dart';
@@ -22,20 +23,11 @@ class _CustomStepperWidgetState extends State<CustomStepperWidget> {
     BuildContext context,
     ControlsDetails controlsDetails,
   ) {
-    return Row(
-      children: [
-        if (controlsDetails.onStepContinue != null)
-          ElevatedButton(
-            onPressed: controlsDetails.onStepContinue,
-            child: const Text('Continue'),
-          ),
-        const SizedBox(width: 10),
-        if (controlsDetails.onStepCancel != null)
-          ElevatedButton(
-            onPressed: controlsDetails.onStepCancel,
-            child: const Text('Back'),
-          ),
-      ],
+    return CustomButton(
+      onPressed: () {
+        controlsDetails.onStepContinue!();
+      },
+      text: context.localization.next,
     );
   }
 
