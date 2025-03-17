@@ -1,6 +1,8 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/theming/color_manager/color_manager.dart';
+import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/address_widget.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/custom_stepper_style.dart';
@@ -113,19 +115,18 @@ class _CustomStepperWidgetState extends State<CustomStepperWidget> {
       return const StepperStyle(icon: Icons.check);
     } else {
       return Container(
-        width: 24.w,
-        height: 24.h,
-        decoration: const BoxDecoration(
-          color: Colors.grey,
-          shape: BoxShape.circle,
+        width: 20.w,
+        height: 20.h,
+        decoration: const ShapeDecoration(
+          color: Color(0xFFF2F3F3),
+          shape: OvalBorder(),
         ),
         child: Center(
           child: Text(
             (index + 1).toString(),
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 12,
-              fontWeight: FontWeight.bold,
+            style: TextStyleManager.semiBold13(
+              context: context,
+              color: ColorManager.darkBlack,
             ),
           ),
         ),
