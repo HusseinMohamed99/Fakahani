@@ -191,6 +191,9 @@ class $AssetsImagesGen {
   AssetGenImage get splashAndroid12 =>
       const AssetGenImage('assets/images/splash_android12.png');
 
+  /// File path: assets/images/success.svg
+  String get success => 'assets/images/success.svg';
+
   /// File path: assets/images/swapHorizontal.svg
   String get swapHorizontal => 'assets/images/swapHorizontal.svg';
 
@@ -246,6 +249,7 @@ class $AssetsImagesGen {
     shapeFeatureItem,
     splash,
     splashAndroid12,
+    success,
     swapHorizontal,
     trash,
     user,
