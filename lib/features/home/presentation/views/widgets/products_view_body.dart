@@ -20,49 +20,52 @@ class ProductsViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: [
-        SliverToBoxAdapter(
-          child: CustomPrimaryAppBar(
-            title: context.localization.products,
-            isLeading: false,
-          ),
-        ),
-        SliverToBoxAdapter(child: verticalSpacing(kSpacingDefault)),
-        const SliverToBoxAdapter(child: CustomSearchTextField()),
-        SliverToBoxAdapter(child: verticalSpacing(kSpacingMedium)),
-        const SliverToBoxAdapter(child: ProductsHeader()),
-        SliverToBoxAdapter(child: verticalSpacing(kSpacingSmall)),
-        SliverToBoxAdapter(
-          child: SizedBox(
-            height: context.height * 0.11,
-            child: BlocBuilder<ProductsCubit, ProductsState>(
-              builder: (context, state) {
-                return ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemBuilder: (context, index) {
-                    if (state is ProductsSuccess) {
-                      return OurProductsHorizontalListView(
-                        productEntity: state.products[index],
+    return Column(
+      children: [CustomPrimaryAppBar(
+                  title: context.localization.products,
+                  isLeading: false,
+                ),verticalSpacing(kSpacingDefault),
+        Expanded(
+          child: CustomScrollView(
+            slivers: [
+          
+              const SliverToBoxAdapter(child: CustomSearchTextField()),
+              SliverToBoxAdapter(child: verticalSpacing(kSpacingMedium)),
+              const SliverToBoxAdapter(child: ProductsHeader()),
+              SliverToBoxAdapter(child: verticalSpacing(kSpacingSmall)),
+              SliverToBoxAdapter(
+                child: SizedBox(
+                  height: context.height * 0.11,
+                  child: BlocBuilder<ProductsCubit, ProductsState>(
+                    builder: (context, state) {
+                      return ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemBuilder: (context, index) {
+                          if (state is ProductsSuccess) {
+                            return OurProductsHorizontalListView(
+                              productEntity: state.products[index],
+                            );
+                          } else {
+                            return const SizedBox();
+                          }
+                        },
+                        itemCount: 6,
                       );
-                    } else {
-                      return const SizedBox();
-                    }
-                  },
-                  itemCount: 6,
-                );
-              },
-            ),
+                    },
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(child: verticalSpacing(kSpacingDefault)),
+              const SliverToBoxAdapter(child: BestSellingHeader()),
+              SliverToBoxAdapter(child: verticalSpacing(kSpacingSmall)),
+              const ProductsGridViewBlocBuilder(),
+            ],
           ),
         ),
-        SliverToBoxAdapter(child: verticalSpacing(kSpacingDefault)),
-        const SliverToBoxAdapter(child: BestSellingHeader()),
-        SliverToBoxAdapter(child: verticalSpacing(kSpacingSmall)),
-        const ProductsGridViewBlocBuilder(),
       ],
     ).allPadding(
-      vPadding: kPaddingDefaultVertical,
-      hPadding: kPaddingDefaultHorizontal,
-    );
+            vPadding: kPaddingDefaultVertical,
+            hPadding: kPaddingDefaultHorizontal,
+          );
   }
 }

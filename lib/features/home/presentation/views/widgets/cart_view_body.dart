@@ -18,44 +18,53 @@ class CartViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isCartEmpty = context.watch<CartCubit>().cartEntity.cartItems.isEmpty;
-    return Stack(
+    final bool isCartEmpty =
+        context.watch<CartCubit>().cartEntity.cartItems.isEmpty;
+    return Column(
       children: [
-        CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(
-              child: CustomPrimaryAppBar(
-                title: context.localization.cart_title,
-                isTrailing: false,
-                isLeading: false,
-              ).onlyPadding(
-                leftPadding: kPaddingDefaultHorizontal,
-                rightPadding: kPaddingDefaultHorizontal,
+        CustomPrimaryAppBar(
+          title: context.localization.cart_title,
+          isTrailing: false,
+          isLeading: false,
+        ).allPadding(
+          hPadding: kPaddingDefaultHorizontal,
+          vPadding: kPaddingDefaultHorizontal,
+        ),
+        verticalSpacing(kSpacingDefault),
+        Expanded(
+          child: Stack(
+            children: [
+              CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: CartHeader(
+                      itemCount:
+                          context
+                              .watch<CartCubit>()
+                              .cartEntity
+                              .cartItems
+                              .length,
+                    ),
+                  ),
+                  SliverToBoxAdapter(child: verticalSpacing(kSpacingXLarge)),
+                  CartListView(
+                    cartItems: context.watch<CartCubit>().cartEntity.cartItems,
+                  ),
+                ],
+              ).vPadding(kPaddingDefaultVertical),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: context.height * 0.05,
+                child: CartCheckoutButton(
+                  isCartEmpty: isCartEmpty,
+                  onPressed: () {
+                    context.pushNamed(Routes.checkoutView);
+                  },
+                ).hPadding(kPaddingDefaultHorizontal),
               ),
-            ),
-            SliverToBoxAdapter(child: verticalSpacing(kSpacingDefault)),
-            SliverToBoxAdapter(
-              child: CartHeader(
-                itemCount:
-                    context.watch<CartCubit>().cartEntity.cartItems.length,
-              ),
-            ),
-            SliverToBoxAdapter(child: verticalSpacing(kSpacingXLarge)),
-            CartListView(
-              cartItems: context.watch<CartCubit>().cartEntity.cartItems,
-            ),
-          ],
-        ).vPadding(kPaddingDefaultVertical),
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: context.height * 0.05,
-          child: CartCheckoutButton(
-            isCartEmpty: isCartEmpty,
-            onPressed: () {
-              context.pushNamed(Routes.checkoutView);
-            },
-          ).hPadding(kPaddingDefaultHorizontal),
+            ],
+          ),
         ),
       ],
     );
