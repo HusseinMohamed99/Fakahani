@@ -15,29 +15,32 @@ class HomeViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: [
-        const SliverToBoxAdapter(child: CustomHomeAppBar()),
-        SliverToBoxAdapter(
-          child: verticalSpacing(kSpacingDefault),
+    return Column(
+      children: [CustomHomeAppBar(), verticalSpacing(kSpacingDefault),
+        Expanded(
+          child: CustomScrollView(
+            slivers: [
+           
+              const SliverToBoxAdapter(child: CustomSearchTextField()),
+              SliverToBoxAdapter(
+                child: verticalSpacing(kSpacingMedium),
+              ),
+              const SliverToBoxAdapter(child: FeaturedList()),
+              SliverToBoxAdapter(
+                child: verticalSpacing(kSpacingMedium),
+              ),
+              const SliverToBoxAdapter(child: BestSellingHeader()),
+              SliverToBoxAdapter(
+                child: verticalSpacing(kSpacingSmall),
+              ),
+              const ProductsGridViewBlocBuilder(),
+            ],
+          ),
         ),
-        const SliverToBoxAdapter(child: CustomSearchTextField()),
-        SliverToBoxAdapter(
-          child: verticalSpacing(kSpacingMedium),
-        ),
-        const SliverToBoxAdapter(child: FeaturedList()),
-        SliverToBoxAdapter(
-          child: verticalSpacing(kSpacingMedium),
-        ),
-        const SliverToBoxAdapter(child: BestSellingHeader()),
-        SliverToBoxAdapter(
-          child: verticalSpacing(kSpacingSmall),
-        ),
-        const ProductsGridViewBlocBuilder(),
       ],
     ).allPadding(
-      vPadding: kPaddingDefaultVertical,
-      hPadding: kPaddingDefaultHorizontal,
-    );
+            vPadding: kPaddingDefaultVertical,
+            hPadding: kPaddingDefaultHorizontal,
+          );
   }
 }
