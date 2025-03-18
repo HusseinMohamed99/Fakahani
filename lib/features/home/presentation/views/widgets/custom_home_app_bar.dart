@@ -7,27 +7,30 @@ import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 
 class CustomHomeAppBar extends StatelessWidget {
-  const CustomHomeAppBar({super.key});
-
+  const CustomHomeAppBar({super.key, this.onTap});
+  final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) {
     return ListTile(
       contentPadding: EdgeInsets.zero,
       trailing: const CustomNotificationsWidgets(),
-      leading: Image.asset(const $AssetsImagesGen().profileImage.path),
+      leading: GestureDetector(
+        onTap: onTap,
+        child: Image.asset(const $AssetsImagesGen().profileImage.path),
+      ),
       title: Text(
         context.localization.good_morning,
         textAlign: TextAlign.right,
-        style: TextStyleManager.regular16(context: context).copyWith(
-          color: ColorManager.mediumGrey,
-        ),
+        style: TextStyleManager.regular16(
+          context: context,
+        ).copyWith(color: ColorManager.mediumGrey),
       ),
       subtitle: Text(
         getUser().name,
         textAlign: TextAlign.right,
-        style: TextStyleManager.bold16(context: context).copyWith(
-          color: ColorManager.darkBlack,
-        ),
+        style: TextStyleManager.bold16(
+          context: context,
+        ).copyWith(color: ColorManager.darkBlack),
       ),
     );
   }

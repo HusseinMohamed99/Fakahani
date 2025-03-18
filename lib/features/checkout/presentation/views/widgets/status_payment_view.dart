@@ -19,6 +19,8 @@ class StatusPaymentBody extends StatelessWidget {
     return Column(
       children: [
         CustomPrimaryAppBar(title: context.localization.payment,isTrailing: false,isLeading: false,),
+        
+
       ],
     );
   }
