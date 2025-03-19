@@ -39,11 +39,14 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        CheckOutSteps(currentStepPage: currentStepPage),
+        CheckOutSteps(
+          currentStepPage: currentStepPage,
+          pageController: pageController,
+        ),
         verticalSpacing(kSpacingLarge),
         Expanded(child: CheckoutStepsPageView(pageController: pageController)),
         CustomButton(
-          text: context.localization.next,
+          text: getNextButtonText(currentStepPage),
           onPressed: () {
             pageController.nextPage(
               duration: const Duration(milliseconds: 300),
@@ -54,5 +57,18 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
         verticalSpacing(kSpacingLarge),
       ],
     );
+  }
+
+  String getNextButtonText(int currentIndex) {
+    switch (currentIndex) {
+      case 0:
+        return context.localization.next;
+      case 1:
+        return context.localization.next;
+      case 2:
+        return 'الدفع عبر PayPal';
+      default:
+        return context.localization.next;
+    }
   }
 }
