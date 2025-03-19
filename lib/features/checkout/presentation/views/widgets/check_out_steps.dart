@@ -3,8 +3,8 @@ import 'package:fakahani/features/checkout/presentation/views/widgets/step_item.
 import 'package:flutter/material.dart';
 
 class CheckOutSteps extends StatelessWidget {
-  const CheckOutSteps({super.key});
-
+  const CheckOutSteps({super.key, required this.currentStepPage});
+final int currentStepPage;
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -12,7 +12,7 @@ class CheckOutSteps extends StatelessWidget {
         return Expanded(
           child: StepItem(
             text: getSteps(context)[index],
-            isActive: true,
+            isActive: index <= currentStepPage,
             index: (index + 1).toString(),
           ),
         );
