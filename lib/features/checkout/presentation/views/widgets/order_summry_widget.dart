@@ -1,0 +1,82 @@
+import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/theming/color_manager/color_manager.dart';
+import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/features/checkout/presentation/views/widgets/payment_item.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+
+
+class OrderSummryWidget extends StatelessWidget {
+  const OrderSummryWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return PaymentItem(
+      title: 'ملخص الطلب',
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'المجموع الفرعي :',
+                style: TextStyleManager.regular13(
+                  context: context,
+                  color: ColorManager.darkGrey,
+                ),
+              ),
+              Text(
+                '150 جنيه',
+                style: TextStyleManager.semiBold16(
+                  context: context,
+                  color: ColorManager.darkBlack,
+                ),
+              ),
+            ],
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                ' التوصيل :',
+                style: TextStyleManager.regular13(
+                  context: context,
+                  color: ColorManager.darkGrey,
+                ),
+              ),
+              Text(
+                '30 جنيه',
+                style: TextStyleManager.semiBold16(
+                  context: context,
+                  color: ColorManager.darkGrey,
+                ),
+              ),
+            ],
+          ),
+          const Divider(thickness: .5, color: Color(0xFFCACECE)),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
+            children: [
+              Text(
+                'الكلي',
+                style: TextStyleManager.bold16(
+                  context: context,
+                  color: ColorManager.darkBlack,
+                ),
+              ),
+              Text(
+                '180 جنيه',
+                style: TextStyleManager.bold16(
+                  context: context,
+                  color: ColorManager.darkBlack,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

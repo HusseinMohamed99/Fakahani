@@ -5,13 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class InActiveStepItem extends StatelessWidget {
-  const InActiveStepItem({super.key, required this.index,required this.text});
-final String index, text;
+  const InActiveStepItem({super.key, required this.index, required this.text});
+  final String index, text;
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
-
       spacing: kSpacingSmaller.w,
       children: [
         CircleAvatar(
