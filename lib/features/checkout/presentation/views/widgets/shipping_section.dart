@@ -19,12 +19,14 @@ class ShippingSection extends StatelessWidget {
           title: 'الدفع عند الاستلام',
           subTitle: 'التسليم من المكان',
           price: '50',
+          isSelected: false,
         ),
         verticalSpacing(kSpacingDefault),
         const ShippingItem(
           title: 'الدفع اونلاين',
           subTitle: 'يرجي تحديد طريقه الدفع',
           price: '100',
+          isSelected: true,
         ),
       ],
     );
@@ -37,11 +39,14 @@ class ShippingItem extends StatelessWidget {
     required this.title,
     required this.subTitle,
     required this.price,
+    required this.isSelected,
   });
   final String title, subTitle, price;
+  final bool isSelected;
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 300),
       width: context.width,
       padding: EdgeInsets.symmetric(
         vertical: kPaddingDefaultVertical.h,
@@ -50,22 +55,24 @@ class ShippingItem extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: ShapeDecoration(
         color: ColorManager.transparentGreen,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(4),
+          side: BorderSide(
+            color:
+                isSelected
+                    ? ColorManager.primaryGreen
+                    : ColorManager.transparentGreen,
+          ),
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: kSpacingSmaller.w,
         children: [
-          Container(
-            width: 18.w,
-            height: 18.h,
-            decoration: const ShapeDecoration(
-              shape: OvalBorder(
-                side: BorderSide(color: ColorManager.mediumGrey),
-              ),
-            ),
-          ),
+          isSelected
+              ? const ActiveShippingItemDot()
+              : const InActiveShippingItemDot(),
           Expanded(
             child: Row(
               children: [
@@ -104,6 +111,39 @@ class ShippingItem extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class ActiveShippingItemDot extends StatelessWidget {
+  const ActiveShippingItemDot({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 18,
+      height: 18,
+      decoration: const ShapeDecoration(
+        color: ColorManager.primaryGreen,
+        shape: OvalBorder(
+          side: BorderSide(width: 4, color: ColorManager.pureWhite),
+        ),
+      ),
+    );
+  }
+}
+
+class InActiveShippingItemDot extends StatelessWidget {
+  const InActiveShippingItemDot({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 18.w,
+      height: 18.h,
+      decoration: const ShapeDecoration(
+        shape: OvalBorder(side: BorderSide(color: ColorManager.mediumGrey)),
       ),
     );
   }
