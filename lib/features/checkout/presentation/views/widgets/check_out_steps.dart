@@ -13,7 +13,7 @@ class CheckOutSteps extends StatelessWidget {
           child: StepItem(
             text: getSteps(context)[index],
             isActive: true,
-            index: index.toString(),
+            index: (index + 1).toString(),
           ),
         );
       }),

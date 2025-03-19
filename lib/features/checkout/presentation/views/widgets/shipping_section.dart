@@ -7,26 +7,40 @@ import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class ShippingSection extends StatelessWidget {
+class ShippingSection extends StatefulWidget {
   const ShippingSection({super.key});
 
+  @override
+  State<ShippingSection> createState() => _ShippingSectionState();
+}
+
+class _ShippingSectionState extends State<ShippingSection> {
+  int selectedIndex = 0;
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         verticalSpacing(kSpacingXLarge),
-        const ShippingItem(
+        ShippingItem(
           title: 'الدفع عند الاستلام',
           subTitle: 'التسليم من المكان',
           price: '50',
-          isSelected: false,
+          isSelected: selectedIndex == 0,
+          onTap: () {
+            selectedIndex = 0;
+            setState(() {});
+          },
         ),
         verticalSpacing(kSpacingDefault),
-        const ShippingItem(
+        ShippingItem(
           title: 'الدفع اونلاين',
           subTitle: 'يرجي تحديد طريقه الدفع',
           price: '100',
-          isSelected: true,
+          isSelected: selectedIndex == 1,
+          onTap: () {
+            selectedIndex = 1;
+            setState(() {});
+          },
         ),
       ],
     );
@@ -40,77 +54,82 @@ class ShippingItem extends StatelessWidget {
     required this.subTitle,
     required this.price,
     required this.isSelected,
+    required this.onTap,
   });
   final String title, subTitle, price;
   final bool isSelected;
+  final VoidCallback onTap;
   @override
   Widget build(BuildContext context) {
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 300),
-      width: context.width,
-      padding: EdgeInsets.symmetric(
-        vertical: kPaddingDefaultVertical.h,
-        horizontal: kPaddingDefaultHorizontal.h,
-      ),
-      clipBehavior: Clip.antiAlias,
-      decoration: ShapeDecoration(
-        color: ColorManager.transparentGreen,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(4),
-          side: BorderSide(
-            color:
-                isSelected
-                    ? ColorManager.primaryGreen
-                    : ColorManager.transparentGreen,
-          ),
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 300),
+        width: context.width,
+        padding: EdgeInsets.symmetric(
+          vertical: kPaddingDefaultVertical.h,
+          horizontal: kPaddingDefaultHorizontal.h,
         ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: kSpacingSmaller.w,
-        children: [
-          isSelected
-              ? const ActiveShippingItemDot()
-              : const InActiveShippingItemDot(),
-          Expanded(
-            child: Row(
-              children: [
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: kSpacingSmaller.h,
-                  children: [
-                    Text(
-                      title,
-                      style: TextStyleManager.semiBold13(
-                        context: context,
-                        color: ColorManager.darkBlack,
-                      ),
-                    ),
-                    Text(
-                      subTitle,
-                      textAlign: TextAlign.right,
-                      style: TextStyleManager.regular13(context: context),
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                Text(
-                  '$price جنيه',
-                  textAlign: TextAlign.end,
-                  style: TextStyleManager.bold13(
-                    context: context,
-                    color: ColorManager.primaryGreen,
-                  ),
-                ),
-              ],
-            ).onlyPadding(
-              leftPadding: kPaddingSmallHorizontal,
-              rightPadding: kPaddingSmallHorizontal,
+        clipBehavior: Clip.antiAlias,
+        decoration: ShapeDecoration(
+          color: ColorManager.transparentGreen,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(4),
+            side: BorderSide(
+              color:
+                  isSelected
+                      ? ColorManager.primaryGreen
+                      : ColorManager.transparentGreen,
             ),
           ),
-        ],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: kSpacingSmaller.w,
+          children: [
+            isSelected
+                ? const ActiveShippingItemDot()
+                : const InActiveShippingItemDot(),
+            Expanded(
+              child: Row(
+                children: [
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: kSpacingSmaller.h,
+                    children: [
+                      Text(
+                        title,
+                        style: TextStyleManager.semiBold13(
+                          context: context,
+                          color: ColorManager.darkBlack,
+                        ),
+                      ),
+                      Text(
+                        subTitle,
+                        textAlign: TextAlign.right,
+                        style: TextStyleManager.regular13(context: context),
+                      ),
+                    ],
+                  ),
+                  const Spacer(),
+                  Text(
+                    '$price جنيه',
+                    textAlign: TextAlign.end,
+                    style: TextStyleManager.bold13(
+                      context: context,
+                      color: ColorManager.primaryGreen,
+                    ),
+                  ),
+                ],
+              ).onlyPadding(
+                leftPadding: kPaddingSmallHorizontal,
+                rightPadding: kPaddingSmallHorizontal,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
