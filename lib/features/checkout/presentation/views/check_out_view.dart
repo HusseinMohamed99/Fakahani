@@ -1,5 +1,7 @@
+import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/widgets/custom_secondary_app_bar.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_view_body.dart';
 import 'package:flutter/material.dart';
 
@@ -7,9 +9,10 @@ class CheckOutView extends StatelessWidget {
   const CheckOutView({super.key});
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: SafeArea(
-        child: CheckOutViewBody()
+    return  Scaffold(
+      appBar: customSecondaryAppBar(context,    title: context.localization.shipping,) ,
+      body:  SafeArea(
+        child: CheckOutViewBody().allPadding(vPadding: kPaddingDefaultVertical, hPadding: kPaddingDefaultHorizontal),
       ),
     );
   }
