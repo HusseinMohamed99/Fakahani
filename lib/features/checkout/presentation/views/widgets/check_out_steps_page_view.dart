@@ -1,7 +1,3 @@
-import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
-import 'package:fakahani/core/helpers/responsive/spacing.dart';
-import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
-import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/address_input_section.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_steps.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/payment_section.dart';
@@ -25,12 +21,12 @@ class CheckoutStepsPageView extends StatelessWidget {
       itemCount: getSteps(context).length,
     );
   }
-}
 
-List<Widget> getPages() {
-  return [
-    const ShippingSection(),
-    const AddressInputSection(),
-    const PaymentSection(),
-  ];
+  List<Widget> getPages() {
+    return [
+      const ShippingSection(),
+      const AddressInputSection(),
+      PaymentSection(pageController: pageController),
+    ];
+  }
 }

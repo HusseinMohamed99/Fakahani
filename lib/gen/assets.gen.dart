@@ -139,6 +139,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/info-circle.svg
   String get infoCircle => 'assets/images/info-circle.svg';
 
+  /// File path: assets/images/location.svg
+  String get location => 'assets/images/location.svg';
+
   /// File path: assets/images/logout.svg
   String get logout => 'assets/images/logout.svg';
 
@@ -233,6 +236,7 @@ class $AssetsImagesGen {
     imageAvatr,
     imageTest,
     infoCircle,
+    location,
     logout,
     magicpen,
     notificationIcon,
