@@ -26,6 +26,5 @@ List<String> getSteps(BuildContext context) {
     context.localization.shipping,
     context.localization.address,
     context.localization.payment,
-    context.localization.revision,
   ];
 }
