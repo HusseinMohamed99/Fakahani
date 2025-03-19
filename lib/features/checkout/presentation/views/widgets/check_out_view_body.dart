@@ -36,7 +36,14 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
         const CheckOutSteps(),
         verticalSpacing(kSpacingLarge),
         Expanded(child: CheckoutStepsPageView(pageController: pageController)),
-        CustomButton(text: context.localization.next, onPressed: () {}),
+        CustomButton(text: context.localization.next, onPressed: () 
+        {
+            pageController.nextPage(
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeIn,
+            );
+            
+        }),
         verticalSpacing(kSpacingLarge),
       ],
     );
