@@ -9,10 +9,16 @@ class CheckOutView extends StatelessWidget {
   const CheckOutView({super.key});
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
-      appBar: customSecondaryAppBar(context,    title: context.localization.shipping,) ,
-      body:  SafeArea(
-        child: CheckOutViewBody().allPadding(vPadding: kPaddingDefaultVertical, hPadding: kPaddingDefaultHorizontal),
+    return Scaffold(
+      appBar: customSecondaryAppBar(
+        context,
+        title: context.localization.shipping,
+      ),
+      body: SafeArea(
+        child: const CheckOutViewBody().allPadding(
+          vPadding: kPaddingDefaultVertical,
+          hPadding: kPaddingDefaultHorizontal,
+        ),
       ),
     );
   }

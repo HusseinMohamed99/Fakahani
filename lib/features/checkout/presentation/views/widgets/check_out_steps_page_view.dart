@@ -1,0 +1,35 @@
+import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/responsive/spacing.dart';
+import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/widgets/custom_button.dart';
+import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_steps.dart';
+import 'package:fakahani/features/checkout/presentation/views/widgets/shipping_section.dart';
+import 'package:flutter/material.dart';
+
+class CheckoutStepsPageView extends StatelessWidget {
+  const CheckoutStepsPageView({super.key, required this.pageController});
+
+  final PageController pageController;
+
+  @override
+  Widget build(BuildContext context) {
+    return PageView.builder(
+      controller: pageController,
+      physics: const NeverScrollableScrollPhysics(),
+
+      itemBuilder: (context, index) {
+        return getPages()[index];
+      },
+      itemCount: getSteps(context).length,
+    );
+  }
+}
+
+List<Widget> getPages() {
+  return [
+    const ShippingSection(),
+    const SizedBox(),
+    const Placeholder(),
+    const SizedBox(),
+  ];
+}
