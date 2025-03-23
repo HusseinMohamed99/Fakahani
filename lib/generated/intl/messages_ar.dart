@@ -100,6 +100,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "email_valid": MessageLookupByLibrary.simpleMessage(
       "الرجاء إدخال عنوان بريد إلكتروني صالح",
     ),
+    "empty_cart": MessageLookupByLibrary.simpleMessage("سلة التسوق فارغة"),
     "english": MessageLookupByLibrary.simpleMessage("الإنجليزية"),
     "fak": MessageLookupByLibrary.simpleMessage("فكـ"),
     "favorites": MessageLookupByLibrary.simpleMessage("المفضلة"),

@@ -218,6 +218,8 @@
   "@house_number": {},
   "save_address":"Save Address",
   "@save_address": {},
+  "empty_cart":"Cart is empty",
+  "@empty_cart": {},
 
   "payment": "Payment",
   "@payment": {},

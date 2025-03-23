@@ -1,6 +1,7 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
+import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
@@ -18,8 +19,6 @@ class CartViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isCartEmpty =
-        context.watch<CartCubit>().cartEntity.cartItems.isEmpty;
     return Column(
       children: [
         CustomPrimaryAppBar(
@@ -56,12 +55,7 @@ class CartViewBody extends StatelessWidget {
                 left: 0,
                 right: 0,
                 bottom: context.height * 0.05,
-                child: CartCheckoutButton(
-                  isCartEmpty: isCartEmpty,
-                  onPressed: () {
-                    context.pushNamed(Routes.checkoutView);
-                  },
-                ).hPadding(kPaddingDefaultHorizontal),
+                child: const CartCheckoutButton().hPadding(kPaddingDefaultHorizontal),
               ),
             ],
           ),

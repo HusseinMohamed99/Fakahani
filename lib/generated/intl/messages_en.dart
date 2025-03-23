@@ -98,6 +98,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "email_valid": MessageLookupByLibrary.simpleMessage(
       "Please enter a valid email address",
     ),
+    "empty_cart": MessageLookupByLibrary.simpleMessage("Cart is empty"),
     "english": MessageLookupByLibrary.simpleMessage("English"),
     "fak": MessageLookupByLibrary.simpleMessage("Faka"),
     "favorites": MessageLookupByLibrary.simpleMessage("Favorites"),

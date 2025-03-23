@@ -950,6 +950,16 @@ class S {
     );
   }
 
+  /// `Cart is empty`
+  String get empty_cart {
+    return Intl.message(
+      'Cart is empty',
+      name: 'empty_cart',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Payment`
   String get payment {
     return Intl.message('Payment', name: 'payment', desc: '', args: []);

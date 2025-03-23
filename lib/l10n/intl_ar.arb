@@ -216,6 +216,8 @@
   "@house_number": {},
   "save_address":"حفظ العنوان",
   "@save_address": {},
+  "empty_cart":"سلة التسوق فارغة",
+  "@empty_cart": {},
 
       "payment": "الدفع",
       "@payment": {},
