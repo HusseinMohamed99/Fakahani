@@ -25,11 +25,8 @@ class CartViewBody extends StatelessWidget {
           title: context.localization.cart_title,
           isTrailing: false,
           isLeading: false,
-        ).allPadding(
-          hPadding: kPaddingDefaultHorizontal,
-          vPadding: kPaddingDefaultHorizontal,
-        ),
-        verticalSpacing(kSpacingDefault),
+        ).hPadding(kPaddingDefaultHorizontal),
+
         Expanded(
           child: Stack(
             children: [

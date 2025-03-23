@@ -2,9 +2,11 @@ import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_secondary_app_bar.dart';
+import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_view_body.dart';
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class CheckOutView extends StatelessWidget {
   const CheckOutView({super.key, required this.cartItem});
@@ -16,10 +18,13 @@ class CheckOutView extends StatelessWidget {
         context,
         title: context.localization.shipping,
       ),
-      body: SafeArea(
-        child: const CheckOutViewBody().allPadding(
-          vPadding: kPaddingDefaultVertical,
-          hPadding: kPaddingDefaultHorizontal,
+      body: Provider.value(
+        value: OrderEntity(cartItem),
+        child: SafeArea(
+          child: const CheckOutViewBody().allPadding(
+            vPadding: kPaddingDefaultVertical,
+            hPadding: kPaddingDefaultHorizontal,
+          ),
         ),
       ),
     );
