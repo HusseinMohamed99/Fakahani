@@ -55,7 +55,9 @@ class CartViewBody extends StatelessWidget {
                 left: 0,
                 right: 0,
                 bottom: context.height * 0.05,
-                child: const CartCheckoutButton().hPadding(kPaddingDefaultHorizontal),
+                child: const CartCheckoutButton().hPadding(
+                  kPaddingDefaultHorizontal,
+                ),
               ),
             ],
           ),
