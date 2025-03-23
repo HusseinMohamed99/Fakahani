@@ -5,10 +5,8 @@ import 'package:fakahani/features/checkout/presentation/views/widgets/payment_it
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
-
-class OrderSummryWidget extends StatelessWidget {
-  const OrderSummryWidget({super.key});
+class OrderSummaryWidget extends StatelessWidget {
+  const OrderSummaryWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
