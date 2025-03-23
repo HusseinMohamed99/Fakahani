@@ -3,10 +3,12 @@ import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_secondary_app_bar.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_view_body.dart';
+import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 import 'package:flutter/material.dart';
 
 class CheckOutView extends StatelessWidget {
-  const CheckOutView({super.key});
+  const CheckOutView({super.key, required this.cartItem});
+  final List<CartItemEntity> cartItem;
   @override
   Widget build(BuildContext context) {
     return Scaffold(

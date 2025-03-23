@@ -31,7 +31,10 @@ class CartCheckoutButton extends StatelessWidget {
                         .cartEntity
                         .cartItems
                         .isNotEmpty) {
-                      context.pushNamed(Routes.checkoutView);
+                      context.pushNamed(Routes.checkoutView,arguments: context
+                        .read<CartCubit>()
+                        .cartEntity
+                        .cartItems);
                     } else {
                       context.showSnackBar(context.localization.empty_cart);
                     }
