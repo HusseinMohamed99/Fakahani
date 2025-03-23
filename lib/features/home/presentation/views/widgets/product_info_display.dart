@@ -34,12 +34,7 @@ class ProductInfoDisplay extends StatelessWidget {
         verticalSpacing(kSpacingSmall),
         ProductInfoCard(productEntity: productEntity),
         verticalSpacing(kSpacingDefault),
-        CustomButton(
-          text: context.localization.add_to_cart,
-          onPressed: () {
-            context.read<CartCubit>().addProduct(productEntity);
-          },
-        ),
+        CustomButton(text: context.localization.add_to_cart, onPressed: () {}),
       ],
     );
   }
