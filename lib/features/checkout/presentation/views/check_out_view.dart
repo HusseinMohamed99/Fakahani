@@ -4,13 +4,14 @@ import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_secondary_app_bar.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_view_body.dart';
+import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class CheckOutView extends StatelessWidget {
-  const CheckOutView({super.key, required this.cartItem});
-  final List<CartItemEntity> cartItem;
+  const CheckOutView({super.key, required this.cartEntity});
+  final CartEntity cartEntity;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -19,7 +20,7 @@ class CheckOutView extends StatelessWidget {
         title: context.localization.shipping,
       ),
       body: Provider.value(
-        value: OrderEntity(cartItem),
+        value: OrderEntity(cartEntity),
         child: SafeArea(
           child: const CheckOutViewBody().allPadding(
             vPadding: kPaddingDefaultVertical,

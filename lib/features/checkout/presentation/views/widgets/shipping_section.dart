@@ -4,7 +4,9 @@ import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ShippingSection extends StatefulWidget {
@@ -24,7 +26,11 @@ class _ShippingSectionState extends State<ShippingSection> {
         ShippingItem(
           title: 'الدفع عند الاستلام',
           subTitle: 'التسليم من المكان',
-          price: '50',
+          price:
+              (
+                context.read<OrderEntity>().cartEntity.calculateTotalPrice() +
+                    60,
+              ).toString(),
           isSelected: selectedIndex == 0,
           onTap: () {
             selectedIndex = 0;
@@ -35,7 +41,12 @@ class _ShippingSectionState extends State<ShippingSection> {
         ShippingItem(
           title: 'الدفع اونلاين',
           subTitle: 'يرجي تحديد طريقه الدفع',
-          price: '100',
+          price:
+              context
+                  .read<OrderEntity>()
+                  .cartEntity
+                  .calculateTotalPrice()
+                  .toString(),
           isSelected: selectedIndex == 1,
           onTap: () {
             selectedIndex = 1;
