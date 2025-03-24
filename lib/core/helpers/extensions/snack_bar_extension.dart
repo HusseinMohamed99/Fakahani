@@ -6,6 +6,8 @@ extension SnackBarExtension on BuildContext {
   void showSnackBar(String message) {
     ScaffoldMessenger.of(this).showSnackBar(
      SnackBar(
+      behavior: SnackBarBehavior.floating,
+      duration: const Duration(seconds: 1),
       backgroundColor: ColorManager.darkGrey,
       content: Text(
         message,

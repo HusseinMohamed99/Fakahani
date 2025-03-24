@@ -27,10 +27,9 @@ class _ShippingSectionState extends State<ShippingSection> {
           title: 'الدفع عند الاستلام',
           subTitle: 'التسليم من المكان',
           price:
-              (
-                context.read<OrderEntity>().cartEntity.calculateTotalPrice() +
-                    60,
-              ).toString(),
+              (context.read<OrderEntity>().cartEntity.calculateTotalPrice() +
+                      60)
+                  .toString(),
           isSelected: selectedIndex == 0,
           onTap: () {
             selectedIndex = 0;
