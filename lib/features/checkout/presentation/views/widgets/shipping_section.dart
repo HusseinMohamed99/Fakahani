@@ -16,11 +16,13 @@ class ShippingSection extends StatefulWidget {
   State<ShippingSection> createState() => _ShippingSectionState();
 }
 
-class _ShippingSectionState extends State<ShippingSection> {
+class _ShippingSectionState extends State<ShippingSection>
+    with AutomaticKeepAliveClientMixin {
   int selectedIndex = -1;
   @override
   Widget build(BuildContext context) {
-    var orderEntity = context.read<OrderEntity>();
+    super.build(context);
+    final orderEntity = context.read<OrderEntity>();
     return Column(
       children: [
         verticalSpacing(kSpacingXLarge),
@@ -39,8 +41,7 @@ class _ShippingSectionState extends State<ShippingSection> {
         ShippingItem(
           title: 'الدفع اونلاين',
           subTitle: 'يرجي تحديد طريقه الدفع',
-          price:
-             orderEntity.cartEntity.calculateTotalPrice().toString(),
+          price: orderEntity.cartEntity.calculateTotalPrice().toString(),
           isSelected: selectedIndex == 1,
           onTap: () {
             selectedIndex = 1;
@@ -51,6 +52,9 @@ class _ShippingSectionState extends State<ShippingSection> {
       ],
     );
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }
 
 class ShippingItem extends StatelessWidget {
