@@ -3,64 +3,102 @@ import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_text_form_field.dart';
+import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AddressInputSection extends StatelessWidget {
-  const AddressInputSection({super.key});
-
+  const AddressInputSection({super.key, required this.formKey, required this.valueListenable});
+  final GlobalKey<FormState> formKey;
+  final ValueListenable<AutovalidateMode> valueListenable;
   @override
   Widget build(BuildContext context) {
-    final controller = TextEditingController();
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(
-          child: Column(
-            spacing: kSpacingSmall.h,
-            children: [
-              verticalSpacing(kSpacingDefault),
-              CustomTextFormField(
-                hintText: context.localization.full_name,
-                controller: controller,
-              ),
-              CustomTextFormField(
-                hintText: context.localization.email,
-                controller: controller,
-                textInputType: TextInputType.emailAddress,
-              ),
-              CustomTextFormField(
-                hintText: context.localization.phone_number,
-                controller: controller,
-                textInputType: TextInputType.phone,
-              ),
-              CustomTextFormField(
-                hintText: context.localization.address,
-                controller: controller,
-                textInputType: TextInputType.streetAddress,
-              ),
-              CustomTextFormField(
-                hintText: context.localization.city,
-                controller: controller,
-              ),
-              CustomTextFormField(
-                hintText: context.localization.floor_number,
-                controller: controller,
-                textInputType: TextInputType.number,
-              ),
-              CustomTextFormField(
-                hintText: context.localization.house_number,
-                controller: controller,
-              ),
-              Row(
-                children: [
-                  Switch.adaptive(value: true, onChanged: (v) {}),
-                  Text(
-                    context.localization.save_address,
-                    style: TextStyleManager.semiBold13(context: context),
+          child: ValueListenableBuilder<AutovalidateMode>(
+            valueListenable: valueListenable,
+            builder:
+                (context, value, child) => Form(
+                  key: formKey,
+                  autovalidateMode: value,
+                  child: Column(
+                    spacing: kSpacingSmall.h,
+                    children: [
+                      verticalSpacing(kSpacingDefault),
+                      CustomTextFormField(
+                        hintText: context.localization.full_name,
+                        onSaved: (value) {
+                          context
+                              .read<OrderEntity>()
+                              .shippingAddressEntity!
+                              .name = value;
+                        },
+                      ),
+                      CustomTextFormField(
+                        hintText: context.localization.email,
+                        textInputType: TextInputType.emailAddress,
+                        onSaved: (value) {
+                          context
+                              .read<OrderEntity>()
+                              .shippingAddressEntity!
+                              .email = value;
+                        },
+                      ),
+                      CustomTextFormField(
+                        hintText: context.localization.phone_number,
+                        textInputType: TextInputType.phone,
+                        onSaved: (value) {
+                          context
+                              .read<OrderEntity>()
+                              .shippingAddressEntity!
+                              .phone = value;
+                        },
+                      ),
+                      CustomTextFormField(
+                        hintText: context.localization.address,
+                        textInputType: TextInputType.streetAddress,
+                        onSaved: (value) {
+                          context
+                              .read<OrderEntity>()
+                              .shippingAddressEntity!
+                              .address = value;
+                        },
+                      ),
+                      CustomTextFormField(
+                        hintText: context.localization.city,
+                        onSaved: (value) {
+                          context
+                              .read<OrderEntity>()
+                              .shippingAddressEntity!
+                              .city = value;
+                        },
+                      ),
+                      CustomTextFormField(
+                        hintText: context.localization.floor_number,
+                        textInputType: TextInputType.number,
+                        onSaved: (value) {
+                          context
+                              .read<OrderEntity>()
+                              .shippingAddressEntity!
+                              .floar = value;
+                        },
+                      ),
+                      CustomTextFormField(
+                        hintText: context.localization.house_number,
+                        textInputType: TextInputType.number,
+                        onSaved: (value) {
+                          context
+                              .read<OrderEntity>()
+                              .shippingAddressEntity!
+                              .floarDetails = value;
+                        },
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            ],
+                ),
           ),
         ),
       ],

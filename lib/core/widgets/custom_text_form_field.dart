@@ -1,3 +1,4 @@
+import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
@@ -9,7 +10,7 @@ class CustomTextFormField extends StatelessWidget {
     super.key,
     required this.hintText,
     this.textInputType,
-    required this.controller,
+    this.controller,
     this.textInputAction,
     this.suffixIcon,
     this.isPassword,
@@ -21,7 +22,7 @@ class CustomTextFormField extends StatelessWidget {
   });
   final String hintText;
   final TextInputType? textInputType;
-  final TextEditingController controller;
+  final TextEditingController? controller;
   final TextInputAction? textInputAction;
   final Widget? suffixIcon;
   final Widget? prefixIcon;
@@ -36,12 +37,16 @@ class CustomTextFormField extends StatelessWidget {
     return TextFormField(
       onChanged: onChanged,
       obscuringCharacter: '*',
-      controller: controller,
+      controller: controller ?? TextEditingController(),
       keyboardType: textInputType ?? TextInputType.text,
       textInputAction: textInputAction ?? TextInputAction.next,
       onSaved: onSaved,
       obscureText: isPassword ?? false,
-      validator: validator,
+      validator:
+          validator ??
+          (v) {
+            return 'هذا الحقل مطلوب';
+          },
       style: TextStyleManager.semiBold16(
         context: context,
         color: ColorManager.darkBlack,
@@ -59,10 +64,10 @@ class CustomTextFormField extends StatelessWidget {
             suffixIcon == null
                 ? null
                 : IconButton(onPressed: suffixIconOnTap, icon: suffixIcon!),
-                     prefixIcon:
+        prefixIcon:
             prefixIcon == null
                 ? null
-                : IconButton(onPressed: (){}, icon: prefixIcon!),
+                : IconButton(onPressed: () {}, icon: prefixIcon!),
         border: buildOutlineBorder(),
         enabledBorder: buildOutlineBorder(),
         focusedBorder: buildOutlineBorder(),

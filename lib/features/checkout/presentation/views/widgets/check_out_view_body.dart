@@ -18,6 +18,7 @@ class CheckOutViewBody extends StatefulWidget {
 
 class _CheckOutViewBodyState extends State<CheckOutViewBody> {
   late PageController pageController;
+  ValueNotifier<AutovalidateMode> valueNotifier = ValueNotifier(AutovalidateMode.disabled);
 
   @override
   void initState() {
@@ -33,10 +34,12 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
   @override
   void dispose() {
     pageController.dispose();
+    valueNotifier.dispose();
     super.dispose();
   }
 
   int currentStepPage = 0;
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -47,23 +50,37 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
           pageController: pageController,
         ),
         verticalSpacing(kSpacingLarge),
-        Expanded(child: CheckoutStepsPageView(pageController: pageController)),
+        Expanded(
+          child: CheckoutStepsPageView(
+            pageController: pageController,
+            formKey: formKey,
+            valueListenable: valueNotifier,
+          ),
+        ),
         CustomButton(
           text: getNextButtonText(currentStepPage),
           onPressed: () {
-            if (context.read<OrderEntity>().payWithCash != null) {
-              pageController.nextPage(
-                duration: const Duration(milliseconds: 300),
-                curve: Curves.easeIn,
-              );
+            if (currentStepPage == 0) {
+              _handleShippingSectionValidation(context);
             } else {
-              context.showSnackBar('يرجي تحديد طريقه الدفع');
+              _handleAddressSectionValidation(context);
             }
           },
         ),
         verticalSpacing(kSpacingLarge),
       ],
     );
+  }
+
+  void _handleShippingSectionValidation(BuildContext context) {
+    if (context.read<OrderEntity>().payWithCash != null) {
+      pageController.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeIn,
+      );
+    } else {
+      context.showSnackBar('يرجي تحديد طريقه الدفع');
+    }
   }
 
   String getNextButtonText(int currentIndex) {
@@ -76,6 +93,19 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
         return 'الدفع عبر PayPal';
       default:
         return context.localization.next;
+    }
+  }
+
+  void _handleAddressSectionValidation(BuildContext context) {
+    if (formKey.currentState!.validate()) {
+      formKey.currentState!.save();
+      pageController.animateToPage(
+        currentStepPage + 1,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeIn,
+      );
+    } else {
+      valueNotifier.value = AutovalidateMode.onUserInteraction;
     }
   }
 }

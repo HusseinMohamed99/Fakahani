@@ -6,5 +6,5 @@ class OrderEntity {
 
   final CartEntity cartEntity;
   bool? payWithCash;
-  final ShippingAddressEntity? shippingAddressEntity;
+  ShippingAddressEntity? shippingAddressEntity =ShippingAddressEntity();
 }
