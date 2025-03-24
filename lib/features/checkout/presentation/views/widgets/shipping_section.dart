@@ -17,7 +17,7 @@ class ShippingSection extends StatefulWidget {
 }
 
 class _ShippingSectionState extends State<ShippingSection> {
-  int selectedIndex = 0;
+  int selectedIndex = -1;
   @override
   Widget build(BuildContext context) {
     return Column(

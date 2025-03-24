@@ -36,7 +36,7 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
     super.dispose();
   }
 
-  int currentStepPage = -1;
+  int currentStepPage = 0;
 
   @override
   Widget build(BuildContext context) {
