@@ -5,7 +5,6 @@ import 'package:fakahani/core/widgets/custom_secondary_app_bar.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_view_body.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
-import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

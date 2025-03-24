@@ -1,10 +1,13 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
+import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_steps.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_steps_page_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CheckOutViewBody extends StatefulWidget {
   const CheckOutViewBody({super.key});
@@ -33,7 +36,7 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
     super.dispose();
   }
 
-  int currentStepPage = 0;
+  int currentStepPage = -1;
 
   @override
   Widget build(BuildContext context) {
@@ -48,10 +51,14 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
         CustomButton(
           text: getNextButtonText(currentStepPage),
           onPressed: () {
-            pageController.nextPage(
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeIn,
-            );
+            if (context.read<OrderEntity>().payWithCash != null) {
+              pageController.nextPage(
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeIn,
+              );
+            } else {
+              context.showSnackBar('يرجي تحديد طريقه الدفع');
+            }
           },
         ),
         verticalSpacing(kSpacingLarge),

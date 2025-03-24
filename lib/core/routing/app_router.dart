@@ -13,7 +13,6 @@ import 'package:fakahani/features/general_settings/presentation/views/my_order_v
 import 'package:fakahani/features/general_settings/presentation/views/my_wishlist_view.dart';
 import 'package:fakahani/features/general_settings/presentation/views/personal_profile_view.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
-import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/main_view.dart';
 import 'package:fakahani/features/home/presentation/views/products_details_view.dart';
@@ -77,9 +76,9 @@ class AppRouters {
       case Routes.notificationView:
         return MaterialPageRoute(builder: (_) => const NotificationsView());
       case Routes.checkoutView:
-        return MaterialPageRoute(builder: (_) =>  CheckOutView(
-          cartEntity: arguments as CartEntity,
-        ));
+        return MaterialPageRoute(
+          builder: (_) => CheckOutView(cartEntity: arguments as CartEntity),
+        );
       case Routes.reviewView:
         return MaterialPageRoute(builder: (_) => const ReviewView());
     }
