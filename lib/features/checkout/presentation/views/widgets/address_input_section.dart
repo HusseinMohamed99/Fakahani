@@ -10,7 +10,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AddressInputSection extends StatelessWidget {
-  const AddressInputSection({super.key, required this.formKey, required this.valueListenable});
+  const AddressInputSection({
+    super.key,
+    required this.formKey,
+    required this.valueListenable,
+  });
   final GlobalKey<FormState> formKey;
   final ValueListenable<AutovalidateMode> valueListenable;
   @override

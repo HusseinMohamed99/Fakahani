@@ -45,7 +45,10 @@ class CustomTextFormField extends StatelessWidget {
       validator:
           validator ??
           (v) {
-            return 'هذا الحقل مطلوب';
+            if (v == null || v.isEmpty) {
+              return 'هذا الحقل مطلوب';
+            }
+            return null;
           },
       style: TextStyleManager.semiBold16(
         context: context,
