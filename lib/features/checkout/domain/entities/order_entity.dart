@@ -2,9 +2,9 @@ import 'package:fakahani/features/checkout/domain/entities/shipping_address_enti
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 
 class OrderEntity {
-  OrderEntity(this.cartEntity, {this.payWithCash, this.shippingAddressEntity});
+  OrderEntity(this.cartEntity, {this.payWithCash});
 
   final CartEntity cartEntity;
   bool? payWithCash;
-  ShippingAddressEntity? shippingAddressEntity =ShippingAddressEntity();
+  ShippingAddressEntity? shippingAddressEntity = ShippingAddressEntity();
 }
