@@ -20,20 +20,19 @@ class _ShippingSectionState extends State<ShippingSection> {
   int selectedIndex = -1;
   @override
   Widget build(BuildContext context) {
+    var orderEntity = context.read<OrderEntity>();
     return Column(
       children: [
         verticalSpacing(kSpacingXLarge),
         ShippingItem(
           title: 'الدفع عند الاستلام',
           subTitle: 'التسليم من المكان',
-          price:
-              (context.read<OrderEntity>().cartEntity.calculateTotalPrice() +
-                      60)
-                  .toString(),
+          price: (orderEntity.cartEntity.calculateTotalPrice() + 60).toString(),
           isSelected: selectedIndex == 0,
           onTap: () {
             selectedIndex = 0;
             setState(() {});
+            orderEntity.payWithCash = true;
           },
         ),
         verticalSpacing(kSpacingDefault),
@@ -41,15 +40,12 @@ class _ShippingSectionState extends State<ShippingSection> {
           title: 'الدفع اونلاين',
           subTitle: 'يرجي تحديد طريقه الدفع',
           price:
-              context
-                  .read<OrderEntity>()
-                  .cartEntity
-                  .calculateTotalPrice()
-                  .toString(),
+             orderEntity.cartEntity.calculateTotalPrice().toString(),
           isSelected: selectedIndex == 1,
           onTap: () {
             selectedIndex = 1;
             setState(() {});
+            orderEntity.payWithCash = false;
           },
         ),
       ],

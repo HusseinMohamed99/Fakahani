@@ -5,6 +5,6 @@ class OrderEntity {
   OrderEntity(this.cartEntity, {this.payWithCash, this.shippingAddressEntity});
 
   final CartEntity cartEntity;
-  final bool? payWithCash;
+  bool? payWithCash;
   final ShippingAddressEntity? shippingAddressEntity;
 }
