@@ -8,4 +8,27 @@ class OrderEntity {
   bool? payWithCash;
   ShippingAddressEntity? shippingAddressEntity = ShippingAddressEntity();
   final String userID;
+
+  double calculateShippingCost() {
+    if (payWithCash!) {
+      return 30;
+    } else {
+      return 0;
+    }
+  }
+
+  double calcualteShippingDiscount() {
+    return 0;
+  }
+
+  double calculateTotalPriceAfterDiscountAndShipping() {
+    return cartEntity.calculateTotalPrice() +
+        calculateShippingCost() -
+        calcualteShippingDiscount();
+  }
+
+  @override
+  String toString() {
+    return 'OrderEntity{userID: $userID, cartEntity: $cartEntity, payWithCash: $payWithCash, shippingAddressEntity: $shippingAddressEntity}';
+  }
 }
