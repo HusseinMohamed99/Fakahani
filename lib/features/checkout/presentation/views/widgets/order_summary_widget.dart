@@ -1,8 +1,10 @@
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/payment_item.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class OrderSummaryWidget extends StatelessWidget {
@@ -10,6 +12,7 @@ class OrderSummaryWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final order = context.read<OrderEntity>();
     return PaymentItem(
       title: 'ملخص الطلب',
       child: Column(
@@ -25,7 +28,7 @@ class OrderSummaryWidget extends StatelessWidget {
                 ),
               ),
               Text(
-                '150 جنيه',
+                '${order.cartEntity.calculateTotalPrice()} جنيه',
                 style: TextStyleManager.semiBold16(
                   context: context,
                   color: ColorManager.darkBlack,
@@ -65,7 +68,7 @@ class OrderSummaryWidget extends StatelessWidget {
                 ),
               ),
               Text(
-                '180 جنيه',
+                '${order.cartEntity.calculateTotalPrice() + 30} جنيه',
                 style: TextStyleManager.bold16(
                   context: context,
                   color: ColorManager.darkBlack,

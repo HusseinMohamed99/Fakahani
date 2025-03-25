@@ -2,9 +2,11 @@ import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/payment_item.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class ShippingAddressWidget extends StatelessWidget {
@@ -20,7 +22,7 @@ class ShippingAddressWidget extends StatelessWidget {
           SvgPicture.asset(Assets.images.location),
           horizontalSpacing(kSpacingSmall),
           Text(
-            'القاهرة - مدينة نصر - شارع النزهة',
+            '${context.read<OrderEntity>().shippingAddressEntity}',
             textAlign: TextAlign.right,
             style: TextStyleManager.regular13(
               context: context,
@@ -31,7 +33,7 @@ class ShippingAddressWidget extends StatelessWidget {
           GestureDetector(
             onTap: () {
               pageController.animateToPage(
-                1,
+                pageController.page!.toInt()-1,
                 duration: const Duration(milliseconds: 300),
                 curve: Curves.easeIn,
               );

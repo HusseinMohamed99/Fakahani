@@ -73,6 +73,7 @@ class AddressInputSection extends StatelessWidget {
                       ),
                       CustomTextFormField(
                         hintText: context.localization.city,
+                        textInputType: TextInputType.streetAddress,
                         onSaved: (value) {
                           context
                               .read<OrderEntity>()
