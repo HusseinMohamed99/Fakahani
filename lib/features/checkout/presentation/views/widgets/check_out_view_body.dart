@@ -9,6 +9,7 @@ import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_steps_page_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_paypal_payment/flutter_paypal_payment.dart';
 
 class CheckOutViewBody extends StatefulWidget {
   const CheckOutViewBody({super.key});
@@ -68,9 +69,7 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
             } else if (currentStepPage == 1) {
               _handleAddressSectionValidation(context);
             } else {
-              final orderEntity = context.read<OrderEntity>();
-
-              context.read<AddOrderCubit>().addOrder(orderEntity: orderEntity);
+              _processPayment(context);
             }
           },
         ),
@@ -114,5 +113,75 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
     } else {
       valueNotifier.value = AutovalidateMode.onUserInteraction;
     }
+  }
+
+  void _processPayment(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder:
+            (BuildContext context) => PaypalCheckoutView(
+              sandboxMode: true,
+              clientId: '',
+              secretKey: '',
+              transactions: const [
+                {
+                  'amount': {
+                    'total': '70',
+                    'currency': 'USD',
+                    'details': {
+                      'subtotal': '70',
+                      'shipping': '0',
+                      'shipping_discount': 0,
+                    },
+                  },
+                  'description': 'The payment transaction description.',
+                  // "payment_options": {
+                  //   "allowed_payment_method":
+                  //       "INSTANT_FUNDING_SOURCE"
+                  // },
+                  'item_list': {
+                    'items': [
+                      {
+                        'name': 'Apple',
+                        'quantity': 4,
+                        'price': '5',
+                        'currency': 'USD',
+                      },
+                      {
+                        'name': 'Pineapple',
+                        'quantity': 5,
+                        'price': '10',
+                        'currency': 'USD',
+                      },
+                    ],
+
+                    // shipping address is not required though
+                    //   "shipping_address": {
+                    //     "recipient_name": "tharwat",
+                    //     "line1": "Alexandria",
+                    //     "line2": "",
+                    //     "city": "Alexandria",
+                    //     "country_code": "EG",
+                    //     "postal_code": "21505",
+                    //     "phone": "+00000000",
+                    //     "state": "Alexandria"
+                    //  },
+                  },
+                },
+              ],
+              note: 'Contact us for any questions on your order.',
+              onSuccess: (Map params) async {
+                print('onSuccess: $params');
+              },
+              onError: (error) {
+                print('onError: $error');
+                Navigator.pop(context);
+              },
+              onCancel: () {
+                print('cancelled:');
+              },
+            ),
+      ),
+    );
   }
 }
