@@ -2,6 +2,8 @@ import 'package:fakahani/core/networking/cache/caching_helper.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/networking/firebase/firebase_auth_services.dart';
 import 'package:fakahani/core/networking/firebase/firestore_services.dart';
+import 'package:fakahani/core/repos/orders_repo/orders_repo.dart';
+import 'package:fakahani/core/repos/orders_repo/orders_repo_impl.dart';
 import 'package:fakahani/core/repos/products_repo/products_repo.dart';
 import 'package:fakahani/core/repos/products_repo/products_repo_impl.dart';
 import 'package:fakahani/features/auth/data/repos/auth_repo_impl.dart';
@@ -22,6 +24,11 @@ Future<void> setupGetIt() async {
   );
   getIt.registerSingleton<ProductsRepo>(
     ProductsRepoImpl(
+      getIt<DatabaseServices>(),
+    ),
+  );
+  getIt.registerSingleton<OrdersRepo>(
+    OrdersRepoImpl(
       getIt<DatabaseServices>(),
     ),
   );

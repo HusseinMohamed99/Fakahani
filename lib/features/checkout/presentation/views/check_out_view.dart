@@ -4,6 +4,7 @@ import 'package:fakahani/core/helpers/functions/get_user.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_secondary_app_bar.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
+import 'package:fakahani/features/checkout/presentation/views/widgets/add_order_cubit_bloc_builder.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_view_body.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 import 'package:flutter/material.dart';
@@ -21,11 +22,11 @@ class CheckOutView extends StatelessWidget {
       ),
       body: Provider.value(
         value: OrderEntity(cartEntity, userID: getUser().uId),
-        child: SafeArea(
-          child: const CheckOutViewBody().allPadding(
-            vPadding: kPaddingDefaultVertical,
-            hPadding: kPaddingDefaultHorizontal,
-          ),
+        child: const SafeArea(
+          child: AddOrderCubitBlocBuilder(child: CheckOutViewBody()),
+        ).allPadding(
+          vPadding: kPaddingDefaultVertical,
+          hPadding: kPaddingDefaultHorizontal,
         ),
       ),
     );

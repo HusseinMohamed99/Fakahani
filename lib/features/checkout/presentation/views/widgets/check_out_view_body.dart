@@ -4,6 +4,7 @@ import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
+import 'package:fakahani/features/checkout/presentation/logic/order_cubit/add_order_cubit.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_steps.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_steps_page_view.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +19,9 @@ class CheckOutViewBody extends StatefulWidget {
 
 class _CheckOutViewBodyState extends State<CheckOutViewBody> {
   late PageController pageController;
-  ValueNotifier<AutovalidateMode> valueNotifier = ValueNotifier(AutovalidateMode.disabled);
+  ValueNotifier<AutovalidateMode> valueNotifier = ValueNotifier(
+    AutovalidateMode.disabled,
+  );
 
   @override
   void initState() {
@@ -62,8 +65,12 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
           onPressed: () {
             if (currentStepPage == 0) {
               _handleShippingSectionValidation(context);
-            } else {
+            } else if (currentStepPage == 1) {
               _handleAddressSectionValidation(context);
+            } else {
+              final orderEntity = context.read<OrderEntity>();
+
+              context.read<AddOrderCubit>().addOrder(orderEntity: orderEntity);
             }
           },
         ),

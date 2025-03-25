@@ -1,5 +1,6 @@
 import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/repos/orders_repo/orders_repo.dart';
 import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
 import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_cubit.dart';
@@ -7,6 +8,7 @@ import 'package:fakahani/features/auth/presentations/logic/signup_cubit/signup_c
 import 'package:fakahani/features/auth/presentations/signin/signin_view.dart';
 import 'package:fakahani/features/auth/presentations/signup/signup_view.dart';
 import 'package:fakahani/features/best_selling/presentation/views/best_selling_view.dart';
+import 'package:fakahani/features/checkout/presentation/logic/order_cubit/add_order_cubit.dart';
 import 'package:fakahani/features/checkout/presentation/views/check_out_view.dart';
 import 'package:fakahani/features/general_settings/presentation/views/about_us_view.dart';
 import 'package:fakahani/features/general_settings/presentation/views/my_order_view.dart';
@@ -77,7 +79,11 @@ class AppRouters {
         return MaterialPageRoute(builder: (_) => const NotificationsView());
       case Routes.checkoutView:
         return MaterialPageRoute(
-          builder: (_) => CheckOutView(cartEntity: arguments as CartEntity),
+          builder:
+              (_) => BlocProvider(
+                create: (context) => AddOrderCubit(getIt<OrdersRepo>()),
+                child: CheckOutView(cartEntity: arguments as CartEntity),
+              ),
         );
       case Routes.reviewView:
         return MaterialPageRoute(builder: (_) => const ReviewView());
