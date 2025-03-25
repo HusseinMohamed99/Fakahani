@@ -1,3 +1,4 @@
+import 'package:fakahani/core/helpers/constants/constants.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
@@ -47,7 +48,7 @@ class OrderSummaryWidget extends StatelessWidget {
                 ),
               ),
               Text(
-                '30 جنيه',
+                '${Constants.paymentFees} جنيه',
                 style: TextStyleManager.semiBold16(
                   context: context,
                   color: ColorManager.darkGrey,
@@ -58,7 +59,6 @@ class OrderSummaryWidget extends StatelessWidget {
           const Divider(thickness: .5, color: Color(0xFFCACECE)),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
             children: [
               Text(
                 'الكلي',
@@ -68,7 +68,7 @@ class OrderSummaryWidget extends StatelessWidget {
                 ),
               ),
               Text(
-                '${order.cartEntity.calculateTotalPrice() + 30} جنيه',
+                '${order.cartEntity.calculateTotalPrice() + int.parse(Constants.paymentFees)} جنيه',
                 style: TextStyleManager.bold16(
                   context: context,
                   color: ColorManager.darkBlack,
