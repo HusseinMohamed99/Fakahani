@@ -28,13 +28,10 @@ class CartEntity {
         return cartItem;
       }
     }
-    return CartItemEntity(
-      productEntity: product,
-      count: 1,
-    );
+    return CartItemEntity(productEntity: product, quantity: 1);
   }
 
-  num calculateTotalPrice() {
+  double calculateTotalPrice() {
     double totalPrice = 0;
     for (var cartItem in cartItems) {
       totalPrice += cartItem.calculateTotalPrice();

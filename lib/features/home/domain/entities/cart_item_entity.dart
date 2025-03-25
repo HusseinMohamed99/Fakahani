@@ -2,25 +2,25 @@ import 'package:equatable/equatable.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 
 class CartItemEntity extends Equatable {
-   CartItemEntity({required this.productEntity, this.count = 0});
+  CartItemEntity({required this.productEntity, this.quantity = 0});
 
   final ProductEntity productEntity;
-  int count;
+  int quantity;
 
   num calculateTotalPrice() {
-    return productEntity.price * count;
+    return productEntity.price * quantity;
   }
 
   num calculateTotalWeight() {
-    return productEntity.uintAmount * count;
+    return productEntity.uintAmount * quantity;
   }
 
   increaseQuantity() {
-    count++;
+    quantity++;
   }
 
   decrementQuantity() {
-    count--;
+    quantity--;
   }
 
   @override

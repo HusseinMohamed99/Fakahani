@@ -25,7 +25,7 @@ class CartItemActionButtons extends StatelessWidget {
           },
         ),
         Text(
-          cartItemEntity.count.toString(),
+          cartItemEntity.quantity.toString(),
           textAlign: TextAlign.center,
           style: TextStyleManager.bold16(
             context: context,
