@@ -54,27 +54,31 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
     return Column(
       children: [
         CheckOutSteps(
-           onStepChanged: (index) {
-              if (currentStepPage == 0) {
-                pageController.animateToPage(index,
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeIn);
-              } else if (index == 1) {
-                final orderEntity = context.read<OrderEntity>();
-                if (orderEntity.payWithCash != null) {
-                  pageController.animateToPage(index,
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeIn);
-                } else {
-                  context.showSnackBar('يرجي تحديد طريقه الدفع');
-                }
+          onStepChanged: (index) {
+            if (index == 0) {
+              pageController.animateToPage(
+                index,
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeIn,
+              );
+            } else if (index == 1) {
+              var orderEntity = context.read<OrderEntity>();
+              if (orderEntity.payWithCash != null) {
+                pageController.animateToPage(
+                  index,
+                  duration: const Duration(milliseconds: 300),
+                  curve: Curves.easeIn,
+                );
               } else {
-                _handleAddressSectionValidation(context);
+                context.showSnackBar('يرجي تحديد طريقه الدفع');
               }
-            },
-            pageController: pageController,
-            currentStepPage: currentStepPage,
-          ),
+            } else if (index == 2) {
+              _handleAddressSectionValidation(context);
+            }
+          },
+          pageController: pageController,
+          currentStepPage: currentStepPage,
+        ),
         verticalSpacing(kSpacingLarge),
         Expanded(
           child: CheckoutStepsPageView(
@@ -130,10 +134,10 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
       pageController.animateToPage(
         currentStepPage + 1,
         duration: const Duration(milliseconds: 300),
-        curve: Curves.easeIn,
+        curve: Curves.bounceIn,
       );
     } else {
-      valueNotifier.value = AutovalidateMode.onUserInteraction;
+      valueNotifier.value = AutovalidateMode.always;
     }
   }
 
