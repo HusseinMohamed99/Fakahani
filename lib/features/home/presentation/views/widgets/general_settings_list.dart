@@ -42,73 +42,73 @@ List<Widget> generalSettingsList(
       context.pushNamed(Routes.myWishlistView);
     },
   ),
-  GeneralSettingsWidget(
-    title: context.localization.notifications,
-    leadingIcon: Assets.images.notificationIcon,
-    trailing: Switch(
-      inactiveTrackColor: ColorManager.lightGrey,
-      thumbIcon: WidgetStateProperty.resolveWith<Icon?>((states) {
-        if (states.contains(WidgetState.selected)) {
-          return const Icon(
-            Icons.check_circle,
-            size: 28,
-            color: Colors.white,
-          ); // Active icon
-        }
-        return const Icon(
-          Icons.circle,
-          size: 26,
-          color: Colors.white,
-        ); // Inactive icon
-      }),
-      value: isNotificationsEnabled,
-      onChanged: (value) {
-        isNotificationsEnabled = value;
-        onChangedNotifications(value);
-      },
-    ),
-  ),
-  GeneralSettingsWidget(
-    title: context.localization.language,
-    leadingIcon: Assets.images.global,
-    trailing: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          context.localization.english,
-          style: TextStyleManager.regular13(
-            context: context,
-          ).copyWith(color: ColorManager.darkBlack),
-        ),
-        horizontalSpacing(kSpacingSmaller.w),
-        const Icon(Icons.arrow_forward_ios),
-      ],
-    ),
-  ),
-  GeneralSettingsWidget(
-    title: context.localization.theme_mode,
-    leadingIcon: Assets.images.magicpen,
-    trailing: Switch(
-      inactiveTrackColor: ColorManager.lightGrey,
-      thumbIcon: WidgetStateProperty.resolveWith<Icon?>((states) {
-        if (states.contains(WidgetState.selected)) {
-          return const Icon(
-            Icons.check_circle,
-            size: 28,
-            color: Colors.white,
-          ); // Active icon
-        }
-        return const Icon(
-          Icons.circle,
-          size: 26,
-          color: Colors.white,
-        ); // Inactive icon
-      }),
-      value: isDarkModeEnabled,
-      onChanged: (value) {
-        isDarkModeEnabled = value;
-        onChangedTheme(value);
-      },
-    ),
-  ),
+  // GeneralSettingsWidget(
+  //   title: context.localization.notifications,
+  //   leadingIcon: Assets.images.notificationIcon,
+  //   trailing: Switch(
+  //     inactiveTrackColor: ColorManager.lightGrey,
+  //     thumbIcon: WidgetStateProperty.resolveWith<Icon?>((states) {
+  //       if (states.contains(WidgetState.selected)) {
+  //         return const Icon(
+  //           Icons.check_circle,
+  //           size: 28,
+  //           color: Colors.white,
+  //         ); // Active icon
+  //       }
+  //       return const Icon(
+  //         Icons.circle,
+  //         size: 26,
+  //         color: Colors.white,
+  //       ); // Inactive icon
+  //     }),
+  //     value: isNotificationsEnabled,
+  //     onChanged: (value) {
+  //       isNotificationsEnabled = value;
+  //       onChangedNotifications(value);
+  //     },
+  //   ),
+  // ),
+  // GeneralSettingsWidget(
+  //   title: context.localization.language,
+  //   leadingIcon: Assets.images.global,
+  //   trailing: Row(
+  //     mainAxisSize: MainAxisSize.min,
+  //     children: [
+  //       Text(
+  //         context.localization.english,
+  //         style: TextStyleManager.regular13(
+  //           context: context,
+  //         ).copyWith(color: ColorManager.darkBlack),
+  //       ),
+  //       horizontalSpacing(kSpacingSmaller.w),
+  //       const Icon(Icons.arrow_forward_ios),
+  //     ],
+  //   ),
+  // ),
+  // GeneralSettingsWidget(
+  //   title: context.localization.theme_mode,
+  //   leadingIcon: Assets.images.magicpen,
+  //   trailing: Switch(
+  //     inactiveTrackColor: ColorManager.lightGrey,
+  //     thumbIcon: WidgetStateProperty.resolveWith<Icon?>((states) {
+  //       if (states.contains(WidgetState.selected)) {
+  //         return const Icon(
+  //           Icons.check_circle,
+  //           size: 28,
+  //           color: Colors.white,
+  //         ); // Active icon
+  //       }
+  //       return const Icon(
+  //         Icons.circle,
+  //         size: 26,
+  //         color: Colors.white,
+  //       ); // Inactive icon
+  //     }),
+  //     value: isDarkModeEnabled,
+  //     onChanged: (value) {
+  //       isDarkModeEnabled = value;
+  //       onChangedTheme(value);
+  //     },
+  //   ),
+  // ),
 ];

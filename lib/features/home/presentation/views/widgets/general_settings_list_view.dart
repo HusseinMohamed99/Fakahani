@@ -14,7 +14,7 @@ class _GeneralSettingListViewState extends State<GeneralSettingListView> {
   @override
   Widget build(BuildContext context) {
     return SliverList.builder(
-      itemCount: 7,
+      itemCount: 4,
       itemBuilder: (context, index) {
         return generalSettingsList(
           context,
