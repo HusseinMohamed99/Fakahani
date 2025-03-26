@@ -39,7 +39,7 @@ class AddressInputSection extends StatelessWidget {
                         onSaved: (value) {
                           context
                               .read<OrderEntity>()
-                              .shippingAddressEntity!
+                              .shippingAddressEntity
                               .name = value;
                         },
                       ),
@@ -50,7 +50,7 @@ class AddressInputSection extends StatelessWidget {
                         onSaved: (value) {
                           context
                               .read<OrderEntity>()
-                              .shippingAddressEntity!
+                              .shippingAddressEntity
                               .email = value;
                         },
                       ),
@@ -61,7 +61,7 @@ class AddressInputSection extends StatelessWidget {
                         onSaved: (value) {
                           context
                               .read<OrderEntity>()
-                              .shippingAddressEntity!
+                              .shippingAddressEntity
                               .phone = value;
                         },
                       ),
@@ -72,7 +72,7 @@ class AddressInputSection extends StatelessWidget {
                         onSaved: (value) {
                           context
                               .read<OrderEntity>()
-                              .shippingAddressEntity!
+                              .shippingAddressEntity
                               .address = value;
                         },
                       ),
@@ -83,7 +83,7 @@ class AddressInputSection extends StatelessWidget {
                         onSaved: (value) {
                           context
                               .read<OrderEntity>()
-                              .shippingAddressEntity!
+                              .shippingAddressEntity
                               .city = value;
                         },
                       ),
@@ -94,7 +94,7 @@ class AddressInputSection extends StatelessWidget {
                         onSaved: (value) {
                           context
                               .read<OrderEntity>()
-                              .shippingAddressEntity!
+                              .shippingAddressEntity
                               .floar = value;
                         },
                       ),
@@ -105,7 +105,7 @@ class AddressInputSection extends StatelessWidget {
                         onSaved: (value) {
                           context
                               .read<OrderEntity>()
-                              .shippingAddressEntity!
+                              .shippingAddressEntity
                               .floarDetails = value;
                         },
                       ),
