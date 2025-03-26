@@ -34,6 +34,7 @@ class AddressInputSection extends StatelessWidget {
                       verticalSpacing(kSpacingDefault),
                       CustomTextFormField(
                         hintText: context.localization.full_name,
+                        textInputType: TextInputType.name,    textInputAction:TextInputAction.next,
                         onSaved: (value) {
                           context
                               .read<OrderEntity>()
@@ -43,7 +44,7 @@ class AddressInputSection extends StatelessWidget {
                       ),
                       CustomTextFormField(
                         hintText: context.localization.email,
-                        textInputType: TextInputType.emailAddress,
+                        textInputType: TextInputType.emailAddress,    textInputAction:TextInputAction.next,
                         onSaved: (value) {
                           context
                               .read<OrderEntity>()
@@ -53,7 +54,7 @@ class AddressInputSection extends StatelessWidget {
                       ),
                       CustomTextFormField(
                         hintText: context.localization.phone_number,
-                        textInputType: TextInputType.phone,
+                        textInputType: TextInputType.phone,    textInputAction:TextInputAction.next,
                         onSaved: (value) {
                           context
                               .read<OrderEntity>()
@@ -64,6 +65,7 @@ class AddressInputSection extends StatelessWidget {
                       CustomTextFormField(
                         hintText: context.localization.address,
                         textInputType: TextInputType.streetAddress,
+                        textInputAction:TextInputAction.next,
                         onSaved: (value) {
                           context
                               .read<OrderEntity>()
@@ -73,7 +75,8 @@ class AddressInputSection extends StatelessWidget {
                       ),
                       CustomTextFormField(
                         hintText: context.localization.city,
-                        textInputType: TextInputType.streetAddress,
+                        textInputType: TextInputType.text,
+                            textInputAction:TextInputAction.next,
                         onSaved: (value) {
                           context
                               .read<OrderEntity>()
@@ -83,7 +86,7 @@ class AddressInputSection extends StatelessWidget {
                       ),
                       CustomTextFormField(
                         hintText: context.localization.floor_number,
-                        textInputType: TextInputType.number,
+                        textInputType: TextInputType.number,    textInputAction:TextInputAction.next,
                         onSaved: (value) {
                           context
                               .read<OrderEntity>()
@@ -93,7 +96,7 @@ class AddressInputSection extends StatelessWidget {
                       ),
                       CustomTextFormField(
                         hintText: context.localization.house_number,
-                        textInputType: TextInputType.number,
+                        textInputType: TextInputType.number,    textInputAction:TextInputAction.next,
                         onSaved: (value) {
                           context
                               .read<OrderEntity>()

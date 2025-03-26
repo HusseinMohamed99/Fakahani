@@ -13,7 +13,7 @@ class OrderEntity {
     if (payWithCash ?? false) {
       return 0;
     } else {
-      return 30;
+      return 60;
     }
   }
 
