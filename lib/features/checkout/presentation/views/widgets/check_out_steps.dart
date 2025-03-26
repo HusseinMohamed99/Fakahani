@@ -10,9 +10,11 @@ class CheckOutSteps extends StatelessWidget {
     super.key,
     required this.currentStepPage,
     required this.pageController,
+    required this.onStepChanged,
   });
   final int currentStepPage;
   final PageController pageController;
+  final ValueChanged<int> onStepChanged;
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -20,15 +22,7 @@ class CheckOutSteps extends StatelessWidget {
         return Expanded(
           child: GestureDetector(
             onTap: () {
-              if (context.read<OrderEntity>().payWithCash != null) {
-                pageController.animateToPage(
-                  index,
-                  duration: const Duration(milliseconds: 300),
-                  curve: Curves.easeIn,
-                );
-              } else {
-                context.showSnackBar('يرجي تحديد طريقه الدفع');
-              }
+              onStepChanged(index);
             },
             child: StepItem(
               text: getSteps(context)[index],

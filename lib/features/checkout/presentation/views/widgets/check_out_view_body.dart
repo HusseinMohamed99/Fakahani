@@ -54,9 +54,27 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
     return Column(
       children: [
         CheckOutSteps(
-          currentStepPage: currentStepPage,
-          pageController: pageController,
-        ),
+           onStepChanged: (index) {
+              if (currentStepPage == 0) {
+                pageController.animateToPage(index,
+                    duration: const Duration(milliseconds: 300),
+                    curve: Curves.easeIn);
+              } else if (index == 1) {
+                final orderEntity = context.read<OrderEntity>();
+                if (orderEntity.payWithCash != null) {
+                  pageController.animateToPage(index,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeIn);
+                } else {
+                  context.showSnackBar('يرجي تحديد طريقه الدفع');
+                }
+              } else {
+                _handleAddressSectionValidation(context);
+              }
+            },
+            pageController: pageController,
+            currentStepPage: currentStepPage,
+          ),
         verticalSpacing(kSpacingLarge),
         Expanded(
           child: CheckoutStepsPageView(
