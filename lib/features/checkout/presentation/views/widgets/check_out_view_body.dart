@@ -124,6 +124,7 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
     final PaypalPaymentEntity paypalPaymentEntity =
         PaypalPaymentEntity.fromEntity(orderEntity);
     AppLogs.infoLog(paypalPaymentEntity.toJson().toString());
+    final addOrderCubit = context.read<AddOrderCubit>();
     Navigator.of(context).push(
       MaterialPageRoute(
         builder:
@@ -134,7 +135,10 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
               transactions: [paypalPaymentEntity.toJson()],
               note: 'Contact us for any questions on your order.',
               onSuccess: (Map params) async {
+                context.pop();
+                context.showSnackBar('تمت عملية الدفع بنجاح');
                 AppLogs.successLog('onSuccess: $params');
+                await addOrderCubit.addOrder(orderEntity: orderEntity);
               },
               onError: (error) {
                 AppLogs.errorLog(error.toString());
