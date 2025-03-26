@@ -1,8 +1,8 @@
 name: fakahani
-version: '1.0.2+1'
+version: "1.0.2+1"
 publish_to: none
 environment:
-  sdk: '^3.7.0'
+  sdk: "^3.7.0"
 description: Fakahani is a mobile application that provides a platform for users
   to buy and sell products and services. It is a platform that connects buyers
   and sellers in a secure and easy way.
@@ -19,6 +19,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.0
+  flutter_dotenv: ^5.2.1
   flutter_facebook_auth: ^7.1.1
   flutter_gen: ^5.8.0
   flutter_localizations:
@@ -39,19 +40,20 @@ dependencies:
   skeletonizer: ^1.4.3
   url_launcher: ^6.3.1
 dev_dependencies:
-  build_runner: '^2.4.14'
-  custom_lint: '^0.7.0'
-  custom_lint_builder: '^0.7.0'
-  flutter_gen_runner: '^5.8.0'
-  flutter_lints: '^5.0.0'
+  build_runner: "^2.4.14"
+  custom_lint: "^0.7.0"
+  custom_lint_builder: "^0.7.0"
+  flutter_gen_runner: "^5.8.0"
+  flutter_lints: "^5.0.0"
   flutter_test:
     sdk: flutter
-  pubspec_dependency_sorter: '^1.0.5'
+  pubspec_dependency_sorter: "^1.0.5"
 flutter:
   uses-material-design: true
   assets:
     - assets/images/
     - assets/fonts/
+    - .env
   fonts:
     - family: Cairo
       fonts:
@@ -74,7 +76,7 @@ flutter:
 flutter_assets:
   assets_path: assets/images/
   output_path: lib/Core/helpers/utils
-  filename: 'image_assets.dart'
+  filename: "image_assets.dart"
   field_prefix: null
 flutter_intl:
   enabled: true

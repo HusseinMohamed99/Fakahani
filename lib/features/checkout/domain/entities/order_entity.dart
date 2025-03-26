@@ -10,10 +10,10 @@ class OrderEntity {
   final String userID;
 
   double calculateShippingCost() {
-    if (payWithCash!) {
-      return 30;
-    } else {
+    if (payWithCash ?? false) {
       return 0;
+    } else {
+      return 30;
     }
   }
 

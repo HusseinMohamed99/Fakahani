@@ -1,14 +1,18 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
+import 'package:fakahani/core/helpers/functions/app_logs.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
+import 'package:fakahani/features/checkout/domain/entities/paypal_payment_entity/paypal_payment_entity.dart';
 import 'package:fakahani/features/checkout/presentation/logic/order_cubit/add_order_cubit.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_steps.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_steps_page_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_paypal_payment/flutter_paypal_payment.dart';
 
 class CheckOutViewBody extends StatefulWidget {
@@ -116,69 +120,29 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
   }
 
   void _processPayment(BuildContext context) {
+    final orderEntity = context.read<OrderEntity>();
+    final PaypalPaymentEntity paypalPaymentEntity =
+        PaypalPaymentEntity.fromEntity(orderEntity);
+    AppLogs.infoLog(paypalPaymentEntity.toJson().toString());
     Navigator.of(context).push(
       MaterialPageRoute(
         builder:
             (BuildContext context) => PaypalCheckoutView(
               sandboxMode: true,
-              clientId: '',
-              secretKey: '',
-              transactions: const [
-                {
-                  'amount': {
-                    'total': '70',
-                    'currency': 'USD',
-                    'details': {
-                      'subtotal': '70',
-                      'shipping': '0',
-                      'shipping_discount': 0,
-                    },
-                  },
-                  'description': 'The payment transaction description.',
-                  // "payment_options": {
-                  //   "allowed_payment_method":
-                  //       "INSTANT_FUNDING_SOURCE"
-                  // },
-                  'item_list': {
-                    'items': [
-                      {
-                        'name': 'Apple',
-                        'quantity': 4,
-                        'price': '5',
-                        'currency': 'USD',
-                      },
-                      {
-                        'name': 'Pineapple',
-                        'quantity': 5,
-                        'price': '10',
-                        'currency': 'USD',
-                      },
-                    ],
-
-                    // shipping address is not required though
-                    //   "shipping_address": {
-                    //     "recipient_name": "tharwat",
-                    //     "line1": "Alexandria",
-                    //     "line2": "",
-                    //     "city": "Alexandria",
-                    //     "country_code": "EG",
-                    //     "postal_code": "21505",
-                    //     "phone": "+00000000",
-                    //     "state": "Alexandria"
-                    //  },
-                  },
-                },
-              ],
+              clientId: dotenv.env['kPaypalClientID'],
+              secretKey: dotenv.env['kPaypalSecretKey'],
+              transactions: [paypalPaymentEntity.toJson()],
               note: 'Contact us for any questions on your order.',
               onSuccess: (Map params) async {
-                print('onSuccess: $params');
+                AppLogs.successLog('onSuccess: $params');
               },
               onError: (error) {
-                print('onError: $error');
-                Navigator.pop(context);
+                AppLogs.errorLog(error.toString());
+                context.showSnackBar('لقد حدث خطأ أثناء عملية الدفع');
+                context.pop();
               },
               onCancel: () {
-                print('cancelled:');
+                AppLogs.closeLog('cancelled:');
               },
             ),
       ),
