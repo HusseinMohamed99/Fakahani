@@ -2,12 +2,12 @@ import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
-import 'package:fakahani/features/auth/presentations/logic/signup_cubit/signup_cubit.dart';
-import 'package:fakahani/features/auth/presentations/signup/functions/signup_functions.dart';
-import 'package:fakahani/features/auth/presentations/signup/widgets/email_form_field_widget.dart';
-import 'package:fakahani/features/auth/presentations/signup/widgets/full_name_form_field_widget.dart';
-import 'package:fakahani/features/auth/presentations/signup/widgets/password_form_field_widget.dart';
-import 'package:fakahani/features/auth/presentations/signup/widgets/terms_of_conditions.dart';
+import 'package:fakahani/features/auth/presentation/logic/signup_cubit/signup_cubit.dart';
+import 'package:fakahani/features/auth/presentation/signup/functions/signup_functions.dart';
+import 'package:fakahani/features/auth/presentation/signup/widgets/email_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentation/signup/widgets/full_name_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentation/signup/widgets/password_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentation/signup/widgets/terms_of_conditions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

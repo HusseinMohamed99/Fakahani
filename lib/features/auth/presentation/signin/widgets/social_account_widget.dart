@@ -2,7 +2,7 @@
 import 'package:fakahani/core/helpers/constants/platforms.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
-import 'package:fakahani/features/auth/presentations/signin/widgets/custom_social_button.dart';
+import 'package:fakahani/features/auth/presentation/signin/widgets/custom_social_button.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 

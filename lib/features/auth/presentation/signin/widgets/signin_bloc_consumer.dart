@@ -3,9 +3,9 @@ import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
 import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/widgets/custom_loading_indicator.dart';
-import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_cubit.dart';
-import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_state.dart';
-import 'package:fakahani/features/auth/presentations/signin/widgets/signin_view_body.dart';
+import 'package:fakahani/features/auth/presentation/logic/signin_cubit/signin_cubit.dart';
+import 'package:fakahani/features/auth/presentation/logic/signin_cubit/signin_state.dart';
+import 'package:fakahani/features/auth/presentation/signin/widgets/signin_view_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

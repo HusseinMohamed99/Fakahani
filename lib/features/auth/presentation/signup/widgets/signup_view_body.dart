@@ -2,9 +2,9 @@ import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
-import 'package:fakahani/features/auth/presentations/logic/signup_cubit/signup_cubit.dart';
-import 'package:fakahani/features/auth/presentations/signup/widgets/have_an_account.dart';
-import 'package:fakahani/features/auth/presentations/signup/widgets/signup_form_field.dart';
+import 'package:fakahani/features/auth/presentation/logic/signup_cubit/signup_cubit.dart';
+import 'package:fakahani/features/auth/presentation/signup/widgets/have_an_account.dart';
+import 'package:fakahani/features/auth/presentation/signup/widgets/signup_form_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

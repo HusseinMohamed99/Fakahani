@@ -1,6 +1,6 @@
 import 'package:fakahani/core/networking/errors/auth_error_messages.dart';
 import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
-import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_state.dart';
+import 'package:fakahani/features/auth/presentation/logic/signin_cubit/signin_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

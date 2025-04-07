@@ -5,9 +5,9 @@ import 'package:fakahani/core/networking/errors/auth_error_messages.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
-import 'package:fakahani/features/auth/presentations/logic/signin_cubit/signin_cubit.dart';
-import 'package:fakahani/features/auth/presentations/signin/widgets/email_form_field_widget.dart';
-import 'package:fakahani/features/auth/presentations/signin/widgets/password_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentation/logic/signin_cubit/signin_cubit.dart';
+import 'package:fakahani/features/auth/presentation/signin/widgets/email_form_field_widget.dart';
+import 'package:fakahani/features/auth/presentation/signin/widgets/password_form_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

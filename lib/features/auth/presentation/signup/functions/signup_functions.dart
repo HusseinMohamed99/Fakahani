@@ -1,7 +1,7 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
 import 'package:fakahani/core/networking/errors/auth_error_messages.dart';
-import 'package:fakahani/features/auth/presentations/logic/signup_cubit/signup_cubit.dart';
+import 'package:fakahani/features/auth/presentation/logic/signup_cubit/signup_cubit.dart';
 import 'package:flutter/material.dart';
 
 void signup(SignupCubit signupCubit, BuildContext context) {
