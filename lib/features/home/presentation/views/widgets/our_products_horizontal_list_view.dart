@@ -1,5 +1,6 @@
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/helpers/constants/constants.dart';
+import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
@@ -8,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class OurProductsHorizontalListView extends StatelessWidget {
-  const OurProductsHorizontalListView({super.key, required this.productEntity,});
+  const OurProductsHorizontalListView({super.key, required this.productEntity});
   final ProductEntity productEntity;
   @override
   Widget build(BuildContext context) {
@@ -16,7 +17,7 @@ class OurProductsHorizontalListView extends StatelessWidget {
       children: [
         Container(
           width: 64.w,
-          height: 89.h,
+          height: context.height * 0.13,
           alignment: Alignment.center,
           margin: EdgeInsets.symmetric(horizontal: kPaddingSmallHorizontal.w),
           child: Column(
@@ -40,8 +41,9 @@ class OurProductsHorizontalListView extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-               productEntity.name,
+                productEntity.name,
                 textAlign: TextAlign.center,
+                maxLines: 2,
                 style: TextStyleManager.semiBold13(
                   context: context,
                 ).copyWith(color: ColorManager.darkBlack),

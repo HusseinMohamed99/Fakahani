@@ -21,21 +21,22 @@ class ProductsViewBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      children: [CustomPrimaryAppBar(
-                  title: context.localization.products,
-                  isLeading: false,
-                ),verticalSpacing(kSpacingDefault),
+      children: [
+        CustomPrimaryAppBar(
+          title: context.localization.products,
+          isLeading: false,
+        ),
+        verticalSpacing(kSpacingDefault),
         Expanded(
           child: CustomScrollView(
             slivers: [
-          
               const SliverToBoxAdapter(child: CustomSearchTextField()),
               SliverToBoxAdapter(child: verticalSpacing(kSpacingMedium)),
               const SliverToBoxAdapter(child: ProductsHeader()),
               SliverToBoxAdapter(child: verticalSpacing(kSpacingSmall)),
               SliverToBoxAdapter(
                 child: SizedBox(
-                  height: context.height * 0.11,
+                  height: context.height * 0.15,
                   child: BlocBuilder<ProductsCubit, ProductsState>(
                     builder: (context, state) {
                       return ListView.builder(
@@ -64,8 +65,8 @@ class ProductsViewBody extends StatelessWidget {
         ),
       ],
     ).allPadding(
-            vPadding: kPaddingDefaultVertical,
-            hPadding: kPaddingDefaultHorizontal,
-          );
+      vPadding: kPaddingDefaultVertical,
+      hPadding: kPaddingDefaultHorizontal,
+    );
   }
 }

@@ -3,7 +3,7 @@ name: Android Fastlane with Firebase App Distribution Workflow
 on:
   push:
     branches:
-      - master
+      - development
 
 jobs:
   distribute_to_firebase:
@@ -12,10 +12,10 @@ jobs:
       - name: Checkout my REPO code
         uses: actions/checkout@v2
 
-      - name: Set up JDK 17
+      - name: Set up JDK 22
         uses: actions/setup-java@v2
         with:
-          java-version: "17"
+          java-version: "22"
           distribution: "temurin"
 
       - name: Install Flutter
@@ -26,7 +26,7 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.3.0"
+          ruby-version: "3.4.1"
           bundler-cache: true
           working-directory: android
 
