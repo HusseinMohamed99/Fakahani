@@ -14,10 +14,12 @@ def keyPropertiesFile = rootProject.file("key.properties")
 if (keyPropertiesFile.exists()) {
     keyProperties.load(new FileInputStream(keyPropertiesFile))
 }
+
 def storeFile = rootProject.file(keyProperties['storeFile'])
 def storePassword = keyProperties['storePassword']
 def keyAlias = keyProperties['keyAlias']
 def keyPassword = keyProperties['keyPassword']
+
 android {
     namespace = "com.example.fakahani"
     compileSdk = flutter.compileSdkVersion
