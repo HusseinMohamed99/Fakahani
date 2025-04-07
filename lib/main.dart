@@ -19,10 +19,8 @@ void main() async {
       WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   await initServices();
-   await dotenv.load(fileName: '.env');
-       
+  await dotenv.load();
   FlutterNativeSplash.remove();
-
   runApp(FakahaniApp(appRouter: AppRouters()));
 }
 
