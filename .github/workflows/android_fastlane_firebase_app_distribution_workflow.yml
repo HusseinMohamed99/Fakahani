@@ -31,10 +31,13 @@ jobs:
           bundler-cache: true
           working-directory: android
 
-      # Optional: Uncomment if Firebase CLI is needed explicitly
-      # - name: 🔥 Install Firebase CLI
-      #   run: npm install -g firebase-tools
+      # توليد ملف .env للمتغيرات
+      - name: 📂 Generate .env file
+        run: |
+          echo "kPaypalSecretKey=EGL064WncSBkjqQEWYjODR8_QuY12IVBIHhnpBOhqOJiz4wTeFlDCkwOIXRyipn1531eANq6A5Uje3VO" > .env
+          echo "kPaypalClientID=AWSFd-y6_SR9TfZIWwjoo_Xn_D2NBEaIfaGp7Rm-0NMxilUhb5FQRQcc4UyXLvfantIQ3AIw5jY3EUIP" >> .env
 
+      # بناء وتوزيع على Firebase باستخدام Fastlane
       - name: 🚀 Build and Distribute with Fastlane
         working-directory: android
         env:
