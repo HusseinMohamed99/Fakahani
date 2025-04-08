@@ -160,6 +160,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "new_account": MessageLookupByLibrary.simpleMessage("New Account"),
     "new_password": MessageLookupByLibrary.simpleMessage("New Password"),
     "next": MessageLookupByLibrary.simpleMessage("Next"),
+    "no_products_found": MessageLookupByLibrary.simpleMessage(
+      "No products found.",
+    ),
     "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
     "operation_not_allowed_message": MessageLookupByLibrary.simpleMessage(
       "Email/password accounts are not enabled. Please enable it in Firebase.",
@@ -245,6 +248,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "save_address": MessageLookupByLibrary.simpleMessage("Save Address"),
     "save_changes": MessageLookupByLibrary.simpleMessage("Save Changes"),
     "search": MessageLookupByLibrary.simpleMessage("Search"),
+    "searchByProductName": MessageLookupByLibrary.simpleMessage(
+      "Search by product name",
+    ),
+    "search_view": MessageLookupByLibrary.simpleMessage("Search"),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "shipping": MessageLookupByLibrary.simpleMessage("Shipping"),
     "shopping": MessageLookupByLibrary.simpleMessage("And Shopping"),
@@ -253,6 +260,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "skip": MessageLookupByLibrary.simpleMessage("skip"),
     "start_now": MessageLookupByLibrary.simpleMessage("Start Now"),
+    "start_typing_to_search": MessageLookupByLibrary.simpleMessage(
+      "Start typing to search.",
+    ),
     "terms_of_conditions_error": MessageLookupByLibrary.simpleMessage(
       "You must agree to the terms of conditions.",
     ),

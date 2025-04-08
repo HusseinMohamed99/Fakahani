@@ -1,8 +1,11 @@
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/functions/app_logs.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
+import 'package:fakahani/core/widgets/custom_search_text_field.dart';
+import 'package:fakahani/core/widgets/custom_secondary_app_bar.dart';
 import 'package:fakahani/core/widgets/fruit_item.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/search/presentation/logic/search_cubit.dart';
@@ -17,28 +20,29 @@ class SearchPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<SearchCubit>();
-
+    final searchCubit = context.read<SearchCubit>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Search Products')),
+      appBar: customSecondaryAppBar(
+        context,
+        title: context.localization.search_view,
+      ),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: TextField(
-              controller: searchController,
-              onSubmitted: cubit.search,
-              decoration: InputDecoration(
-                hintText: 'Search by product name',
-                suffixIcon: IconButton(
-                  icon: const Icon(Icons.clear),
-                  onPressed: () {
-                    searchController.clear();
-                    cubit.clearSearch();
-                  },
-                ),
-              ),
+          CustomSearchTextField(
+            readOnly: false,
+            controller: searchController,
+            onSubmitted: searchCubit.search,
+            isSearcView: false,
+            widget: IconButton(
+              icon: const Icon(Icons.clear),
+              onPressed: () {
+                searchController.clear();
+                searchCubit.clearSearch();
+              },
             ),
+          ).allPadding(
+            vPadding: kPaddingDefaultVertical,
+            hPadding: kPaddingDefaultHorizontal,
           ),
           Expanded(
             child: BlocBuilder<SearchCubit, SearchState>(
@@ -47,15 +51,17 @@ class SearchPage extends StatelessWidget {
                   return const Center(child: CircularProgressIndicator());
                 } else if (state is SearchSuccess) {
                   if (state.results.isEmpty) {
-                    return const Center(child: Text('No products found.'));
+                    return Center(
+                      child: Text(context.localization.no_products_found),
+                    );
                   }
                   return GridView.builder(
                     itemCount: state.results.length,
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
-                          mainAxisSpacing: 12,
                           crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
                           childAspectRatio: 0.75,
                         ),
                     itemBuilder: (context, index) {
@@ -63,20 +69,16 @@ class SearchPage extends StatelessWidget {
                       return FruitItem(
                         productEntity: product,
                         index: index,
-                        addCartFunction: () {
-                          AppLogs.successLog(product.name);
-                          context.read<CartCubit>().addProduct(product);
-                        },
+                        addCartFunction: () {},
                       );
                     },
-                  ).allPadding(
-                    vPadding: kPaddingDefaultVertical,
-                    hPadding: kPaddingDefaultHorizontal,
                   );
                 } else if (state is SearchError) {
                   return Center(child: Text(state.message));
                 }
-                return const Center(child: Text('Start typing to search.'));
+                return Center(
+                  child: Text(context.localization.start_typing_to_search),
+                );
               },
             ),
           ),

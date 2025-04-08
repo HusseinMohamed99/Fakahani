@@ -92,11 +92,8 @@ class AppRouters {
       case Routes.searchView:
         return MaterialPageRoute(
           builder:
-              (_) => MultiBlocProvider(
-                providers: [
-                  BlocProvider(create: (context) => getIt<SearchCubit>()),
-                  BlocProvider(create: (context) => CartCubit()),
-                ],
+              (_) => BlocProvider(
+                create: (context) => getIt<SearchCubit>(),
                 child: SearchPage(),
               ),
         );

@@ -160,6 +160,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "new_account": MessageLookupByLibrary.simpleMessage("حساب جديد"),
     "new_password": MessageLookupByLibrary.simpleMessage("كلمة المرور الجديدة"),
     "next": MessageLookupByLibrary.simpleMessage("التالي"),
+    "no_products_found": MessageLookupByLibrary.simpleMessage("لا يوجد منتجات"),
     "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
     "operation_not_allowed_message": MessageLookupByLibrary.simpleMessage(
       "حسابات البريد الإلكتروني/كلمة المرور غير مفعلّة. الرجاء تفعيلها في Firebase.",
@@ -243,6 +244,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "save_address": MessageLookupByLibrary.simpleMessage("حفظ العنوان"),
     "save_changes": MessageLookupByLibrary.simpleMessage("حفظ التغييرات"),
     "search": MessageLookupByLibrary.simpleMessage("ابحث"),
+    "searchByProductName": MessageLookupByLibrary.simpleMessage(
+      "بحث عن اسم المنتج",
+    ),
+    "search_view": MessageLookupByLibrary.simpleMessage("البحث"),
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
     "shipping": MessageLookupByLibrary.simpleMessage("الشحن"),
     "shopping": MessageLookupByLibrary.simpleMessage("و تسوق"),
@@ -251,6 +256,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "skip": MessageLookupByLibrary.simpleMessage("تخط"),
     "start_now": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
+    "start_typing_to_search": MessageLookupByLibrary.simpleMessage(
+      "ابدأ الكتابة للبحث.",
+    ),
     "terms_of_conditions_error": MessageLookupByLibrary.simpleMessage(
       "يجب عليك الموافقة على الشروط والأحكام.",
     ),

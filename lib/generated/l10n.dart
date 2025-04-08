@@ -105,6 +105,41 @@ class S {
     return Intl.message('Start Now', name: 'start_now', desc: '', args: []);
   }
 
+  /// `Search by product name`
+  String get searchByProductName {
+    return Intl.message(
+      'Search by product name',
+      name: 'searchByProductName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search`
+  String get search_view {
+    return Intl.message('Search', name: 'search_view', desc: '', args: []);
+  }
+
+  /// `No products found.`
+  String get no_products_found {
+    return Intl.message(
+      'No products found.',
+      name: 'no_products_found',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start typing to search.`
+  String get start_typing_to_search {
+    return Intl.message(
+      'Start typing to search.',
+      name: 'start_typing_to_search',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Login`
   String get login {
     return Intl.message('Login', name: 'login', desc: '', args: []);

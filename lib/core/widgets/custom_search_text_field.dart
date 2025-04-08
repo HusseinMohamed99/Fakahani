@@ -12,31 +12,46 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomSearchTextField extends StatelessWidget {
-  const CustomSearchTextField({super.key});
-
+  const CustomSearchTextField({
+    super.key,
+    this.readOnly=true,
+    this.onTap,
+    this.controller,
+    this.onSubmitted,
+    this.isSearcView=true,
+    this.widget,
+  });
+  final bool? readOnly;
+  final VoidCallback? onTap;
+  final TextEditingController? controller;
+  final void Function(String)? onSubmitted;
+  final bool? isSearcView;
+  final Widget? widget;
   @override
   Widget build(BuildContext context) {
     return TextField(
       onTap: () {
-        context.pushNamed(Routes.searchView);
+        if (readOnly == true) {
+          context.pushNamed(Routes.searchView);
+        }
       },
-      // controller: controller,
-      readOnly: true,
+      controller: controller,
+      readOnly: readOnly ?? true,
       keyboardType: TextInputType.text,
       textInputAction: TextInputAction.done,
+      onSubmitted: onSubmitted,
       decoration: InputDecoration(
         filled: true,
         fillColor: ColorManager.pureWhite,
         hintText: context.localization.look_for,
-        hintStyle: TextStyleManager.regular13(context: context).copyWith(
-          color: ColorManager.mediumGrey,
-        ),
-        prefixIcon: CustomIconImage(
-          image: const $AssetsImagesGen().searchIcon,
-        ),
-        suffixIcon: CustomIconImage(
-          image: const $AssetsImagesGen().filterIcon,
-        ),
+        hintStyle: TextStyleManager.regular13(
+          context: context,
+        ).copyWith(color: ColorManager.mediumGrey),
+        prefixIcon: CustomIconImage(image: const $AssetsImagesGen().searchIcon),
+        suffixIcon:
+            isSearcView == true
+                ? CustomIconImage(image: const $AssetsImagesGen().filterIcon)
+                : widget,
         border: buildOutlineBorder(),
         enabledBorder: buildOutlineBorder(),
         focusedBorder: buildOutlineBorder(),
@@ -47,19 +62,13 @@ class CustomSearchTextField extends StatelessWidget {
   OutlineInputBorder buildOutlineBorder() {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(kBorderRadiusRounded).r,
-      borderSide: BorderSide(
-        width: 1.w,
-        color: ColorManager.pureWhite,
-      ),
+      borderSide: BorderSide(width: 1.w, color: ColorManager.pureWhite),
     );
   }
 }
 
 class CustomIconImage extends StatelessWidget {
-  const CustomIconImage({
-    super.key,
-    required this.image,
-  });
+  const CustomIconImage({super.key, required this.image});
   final String image;
 
   @override
@@ -67,11 +76,7 @@ class CustomIconImage extends StatelessWidget {
     return SizedBox(
       width: kSizeSecondaryWidth.w,
       height: kSizeSecondaryHeight.h,
-      child: Center(
-        child: SvgPicture.asset(
-          image,
-        ),
-      ),
+      child: Center(child: SvgPicture.asset(image)),
     );
   }
 }
