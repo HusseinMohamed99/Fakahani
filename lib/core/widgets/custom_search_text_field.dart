@@ -42,7 +42,7 @@ class CustomSearchTextField extends StatelessWidget {
       onSubmitted: onSubmitted,
       decoration: InputDecoration(
         filled: true,
-        fillColor: ColorManager.pureWhite,
+        fillColor: ColorManager.softWhite,
         hintText: context.localization.look_for,
         hintStyle: TextStyleManager.regular13(
           context: context,
