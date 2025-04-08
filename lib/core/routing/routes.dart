@@ -14,5 +14,6 @@ class Routes {
   static const checkoutView = '/checkoutView';
   static const reviewView = '/ReviewView';
   static const statusPaymentView = '/StatusPaymentView';
+  static const searchView = '/searchView';
 
 }

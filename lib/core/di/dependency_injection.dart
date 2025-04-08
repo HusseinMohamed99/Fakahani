@@ -8,6 +8,9 @@ import 'package:fakahani/core/repos/products_repo/products_repo.dart';
 import 'package:fakahani/core/repos/products_repo/products_repo_impl.dart';
 import 'package:fakahani/features/auth/data/repos/auth_repo_impl.dart';
 import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
+import 'package:fakahani/features/search/data/repos/search_repo_impl.dart';
+import 'package:fakahani/features/search/domain/repos/search_repo.dart';
+import 'package:fakahani/features/search/presentation/logic/search_cubit.dart';
 import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.instance;
@@ -23,13 +26,11 @@ Future<void> setupGetIt() async {
     ),
   );
   getIt.registerSingleton<ProductsRepo>(
-    ProductsRepoImpl(
-      getIt<DatabaseServices>(),
-    ),
+    ProductsRepoImpl(getIt<DatabaseServices>()),
   );
   getIt.registerSingleton<OrdersRepo>(
-    OrdersRepoImpl(
-      getIt<DatabaseServices>(),
-    ),
+    OrdersRepoImpl(getIt<DatabaseServices>()),
   );
+  getIt.registerLazySingleton<SearchRepo>(() => SearchRepoImpl(getIt()));
+  getIt.registerFactory(() => SearchCubit(getIt<SearchRepo>()));
 }

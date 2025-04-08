@@ -21,6 +21,8 @@ import 'package:fakahani/features/home/presentation/views/products_details_view.
 import 'package:fakahani/features/notifications/presentation/views/notifications_view.dart';
 import 'package:fakahani/features/on_boarding/presentation/views/on_boarding_view.dart';
 import 'package:fakahani/features/review/presentation/view/review_view.dart';
+import 'package:fakahani/features/search/presentation/logic/search_cubit.dart';
+import 'package:fakahani/features/search/presentation/search_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -87,6 +89,17 @@ class AppRouters {
         );
       case Routes.reviewView:
         return MaterialPageRoute(builder: (_) => const ReviewView());
+      case Routes.searchView:
+        return MaterialPageRoute(
+          builder:
+              (_) => MultiBlocProvider(
+                providers: [
+                  BlocProvider(create: (context) => getIt<SearchCubit>()),
+                  BlocProvider(create: (context) => CartCubit()),
+                ],
+                child: SearchPage(),
+              ),
+        );
     }
 
     return null;

@@ -22,10 +22,12 @@ class FruitItem extends StatelessWidget {
     required this.productEntity,
     this.isFavorite = false,
     required this.index,
+    required this.addCartFunction,
   });
   final ProductEntity productEntity;
   final bool isFavorite;
   final int index ;
+  final VoidCallback addCartFunction;
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -37,7 +39,7 @@ class FruitItem extends StatelessWidget {
         decoration: ShapeDecoration(
           color: ColorManager.cardBackgroundColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(kBorderRadiusRounded).r,
+            borderRadius: BorderRadius.circular(kBorderRadiusMedium).r,
           ),
         ),
         child: Stack(
@@ -82,9 +84,7 @@ class FruitItem extends StatelessWidget {
                     ),
                     trailing: CustomActionButton(
                       icon: Icons.add,
-                      onPressed: () {
-                        context.read<CartCubit>().addProduct(productEntity);
-                      },
+                      onPressed: addCartFunction,
                     ),
                   ),
                 ],

@@ -1,7 +1,9 @@
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/fruit_item.dart';
+import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProductsGridView extends StatelessWidget {
@@ -18,7 +20,13 @@ class ProductsGridView extends StatelessWidget {
         mainAxisSpacing: kSpacingSmall.h,
       ),
       itemBuilder: (context, index) {
-        return FruitItem(productEntity: products[index], index: index);
+        return FruitItem(
+          productEntity: products[index],
+          index: index,
+          addCartFunction: () {
+            context.read<CartCubit>().addProduct(products[index]);
+          },
+        );
       },
       itemCount: products.length,
     );

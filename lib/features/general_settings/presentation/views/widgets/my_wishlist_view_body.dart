@@ -34,7 +34,7 @@ class MyWishlistViewBody extends StatelessWidget {
                 uintAmount: 67,
                 code: '#456123',
                 reviews: [],
-              ),
+              ), addCartFunction: () {  },
             );
           },
           itemCount: 8,
