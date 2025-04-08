@@ -1,4 +1,3 @@
-// ignore_for_file: lines_longer_than_80_chars
 
 import 'dart:convert';
 import 'dart:math';
@@ -258,5 +257,9 @@ class FirebaseAuthServices {
 
   bool isLoggedIn() {
     return _firebaseAuth.currentUser != null;
+  }
+  
+  Future logout() async {
+    await _firebaseAuth.signOut();
   }
 }
