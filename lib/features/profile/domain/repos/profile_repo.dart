@@ -1,7 +1,8 @@
-import 'package:fakahani/features/profile/domain/entities/user_entity.dart';
+import 'package:fakahani/features/auth/domain/entities/user_entity.dart';
+
 
 abstract class ProfileRepo {
-  Future<UserEntity> getProfile();
-  Future<void> updateProfile({required String name});
-  Future<void> changePassword({required String oldPassword, required String newPassword});
+  Future<UserEntity> getProfile(String userId);
+  Future<void> updateProfile(UserEntity user);
+  Future<void> changePassword(String newPassword);
 }

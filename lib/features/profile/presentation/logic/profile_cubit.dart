@@ -1,34 +1,46 @@
+import 'dart:convert';
+
+import 'package:fakahani/core/helpers/constants/keys.dart';
+import 'package:fakahani/core/networking/cache/caching_helper.dart';
+import 'package:fakahani/features/auth/data/models/user_model.dart';
 import 'package:fakahani/features/profile/data/repos/profile_repo_impl.dart';
+import 'package:fakahani/features/auth/domain/entities/user_entity.dart';
+import 'package:fakahani/features/profile/domain/repos/profile_repo.dart';
 import 'package:fakahani/features/profile/presentation/logic/profile_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+// profile_cubit.dart
 class ProfileCubit extends Cubit<ProfileState> {
+  ProfileCubit(this.profileRepo) : super(ProfileInitial());
+  final ProfileRepo profileRepo;
 
-  ProfileCubit(this.repo) : super(ProfileInitial());
-  final ProfileRepoImpl repo;
-
-  void loadProfile() async {
+  Future<void> getUserProfile(String userId) async {
     emit(ProfileLoading());
     try {
-      final user = await repo.getProfile();
+      
+      final user = await profileRepo.getProfile(userId);
       emit(ProfileLoaded(user));
     } catch (e) {
-      emit(ProfileError('Failed to load profile'));
+      emit(ProfileError(e.toString()));
     }
   }
 
-  void updateProfile(String name) async {
-    emit(ProfileUpdating());
-    await repo.updateProfile(name: name);
-    loadProfile();
+ 
+  Future<void> updateProfile(UserEntity user) async {
+    emit(ProfileLoading());
+    try {
+      await profileRepo.updateProfile(user);
+      emit(ProfileUpdated());
+    } catch (e) {
+      emit(ProfileError(e.toString()));
+    }
   }
 
-  void changePassword(String oldPassword, String newPassword) async {
-    emit(ProfileChangingPassword());
-    await repo.changePassword(
-      oldPassword: oldPassword,
-      newPassword: newPassword,
-    );
-    emit(ProfilePasswordChanged());
+  Future<void> changePassword(String password) async {
+    try {
+      await profileRepo.changePassword(password);
+    } catch (e) {
+      emit(ProfileError(e.toString()));
+    }
   }
 }

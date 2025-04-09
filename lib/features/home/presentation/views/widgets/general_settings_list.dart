@@ -21,7 +21,7 @@ List<Widget> generalSettingsList(
     title: context.localization.personal_profile,
     leadingIcon: Assets.images.user,
     onPressed: () {
-      context.pushNamed(Routes.personalProfileView);
+      context.pushNamed(Routes.profileView);
     },
   ),
   GeneralSettingsWidget(

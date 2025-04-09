@@ -1,4 +1,3 @@
-
 class Routes {
   static const onBoardingView = '/onBoardingView';
   static const loginView = '/loginView';
@@ -15,5 +14,5 @@ class Routes {
   static const reviewView = '/ReviewView';
   static const statusPaymentView = '/StatusPaymentView';
   static const searchView = '/searchView';
-
+  static const profileView = '/profileView';
 }

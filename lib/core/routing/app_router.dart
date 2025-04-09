@@ -1,5 +1,7 @@
 import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/helpers/constants/keys.dart';
+import 'package:fakahani/core/helpers/functions/get_user.dart';
 import 'package:fakahani/core/repos/orders_repo/orders_repo.dart';
 import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
@@ -13,13 +15,14 @@ import 'package:fakahani/features/checkout/presentation/views/check_out_view.dar
 import 'package:fakahani/features/general_settings/presentation/views/about_us_view.dart';
 import 'package:fakahani/features/general_settings/presentation/views/my_order_view.dart';
 import 'package:fakahani/features/general_settings/presentation/views/my_wishlist_view.dart';
-import 'package:fakahani/features/general_settings/presentation/views/personal_profile_view.dart';
+import 'package:fakahani/features/profile/presentation/pages/personal_profile_view.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/main_view.dart';
 import 'package:fakahani/features/home/presentation/views/products_details_view.dart';
 import 'package:fakahani/features/notifications/presentation/views/notifications_view.dart';
 import 'package:fakahani/features/on_boarding/presentation/views/on_boarding_view.dart';
+import 'package:fakahani/features/profile/presentation/logic/profile_cubit.dart';
 import 'package:fakahani/features/review/presentation/view/review_view.dart';
 import 'package:fakahani/features/search/presentation/logic/search_cubit.dart';
 import 'package:fakahani/features/search/presentation/search_view.dart';
@@ -95,6 +98,16 @@ class AppRouters {
               (_) => BlocProvider(
                 create: (context) => getIt<SearchCubit>(),
                 child: SearchPage(),
+              ),
+        );
+      case Routes.profileView:
+        return MaterialPageRoute(
+          builder:
+              (_) => BlocProvider(
+                create:
+                    (context) =>
+                        getIt<ProfileCubit>()..getUserProfile(getUser().uId),
+                child: const PersonalProfileView(),
               ),
         );
     }

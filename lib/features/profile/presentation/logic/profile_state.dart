@@ -1,4 +1,4 @@
-import 'package:fakahani/features/profile/domain/entities/user_entity.dart';
+import 'package:fakahani/features/auth/domain/entities/user_entity.dart';
 
 abstract class ProfileState {}
 
@@ -11,11 +11,7 @@ class ProfileLoaded extends ProfileState {
   ProfileLoaded(this.user);
 }
 
-class ProfileUpdating extends ProfileState {}
-
-class ProfileChangingPassword extends ProfileState {}
-
-class ProfilePasswordChanged extends ProfileState {}
+class ProfileUpdated extends ProfileState {}
 
 class ProfileError extends ProfileState {
   final String message;
