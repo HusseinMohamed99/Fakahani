@@ -9,7 +9,7 @@ import 'package:fakahani/features/auth/presentation/logic/signin_cubit/signin_cu
 import 'package:fakahani/features/auth/presentation/logic/signup_cubit/signup_cubit.dart';
 import 'package:fakahani/features/auth/presentation/signin/signin_view.dart';
 import 'package:fakahani/features/auth/presentation/signup/signup_view.dart';
-import 'package:fakahani/features/best_selling/presentation/views/best_selling_view.dart';
+import 'package:fakahani/features/home/presentation/views/best_selling_view.dart';
 import 'package:fakahani/features/checkout/presentation/logic/order_cubit/add_order_cubit.dart';
 import 'package:fakahani/features/checkout/presentation/views/check_out_view.dart';
 import 'package:fakahani/features/general_settings/presentation/views/about_us_view.dart';

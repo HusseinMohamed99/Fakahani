@@ -1,4 +1,4 @@
-import 'package:fakahani/features/best_selling/presentation/views/widgets/best_selling_view_body.dart';
+import 'package:fakahani/features/home/presentation/views/widgets/best_selling_view_body.dart';
 import 'package:flutter/material.dart';
 
 class BestSellingView extends StatelessWidget {

@@ -17,7 +17,6 @@ class HomeViewBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // TODO: Implement CustomHomeAppBar
         CustomHomeAppBar(
           onTap: () {
             context.pushNamed(Routes.statusPaymentView);
