@@ -20,7 +20,7 @@ class ProductsDetailsViewBody extends StatelessWidget {
           child: CustomCachedNetworkImageWidget(
             imageURL: productEntity.imageURL ?? '',
             height: context.height * 0.3,
-            fit: BoxFit.fitWidth,
+            fit: BoxFit.fitHeight,
           ),
         ),
         SliverToBoxAdapter(child: verticalSpacing(kSpacingDefault)),

@@ -36,7 +36,7 @@ class OurProductsHorizontalListView extends StatelessWidget {
                   imageURL: productEntity.imageURL,
                   width: 41.w,
                   height: 38.h,
-                  fit: BoxFit.cover,
+                  fit: BoxFit.fitHeight,
                 ),
               ),
               const Spacer(),

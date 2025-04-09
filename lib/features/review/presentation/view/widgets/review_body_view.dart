@@ -38,30 +38,6 @@ class ReviewBodyView extends StatelessWidget {
                   ),
                 ),
               ),
-              SliverToBoxAdapter(child: verticalSpacing(kSpacingSmall)),
-              SliverToBoxAdapter(
-                child: Container(
-                  decoration: const BoxDecoration(
-                    color: ColorManager.cardBackgroundColor,
-                  ),
-                  width: 342,
-                  height: 200,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    spacing: 8,
-                    children: [
-                      Text(
-                        'الملخص',
-                        style: TextStyleManager.semiBold16(
-                          context: context,
-                          color: ColorManager.darkBlack,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
               SliverToBoxAdapter(child: verticalSpacing(kSpacingDefault)),
             const ReviewListView(),
             ],
