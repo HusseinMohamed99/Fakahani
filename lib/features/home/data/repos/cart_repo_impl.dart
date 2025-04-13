@@ -25,7 +25,7 @@ class CartRepoImpl implements CartRepo {
       currentCart.addCartItem(cartItem);
     }
 
-    // حفظ السلة إلى قاعدة البيانات
+    // Save the cart to the database
     await _saveCartToDatabase(currentCart);
   }
 
@@ -41,74 +41,71 @@ class CartRepoImpl implements CartRepo {
     return _getCartFromDatabase();
   }
 
-  // جلب السلة من قاعدة البيانات
-  Future<CartEntity> _getCartFromDatabase() async {
-    final result = await databaseServices.getData(path: 'cart');
-    if (result == null || result is! List || result.isEmpty) {
-      return CartEntity([]); // العودة بسلة فارغة إذا كانت البيانات غير موجودة
-    }
+  // Fetch the cart from the database
+Future<CartEntity> _getCartFromDatabase() async {
+  final result = await databaseServices.getData(
+    path: 'cart',
+    documentID: getUser().uId,
+  );
 
-    final List<Map<String, dynamic>> cartItems =
-        List<Map<String, dynamic>>.from(result);
-
-    // تحويل العناصر إلى CartItemEntity
-    final cartEntities =
-        cartItems.map<CartItemEntity>((item) {
-          final product = ProductEntity.fromMap(
-            item['product'],
-          ); // تحويل المنتج من Map إلى ProductEntity
-          return CartItemEntity(
-            productEntity: product,
-            quantity: item['quantity'],
-          );
-        }).toList();
-
-    return CartEntity(cartEntities);
+  if (result == null || result is! Map || result['cartItems'] == null) {
+    return CartEntity([]);
   }
 
-  Future<void> _saveCartToDatabase(CartEntity cartEntity) async {
-     List<Map<String, dynamic>> cartData =
-        cartEntity.cartItems.map((cartItem) {
-          final productData =
-              cartItem.productEntity.toModel(); // تحويل المنتج إلى نموذج
-          final reviews =
-              productData.reviews.map((review) => review.toJson()).toList();
+  final cartItems = List<Map<String, dynamic>>.from(result['cartItems']);
 
-          return {
-            'product': cartItem.productEntity.toModel().toJson(),
-            'quantity': cartItem.quantity,
-            'reviews': reviews,
-          };
-        }).toList();
+  final cartEntities = cartItems.map<CartItemEntity>((item) {
+    final productMap = item['product'] ?? {};
+    final product = ProductEntity.fromMap(productMap); // يحتوي على reviews من قاعدة البيانات الأصلية فقط
+    return CartItemEntity(
+      productEntity: product,
+      quantity: item['quantity'] ?? 1,
+    );
+  }).toList();
 
-    // التأكد من وجود المستند أولاً
-    try {
-      final documentRef = databaseServices.getData(path: 'cart');
-      final snapshot = await documentRef;
+  return CartEntity(cartEntities);
+}
 
-      if (snapshot.exists) {
-        // إذا كان المستند موجودًا، استخدم updateData
-        await databaseServices.updateData(
-          path: 'cart',
-          documentID: getUser().uId,
-          data: {'cartItems': cartData},
-        );
-      } else {
-        // إذا لم يكن موجودًا، استخدم setData لإنشاء المستند
-        await databaseServices.addData(
-          path: 'cart',
-          documentID: getUser().uId,
-          data: {'cartItems': cartData},
-        );
-      }
-    } catch (e) {
-      print('Error updating data: $e');
+
+Future<void> _saveCartToDatabase(CartEntity cartEntity) async {
+  List<Map<String, dynamic>> cartData =
+      cartEntity.cartItems.map((cartItem) {
+        final product = cartItem.productEntity.toModel().toJson();
+
+        return {
+          'product': product, // بدون reviews
+          'quantity': cartItem.quantity,
+        };
+      }).toList();
+
+  try {
+    final result = await databaseServices.getData(
+      path: 'cart',
+      documentID: getUser().uId,
+    );
+
+    if (result == null || result.isEmpty) {
+      await databaseServices.addData(
+        path: 'cart',
+        documentID: getUser().uId,
+        data: {'cartItems': cartData},
+      );
+    } else {
+      await databaseServices.updateData(
+        path: 'cart',
+        documentID: getUser().uId,
+        data: {'cartItems': cartData},
+      );
     }
+  } catch (e) {
+    print('Error updating cart data: $e');
   }
+}
+
 
   @override
   Future<void> clearCart() async {
-    final CartEntity currentCart = CartEntity([]); // سلة فارغة
-    await _saveCartToDatabase(currentCart); // حفظ السلة الفارغة
+    final CartEntity currentCart = CartEntity([]); // Empty cart
+    await _saveCartToDatabase(currentCart); // Save the empty cart
   }
 }

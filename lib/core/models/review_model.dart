@@ -2,6 +2,7 @@ import 'package:fakahani/core/entities/review_entity.dart';
 
 class ReviewModel {
   ReviewModel({
+    required this.id,
     required this.name,
     required this.image,
     required this.ratting,
@@ -9,28 +10,25 @@ class ReviewModel {
     required this.reviewDescription,
   });
 
-  factory ReviewModel.fromJson(Map<String, dynamic> json) {
-    return ReviewModel(
-      name: json['name'] ?? '',  // Default value if null
-      image: json['image'] ?? '',
-      ratting: json['ratting'] ?? 0,  // Default value
-      date: json['date'] ?? '',
-      reviewDescription: json['reviewDescription'] ?? '',
-    );
-  }
+  final String id;
+  final String name;
+  final String image;
+  final num ratting;
+  final String date;
+  final String reviewDescription;
 
-  factory ReviewModel.fromEntity(ReviewEntity reviewEntity) {
-    return ReviewModel(
-      name: reviewEntity.name,
-      image: reviewEntity.image,
-      ratting: reviewEntity.ratting,
-      date: reviewEntity.date,
-      reviewDescription: reviewEntity.reviewDescription,
-    );
-  }
+  factory ReviewModel.fromJson(Map<String, dynamic> json) => ReviewModel(
+    id: json['id'] ?? '',
+    name: json['name'] ?? '',
+    image: json['image'] ?? '',
+    ratting: json['ratting'] ?? 0,
+    date: json['date'] ?? '',
+    reviewDescription: json['reviewDescription'] ?? '',
+  );
 
   Map<String, dynamic> toJson() {
     return {
+      'id': id,
       'name': name,
       'image': image,
       'ratting': ratting,
@@ -39,19 +37,21 @@ class ReviewModel {
     };
   }
 
-  ReviewEntity toEntity() {
-    return ReviewEntity(
-      name: name,
-      image: image,
-      ratting: ratting,
-      date: date,
-      reviewDescription: reviewDescription,
-    );
-  }
+  ReviewEntity toEntity() => ReviewEntity(
+    id: id,
+    name: name,
+    image: image,
+    ratting: ratting,
+    date: date,
+    reviewDescription: reviewDescription,
+  );
 
-  final String name;
-  final String image;
-  final num ratting;
-  final String date;
-  final String reviewDescription;
+  factory ReviewModel.fromEntity(ReviewEntity e) => ReviewModel(
+    id: e.id,
+    name: e.name,
+    image: e.image,
+    ratting: e.ratting,
+    date: e.date,
+    reviewDescription: e.reviewDescription,
+  );
 }

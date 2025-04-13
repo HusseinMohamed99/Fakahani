@@ -23,7 +23,6 @@ class CartItemModel {
     );
   }
 
-
   // Convert CartItemModel to JSON
   Map<String, dynamic> toJson() {
     return {
@@ -33,14 +32,13 @@ class CartItemModel {
   }
 
   // Convert CartItemModel from JSON
-factory CartItemModel.fromJson(Map<String, dynamic> json) {
-  if (json['product'] == null) {
-    throw ArgumentError('Product data cannot be null');
+  factory CartItemModel.fromJson(Map<String, dynamic> json) {
+    if (json['product'] == null) {
+      throw ArgumentError('Product data cannot be null');
+    }
+    return CartItemModel(
+      productModel: ProductModel.fromJson(json['product']),
+      quantity: json['quantity'] ?? 1,  // Ensure quantity has a default value
+    );
   }
-  return CartItemModel(
-    productModel: ProductModel.fromJson(json['product']),
-    quantity: json['quantity'] ?? 1,  // Ensure quantity has a default value
-  );
-}
-
 }

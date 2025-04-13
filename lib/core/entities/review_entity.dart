@@ -2,6 +2,7 @@ import 'package:fakahani/core/models/review_model.dart';
 
 class ReviewEntity {
   ReviewEntity({
+    required this.id,
     required this.name,
     required this.image,
     required this.ratting,
@@ -9,26 +10,25 @@ class ReviewEntity {
     required this.reviewDescription,
   });
 
+  final String id;
   final String name;
   final String image;
   final num ratting;
   final String date;
   final String reviewDescription;
 
-  // Convert ReviewEntity to ReviewModel
-  ReviewModel toModel() {
-    return ReviewModel(
-      name: name,
-      image: image,
-      ratting: ratting,
-      date: date,
-      reviewDescription: reviewDescription,
-    );
-  }
+  ReviewModel toModel() => ReviewModel(
+        id: id,
+        name: name,
+        image: image,
+        ratting: ratting,
+        date: date,
+        reviewDescription: reviewDescription,
+      );
 
-  // Convert ReviewEntity to Map<String, dynamic> for Firestore
   Map<String, dynamic> toMap() {
     return {
+      'id': id,
       'name': name,
       'image': image,
       'ratting': ratting,
@@ -37,14 +37,22 @@ class ReviewEntity {
     };
   }
 
-  // Factory method to create a ReviewEntity from Firestore Map
   factory ReviewEntity.fromMap(Map<String, dynamic> map) {
     return ReviewEntity(
-      name: map['name'],
-      image: map['image'],
-      ratting: map['ratting'],
-      date: map['date'],
-      reviewDescription: map['reviewDescription'],
+      id: map['id'] ?? '', // 👈 مهم جدًا
+      name: map['name'] ?? '',
+      image: map['image'] ?? '',
+      ratting: map['ratting'] ?? 0,
+      date: map['date'] ?? '',
+      reviewDescription: map['reviewDescription'] ?? '',
     );
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ReviewEntity && runtimeType == other.runtimeType && id == other.id;
+
+  @override
+  int get hashCode => id.hashCode;
 }
