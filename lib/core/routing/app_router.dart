@@ -76,8 +76,11 @@ class AppRouters {
       case Routes.productDetailsView:
         return MaterialPageRoute(
           builder:
-              (_) => ProductsDetailsView(
-                productEntity: arguments as ProductEntity,
+              (_) => BlocProvider(
+                create: (context) => CartCubit(),
+                child: ProductsDetailsView(
+                  productEntity: arguments as ProductEntity,
+                ),
               ),
         );
       case Routes.notificationView:
