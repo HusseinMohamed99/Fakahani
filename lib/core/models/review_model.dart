@@ -11,9 +11,9 @@ class ReviewModel {
 
   factory ReviewModel.fromJson(Map<String, dynamic> json) {
     return ReviewModel(
-      name: json['name'] ?? '',  // إذا كانت null يتم تعيين قيمة افتراضية
+      name: json['name'] ?? '',  // Default value if null
       image: json['image'] ?? '',
-      ratting: json['ratting'] ?? 0,  // تعيين قيمة افتراضية
+      ratting: json['ratting'] ?? 0,  // Default value
       date: json['date'] ?? '',
       reviewDescription: json['reviewDescription'] ?? '',
     );
