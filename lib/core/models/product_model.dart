@@ -34,10 +34,12 @@ class ProductModel {
       avgRating: json['avgRating'],
       ratingCount: json['ratingCount'],
       sellingCount: json['sellingCount'],
-      reviews: json['reviews'] != null
-          ? List<ReviewModel>.from(
-              json['reviews'].map((e) => ReviewModel.fromJson(e)))
-          : [],
+      reviews:
+          json['reviews'] != null
+              ? List<ReviewModel>.from(
+                json['reviews'].map((e) => ReviewModel.fromJson(e)),
+              )
+              : [],
     );
   }
 
@@ -106,7 +108,7 @@ class ProductModel {
       isOrganic: entity.isOrganic,
       avgRating: entity.avgRating,
       ratingCount: entity.ratingCount,
-      sellingCount: 0,
+      sellingCount: 0, // Default value
       reviews: entity.reviews.map((e) => ReviewModel.fromEntity(e)).toList(),
       isFeaturedItem: entity.isFeaturedItem,
     );

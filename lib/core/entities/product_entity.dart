@@ -51,7 +51,7 @@ class ProductEntity extends Equatable {
       isOrganic: isOrganic,
       avgRating: avgRating,
       ratingCount: ratingCount,
-      sellingCount: 0, // Default value, handle accordingly
+      sellingCount: 0, // Default value
       reviews: reviews.map((e) => e.toModel()).toList(),
     );
   }
@@ -75,7 +75,7 @@ class ProductEntity extends Equatable {
     );
   }
 
-  // تحويل المنتج إلى Map
+  // Convert to Map
   Map<String, dynamic> toMap() {
     return {
       'name': name,
@@ -94,7 +94,7 @@ class ProductEntity extends Equatable {
     };
   }
 
-  // تحويل Map إلى ProductEntity
+  // Convert Map to ProductEntity
   factory ProductEntity.fromMap(Map<String, dynamic> map) {
     return ProductEntity(
       name: map['name'],
@@ -109,12 +109,9 @@ class ProductEntity extends Equatable {
       isOrganic: map['isOrganic'],
       avgRating: map['avgRating'],
       ratingCount: map['ratingCount'],
-      reviews:
-          map['reviews'] != null
-              ? List<ReviewEntity>.from(
-                map['reviews'].map((e) => ReviewEntity.fromMap(e)),
-              )
-              : [],
+      reviews: map['reviews'] != null
+          ? List<ReviewEntity>.from(map['reviews'].map((e) => ReviewEntity.fromMap(e)))
+          : [],
     );
   }
 }
