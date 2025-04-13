@@ -8,6 +8,9 @@ import 'package:fakahani/core/repos/products_repo/products_repo.dart';
 import 'package:fakahani/core/repos/products_repo/products_repo_impl.dart';
 import 'package:fakahani/features/auth/data/repos/auth_repo_impl.dart';
 import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
+import 'package:fakahani/features/home/data/repos/cart_repo_impl.dart';
+import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
+import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/profile/data/repos/profile_repo_impl.dart';
 import 'package:fakahani/features/profile/domain/repos/profile_repo.dart';
 import 'package:fakahani/features/profile/presentation/logic/profile_cubit.dart';
@@ -41,4 +44,9 @@ Future<void> setupGetIt() async {
     ProfileRepoImpl(getIt()),
   );
   getIt.registerFactory<ProfileCubit>(() => ProfileCubit(getIt<ProfileRepo>()));
+    /// Repositories
+  getIt.registerLazySingleton<CartRepo>(() => CartRepoImpl(databaseServices:getIt<DatabaseServices>()));
+
+  /// Cubits
+  getIt.registerFactory(() => CartCubit(getIt<CartRepo>()));
 }

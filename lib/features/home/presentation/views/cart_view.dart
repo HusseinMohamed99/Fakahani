@@ -1,3 +1,6 @@
+import 'package:fakahani/core/di/dependency_injection.dart';
+import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
+import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_item_cubit/cart_item_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/cart_view_body.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +12,9 @@ class CartView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => CartItemCubit(),
+      create: (context) => CartCubit(
+       getIt<CartRepo>(),
+      ),
       child: const CartViewBody(),
     );
   }

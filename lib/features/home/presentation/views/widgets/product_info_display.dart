@@ -30,10 +30,15 @@ class ProductInfoDisplay extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocListener<CartCubit, CartState>(
       listener: (context, state) {
-        if (state is CartItemAdded) {
+        if (state is CartUpdated) {
           context.showSnackBar(context.localization.product_added_successfully);
         }
-        if (state is CartItemRemoved) {
+        if (state is CartItemUpdated) {
+          context.showSnackBar(
+            context.localization.product_removed_successfully,
+          );
+        }
+        if (state is CartCleared) {
           context.showSnackBar(
             context.localization.product_removed_successfully,
           );

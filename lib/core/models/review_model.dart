@@ -8,6 +8,17 @@ class ReviewModel {
     required this.date,
     required this.reviewDescription,
   });
+
+  factory ReviewModel.fromJson(Map<String, dynamic> json) {
+    return ReviewModel(
+      name: json['name'] ?? '',  // إذا كانت null يتم تعيين قيمة افتراضية
+      image: json['image'] ?? '',
+      ratting: json['ratting'] ?? 0,  // تعيين قيمة افتراضية
+      date: json['date'] ?? '',
+      reviewDescription: json['reviewDescription'] ?? '',
+    );
+  }
+
   factory ReviewModel.fromEntity(ReviewEntity reviewEntity) {
     return ReviewModel(
       name: reviewEntity.name,
@@ -17,15 +28,17 @@ class ReviewModel {
       reviewDescription: reviewEntity.reviewDescription,
     );
   }
-  factory ReviewModel.fromJson(Map<String, dynamic> json) {
-    return ReviewModel(
-      name: json['name'],
-      image: json['image'],
-      ratting: json['ratting'],
-      date: json['date'],
-      reviewDescription: json['reviewDescription'],
-    );
+
+  Map<String, dynamic> toJson() {
+    return {
+      'name': name,
+      'image': image,
+      'ratting': ratting,
+      'date': date,
+      'reviewDescription': reviewDescription,
+    };
   }
+
   ReviewEntity toEntity() {
     return ReviewEntity(
       name: name,
@@ -41,13 +54,4 @@ class ReviewModel {
   final num ratting;
   final String date;
   final String reviewDescription;
-  toJson() {
-    return {
-      'name': name,
-      'image': image,
-      'ratting': ratting,
-      'date': date,
-      'reviewDescription': reviewDescription,
-    };
-  }
 }

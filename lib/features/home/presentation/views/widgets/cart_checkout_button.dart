@@ -5,8 +5,7 @@ import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
-import 'package:fakahani/features/home/presentation/logic/cart_item_cubit/cart_item_cubit.dart';
-import 'package:fakahani/features/home/presentation/logic/cart_item_cubit/cart_item_state.dart';
+import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -15,7 +14,7 @@ class CartCheckoutButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<CartItemCubit, CartItemState>(
+    return BlocBuilder<CartCubit, CartState>(
       builder: (context, state) {
         final bool isCartEmpty =
             context.watch<CartCubit>().cartEntity.cartItems.isEmpty;

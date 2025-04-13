@@ -4,8 +4,10 @@ import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/cart_item_action_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProductInfoCardDiscription extends StatelessWidget {
@@ -15,6 +17,9 @@ class ProductInfoCardDiscription extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //  final cartCubit = context.watch<CartCubit>();
+    // // final cartItem = cartCubit.cartEntity.getCartItemOrNull(productEntity);
+    // final quantity = cartItem?.quantity ?? 0;
     return Row(
       children: [
         Column(
@@ -57,13 +62,13 @@ class ProductInfoCardDiscription extends StatelessWidget {
           iconSize: 28.sp,
           icon: Icons.add,
           onPressed: () {
-            // context.read<CartCubit>().addProduct(productEntity);
+            context.read<CartCubit>().addProduct(productEntity);
           },
           color: ColorManager.primaryGreen,
           iconColor: ColorManager.pureWhite,
         ),
         Text(
-          '7',
+          "8",
           textAlign: TextAlign.center,
           style: TextStyleManager.bold16(
             context: context,
@@ -75,7 +80,15 @@ class ProductInfoCardDiscription extends StatelessWidget {
           iconColor: ColorManager.darkGrey,
           icon: Icons.remove,
           color: ColorManager.lighterBlue,
-          onPressed: () {},
+          onPressed: () {
+        // if (cartItem != null) {
+        //       if (cartItem.quantity > 1) {
+        //         context.read<CartCubit>().decreaseQuantity(cartItem);
+        //       } else {
+        //         context.read<CartCubit>().removeCartItem(cartItem);
+        //       }
+        //     }
+          },
         ),
       ],
     );

@@ -15,4 +15,12 @@ abstract class DatabaseServices {
     required String path,
     required String documentID,
   });
+
+  Future<void> deleteData({required String path, required String documentID});
+
+  Future<void> updateData({
+    required String path,
+    required Map<String, dynamic> data,
+    required String documentID,
+  });
 }

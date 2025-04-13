@@ -9,6 +9,7 @@ import 'package:fakahani/features/auth/presentation/logic/signin_cubit/signin_cu
 import 'package:fakahani/features/auth/presentation/logic/signup_cubit/signup_cubit.dart';
 import 'package:fakahani/features/auth/presentation/signin/signin_view.dart';
 import 'package:fakahani/features/auth/presentation/signup/signup_view.dart';
+import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
 import 'package:fakahani/features/home/presentation/views/best_selling_view.dart';
 import 'package:fakahani/features/checkout/presentation/logic/order_cubit/add_order_cubit.dart';
 import 'package:fakahani/features/checkout/presentation/views/check_out_view.dart';
@@ -59,7 +60,9 @@ class AppRouters {
         return MaterialPageRoute(
           builder:
               (_) => BlocProvider(
-                create: (context) => CartCubit(),
+                create: (context) => CartCubit(
+                  getIt<CartRepo>(),
+                ),
                 child: const MainView(),
               ),
         );
@@ -77,7 +80,9 @@ class AppRouters {
         return MaterialPageRoute(
           builder:
               (_) => BlocProvider(
-                create: (context) => CartCubit(),
+                create: (context) => CartCubit(
+                  getIt<CartRepo>(),
+                ),
                 child: ProductsDetailsView(
                   productEntity: arguments as ProductEntity,
                 ),

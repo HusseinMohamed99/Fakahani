@@ -6,8 +6,7 @@ import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
-import 'package:fakahani/features/home/presentation/logic/cart_item_cubit/cart_item_cubit.dart';
-import 'package:fakahani/features/home/presentation/logic/cart_item_cubit/cart_item_state.dart';
+import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_state.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/custom_item_action_button.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +19,7 @@ class CartItem extends StatelessWidget {
   final CartItemEntity cartItemEntity;
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<CartItemCubit, CartItemState>(
+    return BlocBuilder<CartCubit, CartState>(
       buildWhen: (previous, current) {
         if (current is CartItemUpdated) {
           if (current.cartItemEntity == cartItemEntity) {
@@ -83,7 +82,7 @@ class CartItem extends StatelessWidget {
                         ],
                       ),
                       Text(
-                        '${cartItemEntity.calculateTotalWeight()} ${context.localization.kilo}',
+                        '${cartItemEntity.calculateTotalPrice()} ${context.localization.kilo}',
                         textAlign: TextAlign.right,
                         style: TextStyleManager.regular13(
                           context: context,

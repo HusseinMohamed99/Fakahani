@@ -4,18 +4,17 @@ import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:uuid/uuid.dart';
 
 class OrderModel {
-
   OrderModel({
     required this.totalPrice,
     required this.uId,
     required this.shippingAddressModel,
     required this.orderProductModels,
     required this.paymentMethod,
-      required this.orderId,
+    required this.orderId,
   });
 
   factory OrderModel.fromEntity(OrderEntity orderEntity) => OrderModel(
-     orderId: const Uuid().v4(),
+    orderId: const Uuid().v4(),
     totalPrice: orderEntity.cartEntity.calculateTotalPrice(),
     uId: orderEntity.userID,
     shippingAddressModel: ShippingAddressModel.fromEntity(
@@ -26,7 +25,7 @@ class OrderModel {
             .map((e) => OrderProductModel.fromEntity(cartItemEntity: e))
             .toList(),
 
-         paymentMethod: orderEntity.payWithCash! ? 'Cash' : 'Paypal',
+    paymentMethod: orderEntity.payWithCash! ? 'Cash' : 'Paypal',
   );
   final double totalPrice;
   final String uId;
@@ -36,13 +35,13 @@ class OrderModel {
   final String orderId;
 
   toJson() => {
-        'orderId': orderId,
-        'totalPrice': totalPrice,
-        'uId': uId,
-        'status': 'pending',
-        'date': DateTime.now().toString(),
-        'shippingAddressModel': shippingAddressModel.toJson(),
-        'orderProducts': orderProductModels.map((e) => e.toJson()).toList(),
-        'paymentMethod': paymentMethod,
-      };
+    'orderId': orderId,
+    'totalPrice': totalPrice,
+    'uId': uId,
+    'status': 'pending',
+    'date': DateTime.now().toString(),
+    'shippingAddressModel': shippingAddressModel.toJson(),
+    'orderProducts': orderProductModels.map((e) => e.toJson()).toList(),
+    'paymentMethod': paymentMethod,
+  };
 }

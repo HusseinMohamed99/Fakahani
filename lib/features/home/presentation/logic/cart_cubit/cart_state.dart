@@ -1,9 +1,23 @@
+// CartState
+import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
+import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
+
 abstract class CartState {}
 
-final class CartInitial extends CartState {}
+class CartInitial extends CartState {}
 
-final class CartItemLoading extends CartState {}
+class CartUpdated extends CartState {
+  CartUpdated(this.cartEntity);
+  final CartEntity cartEntity;
+}
 
-final class CartItemAdded extends CartState {}
+class CartFetched extends CartState {
+  CartFetched(this.cartEntity);
+  final CartEntity cartEntity;
+}
 
-final class CartItemRemoved extends CartState {}
+class CartItemUpdated extends CartState {
+  CartItemUpdated(this.cartItemEntity);
+  final CartItemEntity cartItemEntity;
+}
+class CartCleared extends CartState {}

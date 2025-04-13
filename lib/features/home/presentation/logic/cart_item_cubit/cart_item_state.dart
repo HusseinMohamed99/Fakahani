@@ -1,10 +1,14 @@
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 
+// CartItemState
 abstract class CartItemState {}
 
-final class CartItemInitial extends CartItemState {}
-
-final class CartItemUpdated extends CartItemState {
-  CartItemUpdated(this.cartItemEntity);
+class CartItemInitial extends CartItemState {}
+class CartItemUpdated extends CartItemState {
   final CartItemEntity cartItemEntity;
+  CartItemUpdated(this.cartItemEntity);
+}
+class CartItemError extends CartItemState {
+  final String message;
+  CartItemError(this.message);
 }

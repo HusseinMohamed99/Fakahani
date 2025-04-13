@@ -35,11 +35,7 @@ class CartViewBody extends StatelessWidget {
                   SliverToBoxAdapter(
                     child: CartHeader(
                       itemCount:
-                          context
-                              .watch<CartCubit>()
-                              .cartEntity
-                              .cartItems
-                              .length,
+                          context.watch<CartCubit>().cartEntity.cartItems.length,
                     ),
                   ),
                   SliverToBoxAdapter(child: verticalSpacing(kSpacingXLarge)),

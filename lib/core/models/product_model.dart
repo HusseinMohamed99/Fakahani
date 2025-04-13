@@ -18,6 +18,7 @@ class ProductModel {
     required this.sellingCount,
     required this.reviews,
   });
+
   factory ProductModel.fromJson(Map<String, dynamic> json) {
     return ProductModel(
       name: json['name'],
@@ -34,11 +35,12 @@ class ProductModel {
       ratingCount: json['ratingCount'],
       sellingCount: json['sellingCount'],
       reviews: json['reviews'] != null
-          ?List<ReviewModel>.from(
+          ? List<ReviewModel>.from(
               json['reviews'].map((e) => ReviewModel.fromJson(e)))
-          : []
+          : [],
     );
   }
+
   ProductEntity toEntity() {
     return ProductEntity(
       name: name,
@@ -71,20 +73,42 @@ class ProductModel {
   final int ratingCount;
   final num sellingCount;
   final List<ReviewModel> reviews;
-  toJson() => {
-        'name': name,
-        'code': code,
-        'description': description,
-        'price': price,
-        'isFeaturedItem': isFeaturedItem,
-        'imageURL': imageURL,
-        'expiryMonth': expiryMonth,
-        'numberOfCalories': numberOfCalories,
-        'uintAmount': uintAmount,
-        'isOrganic': isOrganic,
-        'avgRating': avgRating,
-        'ratingCount': ratingCount,
-        'reviews': reviews.map((e) => e.toJson()).toList(),
-        'sellingCount': sellingCount,
-      };
+
+  Map<String, dynamic> toJson() {
+    return {
+      'name': name,
+      'code': code,
+      'description': description,
+      'price': price,
+      'isFeaturedItem': isFeaturedItem,
+      'imageURL': imageURL,
+      'expiryMonth': expiryMonth,
+      'numberOfCalories': numberOfCalories,
+      'uintAmount': uintAmount,
+      'isOrganic': isOrganic,
+      'avgRating': avgRating,
+      'ratingCount': ratingCount,
+      'sellingCount': sellingCount,
+      'reviews': reviews.map((e) => e.toJson()).toList(),
+    };
+  }
+
+  factory ProductModel.fromEntity(ProductEntity entity) {
+    return ProductModel(
+      name: entity.name,
+      code: entity.code,
+      price: entity.price,
+      description: entity.description,
+      imageURL: entity.imageURL,
+      expiryMonth: entity.expiryMonth,
+      numberOfCalories: entity.numberOfCalories,
+      uintAmount: entity.uintAmount,
+      isOrganic: entity.isOrganic,
+      avgRating: entity.avgRating,
+      ratingCount: entity.ratingCount,
+      sellingCount: 0,
+      reviews: entity.reviews.map((e) => ReviewModel.fromEntity(e)).toList(),
+      isFeaturedItem: entity.isFeaturedItem,
+    );
+  }
 }
