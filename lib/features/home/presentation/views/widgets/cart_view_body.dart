@@ -23,12 +23,23 @@ class CartViewBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<CartCubit, CartState>(
       listener: (context, state) {
-        if (state is CartUpdated) {
-          // يمكنك هنا إضافة أي منطق أو إشعارات عند تحديث السلة
+        if (state is CartIncreasedItem) {
+          context.showSnackBar('تم زيادة المنتج');
+        } else if (state is CartDecreasedItem) {
+          context.showSnackBar('تم تقليل المنتج');
+        } else if (state is CartCleared) {
+          context.showSnackBar('تم حذف السلة');
+        } else if (state is CartRemove) {
+          context.showSnackBar('تم حذف المنتج');
         }
       },
       builder: (context, state) {
-        if (state is CartFetched || state is CartUpdated) {
+        if (state is CartFetched ||
+            state is CartUpdated ||
+            state is CartCleared ||
+            state is CartRemove ||
+            state is CartIncreasedItem ||
+            state is CartDecreasedItem) {
           return Column(
             children: [
               CustomPrimaryAppBar(

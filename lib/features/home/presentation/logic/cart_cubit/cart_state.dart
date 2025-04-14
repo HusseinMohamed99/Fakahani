@@ -26,11 +26,16 @@ class CartItemUpdated extends CartState {
 class CartCleared extends CartState {}
 
 class CartIncreasedItem extends CartState {
-  CartIncreasedItem(this.cartItemEntity);
-  final CartItemEntity cartItemEntity;
+  CartIncreasedItem(this.cartEntity);
+  final CartEntity cartEntity;
+}
+
+class CartRemove extends CartState {
+  CartRemove(this.cartEntity);
+  final CartEntity cartEntity;
 }
 
 class CartDecreasedItem extends CartState {
-  CartDecreasedItem(this.cartItemEntity);
-  final CartItemEntity cartItemEntity;
+  CartDecreasedItem(this.cartEntity);
+  final CartEntity cartEntity;
 }

@@ -33,7 +33,7 @@ class CartCubit extends Cubit<CartState> {
 
   Future<void> removeCartItem(CartItemEntity cartItemEntity) async {
     cartEntity.removeCartItem(cartItemEntity);
-    emit(CartUpdated(cartEntity));
+    emit(CartRemove(cartEntity));
 
     try {
       await cartRepo.removeProductFromCart(cartItemEntity);
@@ -52,7 +52,7 @@ Future<void> increaseQuantity(CartItemEntity cartItemEntity) async {
 
   final item = cartEntity.getCartItem(cartItemEntity.productEntity);
   item?.increaseQuantity();
-  emit(CartUpdated(cartEntity));
+  emit(CartIncreasedItem(cartEntity));
 
   try {
     await cartRepo.updateCartItemQuantity(item!);
@@ -67,7 +67,7 @@ Future<void> decreaseQuantity(CartItemEntity cartItemEntity) async {
   final item = cartEntity.getCartItem(cartItemEntity.productEntity);
   if (item!.quantity > 1) {
     item.quantity--;
-    emit(CartUpdated(cartEntity));
+    emit(CartDecreasedItem(cartEntity));
 
     try {
       await cartRepo.updateCartItemQuantity(item);
