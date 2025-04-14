@@ -23,4 +23,6 @@ abstract class DatabaseServices {
     required Map<String, dynamic> data,
     required String documentID,
   });
+   Future<void> addReviewToProduct(String productId, Map<String, dynamic> reviewData);
+
 }

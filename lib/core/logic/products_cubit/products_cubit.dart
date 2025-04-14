@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:fakahani/core/entities/review_entity.dart';
 import 'package:fakahani/core/logic/products_cubit/products_state.dart';
 import 'package:fakahani/core/repos/products_repo/products_repo.dart';
 
@@ -28,5 +29,16 @@ class ProductsCubit extends Cubit<ProductsState> {
       ),
       (products) => emit(ProductsSuccess(products)),
     );
+  }
+ // إضافة المراجعة للمنتج
+  Future<void> addReviewToProduct(String productId, ReviewEntity review) async {
+    emit(ProductsLoading()); // إظهار حالة التحميل
+    try {
+      // استخدام Repositories لإضافة المراجعة للمنتج
+      await productsRepo.addReviewToProduct(productId, review);
+      emit(ProductsReviewAdded()); // إظهار حالة نجاح إضافة المراجعة
+    } catch (e) {
+      emit(ProductsError(e.toString())); // إظهار حالة الخطأ إذا حدث
+    }
   }
 }

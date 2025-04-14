@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:fakahani/core/entities/review_entity.dart';
 import 'package:fakahani/core/helpers/constants/firebase_keys.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
 
@@ -99,16 +100,41 @@ class FirestoreServices implements DatabaseServices {
 
   @override
   Future<void> updateData({
-  required String path,
-  required Map<String, dynamic> data,
-  required String documentID,
-}) async {
-  try {
-    await firestore.collection(path).doc(documentID).update(data);
-  } catch (e) {
-    print('Error updating data: $e');
-    rethrow;
+    required String path,
+    required Map<String, dynamic> data,
+    required String documentID,
+  }) async {
+    try {
+      // تحديث الـ reviews مع بيانات المنتج
+      await firestore.collection(path).doc(documentID).update(data);
+    } catch (e) {
+      print('Error updating data: $e');
+      rethrow;
+    }
   }
-}
 
+  @override
+  Future<void> addReviewToProduct(
+    String productId,
+    Map<String, dynamic> reviewData,
+  ) async {
+    try {
+      final productRef = firestore.collection('products').doc(productId);
+      final productDoc = await productRef.get();
+
+      if (productDoc.exists) {
+        final productData = productDoc.data();
+        final reviews = List<Map<String, dynamic>>.from(
+          productData?['reviews'] ?? [],
+        );
+        reviews.add(reviewData);
+
+        await productRef.update({'reviews': reviews});
+      } else {
+        throw Exception("Product not found!");
+      }
+    } catch (e) {
+      rethrow; // إعادة الخطأ لتتم معالجته في مكان آخر
+    }
+  }
 }

@@ -15,3 +15,4 @@ final class ProductsError extends ProductsState {
   ProductsError(this.message);
   final String message;
 }
+class ProductsReviewAdded extends ProductsState {}

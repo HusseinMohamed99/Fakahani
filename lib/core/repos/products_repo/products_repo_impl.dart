@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/entities/review_entity.dart';
 import 'package:fakahani/core/helpers/constants/firebase_endpoints.dart';
 import 'package:fakahani/core/helpers/constants/firebase_keys.dart';
 import 'package:fakahani/core/models/product_model.dart';
@@ -43,6 +44,23 @@ class ProductsRepoImpl extends ProductsRepo {
       return right(productsEntity);
     } catch (e) {
       return left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> addReviewToProduct(
+      String productId, ReviewEntity review) async {
+    try {
+      // تحويل review إلى Map<String, dynamic>
+      final reviewData = review.toMap();
+
+      // إضافة المراجعة إلى المنتج في قاعدة البيانات
+      await databaseServices.addReviewToProduct(productId, reviewData);
+
+      // إرجاع null في حالة النجاح
+      return right(null);
+    } catch (e) {
+      return left(ServerFailure('Error: $e'));
     }
   }
 }
