@@ -2,16 +2,29 @@ import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ReviewItem extends StatelessWidget {
-  const ReviewItem({super.key});
-
+  const ReviewItem({
+    super.key,
+    required this.name,
+    required this.image,
+    required this.ratting,
+    required this.date,
+    required this.reviewDescription,
+  });
+  final String name;
+  final String image;
+  final num ratting;
+  final String date;
+  final String reviewDescription;
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.end,
@@ -20,14 +33,14 @@ class ReviewItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  'Eslam Mousa',
+                  name,
                   style: TextStyleManager.semiBold16(
                     context: context,
                     color: ColorManager.darkBlack,
                   ),
                 ),
                 Text(
-                  '25/06/2020',
+                  date,
                   style: TextStyleManager.regular13(
                     context: context,
                     color: ColorManager.mediumGrey,
@@ -39,18 +52,10 @@ class ReviewItem extends StatelessWidget {
             Stack(
               alignment: Alignment.bottomRight,
               children: [
-                Container(
+                CustomCachedNetworkImageWidget(
+                  imageURL: image,
                   width: 51.45,
                   height: 50.76,
-                  decoration: ShapeDecoration(
-                    image: DecorationImage(
-                      image: AssetImage(Assets.images.imageAvatr.path),
-                      fit: BoxFit.cover,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(113.95),
-                    ),
-                  ),
                 ),
                 Container(
                   width: 20.w,
@@ -68,7 +73,7 @@ class ReviewItem extends StatelessWidget {
                   ),
 
                   child: Text(
-                    '5.0',
+                    ratting.toString(),
                     textAlign: TextAlign.center,
                     style: TextStyleManager.semiBold11(
                       context: context,
@@ -82,7 +87,8 @@ class ReviewItem extends StatelessWidget {
         ),
         verticalSpacing(kSpacingDefault),
         Text(
-          'هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات في الصفحة التي يقرأها',
+          reviewDescription,
+          textAlign: TextAlign.start,
           style: TextStyleManager.regular13(
             context: context,
             color: ColorManager.mediumGrey,

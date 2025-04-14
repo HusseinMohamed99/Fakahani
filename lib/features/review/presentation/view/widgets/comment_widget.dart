@@ -1,3 +1,4 @@
+import 'package:fakahani/core/helpers/functions/get_user.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
 import 'package:fakahani/core/widgets/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +13,7 @@ class CommentWidget extends StatelessWidget {
       hintText: 'اكتب التعليق..',
       controller: TextEditingController(),
       prefixIcon: CustomCachedNetworkImageWidget(
-        imageURL: '',
+        imageURL: getUser().image,
         width: 50.w,
         height: 50.h,
         fit: BoxFit.fitHeight,

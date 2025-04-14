@@ -2,6 +2,7 @@ import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/helpers/constants/keys.dart';
 import 'package:fakahani/core/helpers/functions/get_user.dart';
+import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
 import 'package:fakahani/core/repos/orders_repo/orders_repo.dart';
 import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
@@ -98,8 +99,14 @@ class AppRouters {
                 child: CheckOutView(cartEntity: arguments as CartEntity),
               ),
         );
-      case Routes.reviewView:
-        return MaterialPageRoute(builder: (_) => const ReviewView());
+       case Routes.reviewView:
+        return MaterialPageRoute(
+          builder:
+              (_) => BlocProvider(
+                create: (context) => getIt<ProductsCubit>(),
+                child: ReviewView(productEntity: arguments as ProductEntity),
+              ),
+        );
       case Routes.searchView:
         return MaterialPageRoute(
           builder:

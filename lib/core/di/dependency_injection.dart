@@ -1,3 +1,4 @@
+import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
 import 'package:fakahani/core/networking/cache/caching_helper.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/networking/firebase/firebase_auth_services.dart';
@@ -49,4 +50,5 @@ Future<void> setupGetIt() async {
 
   /// Cubits
   getIt.registerFactory(() => CartCubit(getIt<CartRepo>()));
+  getIt.registerFactory(() => ProductsCubit(getIt<ProductsRepo>()));
 }

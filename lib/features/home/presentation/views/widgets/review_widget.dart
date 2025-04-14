@@ -34,7 +34,7 @@ class ReviewWidget extends StatelessWidget {
         ),
         GestureDetector(
           onTap: () {
-            context.pushNamed(Routes.reviewView);
+            context.pushNamed(Routes.reviewView, arguments: productEntity);
           },
           child: Text(
             'المراجعه',

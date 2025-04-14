@@ -40,9 +40,9 @@ class AuthRepoImpl extends AuthRepo {
         name: name,
         email: email,
         uId: user.uid,
+        image: user.photoURL ?? 'https://wzgwqqmirorunehpxmps.supabase.co/storage/v1/object/public/fruits_images/images/image_avatr.png',
       );
       await insertUserData(user: userEntity);
-
       return Right(userEntity);
     } on CustomException catch (e) {
       await deleteUser(user);
