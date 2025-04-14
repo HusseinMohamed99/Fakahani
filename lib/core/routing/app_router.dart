@@ -62,7 +62,7 @@ class AppRouters {
               (_) => BlocProvider(
                 create: (context) => CartCubit(
                   getIt<CartRepo>(),
-                ),
+                )..fetchCart(),
                 child: const MainView(),
               ),
         );

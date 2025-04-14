@@ -16,52 +16,6 @@ import 'package:fakahani/features/home/presentation/views/widgets/cart_list_view
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-// class CartViewBody extends StatelessWidget {
-//   const CartViewBody({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Column(
-//       children: [
-//         CustomPrimaryAppBar(
-//           title: context.localization.cart_title,
-//           isTrailing: false,
-//           isLeading: false,
-//         ).hPadding(kPaddingDefaultHorizontal),
-
-//         Expanded(
-//           child: Stack(
-//             children: [
-//               CustomScrollView(
-//                 slivers: [
-//                   SliverToBoxAdapter(
-//                     child: CartHeader(
-//                       itemCount:
-//                           context.watch<CartCubit>().cartEntity.cartItems.length,
-//                     ),
-//                   ),
-//                   SliverToBoxAdapter(child: verticalSpacing(kSpacingXLarge)),
-//                   CartListView(
-//                     cartItems: context.watch<CartCubit>().cartEntity.cartItems,
-//                   ),
-//                 ],
-//               ).vPadding(kPaddingDefaultVertical),
-//               Positioned(
-//                 left: 0,
-//                 right: 0,
-//                 bottom: context.height * 0.05,
-//                 child: const CartCheckoutButton().hPadding(
-//                   kPaddingDefaultHorizontal,
-//                 ),
-//               ),
-//             ],
-//           ),
-//         ),
-//       ],
-//     );
-//   }
-// }
-
 class CartViewBody extends StatelessWidget {
   const CartViewBody({super.key});
 
@@ -74,7 +28,7 @@ class CartViewBody extends StatelessWidget {
         }
       },
       builder: (context, state) {
-        if (state is CartFetched) {
+        if (state is CartFetched || state is CartUpdated) {
           return Column(
             children: [
               CustomPrimaryAppBar(
@@ -92,7 +46,7 @@ class CartViewBody extends StatelessWidget {
                           child: CartHeader(
                             itemCount:
                                 context
-                                    .watch<CartCubit>()
+                                    .read<CartCubit>()
                                     .cartEntity
                                     .cartItems
                                     .length,
@@ -101,11 +55,9 @@ class CartViewBody extends StatelessWidget {
                         SliverToBoxAdapter(
                           child: verticalSpacing(kSpacingXLarge),
                         ),
-                        SliverToBoxAdapter(
-                          child: CartListView(
-                            cartItems:
-                                context.watch<CartCubit>().cartEntity.cartItems,
-                          ),
+                        CartListView(
+                          cartItems:
+                              context.read<CartCubit>().cartEntity.cartItems,
                         ),
                       ],
                     ).vPadding(kPaddingDefaultVertical),
@@ -123,40 +75,13 @@ class CartViewBody extends StatelessWidget {
             ],
           );
         } else if (state is CartLoading) {
-          return Center(
+          return const Center(
             child: CircularProgressIndicator(),
           ); // عرض شاشة تحميل إذا كانت البيانات قيد التحميل
         } else {
-          return Center(child: Text("Something went wrong"));
+          return const Center(child: Text('Something went wrong'));
         }
       },
-    );
-  }
-}
-
-class CartListView extends StatelessWidget {
-  final List<CartItemEntity> cartItems;
-
-  const CartListView({super.key, required this.cartItems});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: context.height * 0.5,
-      child: ListView.builder(
-        itemCount: cartItems.length,
-        itemBuilder: (context, index) {
-          final cartItem = cartItems[index];
-          return ListTile(
-            title: Text(cartItem.productEntity.name), // اسم المنتج
-            subtitle: Text("Price: ${cartItem.productEntity.price}"), // عرض السعر
-            trailing: Text("Qty: ${cartItem.quantity}"), // عرض الكمية
-            onTap: () {
-              // هنا ممكن تضيف أي منطق إضافي، مثل زيادة أو تقليل الكمية
-            },
-          );
-        },
-      ),
     );
   }
 }

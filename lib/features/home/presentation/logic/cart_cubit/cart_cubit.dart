@@ -47,27 +47,35 @@ class CartCubit extends Cubit<CartState> {
     emit(CartFetched(cartEntity));
   }
 
-void increaseQuantity(CartItemEntity cartItemEntity) {
+Future<void> increaseQuantity(CartItemEntity cartItemEntity) async {
   if (!cartEntity.isExist(cartItemEntity.productEntity)) return;
 
   final item = cartEntity.getCartItem(cartItemEntity.productEntity);
   item?.increaseQuantity();
-  // تحديث السلة بعد الزيادة
   emit(CartUpdated(cartEntity));
+
+  try {
+    await cartRepo.updateCartItemQuantity(item!);
+  } catch (e) {
+    // التعامل مع الخطأ إن احتجت
+  }
 }
 
-void decreaseQuantity(CartItemEntity cartItemEntity) {
+Future<void> decreaseQuantity(CartItemEntity cartItemEntity) async {
   if (!cartEntity.isExist(cartItemEntity.productEntity)) return;
 
   final item = cartEntity.getCartItem(cartItemEntity.productEntity);
   if (item!.quantity > 1) {
     item.quantity--;
-    // تحديث السلة بعد التقليل
     emit(CartUpdated(cartEntity));
+
+    try {
+      await cartRepo.updateCartItemQuantity(item);
+    } catch (e) {
+      // التعامل مع الخطأ إن احتجت
+    }
   } else {
-    cartEntity.removeCartItem(item);
-    // إصدار الحدث بعد إزالة المنتج
-    emit(CartUpdated(cartEntity));
+    await removeCartItem(item);
   }
 }
 

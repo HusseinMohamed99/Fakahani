@@ -7,4 +7,5 @@ abstract class CartRepo {
   Future<void> removeProductFromCart(CartItemEntity cartItemEntity);
   Future<CartEntity> getCart();
   Future<void> clearCart();
+  Future<void> updateCartItemQuantity(CartItemEntity updatedItem);
 }

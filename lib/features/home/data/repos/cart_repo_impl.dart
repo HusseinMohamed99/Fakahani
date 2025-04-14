@@ -101,6 +101,19 @@ Future<void> _saveCartToDatabase(CartEntity cartEntity) async {
     print('Error updating cart data: $e');
   }
 }
+@override
+Future<void> updateCartItemQuantity(CartItemEntity updatedItem) async {
+  final currentCart = await _getCartFromDatabase();
+
+  final index = currentCart.cartItems.indexWhere(
+    (item) => item.productEntity == updatedItem.productEntity,
+  );
+
+  if (index != -1) {
+    currentCart.cartItems[index].quantity = updatedItem.quantity;
+    await _saveCartToDatabase(currentCart);
+  }
+}
 
 
   @override

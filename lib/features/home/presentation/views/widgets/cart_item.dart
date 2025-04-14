@@ -90,7 +90,11 @@ class CartItem extends StatelessWidget {
                       ),
                       Row(
                         children: [
-                          CartItemActionButtons(cartItemEntity: cartItemEntity),
+                          CartItemActionButtons(
+                            cartItemEntity: cartItemEntity,
+                            productEntity: cartItemEntity.productEntity,
+                            cartCubit: context.read<CartCubit>(),
+                          ),
                           const Spacer(),
                           Text(
                             '${cartItemEntity.calculateTotalPrice()} ${context.localization.egp}',

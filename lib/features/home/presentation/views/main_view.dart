@@ -25,6 +25,7 @@ class _MainViewState extends State<MainView> {
           onItemTapped: (index) {
             currentViewIndex = index;
             setState(() {});
+            
           },
         ),
       ),
