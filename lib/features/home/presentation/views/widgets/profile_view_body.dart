@@ -47,33 +47,28 @@ class ProfileViewBody extends StatelessWidget {
                         onTap: () {
                           context.pushNamed(Routes.aboutUsView);
                         },
-                        child: GestureDetector(
-                          onTap: () {
-                            context.read<HomeCubit>().logout();
-                          },
-                          child: Card(
-                            margin: EdgeInsets.only(
-                              bottom: kPaddingDefaultVertical.h,
+                        child: Card(
+                          margin: EdgeInsets.only(
+                            bottom: kPaddingDefaultVertical.h,
+                          ),
+                          color: ColorManager.lighterBackground,
+                          elevation: 2,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              kBorderRadiusDefault,
                             ),
-                            color: ColorManager.lighterBackground,
-                            elevation: 2,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(
-                                kBorderRadiusDefault,
+                          ),
+                          child: ListTile(
+                            leading: SvgPicture.asset(
+                              Assets.images.infoCircle,
+                            ),
+                            title: Text(
+                              context.localization.about_us,
+                              style: TextStyleManager.semiBold13(
+                                context: context,
                               ),
                             ),
-                            child: ListTile(
-                              leading: SvgPicture.asset(
-                                Assets.images.infoCircle,
-                              ),
-                              title: Text(
-                                context.localization.about_us,
-                                style: TextStyleManager.semiBold13(
-                                  context: context,
-                                ),
-                              ),
-                              trailing: const Icon(Icons.arrow_forward_ios),
-                            ),
+                            trailing: const Icon(Icons.arrow_forward_ios),
                           ),
                         ),
                       ),
