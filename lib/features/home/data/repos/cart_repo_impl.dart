@@ -16,7 +16,7 @@ class CartRepoImpl implements CartRepo {
 
     if (isProductExist) {
       final cartItem = currentCart.getCartItem(productEntity);
-      cartItem.increaseQuantity();
+      cartItem?.increaseQuantity();
     } else {
       final cartItem = CartItemEntity(
         productEntity: productEntity,

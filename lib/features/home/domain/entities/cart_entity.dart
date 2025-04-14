@@ -7,19 +7,14 @@ class CartEntity {
   final List<CartItemEntity> cartItems;
 
   void addCartItem(CartItemEntity cartItemEntity) {
-    final existingItem = cartItems.firstWhere(
+    final index = cartItems.indexWhere(
       (item) => item.productEntity == cartItemEntity.productEntity,
-      orElse:
-          () => CartItemEntity(
-            productEntity: cartItemEntity.productEntity,
-            quantity: 0,
-          ),
     );
 
-    if (existingItem.quantity == 0) {
+    if (index == -1) {
       cartItems.add(cartItemEntity);
     } else {
-      existingItem.increaseQuantity();
+      cartItems[index].increaseQuantity();
     }
   }
 
@@ -31,27 +26,39 @@ class CartEntity {
 
   bool isExist(ProductEntity product) {
     return cartItems.any(
-      (cartItem) => cartItem.productEntity.code == product.code,
+      (cartItem) => cartItem.productEntity == product,
     );
   }
 
-  CartItemEntity getCartItem(ProductEntity product) {
+CartItemEntity? getCartItem(ProductEntity product) {
+  try {
     return cartItems.firstWhere(
-      (cartItem) => cartItem.productEntity == product,
-      orElse: () => CartItemEntity(productEntity: product, quantity: 1),
+      (item) => item.productEntity == product,
     );
+  } catch (_) {
+    return null;
   }
+}
+
 
   double calculateTotalPrice() {
-    double totalPrice = 0;
-    for (var cartItem in cartItems) {
-      totalPrice += cartItem.calculateTotalPrice();
-    }
-    totalPrice = double.parse(totalPrice.toStringAsFixed(2));
-    return totalPrice % 1 == 0 ? totalPrice.toInt().toDouble() : totalPrice;
+    final total = cartItems.fold<double>(
+      0,
+      (sum, item) => sum + item.calculateTotalPrice(),
+    );
+    final fixed = double.parse(total.toStringAsFixed(2));
+    return fixed % 1 == 0 ? fixed.toInt().toDouble() : fixed;
   }
 
   void clear() {
     cartItems.clear();
+  }
+
+  int getQuantity(ProductEntity product) {
+    final item = cartItems.firstWhere(
+      (item) => item.productEntity == product,
+      orElse: () => CartItemEntity(productEntity: product, quantity: 0),
+    );
+    return item.quantity;
   }
 }

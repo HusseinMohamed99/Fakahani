@@ -1,7 +1,8 @@
+import 'package:equatable/equatable.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
 import 'package:fakahani/core/models/product_model.dart';
 
-class ProductEntity {
+class ProductEntity extends Equatable {
   const ProductEntity({
     required this.name,
     required this.code,
@@ -43,81 +44,74 @@ class ProductEntity {
   }
 
   ProductModel toModel() => ProductModel(
-    name: name,
-    code: code,
-    description: description,
-    price: price,
-    isFeaturedItem: isFeaturedItem,
-    imageURL: imageURL,
-    expiryMonth: expiryMonth,
-    numberOfCalories: numberOfCalories,
-    uintAmount: uintAmount,
-    isOrganic: isOrganic,
-    avgRating: avgRating,
-    ratingCount: ratingCount,
-    sellingCount: 0,
-    reviews: reviews.map((e) => e.toModel()).toList(),
-  );
+        name: name,
+        code: code,
+        description: description,
+        price: price,
+        isFeaturedItem: isFeaturedItem,
+        imageURL: imageURL,
+        expiryMonth: expiryMonth,
+        numberOfCalories: numberOfCalories,
+        uintAmount: uintAmount,
+        isOrganic: isOrganic,
+        avgRating: avgRating,
+        ratingCount: ratingCount,
+        sellingCount: 0,
+        reviews: reviews.map((e) => e.toModel()).toList(),
+      );
 
   static ProductEntity fromModel(ProductModel model) => ProductEntity(
-    name: model.name,
-    code: model.code,
-    description: model.description,
-    price: model.price,
-    isFeaturedItem: model.isFeaturedItem,
-    imageURL: model.imageURL,
-    expiryMonth: model.expiryMonth,
-    numberOfCalories: model.numberOfCalories,
-    uintAmount: model.uintAmount,
-    isOrganic: model.isOrganic,
-    avgRating: model.avgRating,
-    ratingCount: model.ratingCount,
-    reviews: model.reviews.map((e) => e.toEntity()).toList(),
-  );
+        name: model.name,
+        code: model.code,
+        description: model.description,
+        price: model.price,
+        isFeaturedItem: model.isFeaturedItem,
+        imageURL: model.imageURL,
+        expiryMonth: model.expiryMonth,
+        numberOfCalories: model.numberOfCalories,
+        uintAmount: model.uintAmount,
+        isOrganic: model.isOrganic,
+        avgRating: model.avgRating,
+        ratingCount: model.ratingCount,
+        reviews: model.reviews.map((e) => e.toEntity()).toList(),
+      );
 
   Map<String, dynamic> toMap() => {
-    'name': name,
-    'code': code,
-    'price': price,
-    'description': description,
-    'imageURL': imageURL,
-    'isFeaturedItem': isFeaturedItem,
-    'expiryMonth': expiryMonth,
-    'numberOfCalories': numberOfCalories,
-    'uintAmount': uintAmount,
-    'isOrganic': isOrganic,
-    'avgRating': avgRating,
-    'ratingCount': ratingCount,
-    'reviews': reviews.map((e) => e.toMap()).toList(),
-  };
+        'name': name,
+        'code': code,
+        'price': price,
+        'description': description,
+        'imageURL': imageURL,
+        'isFeaturedItem': isFeaturedItem,
+        'expiryMonth': expiryMonth,
+        'numberOfCalories': numberOfCalories,
+        'uintAmount': uintAmount,
+        'isOrganic': isOrganic,
+        'avgRating': avgRating,
+        'ratingCount': ratingCount,
+        'reviews': reviews.map((e) => e.toMap()).toList(),
+      };
 
-factory ProductEntity.fromMap(Map<String, dynamic> map) {
-  return ProductEntity(
-    name: map['name'],
-    code: map['code'],
-    price: map['price'],
-    description: map['description'],
-    imageURL: map['imageURL'],
-    isFeaturedItem: map['isFeaturedItem'],
-    expiryMonth: map['expiryMonth'],
-    numberOfCalories: map['numberOfCalories'],
-    uintAmount: map['uintAmount'],
-    isOrganic: map['isOrganic'],
-    avgRating: map['avgRating'],
-    ratingCount: map['ratingCount'],
-    reviews: (map['reviews'] as List<dynamic>? ?? [])
-        .map((e) => ReviewEntity.fromMap(e))
-        .toList(),
-  );
-}
+  factory ProductEntity.fromMap(Map<String, dynamic> map) {
+    return ProductEntity(
+      name: map['name'],
+      code: map['code'],
+      price: map['price'],
+      description: map['description'],
+      imageURL: map['imageURL'],
+      isFeaturedItem: map['isFeaturedItem'],
+      expiryMonth: map['expiryMonth'],
+      numberOfCalories: map['numberOfCalories'],
+      uintAmount: map['uintAmount'],
+      isOrganic: map['isOrganic'],
+      avgRating: map['avgRating'],
+      ratingCount: map['ratingCount'],
+      reviews: (map['reviews'] as List<dynamic>? ?? [])
+          .map((e) => ReviewEntity.fromMap(e))
+          .toList(),
+    );
+  }
 
-
-@override
-bool operator ==(Object other) =>
-    identical(this, other) ||
-    other is ProductEntity && runtimeType == other.runtimeType && code == other.code;
-
-@override
-int get hashCode => code.hashCode;
-
+  @override
+  List<Object?> get props => [code];
 }

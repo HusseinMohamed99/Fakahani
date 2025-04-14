@@ -14,7 +14,7 @@ class CartView extends StatelessWidget {
     return BlocProvider(
       create: (context) => CartCubit(
        getIt<CartRepo>(),
-      ),
+      )..fetchCart(),
       child: const CartViewBody(),
     );
   }

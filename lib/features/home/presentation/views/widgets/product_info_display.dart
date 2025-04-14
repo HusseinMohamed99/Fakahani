@@ -28,40 +28,62 @@ class ProductInfoDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<CartCubit, CartState>(
+    return BlocConsumer<CartCubit, CartState>(
       listener: (context, state) {
         if (state is CartUpdated) {
-          context.showSnackBar(context.localization.product_added_successfully);
-        }
-        if (state is CartItemUpdated) {
-          context.showSnackBar(
-            context.localization.product_removed_successfully,
-          );
-        }
-        if (state is CartCleared) {
-          context.showSnackBar(
-            context.localization.product_removed_successfully,
-          );
+          final message = context.localization.product_added_successfully;
+          context.showSnackBar(message);
+        } else if (state is CartCleared) {
+          final message = context.localization.product_removed_successfully;
+          context.showSnackBar(message);
+        } else if (state is CartIncreasedItem) {
+          context.showSnackBar('message1');
+        } else if (state is CartDecreasedItem) {
+          context.showSnackBar('message2');
         }
       },
-      child: Column(
-        spacing: kSpacingSmall.h,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ProductInfoCardDiscription(productEntity: productEntity),
-          ReviewWidget(productEntity: productEntity),
-          TextDiscription(description: productEntity.description),
-          verticalSpacing(kSpacingSmall),
-          ProductInfoCard(productEntity: productEntity),
-          verticalSpacing(kSpacingDefault),
-          CustomButton(
-            text: context.localization.add_to_cart,
-            onPressed: () {
-              context.read<CartCubit>().addProduct(productEntity);
-            },
-          ),
-        ],
-      ),
+    
+        builder: (context, state) {
+          final cartCubit = context.read<CartCubit>();
+          final quantity = cartCubit.getQuantityOf(productEntity);
+
+          return Column(
+            spacing: kSpacingSmall.h,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ProductInfoCardDiscription(
+  productEntity: productEntity,
+  quantity: quantity,
+  increaseQuantity: () {
+    final cartItem = cartCubit.cartEntity.getCartItem(productEntity);
+    if (cartItem != null) {
+      cartCubit.increaseQuantity(cartItem);
+    } else {
+      cartCubit.addProduct(productEntity);
+    }
+  },
+  decreaseQuantity: () {
+    final cartItem = cartCubit.cartEntity.getCartItem(productEntity);
+    if (cartItem != null) {
+      cartCubit.decreaseQuantity(cartItem);
+    }
+  },
+),
+              ReviewWidget(productEntity: productEntity),
+              TextDiscription(description: productEntity.description),
+              verticalSpacing(kSpacingSmall),
+              ProductInfoCard(productEntity: productEntity),
+              verticalSpacing(kSpacingDefault),
+              CustomButton(
+                text: context.localization.add_to_cart,
+                onPressed: () {
+                  cartCubit.addProduct(productEntity);
+                },
+              ),
+            ],
+          );
+        },
+      
     );
   }
 }

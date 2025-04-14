@@ -1,10 +1,14 @@
+import 'package:equatable/equatable.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 
-class CartItemEntity {
+class CartItemEntity extends Equatable {
   final ProductEntity productEntity;
   int quantity;
 
-  CartItemEntity({required this.productEntity, this.quantity = 1});
+  CartItemEntity({
+    required this.productEntity,
+    this.quantity = 1,
+  });
 
   void increaseQuantity() => quantity++;
 
@@ -13,12 +17,5 @@ class CartItemEntity {
   }
 
   @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is CartItemEntity &&
-          runtimeType == other.runtimeType &&
-          productEntity == other.productEntity;
-
-  @override
-  int get hashCode => productEntity.hashCode;
+  List<Object?> get props => [productEntity];
 }

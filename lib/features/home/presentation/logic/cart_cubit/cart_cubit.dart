@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:equatable/equatable.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
@@ -15,20 +16,30 @@ class CartCubit extends Cubit<CartState> {
   Future<void> addProduct(ProductEntity productEntity) async {
     if (cartEntity.isExist(productEntity)) {
       final cartItem = cartEntity.getCartItem(productEntity);
-      cartItem.increaseQuantity();
+      cartItem?.increaseQuantity();
     } else {
       final cartItem = CartItemEntity(productEntity: productEntity, quantity: 1);
       cartEntity.addCartItem(cartItem);
     }
 
-    await cartRepo.addProductToCart(productEntity);
     emit(CartUpdated(cartEntity));
+
+    try {
+      await cartRepo.addProductToCart(productEntity);
+    } catch (_) {
+      // Handle error if needed
+    }
   }
 
   Future<void> removeCartItem(CartItemEntity cartItemEntity) async {
     cartEntity.removeCartItem(cartItemEntity);
-    await cartRepo.removeProductFromCart(cartItemEntity);
     emit(CartUpdated(cartEntity));
+
+    try {
+      await cartRepo.removeProductFromCart(cartItemEntity);
+    } catch (_) {
+      // Handle error if needed
+    }
   }
 
   Future<void> fetchCart() async {
@@ -36,15 +47,32 @@ class CartCubit extends Cubit<CartState> {
     emit(CartFetched(cartEntity));
   }
 
-  void increaseQuantity(CartItemEntity cartItemEntity) {
-    cartItemEntity.increaseQuantity();
-    emit(CartItemUpdated(cartItemEntity));
-  }
+void increaseQuantity(CartItemEntity cartItemEntity) {
+  if (!cartEntity.isExist(cartItemEntity.productEntity)) return;
 
-  void decreaseQuantity(CartItemEntity cartItemEntity) {
-    if (cartItemEntity.quantity > 1) {
-      cartItemEntity.quantity--;
-      emit(CartItemUpdated(cartItemEntity));
-    }
+  final item = cartEntity.getCartItem(cartItemEntity.productEntity);
+  item?.increaseQuantity();
+  // تحديث السلة بعد الزيادة
+  emit(CartUpdated(cartEntity));
+}
+
+void decreaseQuantity(CartItemEntity cartItemEntity) {
+  if (!cartEntity.isExist(cartItemEntity.productEntity)) return;
+
+  final item = cartEntity.getCartItem(cartItemEntity.productEntity);
+  if (item!.quantity > 1) {
+    item.quantity--;
+    // تحديث السلة بعد التقليل
+    emit(CartUpdated(cartEntity));
+  } else {
+    cartEntity.removeCartItem(item);
+    // إصدار الحدث بعد إزالة المنتج
+    emit(CartUpdated(cartEntity));
   }
+}
+
+int getQuantityOf(ProductEntity product) {
+  final item = cartEntity.getCartItem(product);
+  return item?.quantity ?? 0;
+}
 }

@@ -6,6 +6,8 @@ abstract class CartState {}
 
 class CartInitial extends CartState {}
 
+class CartLoading extends CartState {}
+
 class CartUpdated extends CartState {
   CartUpdated(this.cartEntity);
   final CartEntity cartEntity;
@@ -20,4 +22,15 @@ class CartItemUpdated extends CartState {
   CartItemUpdated(this.cartItemEntity);
   final CartItemEntity cartItemEntity;
 }
+
 class CartCleared extends CartState {}
+
+class CartIncreasedItem extends CartState {
+  CartIncreasedItem(this.cartItemEntity);
+  final CartItemEntity cartItemEntity;
+}
+
+class CartDecreasedItem extends CartState {
+  CartDecreasedItem(this.cartItemEntity);
+  final CartItemEntity cartItemEntity;
+}
