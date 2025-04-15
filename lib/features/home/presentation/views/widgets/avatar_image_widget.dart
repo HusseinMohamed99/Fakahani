@@ -1,14 +1,15 @@
-
 import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/functions/get_user.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
 class AvatarImageWidget extends StatelessWidget {
   const AvatarImageWidget({super.key});
 
@@ -28,12 +29,13 @@ class AvatarImageWidget extends StatelessWidget {
               Container(
                 width: 73.w,
                 height: 73.h,
-                decoration: ShapeDecoration(
-                  image: DecorationImage(
-                    image: AssetImage(Assets.images.profileImage.path),
-                    fit: BoxFit.fill,
-                  ),
-                  shape: const OvalBorder(),
+                decoration: const ShapeDecoration(
+                  color: ColorManager.primaryGreen,
+                  shape: OvalBorder(),
+                ),
+                child: CustomCachedNetworkImageWidget(
+                  imageURL: getUser().image,
+                  fit: BoxFit.cover,
                 ),
               ),
               Positioned(
