@@ -1,7 +1,9 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/networking/errors/auth_error_messages.dart';
+import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
@@ -55,12 +57,17 @@ class _SigninFormFieldState extends State<SigninFormField> {
           visibilityIcon: suffix!,
           passwordController: signinCubit.passwordController,
         ),
-        Text(
-          context.localization.forgot_password,
-          textAlign: TextAlign.end,
-          style: TextStyleManager.semiBold13(
-            context: context,
-            color: ColorManager.mediumGreen,
+        GestureDetector(
+          onTap: () {
+            context.pushNamed(Routes.forgotPasswordView);
+          },
+          child: Text(
+            context.localization.forgot_password,
+            textAlign: TextAlign.end,
+            style: TextStyleManager.semiBold13(
+              context: context,
+              color: ColorManager.mediumGreen,
+            ),
           ),
         ),
         CustomButton(
