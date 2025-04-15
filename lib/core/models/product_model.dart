@@ -4,6 +4,7 @@ import 'package:fakahani/core/models/review_model.dart';
 class ProductModel {
   ProductModel({
     required this.name,
+    required this.id,
     required this.code,
     required this.description,
     required this.price,
@@ -22,6 +23,7 @@ class ProductModel {
   factory ProductModel.fromJson(Map<String, dynamic> json) {
     return ProductModel(
       name: json['name'],
+      id: json['id'],
       code: json['code'],
       description: json['description'],
       price: json['price'],
@@ -46,6 +48,7 @@ class ProductModel {
   ProductEntity toEntity() {
     return ProductEntity(
       name: name,
+      id: id,
       code: code,
       description: description,
       price: price,
@@ -62,6 +65,7 @@ class ProductModel {
   }
 
   final String name;
+  final String id;
   final String code;
   final String description;
   final num price;
@@ -79,6 +83,7 @@ class ProductModel {
   Map<String, dynamic> toJson() {
     return {
       'name': name,
+      'id': id,
       'code': code,
       'description': description,
       'price': price,
@@ -98,6 +103,7 @@ class ProductModel {
   factory ProductModel.fromEntity(ProductEntity entity) {
     return ProductModel(
       name: entity.name,
+      id: entity.id,
       code: entity.code,
       price: entity.price,
       description: entity.description,

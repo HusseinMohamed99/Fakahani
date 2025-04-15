@@ -5,6 +5,7 @@ import 'package:fakahani/core/models/product_model.dart';
 class ProductEntity extends Equatable {
   const ProductEntity({
     required this.name,
+    required this.id,
     required this.code,
     required this.description,
     required this.price,
@@ -20,6 +21,7 @@ class ProductEntity extends Equatable {
   });
 
   final String name;
+  final String id;
   final String code;
   final String description;
   final num price;
@@ -46,6 +48,7 @@ class ProductEntity extends Equatable {
   ProductModel toModel() => ProductModel(
         name: name,
         code: code,
+        id:id,
         description: description,
         price: price,
         isFeaturedItem: isFeaturedItem,
@@ -62,6 +65,7 @@ class ProductEntity extends Equatable {
 
   static ProductEntity fromModel(ProductModel model) => ProductEntity(
         name: model.name,
+         id:model.id,
         code: model.code,
         description: model.description,
         price: model.price,
@@ -79,6 +83,7 @@ class ProductEntity extends Equatable {
   Map<String, dynamic> toMap() => {
         'name': name,
         'code': code,
+        'id': id,
         'price': price,
         'description': description,
         'imageURL': imageURL,
@@ -95,6 +100,7 @@ class ProductEntity extends Equatable {
   factory ProductEntity.fromMap(Map<String, dynamic> map) {
     return ProductEntity(
       name: map['name'],
+      id: map['id'],
       code: map['code'],
       price: map['price'],
       description: map['description'],

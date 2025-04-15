@@ -24,6 +24,7 @@ class MyWishlistViewBody extends StatelessWidget {
               index: index,
               isFavorite: true,
               productEntity: const ProductEntity(
+                id:'',
                 name: '',
                 price: 0.0,
                 imageURL: '',

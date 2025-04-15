@@ -24,7 +24,7 @@ class ReviewBodyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-        TextEditingController controller = TextEditingController(); // Controller for the comment text field
+    final  TextEditingController controller = TextEditingController();
 
     return BlocBuilder<ProductsCubit, ProductsState>(
       builder: (context, state) {
@@ -41,14 +41,14 @@ class ReviewBodyView extends StatelessWidget {
                   SliverToBoxAdapter(
                     child: CommentWidget(
                       controller:  controller,
-                      productId: productEntity.code,
+                      productId: productEntity.id,
                       reviewEntity: ReviewEntity(
                         id: getUser().uId,
                         name: getUser().name,
                         image: getUser().image,
                         ratting: 2,
                         date: '24/05/2025',
-                        reviewDescription: controller.text.trim(),
+                        reviewDescription: controller.text,
                       ),
                     ),
                   ),

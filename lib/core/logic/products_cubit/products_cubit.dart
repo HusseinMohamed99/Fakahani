@@ -30,13 +30,17 @@ class ProductsCubit extends Cubit<ProductsState> {
       (products) => emit(ProductsSuccess(products)),
     );
   }
+
  // إضافة المراجعة للمنتج
   Future<void> addReviewToProduct(String productId, ReviewEntity review) async {
     emit(ProductsLoading()); // إظهار حالة التحميل
     try {
       // استخدام Repositories لإضافة المراجعة للمنتج
-      await productsRepo.addReviewToProduct(productId, review);
-      emit(ProductsReviewAdded()); // إظهار حالة نجاح إضافة المراجعة
+      final result = await productsRepo.addReviewToProduct(productId, review);
+      result.fold(
+        (failure) => emit(ProductsError(failure.message)), // إذا كان هناك خطأ
+        (_) => emit(ProductsReviewAdded()), // حالة نجاح إضافة المراجعة
+      );
     } catch (e) {
       emit(ProductsError(e.toString())); // إظهار حالة الخطأ إذا حدث
     }

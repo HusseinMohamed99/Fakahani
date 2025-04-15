@@ -6,5 +6,5 @@ import 'package:fakahani/core/networking/errors/failures.dart';
 abstract class ProductsRepo {
   Future<Either<Failure, List<ProductEntity>>> getProducts();
   Future<Either<Failure, List<ProductEntity>>> getBestSellingProducts();
-  Future<void> addReviewToProduct(String productId, ReviewEntity review);
+Future<Either<Failure, void>> addReviewToProduct(String productId, ReviewEntity review);
 }

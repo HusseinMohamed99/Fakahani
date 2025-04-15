@@ -11,24 +11,25 @@ class CommentWidget extends StatelessWidget {
   const CommentWidget({
     super.key,
     required this.controller,
-    required this.productId, required this.reviewEntity,
+    required this.productId,
+    required this.reviewEntity,
   });
   final TextEditingController controller;
   final String productId;
   final ReviewEntity reviewEntity;
   @override
   Widget build(BuildContext context) {
+    //TODO:    محتاج يتظبط عشان بيبعت الكومنت فاضي
     return CustomTextFormField(
-      
       hintText: 'اكتب التعليق..',
       controller: controller,
-      onChanged: (p0) {
-        context.read<ProductsCubit>().addReviewToProduct(productId,reviewEntity);
-      },
       onFieldSubmitted: (value) {
         if (value.isNotEmpty) {
           // هنا يمكن إرسال التعليق إلى الخادم أو قاعدة البيانات
-           context.read<ProductsCubit>().addReviewToProduct(productId,reviewEntity); // هنا استبدلها بأي منطق آخر حسب احتياجاتك
+          context.read<ProductsCubit>().addReviewToProduct(
+            productId,
+            reviewEntity,
+          ); // هنا استبدلها بأي منطق آخر حسب احتياجاتك
           // بعد إرسال التعليق، يمكنك مسح الحقل:
           controller.clear();
         } else {
@@ -47,4 +48,3 @@ class CommentWidget extends StatelessWidget {
     );
   }
 }
-    
