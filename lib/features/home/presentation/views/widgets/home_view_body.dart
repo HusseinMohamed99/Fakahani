@@ -17,11 +17,7 @@ class HomeViewBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        CustomHomeAppBar(
-          onTap: () {
-            context.pushNamed(Routes.statusPaymentView);
-          },
-        ),
+        const CustomHomeAppBar(),
         verticalSpacing(kSpacingDefault),
         Expanded(
           child: CustomScrollView(
