@@ -41,12 +41,13 @@ Future<void> setupGetIt() async {
   );
   getIt.registerLazySingleton<SearchRepo>(() => SearchRepoImpl(getIt()));
   getIt.registerFactory(() => SearchCubit(getIt<SearchRepo>()));
-  getIt.registerSingleton<ProfileRepo>(
-    ProfileRepoImpl(getIt()),
-  );
+  getIt.registerSingleton<ProfileRepo>(ProfileRepoImpl(getIt()));
   getIt.registerFactory<ProfileCubit>(() => ProfileCubit(getIt<ProfileRepo>()));
-    /// Repositories
-  getIt.registerLazySingleton<CartRepo>(() => CartRepoImpl(databaseServices:getIt<DatabaseServices>()));
+
+  /// Repositories
+  getIt.registerLazySingleton<CartRepo>(
+    () => CartRepoImpl(databaseServices: getIt<DatabaseServices>()),
+  );
 
   /// Cubits
   getIt.registerFactory(() => CartCubit(getIt<CartRepo>()));

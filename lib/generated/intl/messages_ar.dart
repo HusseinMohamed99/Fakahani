@@ -105,9 +105,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "fak": MessageLookupByLibrary.simpleMessage("فكـ"),
     "favorites": MessageLookupByLibrary.simpleMessage("المفضلة"),
     "floor_number": MessageLookupByLibrary.simpleMessage("رقم الطابق"),
-    "forgot_password": MessageLookupByLibrary.simpleMessage(
-      "نسيت كلمة المرور؟",
-    ),
+    "forgot_password": MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور"),
     "full_name": MessageLookupByLibrary.simpleMessage("الاسم كامل"),
     "full_name_cannot_be_only_numbers": MessageLookupByLibrary.simpleMessage(
       "لا يمكن أن يكون الاسم مكونًا فقط من الأرقام",

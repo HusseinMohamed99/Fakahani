@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 import 'dart:math';
 
@@ -32,36 +31,49 @@ class FirebaseAuthServices {
       if (e.code == 'weak-password') {
         AppLogs.errorLog(authErrorMessages.weakPasswordMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.weakPasswordMessage ?? '');
+          message: authErrorMessages.weakPasswordMessage ?? '',
+        );
       } else if (e.code == 'email-already-in-use') {
         AppLogs.errorLog(
-            authErrorMessages.emailAlreadyInUseMessage ?? '', 'Auth');
+          authErrorMessages.emailAlreadyInUseMessage ?? '',
+          'Auth',
+        );
         throw CustomException(
-            message: authErrorMessages.emailAlreadyInUseMessage ?? '');
+          message: authErrorMessages.emailAlreadyInUseMessage ?? '',
+        );
       } else if (e.code == 'invalid-email') {
         throw CustomException(
-            message: authErrorMessages.invalidEmailMessage ?? '');
+          message: authErrorMessages.invalidEmailMessage ?? '',
+        );
       } else if (e.code == 'operation-not-allowed') {
         throw CustomException(
-            message: authErrorMessages.operationNotAllowedMessage ?? '');
+          message: authErrorMessages.operationNotAllowedMessage ?? '',
+        );
       } else if (e.code == 'user-disabled') {
         throw CustomException(
-            message: authErrorMessages.userDisabledMessage ?? '');
+          message: authErrorMessages.userDisabledMessage ?? '',
+        );
       } else if (e.code == 'network-request-failed') {
         AppLogs.errorLog(
-            authErrorMessages.internetConnectionMessage ?? '', 'Auth');
+          authErrorMessages.internetConnectionMessage ?? '',
+          'Auth',
+        );
         throw CustomException(
-            message: authErrorMessages.internetConnectionMessage ?? '');
+          message: authErrorMessages.internetConnectionMessage ?? '',
+        );
       } else if (e.code == 'internal-error') {
         throw CustomException(
-            message: authErrorMessages.internalErrorMessage ?? '');
+          message: authErrorMessages.internalErrorMessage ?? '',
+        );
       } else if (e.code == 'too-many-requests') {
         throw CustomException(
-            message: authErrorMessages.tooManyRequestsMessage ?? '');
+          message: authErrorMessages.tooManyRequestsMessage ?? '',
+        );
       } else {
         AppLogs.errorLog(authErrorMessages.generalErrorMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.generalErrorMessage ?? '');
+          message: authErrorMessages.generalErrorMessage ?? '',
+        );
       }
     } catch (e) {
       AppLogs.errorLog(
@@ -69,7 +81,8 @@ class FirebaseAuthServices {
         'Auth',
       );
       throw CustomException(
-          message: authErrorMessages.generalErrorMessage ?? '');
+        message: authErrorMessages.generalErrorMessage ?? '',
+      );
     }
   }
 
@@ -92,45 +105,59 @@ class FirebaseAuthServices {
       if (e.code == 'wrong-password') {
         AppLogs.errorLog(authErrorMessages.userNotFoundMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.userNotFoundMessage ?? '');
+          message: authErrorMessages.userNotFoundMessage ?? '',
+        );
       } else if (e.code == 'user-not-found') {
         AppLogs.errorLog(authErrorMessages.userNotFoundMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.userNotFoundMessage ?? '');
+          message: authErrorMessages.userNotFoundMessage ?? '',
+        );
       } else if (e.code == 'network-request-failed') {
         AppLogs.errorLog(
-            authErrorMessages.internetConnectionMessage ?? '', 'Auth');
+          authErrorMessages.internetConnectionMessage ?? '',
+          'Auth',
+        );
         throw CustomException(
-            message: authErrorMessages.internetConnectionMessage ?? '');
+          message: authErrorMessages.internetConnectionMessage ?? '',
+        );
       } else if (e.code == 'internal-error') {
         throw CustomException(
-            message: authErrorMessages.internalErrorMessage ?? '');
+          message: authErrorMessages.internalErrorMessage ?? '',
+        );
       } else if (e.code == 'too-many-requests') {
         throw CustomException(
-            message: authErrorMessages.tooManyRequestsMessage ?? '');
+          message: authErrorMessages.tooManyRequestsMessage ?? '',
+        );
       } else if (e.code == 'user-disabled') {
         throw CustomException(
-            message: authErrorMessages.userDisabledMessage ?? '');
+          message: authErrorMessages.userDisabledMessage ?? '',
+        );
       } else if (e.code == 'operation-not-allowed') {
         throw CustomException(
-            message: authErrorMessages.operationNotAllowedMessage ?? '');
+          message: authErrorMessages.operationNotAllowedMessage ?? '',
+        );
       } else if (e.code == 'invalid-email') {
         throw CustomException(
-            message: authErrorMessages.invalidEmailMessage ?? '');
+          message: authErrorMessages.invalidEmailMessage ?? '',
+        );
       } else if (e.code == 'invalid-credential') {
         throw CustomException(
-            message: authErrorMessages.userNotFoundMessage ?? '');
+          message: authErrorMessages.userNotFoundMessage ?? '',
+        );
       } else {
         AppLogs.errorLog(authErrorMessages.generalErrorMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.generalErrorMessage ?? '');
+          message: authErrorMessages.generalErrorMessage ?? '',
+        );
       }
     } catch (e) {
       AppLogs.errorLog(
-          'FirebaseAuthServices.signInWithEmailAndPassword Exception: ${e.toString()} ',
-          'Auth');
+        'FirebaseAuthServices.signInWithEmailAndPassword Exception: ${e.toString()} ',
+        'Auth',
+      );
       throw CustomException(
-          message: authErrorMessages.generalErrorMessage ?? '');
+        message: authErrorMessages.generalErrorMessage ?? '',
+      );
     }
   }
 
@@ -159,37 +186,51 @@ class FirebaseAuthServices {
       if (e.code == 'account-exists-with-different-credential') {
         AppLogs.errorLog(authErrorMessages.accountExistsMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.accountExistsMessage ?? '');
+          message: authErrorMessages.accountExistsMessage ?? '',
+        );
       } else if (e.code == 'invalid-credential') {
         AppLogs.errorLog(
-            authErrorMessages.invalidCredentialMessage ?? '', 'Auth');
+          authErrorMessages.invalidCredentialMessage ?? '',
+          'Auth',
+        );
         throw CustomException(
-            message: authErrorMessages.invalidCredentialMessage ?? '');
+          message: authErrorMessages.invalidCredentialMessage ?? '',
+        );
       } else if (e.code == 'network-request-failed') {
         AppLogs.errorLog(
-            authErrorMessages.internetConnectionMessage ?? '', 'Auth');
+          authErrorMessages.internetConnectionMessage ?? '',
+          'Auth',
+        );
         throw CustomException(
-            message: authErrorMessages.internetConnectionMessage ?? '');
+          message: authErrorMessages.internetConnectionMessage ?? '',
+        );
       } else if (e.code == 'user-disabled') {
         AppLogs.errorLog(authErrorMessages.userDisabledMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.userDisabledMessage ?? '');
+          message: authErrorMessages.userDisabledMessage ?? '',
+        );
       } else if (e.code == 'operation-not-allowed') {
         AppLogs.errorLog(
-            authErrorMessages.operationNotAllowedMessage ?? '', 'Auth');
+          authErrorMessages.operationNotAllowedMessage ?? '',
+          'Auth',
+        );
         throw CustomException(
-            message: authErrorMessages.operationNotAllowedMessage ?? '');
+          message: authErrorMessages.operationNotAllowedMessage ?? '',
+        );
       } else {
         AppLogs.errorLog(authErrorMessages.generalErrorMessage ?? '', 'Auth');
         throw CustomException(
-            message: authErrorMessages.generalErrorMessage ?? '');
+          message: authErrorMessages.generalErrorMessage ?? '',
+        );
       }
     } catch (e) {
       AppLogs.errorLog(
-          'FirebaseAuthServices.signInWithGoogle Exception: ${e.toString()}',
-          'Auth');
+        'FirebaseAuthServices.signInWithGoogle Exception: ${e.toString()}',
+        'Auth',
+      );
       throw CustomException(
-          message: authErrorMessages.generalErrorMessage ?? '');
+        message: authErrorMessages.generalErrorMessage ?? '',
+      );
     }
   }
 
@@ -202,8 +243,9 @@ class FirebaseAuthServices {
         FacebookAuthProvider.credential(loginResult.accessToken!.tokenString);
 
     // Once signed in, return the UserCredential
-    return (await _firebaseAuth.signInWithCredential(facebookAuthCredential))
-        .user!;
+    return (await _firebaseAuth.signInWithCredential(
+      facebookAuthCredential,
+    )).user!;
   }
 
   /// Generates a cryptographically secure random nonce, to be included in a
@@ -212,8 +254,10 @@ class FirebaseAuthServices {
     const charset =
         '0123456789ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvwxyz-._';
     final random = Random.secure();
-    return List.generate(length, (_) => charset[random.nextInt(charset.length)])
-        .join();
+    return List.generate(
+      length,
+      (_) => charset[random.nextInt(charset.length)],
+    ).join();
   }
 
   /// Returns the sha256 hash of [input] in hex notation.
@@ -241,10 +285,9 @@ class FirebaseAuthServices {
     );
 
     // Create an `OAuthCredential` from the credential returned by Apple.
-    final oauthCredential = OAuthProvider('apple.com').credential(
-      idToken: appleCredential.identityToken,
-      rawNonce: rawNonce,
-    );
+    final oauthCredential = OAuthProvider(
+      'apple.com',
+    ).credential(idToken: appleCredential.identityToken, rawNonce: rawNonce);
 
     // Sign in the user with Firebase. If the nonce we generated earlier does
     // not match the nonce in `appleCredential.identityToken`, sign in will fail.
@@ -258,8 +301,32 @@ class FirebaseAuthServices {
   bool isLoggedIn() {
     return _firebaseAuth.currentUser != null;
   }
-  
+
   Future logout() async {
     await _firebaseAuth.signOut();
+  }
+
+  Future<void> forgetPassword({required String email}) async {
+    try {
+      await _firebaseAuth.sendPasswordResetEmail(email: email);
+    } catch (e) {
+      // تسجيل التفاصيل بشكل أكبر
+      AppLogs.errorLog(
+        'FirebaseAuthServices.forgetPassword Exception: ${e.toString()}',
+        'Auth',
+      );
+      if (e is FirebaseAuthException) {
+        // معالجة الأخطاء المخصصة من FirebaseAuth
+        if (e.code == 'user-not-found') {
+          throw CustomException(message: 'البريد الإلكتروني غير مسجل');
+        } else if (e.code == 'invalid-email') {
+          throw CustomException(message: 'البريد الإلكتروني غير صالح');
+        }
+      }
+      // رفع الاستثناء في حالة أخرى
+      throw CustomException(
+        message: 'حدث خطأ أثناء محاولة إعادة تعيين كلمة المرور',
+      );
+    }
   }
 }

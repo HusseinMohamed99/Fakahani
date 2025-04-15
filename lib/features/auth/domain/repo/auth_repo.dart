@@ -16,6 +16,7 @@ abstract class AuthRepo {
     String password,
     AuthErrorMessages authErrorMessages,
   );
+
   Future<Either<Failure, UserEntity>> signInWithGoogle(
     AuthErrorMessages authErrorMessages,
   );
@@ -27,4 +28,12 @@ abstract class AuthRepo {
   Future<UserEntity> getUserData({required String userID});
 
   Future saveUserData({required UserEntity user});
+
+
+
+Future<Either<Failure, void>> forgetPassword(
+    String email,
+  );
+
+  
 }

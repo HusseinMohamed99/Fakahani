@@ -155,10 +155,10 @@ class S {
     return Intl.message('Password', name: 'password', desc: '', args: []);
   }
 
-  /// `Forgot Password?`
+  /// `Forgot Password`
   String get forgot_password {
     return Intl.message(
-      'Forgot Password?',
+      'Forgot Password',
       name: 'forgot_password',
       desc: '',
       args: [],

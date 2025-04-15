@@ -62,7 +62,7 @@ class _SigninFormFieldState extends State<SigninFormField> {
             context.pushNamed(Routes.forgotPasswordView);
           },
           child: Text(
-            context.localization.forgot_password,
+            '${context.localization.forgot_password}؟',
             textAlign: TextAlign.end,
             style: TextStyleManager.semiBold13(
               context: context,

@@ -40,22 +40,20 @@ class AuthRepoImpl extends AuthRepo {
         name: name,
         email: email,
         uId: user.uid,
-        image: user.photoURL ?? 'https://wzgwqqmirorunehpxmps.supabase.co/storage/v1/object/public/fruits_images/images/image_avatr.png',
+        image:
+            user.photoURL ??
+            'https://wzgwqqmirorunehpxmps.supabase.co/storage/v1/object/public/fruits_images/images/image_avatr.png',
       );
       await insertUserData(user: userEntity);
       return Right(userEntity);
     } on CustomException catch (e) {
       await deleteUser(user);
-      return Left(
-        ServerFailure(e.message),
-      );
+      return Left(ServerFailure(e.message));
     } catch (e) {
       if (user != null) {
         await firebaseAuthServices.deleteUserAccount();
       }
-      return Left(
-        ServerFailure(authErrorMessages.generalErrorMessage!),
-      );
+      return Left(ServerFailure(authErrorMessages.generalErrorMessage!));
     }
   }
 
@@ -73,17 +71,11 @@ class AuthRepoImpl extends AuthRepo {
       );
       final userEntity = await getUserData(userID: user.uid);
       await saveUserData(user: userEntity);
-      return Right(
-        userEntity,
-      );
+      return Right(userEntity);
     } on CustomException catch (e) {
-      return Left(
-        ServerFailure(e.message),
-      );
+      return Left(ServerFailure(e.message));
     } catch (e) {
-      return Left(
-        ServerFailure(authErrorMessages.generalErrorMessage ?? ''),
-      );
+      return Left(ServerFailure(authErrorMessages.generalErrorMessage ?? ''));
     }
   }
 
@@ -99,23 +91,17 @@ class AuthRepoImpl extends AuthRepo {
       final userEntity = UserModel.fromFirebaseUser(user);
       await checkIfUserExists(userEntity, user);
       await saveUserData(user: userEntity);
-      return Right(
-        userEntity,
-      );
+      return Right(userEntity);
     } on CustomException catch (e) {
       await deleteUser(user);
-      return Left(
-        ServerFailure(e.message),
-      );
+      return Left(ServerFailure(e.message));
     } catch (e) {
       await deleteUser(user);
       AppLogs.errorLog(
         'AuthRepoImpl.signInWithGoogle Exception: ${e.toString()} ',
         'Auth',
       );
-      return Left(
-        ServerFailure(e.toString()),
-      );
+      return Left(ServerFailure(e.toString()));
     }
   }
 
@@ -127,23 +113,17 @@ class AuthRepoImpl extends AuthRepo {
       final userEntity = UserModel.fromFirebaseUser(user);
       await checkIfUserExists(userEntity, user);
       await saveUserData(user: userEntity);
-      return Right(
-        userEntity,
-      );
+      return Right(userEntity);
     } on CustomException catch (e) {
       await deleteUser(user);
-      return Left(
-        ServerFailure(e.message),
-      );
+      return Left(ServerFailure(e.message));
     } catch (e) {
       await deleteUser(user);
       AppLogs.errorLog(
         'AuthRepoImpl.signInWithFacebook Exception: ${e.toString()} ',
         'Auth',
       );
-      return Left(
-        ServerFailure(e.toString()),
-      );
+      return Left(ServerFailure(e.toString()));
     }
   }
 
@@ -156,23 +136,17 @@ class AuthRepoImpl extends AuthRepo {
       final userEntity = UserModel.fromFirebaseUser(user);
       await checkIfUserExists(userEntity, user);
       await saveUserData(user: userEntity);
-      return Right(
-        userEntity,
-      );
+      return Right(userEntity);
     } on CustomException catch (e) {
       await deleteUser(user);
-      return Left(
-        ServerFailure(e.message),
-      );
+      return Left(ServerFailure(e.message));
     } catch (e) {
       await deleteUser(user);
       AppLogs.errorLog(
         'AuthRepoImpl.signinWithApple Exception: ${e.toString()} ',
         'Auth',
       );
-      return Left(
-        ServerFailure(e.toString()),
-      );
+      return Left(ServerFailure(e.toString()));
     }
   }
 
@@ -221,5 +195,21 @@ class AuthRepoImpl extends AuthRepo {
     final jsonData = jsonEncode(UserModel.fromEntity(user).toMap());
     await saveUserToken(user.uId);
     await CachingHelper.setData(SharedPrefKeys.userData, jsonData);
+  }
+
+  @override
+  Future<Either<Failure, void>> forgetPassword(String email) async {
+    try {
+      // تحقق من تنفيذ عملية إعادة تعيين كلمة المرور
+      await firebaseAuthServices.forgetPassword(email: email);
+      return const Right(
+        null,
+      ); // لأن عملية إعادة تعيين كلمة المرور لا ترجع أي قيمة
+    } on CustomException catch (e) {
+      return Left(ServerFailure(e.message)); // التعامل مع الأخطاء المخصصة
+    } catch (e) {
+      // التعامل مع الأخطاء العامة
+      return Left(ServerFailure('حدث خطأ غير متوقع: $e'));
+    }
   }
 }

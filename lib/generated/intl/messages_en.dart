@@ -103,7 +103,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "fak": MessageLookupByLibrary.simpleMessage("Faka"),
     "favorites": MessageLookupByLibrary.simpleMessage("Favorites"),
     "floor_number": MessageLookupByLibrary.simpleMessage("Flour Number"),
-    "forgot_password": MessageLookupByLibrary.simpleMessage("Forgot Password?"),
+    "forgot_password": MessageLookupByLibrary.simpleMessage("Forgot Password"),
     "full_name": MessageLookupByLibrary.simpleMessage("Full Name"),
     "full_name_cannot_be_only_numbers": MessageLookupByLibrary.simpleMessage(
       "Name cannot be only numbers",

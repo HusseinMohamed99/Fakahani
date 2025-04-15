@@ -5,6 +5,7 @@ import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
 import 'package:fakahani/core/repos/orders_repo/orders_repo.dart';
 import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
+import 'package:fakahani/features/auth/presentation/forget_password/presentation/logic/forget_password_cubit.dart';
 import 'package:fakahani/features/auth/presentation/forget_password/presentation/view/forget_password_view.dart';
 import 'package:fakahani/features/auth/presentation/logic/signin_cubit/signin_cubit.dart';
 import 'package:fakahani/features/auth/presentation/logic/signup_cubit/signup_cubit.dart';
@@ -50,7 +51,13 @@ class AppRouters {
               ),
         );
       case Routes.forgotPasswordView:
-        return MaterialPageRoute(builder: (_) => const ForgetPasswordView());
+        return MaterialPageRoute(
+          builder:
+              (_) => BlocProvider(
+                create: (context) => ForgetPasswordCubit(getIt<AuthRepo>()),
+                child: const ForgetPasswordView(),
+              ),
+        );
       case Routes.registerView:
         return MaterialPageRoute(
           builder:
