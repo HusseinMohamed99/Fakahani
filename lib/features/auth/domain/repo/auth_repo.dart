@@ -29,11 +29,5 @@ abstract class AuthRepo {
 
   Future saveUserData({required UserEntity user});
 
-
-
-Future<Either<Failure, void>> forgetPassword(
-    String email,
-  );
-
-  
+  Future<Either<Failure, void>> forgetPassword(String email);
 }

@@ -309,11 +309,12 @@ class FirebaseAuthServices {
   Future<void> forgetPassword({required String email}) async {
     try {
       await _firebaseAuth.sendPasswordResetEmail(email: email);
+      print(email);
     } catch (e) {
       // تسجيل التفاصيل بشكل أكبر
       AppLogs.errorLog(
         'FirebaseAuthServices.forgetPassword Exception: ${e.toString()}',
-        'Auth',
+        '',
       );
       if (e is FirebaseAuthException) {
         // معالجة الأخطاء المخصصة من FirebaseAuth

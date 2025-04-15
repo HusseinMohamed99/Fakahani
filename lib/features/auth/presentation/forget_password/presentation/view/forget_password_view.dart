@@ -1,4 +1,5 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/functions/remove_spacing.dart';
@@ -6,6 +7,7 @@ import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/validations/validation_manager.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/networking/errors/auth_error_messages.dart';
+import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
@@ -20,7 +22,6 @@ class ForgetPasswordView extends StatelessWidget {
   const ForgetPasswordView({super.key});
   @override
   Widget build(BuildContext context) {
-    final TextEditingController emailController = TextEditingController();
     return Scaffold(
       appBar: customSecondaryAppBar(
         context,
@@ -30,6 +31,10 @@ class ForgetPasswordView extends StatelessWidget {
         listener: (context, state) {
           if (state is ForgetPasswordSuccess) {
             context.showSnackBar('تم ارسال رمز التحقق');
+
+            Future.delayed(const Duration(seconds: 3), () {
+              context.pushReplacementNamed(Routes.loginView);
+            });
           } else if (state is ForgetPasswordError) {
             context.showSnackBar(state.error);
           }
@@ -56,8 +61,16 @@ class ForgetPasswordView extends StatelessWidget {
                         child: Column(
                           children: [
                             CustomTextFormField(
-                              controller: emailController,
-                              onSaved: (value) => emailController.text = value!,
+                              controller:
+                                  context
+                                      .read<ForgetPasswordCubit>()
+                                      .emailController,
+                              onSaved:
+                                  (value) =>
+                                      context
+                                          .read<ForgetPasswordCubit>()
+                                          .emailController
+                                          .text = value!,
                               validator: (value) {
                                 return ValidationManager.emailValidator(
                                   context,
@@ -68,7 +81,10 @@ class ForgetPasswordView extends StatelessWidget {
                               hintText: context.localization.email,
                               onChanged: (value) {
                                 onTextChanged(
-                                  controller: emailController,
+                                  controller:
+                                      context
+                                          .read<ForgetPasswordCubit>()
+                                          .emailController,
                                   value: value,
                                 );
                               },
@@ -77,24 +93,9 @@ class ForgetPasswordView extends StatelessWidget {
                             CustomButton(
                               text: context.localization.forgot_password,
                               onPressed: () {
-                                if (context
+                                context
                                     .read<ForgetPasswordCubit>()
-                                    .formKey
-                                    .currentState!
-                                    .validate()) {
-                                  context
-                                      .read<ForgetPasswordCubit>()
-                                      .formKey
-                                      .currentState!
-                                      .save();
-                                  context
-                                      .read<ForgetPasswordCubit>()
-                                      .sendResetPasswordEmail();
-                                } else {
-                                  context
-                                      .read<ForgetPasswordCubit>().autovalidateMode =
-                                      AutovalidateMode.always;
-                                }
+                                    .sendResetPasswordEmail();
                               },
                             ),
                           ],
