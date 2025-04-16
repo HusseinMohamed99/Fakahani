@@ -8,9 +8,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProductsGridView extends StatelessWidget {
-  const ProductsGridView({super.key, required this.products});
+  const ProductsGridView({
+    super.key,
+    required this.products,
+    this.isFavorite = false,
+  });
 
   final List<ProductEntity> products;
+  final bool? isFavorite;
+
   @override
   Widget build(BuildContext context) {
     return SliverGrid.builder(
@@ -27,9 +33,11 @@ class ProductsGridView extends StatelessWidget {
           },
           productEntity: products[index],
           index: index,
-          addCartFunction: () {
+          addCartFunction: isFavorite == false
+              ? () {
             context.read<CartCubit>().addProduct(products[index]);
-          },
+          }
+              : null,
         );
       },
       itemCount: products.length,

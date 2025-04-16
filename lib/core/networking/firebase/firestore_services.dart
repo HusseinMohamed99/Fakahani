@@ -38,6 +38,7 @@ class FirestoreServices implements DatabaseServices {
         Query<Map<String, dynamic>> documentResponse = firestore.collection(
           path,
         );
+
         if (query != null) {
           if (query.containsKey('searchField') &&
               query.containsKey('searchQuery')) {
@@ -46,6 +47,12 @@ class FirestoreServices implements DatabaseServices {
             documentResponse = documentResponse
                 .where(field, isGreaterThanOrEqualTo: value)
                 .where(field, isLessThan: value + 'z');
+          }
+
+          if (query.containsKey('field') && query.containsKey('isEqualTo')) {
+            final field = query['field'];
+            final value = query['isEqualTo'];
+            documentResponse = documentResponse.where(field, isEqualTo: value);
           }
 
           if (query.containsKey(FirebaseKeys.orderBy)) {
@@ -64,11 +71,12 @@ class FirestoreServices implements DatabaseServices {
             }
           }
         }
+
         final result = await documentResponse.get();
         return result.docs.map((e) => e.data()).toList();
       }
     } catch (e) {
-      rethrow; // إعادة الخطأ لتتم معالجته في مكان آخر
+      rethrow;
     }
   }
 
@@ -137,13 +145,14 @@ class FirestoreServices implements DatabaseServices {
       rethrow; // إعادة الخطأ لتتم معالجته في مكان آخر
     }
   }
-  Future<void> updateFavoriteStatus({
-  required String productId,
-  required bool isFavorite,
-}) async {
-  await firestore.collection('products').doc(productId).update({
-    'isFavorite': isFavorite,
-  });
-}
 
+  @override
+  Future<void> updateFavoriteStatus({
+    required String productId,
+    required bool isFavorite,
+  }) async {
+    await firestore.collection('products').doc(productId).update({
+      'isFavorite': isFavorite,
+    });
+  }
 }

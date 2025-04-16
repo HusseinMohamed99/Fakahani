@@ -76,4 +76,14 @@ class ProductsCubit extends Cubit<ProductsState> {
       emit(ProductsError('فشل تحديث المفضلة'));
     }
   }
+  Future<void> fetchWishlist() async {
+  emit(ProductsLoading());
+  final result = await productsRepo.getWishlist();
+
+  result.fold(
+    (failure) => emit(ProductsError(failure.message)),
+    (wishlist) => emit(ProductsSuccess(wishlist)),
+  );
+}
+
 }

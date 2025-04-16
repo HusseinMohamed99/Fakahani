@@ -15,14 +15,16 @@ class ProductsRepoImpl extends ProductsRepo {
   @override
   Future<Either<Failure, List<ProductEntity>>> getBestSellingProducts() async {
     try {
-      final data = await databaseServices.getData(
-        path: FirebaseEndpoints.getProducts,
-        query: {
-          FirebaseKeys.limit: 10,
-          FirebaseKeys.orderBy: 'sellingCount',
-          FirebaseKeys.descending: true,
-        },
-      ) as List<Map<String, dynamic>>;
+      final data =
+          await databaseServices.getData(
+                path: FirebaseEndpoints.getProducts,
+                query: {
+                  FirebaseKeys.limit: 10,
+                  FirebaseKeys.orderBy: 'sellingCount',
+                  FirebaseKeys.descending: true,
+                },
+              )
+              as List<Map<String, dynamic>>;
       final List<ProductEntity> products =
           data.map((e) => ProductModel.fromJson(e).toEntity()).toList();
       return right(products);
@@ -34,11 +36,14 @@ class ProductsRepoImpl extends ProductsRepo {
   @override
   Future<Either<Failure, List<ProductEntity>>> getProducts() async {
     try {
-      final data = await databaseServices.getData(
-        path: FirebaseEndpoints.getProducts,
-        query: {},
-      ) as List<Map<String, dynamic>>;
-      final List<ProductModel> products = data.map(ProductModel.fromJson).toList();
+      final data =
+          await databaseServices.getData(
+                path: FirebaseEndpoints.getProducts,
+                query: {},
+              )
+              as List<Map<String, dynamic>>;
+      final List<ProductModel> products =
+          data.map(ProductModel.fromJson).toList();
       final List<ProductEntity> productsEntity =
           products.map((e) => e.toEntity()).toList();
       return right(productsEntity);
@@ -49,7 +54,9 @@ class ProductsRepoImpl extends ProductsRepo {
 
   @override
   Future<Either<Failure, void>> addReviewToProduct(
-      String productId, ReviewEntity review) async {
+    String productId,
+    ReviewEntity review,
+  ) async {
     try {
       // تحويل review إلى Map<String, dynamic>
       final reviewData = review.toMap();
@@ -63,14 +70,37 @@ class ProductsRepoImpl extends ProductsRepo {
       return left(ServerFailure('Error: $e'));
     }
   }
+
+  @override
   Future<void> updateFavoriteStatus({
-  required String productId,
-  required bool isFavorite,
-}) async {
-  await databaseServices.updateFavoriteStatus(
-    productId: productId,
-    isFavorite: isFavorite,
-  );
+    required String productId,
+    required bool isFavorite,
+  }) async {
+    await databaseServices.updateFavoriteStatus(
+      productId: productId,
+      isFavorite: isFavorite,
+    );
+  }
+
+@override
+Future<Either<Failure, List<ProductEntity>>> getWishlist() async {
+  try {
+    final rawData = await databaseServices.getData(
+      path: 'products',
+      query: {
+        'isEqualTo': true,
+        'field': 'isFavorite',
+      },
+    );
+
+    // ✅ هنا بنحوّل الـ raw data إلى ProductEntity
+    final products = (rawData as List).map((doc) => ProductEntity.fromMap(doc)).toList();
+
+    return Right(products);
+  } catch (e) {
+    print('❌ Wishlist Error: $e');
+    return Left(ServerFailure('فشل تحميل المفضلة'));
+  }
 }
 
 }

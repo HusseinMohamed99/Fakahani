@@ -81,7 +81,13 @@ class AppRouters {
       case Routes.myOrderView:
         return MaterialPageRoute(builder: (_) => const MyOrderView());
       case Routes.myWishlistView:
-        return MaterialPageRoute(builder: (_) => const MyWishlistView());
+        return MaterialPageRoute(
+          builder:
+              (_) => BlocProvider(
+                create: (context) => getIt<ProductsCubit>()..fetchWishlist(),
+                child: const MyWishlistView(),
+              ),
+        );
       case Routes.aboutUsView:
         return MaterialPageRoute(builder: (_) => const AboutUsView());
       case Routes.productDetailsView:

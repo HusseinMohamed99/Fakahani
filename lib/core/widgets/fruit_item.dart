@@ -26,7 +26,7 @@ class FruitItem extends StatelessWidget {
   });
   final ProductEntity productEntity;
   final int index ;
-  final VoidCallback addCartFunction;
+  final VoidCallback? addCartFunction;
   final VoidCallback addFavoriteFunction;
   @override
   Widget build(BuildContext context) {
@@ -84,7 +84,7 @@ class FruitItem extends StatelessWidget {
                     ),
                     trailing: CustomActionButton(
                       icon: Icons.add,
-                      onPressed: addCartFunction,
+                      onPressed: addCartFunction??(){},
                     ),
                   ),
                 ],
