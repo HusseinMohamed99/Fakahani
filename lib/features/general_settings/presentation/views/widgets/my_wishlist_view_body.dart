@@ -21,27 +21,27 @@ class MyWishlistViewBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomScrollView(
       slivers: [
-       BlocBuilder<ProductsCubit, ProductsState>(
-      builder: (context, state) {
-        if (state is ProductsSuccess) {
-          return ProductsGridView(
-            products: state.products,
-            isFavorite: true,
-          );
-        } else if (state is ProductsError) {
-          return SliverToBoxAdapter(
-            child: CustomErrorWidget(errorMessage: state.message),
-          );
-        } else {
-          return Skeletonizer.sliver(
-            child: ProductsGridView(
-  isFavorite: true,
-              products: getDummyProducts(),
-            ),
-          );
-        }
-      },
-    ),
+        BlocBuilder<ProductsCubit, ProductsState>(
+          builder: (context, state) {
+            if (state is ProductsSuccess) {
+              return ProductsGridView(
+                products: state.products,
+                isFavorite: true,
+              );
+            } else if (state is ProductsError) {
+              return SliverToBoxAdapter(
+                child: CustomErrorWidget(errorMessage: state.message),
+              );
+            } else {
+              return Skeletonizer.sliver(
+                child: ProductsGridView(
+                  isFavorite: true,
+                  products: getDummyProducts(),
+                ),
+              );
+            }
+          },
+        ),
       ],
     ).allPadding(
       vPadding: kPaddingDefaultVertical,

@@ -30,6 +30,9 @@ class ProductsGridView extends StatelessWidget {
         return FruitItem(
           addFavoriteFunction: () {
             context.read<ProductsCubit>().toggleFavorite(products[index]);
+            if (isFavorite == true) {
+              context.read<ProductsCubit>().fetchWishlist(); 
+            }
           },
           productEntity: products[index],
           index: index,
