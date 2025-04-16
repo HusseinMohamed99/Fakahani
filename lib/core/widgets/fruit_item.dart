@@ -20,14 +20,14 @@ class FruitItem extends StatelessWidget {
   const FruitItem({
     super.key,
     required this.productEntity,
-    this.isFavorite = false,
     required this.index,
     required this.addCartFunction,
+    required this.addFavoriteFunction,
   });
   final ProductEntity productEntity;
-  final bool isFavorite;
   final int index ;
   final VoidCallback addCartFunction;
+  final VoidCallback addFavoriteFunction;
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -94,11 +94,9 @@ class FruitItem extends StatelessWidget {
               top: 0,
               right: 0,
               child: IconButton(
-                onPressed: () {
-                  AppLogs.infoLog('Favorite Button Pressed');
-                },
+                onPressed:addFavoriteFunction,
                 icon: SvgPicture.asset(
-                  isFavorite
+                 productEntity.isFavorite
                       ? Assets.images.heartFill
                       : Assets.images.heartIcon,
                   width: kSizeMediumWidth.w,

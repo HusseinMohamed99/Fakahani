@@ -137,4 +137,13 @@ class FirestoreServices implements DatabaseServices {
       rethrow; // إعادة الخطأ لتتم معالجته في مكان آخر
     }
   }
+  Future<void> updateFavoriteStatus({
+  required String productId,
+  required bool isFavorite,
+}) async {
+  await firestore.collection('products').doc(productId).update({
+    'isFavorite': isFavorite,
+  });
+}
+
 }

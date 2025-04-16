@@ -1,5 +1,6 @@
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
 import 'package:fakahani/core/widgets/fruit_item.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +22,9 @@ class ProductsGridView extends StatelessWidget {
       ),
       itemBuilder: (context, index) {
         return FruitItem(
+          addFavoriteFunction: () {
+            context.read<ProductsCubit>().toggleFavorite(products[index]);
+          },
           productEntity: products[index],
           index: index,
           addCartFunction: () {

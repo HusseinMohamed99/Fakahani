@@ -23,7 +23,7 @@ class MyWishlistViewBody extends StatelessWidget {
           itemBuilder: (context, index) {
             return FruitItem(
               index: index,
-              isFavorite: true,
+              addFavoriteFunction: (){},
               productEntity: getDummyProducts()[index],
               addCartFunction: () {},
             );

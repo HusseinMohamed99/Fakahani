@@ -18,6 +18,7 @@ class ProductModel {
     this.ratingCount = 0,
     required this.sellingCount,
     required this.reviews,
+     this.isFavorite = false,
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
@@ -42,6 +43,7 @@ class ProductModel {
                 json['reviews'].map((e) => ReviewModel.fromJson(e)),
               )
               : [],
+               isFavorite: json['isFavorite'] ?? false,
     );
   }
 
@@ -61,6 +63,7 @@ class ProductModel {
       avgRating: avgRating,
       ratingCount: ratingCount,
       reviews: reviews.map((e) => e.toEntity()).toList(),
+      isFavorite: isFavorite,
     );
   }
 
@@ -79,6 +82,7 @@ class ProductModel {
   final int ratingCount;
   final num sellingCount;
   final List<ReviewModel> reviews;
+  final bool isFavorite;
 
   Map<String, dynamic> toJson() {
     return {
@@ -97,6 +101,7 @@ class ProductModel {
       'ratingCount': ratingCount,
       'sellingCount': sellingCount,
       'reviews': reviews.map((e) => e.toJson()).toList(),
+       'isFavorite': isFavorite, 
     };
   }
 
@@ -117,6 +122,7 @@ class ProductModel {
       sellingCount: 0, // Default value
       reviews: entity.reviews.map((e) => ReviewModel.fromEntity(e)).toList(),
       isFeaturedItem: entity.isFeaturedItem,
+      isFavorite: entity.isFavorite,
     );
   }
 }

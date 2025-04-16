@@ -70,6 +70,7 @@ class SearchPage extends StatelessWidget {
                         productEntity: product,
                         index: index,
                         addCartFunction: () {},
+                        addFavoriteFunction: (){},
                       );
                     },
                   );

@@ -63,4 +63,14 @@ class ProductsRepoImpl extends ProductsRepo {
       return left(ServerFailure('Error: $e'));
     }
   }
+  Future<void> updateFavoriteStatus({
+  required String productId,
+  required bool isFavorite,
+}) async {
+  await databaseServices.updateFavoriteStatus(
+    productId: productId,
+    isFavorite: isFavorite,
+  );
+}
+
 }

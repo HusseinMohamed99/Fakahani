@@ -24,5 +24,9 @@ abstract class DatabaseServices {
     required String documentID,
   });
    Future<void> addReviewToProduct(String productId, Map<String, dynamic> reviewData);
+   Future<void> updateFavoriteStatus({
+    required String productId,
+    required bool isFavorite,
+  });
 
 }
