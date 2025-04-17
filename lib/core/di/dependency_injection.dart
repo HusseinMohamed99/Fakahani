@@ -9,6 +9,7 @@ import 'package:fakahani/core/repos/products_repo/products_repo.dart';
 import 'package:fakahani/core/repos/products_repo/products_repo_impl.dart';
 import 'package:fakahani/features/auth/data/repos/auth_repo_impl.dart';
 import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
+import 'package:fakahani/features/checkout/presentation/logic/order_cubit/order_cubit.dart';
 import 'package:fakahani/features/home/data/repos/cart_repo_impl.dart';
 import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
@@ -52,4 +53,6 @@ Future<void> setupGetIt() async {
   /// Cubits
   getIt.registerFactory(() => CartCubit(getIt<CartRepo>()));
   getIt.registerFactory(() => ProductsCubit(getIt<ProductsRepo>()));
+
+getIt.registerFactory(() => OrderCubit(getIt()));
 }

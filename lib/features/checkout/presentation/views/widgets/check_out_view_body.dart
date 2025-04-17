@@ -7,7 +7,7 @@ import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/paypal_payment_entity/paypal_payment_entity.dart';
-import 'package:fakahani/features/checkout/presentation/logic/order_cubit/add_order_cubit.dart';
+import 'package:fakahani/features/checkout/presentation/logic/order_cubit/order_cubit.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_steps.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_steps_page_view.dart';
 import 'package:flutter/material.dart';
@@ -146,7 +146,7 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
     final PaypalPaymentEntity paypalPaymentEntity =
         PaypalPaymentEntity.fromEntity(orderEntity);
     AppLogs.infoLog(paypalPaymentEntity.toJson().toString());
-    final addOrderCubit = context.read<AddOrderCubit>();
+    final addOrderCubit = context.read<OrderCubit>();
     Navigator.of(context).push(
       MaterialPageRoute(
         builder:

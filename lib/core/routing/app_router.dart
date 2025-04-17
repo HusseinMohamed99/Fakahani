@@ -11,7 +11,7 @@ import 'package:fakahani/features/auth/presentation/logic/signin_cubit/signin_cu
 import 'package:fakahani/features/auth/presentation/logic/signup_cubit/signup_cubit.dart';
 import 'package:fakahani/features/auth/presentation/signin/signin_view.dart';
 import 'package:fakahani/features/auth/presentation/signup/signup_view.dart';
-import 'package:fakahani/features/checkout/presentation/logic/order_cubit/add_order_cubit.dart';
+import 'package:fakahani/features/checkout/presentation/logic/order_cubit/order_cubit.dart';
 import 'package:fakahani/features/checkout/presentation/views/check_out_view.dart';
 import 'package:fakahani/features/general_settings/presentation/views/about_us_view.dart';
 import 'package:fakahani/features/general_settings/presentation/views/my_order_view.dart';
@@ -79,7 +79,13 @@ class AppRouters {
       case Routes.personalProfileView:
         return MaterialPageRoute(builder: (_) => const PersonalProfileView());
       case Routes.myOrderView:
-        return MaterialPageRoute(builder: (_) => const MyOrderView());
+        return MaterialPageRoute(
+          builder:
+              (_) => BlocProvider(
+              create: (_) => getIt<OrderCubit>()..fetchUserOrders(getUser().uId),
+                child: const MyOrderView(),
+              ),
+        );
       case Routes.myWishlistView:
         return MaterialPageRoute(
           builder:
@@ -106,7 +112,7 @@ class AppRouters {
         return MaterialPageRoute(
           builder:
               (_) => BlocProvider(
-                create: (context) => AddOrderCubit(getIt<OrdersRepo>()),
+                create: (context) => OrderCubit(getIt<OrdersRepo>()),
                 child: CheckOutView(cartEntity: arguments as CartEntity),
               ),
         );
