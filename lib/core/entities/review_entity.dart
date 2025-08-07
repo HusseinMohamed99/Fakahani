@@ -1,6 +1,17 @@
 import 'package:fakahani/core/models/review_model.dart';
 
 class ReviewEntity {
+
+  factory ReviewEntity.fromMap(Map<String, dynamic> map) {
+    return ReviewEntity(
+      id: map['id'] ?? '', // 👈 مهم جدًا
+      name: map['name'] ?? '',
+      image: map['image'] ?? '',
+      ratting: map['ratting'] ?? 0,
+      date: map['date'] ?? '',
+      reviewDescription: map['reviewDescription'] ?? '',
+    );
+  }
   ReviewEntity({
     required this.id,
     required this.name,
@@ -35,17 +46,6 @@ class ReviewEntity {
       'date': date,
       'reviewDescription': reviewDescription,
     };
-  }
-
-  factory ReviewEntity.fromMap(Map<String, dynamic> map) {
-    return ReviewEntity(
-      id: map['id'] ?? '', // 👈 مهم جدًا
-      name: map['name'] ?? '',
-      image: map['image'] ?? '',
-      ratting: map['ratting'] ?? 0,
-      date: map['date'] ?? '',
-      reviewDescription: map['reviewDescription'] ?? '',
-    );
   }
 
   @override

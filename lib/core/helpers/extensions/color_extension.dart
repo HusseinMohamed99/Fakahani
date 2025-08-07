@@ -9,5 +9,6 @@ extension HexColorExtension on String {
     if (hexColor.length == 8) {
       return Color(int.parse('0x$hexColor'));
     }
+    return null;
   }
 }

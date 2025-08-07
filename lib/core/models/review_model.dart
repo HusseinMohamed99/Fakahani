@@ -1,6 +1,24 @@
 import 'package:fakahani/core/entities/review_entity.dart';
 
 class ReviewModel {
+
+  factory ReviewModel.fromJson(Map<String, dynamic> json) => ReviewModel(
+    id: json['id'] ?? '',
+    name: json['name'] ?? '',
+    image: json['image'] ?? '',
+    ratting: json['ratting'] ?? 0,
+    date: json['date'] ?? '',
+    reviewDescription: json['reviewDescription'] ?? '',
+  );
+
+  factory ReviewModel.fromEntity(ReviewEntity e) => ReviewModel(
+    id: e.id,
+    name: e.name,
+    image: e.image,
+    ratting: e.ratting,
+    date: e.date,
+    reviewDescription: e.reviewDescription,
+  );
   ReviewModel({
     required this.id,
     required this.name,
@@ -16,15 +34,6 @@ class ReviewModel {
   final num ratting;
   final String date;
   final String reviewDescription;
-
-  factory ReviewModel.fromJson(Map<String, dynamic> json) => ReviewModel(
-    id: json['id'] ?? '',
-    name: json['name'] ?? '',
-    image: json['image'] ?? '',
-    ratting: json['ratting'] ?? 0,
-    date: json['date'] ?? '',
-    reviewDescription: json['reviewDescription'] ?? '',
-  );
 
   Map<String, dynamic> toJson() {
     return {
@@ -44,14 +53,5 @@ class ReviewModel {
     ratting: ratting,
     date: date,
     reviewDescription: reviewDescription,
-  );
-
-  factory ReviewModel.fromEntity(ReviewEntity e) => ReviewModel(
-    id: e.id,
-    name: e.name,
-    image: e.image,
-    ratting: e.ratting,
-    date: e.date,
-    reviewDescription: e.reviewDescription,
   );
 }

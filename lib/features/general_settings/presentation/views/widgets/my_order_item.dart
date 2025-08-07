@@ -144,22 +144,22 @@ class _MyOrderItemState extends State<MyOrderItem> {
               children: [
                 const Divider(),
                 _buildTrackingStep(
-                  "تتبع الطلب",
+                  'تتبع الطلب',
                   order.date.toIso8601String().split('T').first,
                   true,
                 ),
                 _buildTrackingStep(
-                  "قبول الطلب",
-                  order.date.add(Duration(days: 1)).toIso8601String().split('T').first,
+                  'قبول الطلب',
+                  order.date.add(const Duration(days: 1)).toIso8601String().split('T').first,
                   true,
                 ),
                 _buildTrackingStep(
-                  "تم شحن الطلب",
-                  order.date.add(Duration(days: 5)).toIso8601String().split('T').first,
+                  'تم شحن الطلب',
+                  order.date.add(const Duration(days: 5)).toIso8601String().split('T').first,
                   true,
                 ),
-                _buildTrackingStep("خرج للتوصيل", order.status, false),
-                _buildTrackingStep("تم تسليم", "تم التسليم", false),
+                _buildTrackingStep('خرج للتوصيل', order.status, false),
+                _buildTrackingStep('تم تسليم', 'تم التسليم', false),
               ],
             ),
           ),
@@ -192,6 +192,7 @@ class _MyOrderItemState extends State<MyOrderItem> {
           ],
         ),
         const SizedBox(width: 10),
+        //TODO: نحوله الى ROW
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

@@ -7,7 +7,7 @@ class ForgetPasswordLoading extends ForgetPasswordState {}
 class ForgetPasswordSuccess extends ForgetPasswordState {}
 
 class ForgetPasswordError extends ForgetPasswordState {
-  final String error;
   ForgetPasswordError(this.error);
+  final String error;
 }
 class ForgetPasswordValidationFailed extends ForgetPasswordState {}

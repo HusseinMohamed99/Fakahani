@@ -18,7 +18,7 @@ class Amount {
   String? currency;
   DetailsEntity? details;
 
-  toJson() => {
+  Map<String, Object?> toJson() => {
         'total': total,
         'currency': currency,
         'details': details!.toJson(),

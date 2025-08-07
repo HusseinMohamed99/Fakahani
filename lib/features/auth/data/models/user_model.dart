@@ -34,7 +34,7 @@ class UserModel extends UserEntity {
       image: userEntity.image,
     );
   }
-  toMap() {
+  Map<String, String> toMap() {
     return {'name': name, 'email': email, 'uId': uId, 'image': image};
   }
 }

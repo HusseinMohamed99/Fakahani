@@ -17,7 +17,7 @@ class PaypalPaymentEntity {
   String? description;
   ItemList? itemList;
 
-  toJson() => {
+  Map<String, dynamic> toJson() => {
         'amount': amount?.toJson(),
         'description': description,
         'item_list': itemList?.toJson(),

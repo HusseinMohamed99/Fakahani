@@ -20,7 +20,6 @@ class CartRepoImpl implements CartRepo {
     } else {
       final cartItem = CartItemEntity(
         productEntity: productEntity,
-        quantity: 1,
       );
       currentCart.addCartItem(cartItem);
     }
@@ -68,7 +67,7 @@ Future<CartEntity> _getCartFromDatabase() async {
 
 
 Future<void> _saveCartToDatabase(CartEntity cartEntity) async {
-  List<Map<String, dynamic>> cartData =
+  final List<Map<String, dynamic>> cartData =
       cartEntity.cartItems.map((cartItem) {
         final product = cartItem.productEntity.toModel().toJson();
 

@@ -7,13 +7,13 @@ class ProfileInitial extends ProfileState {}
 class ProfileLoading extends ProfileState {}
 
 class ProfileLoaded extends ProfileState {
-  final UserEntity user;
   ProfileLoaded(this.user);
+  final UserEntity user;
 }
 
 class ProfileUpdated extends ProfileState {}
 
 class ProfileError extends ProfileState {
-  final String message;
   ProfileError(this.message);
+  final String message;
 }

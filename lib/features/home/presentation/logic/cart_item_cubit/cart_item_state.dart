@@ -5,10 +5,10 @@ abstract class CartItemState {}
 
 class CartItemInitial extends CartItemState {}
 class CartItemUpdated extends CartItemState {
-  final CartItemEntity cartItemEntity;
   CartItemUpdated(this.cartItemEntity);
+  final CartItemEntity cartItemEntity;
 }
 class CartItemError extends CartItemState {
-  final String message;
   CartItemError(this.message);
+  final String message;
 }

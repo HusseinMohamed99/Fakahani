@@ -3,6 +3,32 @@ import 'package:fakahani/core/entities/review_entity.dart';
 import 'package:fakahani/core/models/product_model.dart';
 
 class ProductEntity extends Equatable {
+
+
+
+
+  factory ProductEntity.fromMap(Map<String, dynamic> map) {
+    return ProductEntity(
+      name: map['name'],
+      id: map['id'],
+      code: map['code'],
+      price: map['price'],
+      description: map['description'],
+      imageURL: map['imageURL'],
+      isFeaturedItem: map['isFeaturedItem'],
+      expiryMonth: map['expiryMonth'],
+      numberOfCalories: map['numberOfCalories'],
+      uintAmount: map['uintAmount'],
+      isOrganic: map['isOrganic'],
+      avgRating: map['avgRating'],
+      ratingCount: map['ratingCount'],
+      reviews: (map['reviews'] as List<dynamic>? ?? [])
+          .map((e) => ReviewEntity.fromMap(e))
+          .toList(),
+          isFavorite: map['isFavorite'],
+          
+    );
+  }
   const ProductEntity({
     required this.name,
     required this.id,
@@ -102,32 +128,6 @@ class ProductEntity extends Equatable {
       'reviews': reviews.map((e) => e.toMap()).toList(),
       'isFavorite': isFavorite,
     };
-
-
-
-
-  factory ProductEntity.fromMap(Map<String, dynamic> map) {
-    return ProductEntity(
-      name: map['name'],
-      id: map['id'],
-      code: map['code'],
-      price: map['price'],
-      description: map['description'],
-      imageURL: map['imageURL'],
-      isFeaturedItem: map['isFeaturedItem'],
-      expiryMonth: map['expiryMonth'],
-      numberOfCalories: map['numberOfCalories'],
-      uintAmount: map['uintAmount'],
-      isOrganic: map['isOrganic'],
-      avgRating: map['avgRating'],
-      ratingCount: map['ratingCount'],
-      reviews: (map['reviews'] as List<dynamic>? ?? [])
-          .map((e) => ReviewEntity.fromMap(e))
-          .toList(),
-          isFavorite: map['isFavorite'],
-          
-    );
-  }
   ProductEntity copyWith({
   String? name,
   String? id,

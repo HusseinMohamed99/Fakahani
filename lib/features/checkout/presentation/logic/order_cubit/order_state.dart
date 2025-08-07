@@ -16,25 +16,25 @@ class AddOrderFailure extends OrderState {
 class OrdersLoading extends OrderState {}
 
 class OrdersLoaded extends OrderState {
-  final List<OrderPreviewEntity> orders;
   OrdersLoaded(this.orders);
+  final List<OrderPreviewEntity> orders;
 }
 
 class OrdersError extends OrderState {
-  final String message;
   OrdersError(this.message);
+  final String message;
 }
 
 class TrackOrderLoading extends OrderState {}
 
 class TrackOrderLoaded extends OrderState {
-  final OrderPreviewEntity order;
 
   TrackOrderLoaded(this.order);
+  final OrderPreviewEntity order;
 }
 
 class TrackOrderError extends OrderState {
-  final String message;
 
   TrackOrderError(this.message);
+  final String message;
 }

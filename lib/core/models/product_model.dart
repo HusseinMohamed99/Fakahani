@@ -2,6 +2,27 @@ import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/models/review_model.dart';
 
 class ProductModel {
+
+  factory ProductModel.fromEntity(ProductEntity entity) {
+    return ProductModel(
+      name: entity.name,
+      id: entity.id,
+      code: entity.code,
+      price: entity.price,
+      description: entity.description,
+      imageURL: entity.imageURL,
+      expiryMonth: entity.expiryMonth,
+      numberOfCalories: entity.numberOfCalories,
+      uintAmount: entity.uintAmount,
+      isOrganic: entity.isOrganic,
+      avgRating: entity.avgRating,
+      ratingCount: entity.ratingCount,
+      sellingCount: 0, // Default value
+      reviews: entity.reviews.map(ReviewModel.fromEntity).toList(),
+      isFeaturedItem: entity.isFeaturedItem,
+      isFavorite: entity.isFavorite,
+    );
+  }
   ProductModel({
     required this.name,
     required this.id,
@@ -103,26 +124,5 @@ class ProductModel {
       'reviews': reviews.map((e) => e.toJson()).toList(),
        'isFavorite': isFavorite, 
     };
-  }
-
-  factory ProductModel.fromEntity(ProductEntity entity) {
-    return ProductModel(
-      name: entity.name,
-      id: entity.id,
-      code: entity.code,
-      price: entity.price,
-      description: entity.description,
-      imageURL: entity.imageURL,
-      expiryMonth: entity.expiryMonth,
-      numberOfCalories: entity.numberOfCalories,
-      uintAmount: entity.uintAmount,
-      isOrganic: entity.isOrganic,
-      avgRating: entity.avgRating,
-      ratingCount: entity.ratingCount,
-      sellingCount: 0, // Default value
-      reviews: entity.reviews.map((e) => ReviewModel.fromEntity(e)).toList(),
-      isFeaturedItem: entity.isFeaturedItem,
-      isFavorite: entity.isFavorite,
-    );
   }
 }

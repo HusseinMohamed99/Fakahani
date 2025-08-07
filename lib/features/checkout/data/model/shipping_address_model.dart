@@ -35,7 +35,7 @@ class ShippingAddressModel {
     return '$address $city $floar $floarDetails';
   }
 
-  toJson() {
+  Map<String, String?> toJson() {
     return {
       'name': name,
       'address': address,

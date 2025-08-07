@@ -170,7 +170,7 @@ class FirebaseAuthServices {
 
       // Obtain Google Sign-In authentication details
       final GoogleSignInAuthentication? googleAuth =
-          await googleUser?.authentication;
+        await  googleUser?.authentication;
 
       // Create a new Firebase credential using Google credentials
       final credential = GoogleAuthProvider.credential(

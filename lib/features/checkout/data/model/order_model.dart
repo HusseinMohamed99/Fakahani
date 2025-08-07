@@ -34,7 +34,7 @@ class OrderModel {
   final String paymentMethod;
   final String orderId;
 
-  toJson() => {
+  Map<String, dynamic> toJson() => {
     'orderId': orderId,
     'totalPrice': totalPrice,
     'uId': uId,

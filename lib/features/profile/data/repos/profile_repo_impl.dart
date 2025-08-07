@@ -18,7 +18,7 @@ Future<UserEntity> getProfile(String userId) async {
   );
 
   if (data == null) {
-    throw Exception("User not found for id: $userId");
+    throw Exception('User not found for id: $userId');
   }
 
  return UserModel.fromJson(data);}

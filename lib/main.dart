@@ -33,7 +33,7 @@ Future<void> initServices() async {
   await checkIfLoggedInUser();
 }
 
-checkIfOnBoarding() async {
+Future<void> checkIfOnBoarding() async {
   final bool onBoarding = await CachingHelper.getBool(
     SharedPrefKeys.isOnBoarding,
   );
@@ -44,7 +44,7 @@ checkIfOnBoarding() async {
   }
 }
 
-checkIfLoggedInUser() async {
+Future<void> checkIfLoggedInUser() async {
   final String userToken = await CachingHelper.getSecuredString(
     SharedPrefKeys.userToken,
   );

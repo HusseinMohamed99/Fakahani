@@ -62,7 +62,7 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
                 curve: Curves.easeIn,
               );
             } else if (index == 1) {
-              var orderEntity = context.read<OrderEntity>();
+              final orderEntity = context.read<OrderEntity>();
               if (orderEntity.payWithCash != null) {
                 pageController.animateToPage(
                   index,

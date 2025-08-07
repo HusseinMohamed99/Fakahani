@@ -45,7 +45,7 @@ class ReviewBodyView extends StatelessWidget {
         final int totalReviews = productEntity.reviews.length;
 
         // ✅ 2. حساب المتوسط بدقة
-        double averageRating =
+        final double averageRating =
             totalReviews == 0 ? 0 : totalScore / totalReviews;
 
         // ✅ 3. حساب نسبة اللي قيموا بـ 4 أو 5

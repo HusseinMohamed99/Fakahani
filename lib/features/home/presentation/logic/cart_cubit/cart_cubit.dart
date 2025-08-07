@@ -7,9 +7,9 @@ import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_state.dart';
 
 class CartCubit extends Cubit<CartState> {
-  final CartRepo cartRepo;
 
   CartCubit(this.cartRepo) : super(CartInitial());
+  final CartRepo cartRepo;
 
   CartEntity cartEntity = CartEntity([]);
 
@@ -18,7 +18,7 @@ class CartCubit extends Cubit<CartState> {
       final cartItem = cartEntity.getCartItem(productEntity);
       cartItem?.increaseQuantity();
     } else {
-      final cartItem = CartItemEntity(productEntity: productEntity, quantity: 1);
+      final cartItem = CartItemEntity(productEntity: productEntity);
       cartEntity.addCartItem(cartItem);
     }
 

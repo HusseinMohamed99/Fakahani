@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
 extension AlignedText on Widget {
-  alignAtStart() {
+  Align alignAtStart() {
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: this,
     );
   }
 
-  alignAtEnd() {
+  Align alignAtEnd() {
     return Align(
       alignment: AlignmentDirectional.centerEnd,
       child: this,
