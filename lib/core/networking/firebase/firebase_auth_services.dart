@@ -12,6 +12,7 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class FirebaseAuthServices {
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
+  static bool _isGoogleSignInInProgress = false;
 
   Future<User> createUserWithEmailAndPassword({
     required String email,
@@ -166,46 +167,60 @@ class FirebaseAuthServices {
     }
   }
 
-  Future<User> signInWithGoogle({
+Future<User> signInWithGoogle({
     required AuthErrorMessages authErrorMessages,
   }) async {
+    // حارس ضد الضغط المزدوج
+    if (_isGoogleSignInInProgress) {
+      AppLogs.infoLog('GSIGN: already signing in, skipping', 'Auth');
+      throw CustomException(
+        message: authErrorMessages.generalErrorMessage ?? '',
+      );
+    }
+    _isGoogleSignInInProgress = true;
+
     try {
       final signIn = GoogleSignIn.instance;
+      AppLogs.infoLog(
+        'GSIGN: supports=${signIn.supportsAuthenticate()}',
+        'Auth',
+      );
 
-      // لو المنصة تدعم authenticate (Android/iOS/macOS) هيعرض UI لتسجيل الدخول
-      if (signIn.supportsAuthenticate()) {
-        final user = await signIn.authenticate(); // GoogleSignInAccount
-
-        // في v7، tokens موجودة عبر user.authentication (مش Future)
-        final idToken =
-            user.authentication.idToken; // قد تكون null في حالات نادرة
-        if (idToken == null) {
-          throw CustomException(
-            message:
-                authErrorMessages.generalErrorMessage ??
-                'فشل الحصول على idToken من Google.',
-          );
-        }
-
-        final credential = GoogleAuthProvider.credential(
-          idToken: idToken,
-          // accessToken لم يعد متاحًا من الحزمة في v7؛ Firebase يكفيه idToken
-        );
-
-        return (await _firebaseAuth.signInWithCredential(credential)).user!;
-      } else {
-        // (مسار الويب أو أي منصة لا تدعم authenticate)
-        // على الويب يجب استخدام زر Google الرسمي عبر حزمة google_sign_in_web
-        // (renderButton)،
-        // أو استخدم FirebaseAuth.signInWithPopup إذا كنت عامل مسار خاص للويب.
+      if (!signIn.supportsAuthenticate()) {
         throw CustomException(
-          message: 'تسجيل Google غير مدعوم بهذه الطريقة على هذه المنصة.',
+          message: 'تسجيل Google غير مدعوم على هذه المنصة.',
+        );
+      }
+
+      final account = await signIn.authenticate();
+      AppLogs.infoLog('GSIGN: got account id=${account.id}', 'Auth');
+
+      final idToken = account.authentication.idToken;
+      if (idToken == null) {
+        throw CustomException(
+          message:
+              authErrorMessages.generalErrorMessage ??
+              'فشل الحصول على idToken من Google.',
+        );
+      }
+
+      final credential = GoogleAuthProvider.credential(idToken: idToken);
+      return (await _firebaseAuth.signInWithCredential(credential)).user!;
+    } on GoogleSignInException catch (e) {
+      // لو تم الإلغاء من النظام أو المستخدم
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        AppLogs.infoLog('GSIGN: sign-in canceled', 'Auth');
+        // هنا ممكن ترجع null أو تعمل throw استثناء مخصص يتعامل معاه Cubit
+        throw CustomException(message: 'تم إلغاء العملية');
+      } else {
+        AppLogs.errorLog('GSIGN: failed code=${e.code.name}', 'Auth');
+        throw CustomException(
+          message: authErrorMessages.generalErrorMessage ?? 'فشل تسجيل Google',
         );
       }
     } on FirebaseAuthException catch (e) {
       AppLogs.errorLog(
-        'FirebaseAuthServices.signInWithGoogle Exception:' 
-        '${e.toString()} "Error code: ${e.code}"',
+        'FirebaseAuthServices.signInWithGoogle FirebaseAuthException: ${e.code}',
         'Auth',
       );
       if (e.code == 'account-exists-with-different-credential') {
@@ -241,6 +256,8 @@ class FirebaseAuthServices {
       throw CustomException(
         message: authErrorMessages.generalErrorMessage ?? '',
       );
+    } finally {
+      _isGoogleSignInInProgress = false;
     }
   }
 

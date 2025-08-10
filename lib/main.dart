@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:bloc/bloc.dart';
 import 'package:fakahani/bloc_observer.dart';
 import 'package:fakahani/core/di/dependency_injection.dart';
@@ -13,24 +15,51 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
-void main() async {
+Future<void> main() async {
   final WidgetsBinding widgetsBinding =
       WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
-  await initServices();
+
+  // حمّل متغيرات البيئة أولاً (لازم قبل initServices لاستخدام القيم)
   await dotenv.load();
+
+  await initServices();
+
   FlutterNativeSplash.remove();
   runApp(FakahaniApp(appRouter: AppRouters()));
 }
 
 Future<void> initServices() async {
+  // Firebase أولاً
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  // تهيئة Google Sign-In (v7.1.1) قبل استخدامه
+  await initGoogleSignIn();
+
+  // باقي الخدمات
   await setupGetIt();
   await ScreenUtil.ensureScreenSize();
   Bloc.observer = MyBlocObserver();
   await checkIfOnBoarding();
   await checkIfLoggedInUser();
+}
+
+/// تهيئة Google Sign-In مع تمرير المعرفات المناسبة لكل منصة
+Future<void> initGoogleSignIn() async {
+  final signIn = GoogleSignIn.instance;
+
+  await signIn.initialize(
+    // iOS/macOS: استخدم iOS CLIENT_ID من GoogleService-Info.plist (أو من .env)
+    clientId: Platform.isIOS ? dotenv.env['IOS_CLIENT_ID'] : null,
+
+    // Android: مطلوب Web OAuth Client ID كـ serverClientId (من Google Cloud Console)
+    serverClientId: Platform.isAndroid ? dotenv.env['WEB_CLIENT_ID'] : null,
+  );
+
+  // (اختياري) محاولة تسجيل صامت لتحسين تجربة المستخدم
+  await signIn.attemptLightweightAuthentication();
 }
 
 Future<void> checkIfOnBoarding() async {
