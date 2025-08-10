@@ -20,9 +20,11 @@ class CustomHomeAppBar extends StatelessWidget {
         child: CircleAvatar(
           radius: 30,
           backgroundColor: ColorManager.primaryGreen,
-          child: CustomCachedNetworkImageWidget(
-            imageURL: getUser().image,
-            fit: BoxFit.fitHeight,
+          child: ClipOval(
+            child: CustomCachedNetworkImageWidget(
+              imageURL: getUser().image,
+              fit: BoxFit.fitHeight,
+            ),
           ),
         ),
       ),
