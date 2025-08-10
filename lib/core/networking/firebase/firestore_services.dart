@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
 import 'package:fakahani/core/helpers/constants/firebase_keys.dart';
+import 'package:fakahani/core/helpers/functions/app_logs.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
 
 class FirestoreServices implements DatabaseServices {
@@ -116,7 +117,7 @@ class FirestoreServices implements DatabaseServices {
       // تحديث الـ reviews مع بيانات المنتج
       await firestore.collection(path).doc(documentID).update(data);
     } catch (e) {
-      print('Error updating data: $e');
+      AppLogs.errorLog('Error updating data: $e');
       rethrow;
     }
   }

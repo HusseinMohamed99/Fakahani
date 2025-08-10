@@ -12,6 +12,7 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class FirebaseAuthServices {
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
+
   Future<User> createUserWithEmailAndPassword({
     required String email,
     required String password,
@@ -25,7 +26,8 @@ class FirebaseAuthServices {
       return credential.user!;
     } on FirebaseAuthException catch (e) {
       AppLogs.errorLog(
-        'FirebaseAuthServices.createUserWithEmailAndPassword Exception: ${e.toString()} "Error code: ${e.code}"',
+        'FirebaseAuthServices.createUserWithEmailAndPassword'
+            ' Exception: ${e.toString()} "Error code: ${e.code}"',
         'Auth',
       );
       if (e.code == 'weak-password') {
@@ -77,7 +79,8 @@ class FirebaseAuthServices {
       }
     } catch (e) {
       AppLogs.errorLog(
-        'FirebaseAuthServices.createUserWithEmailAndPassword Exception:: ${e.toString()}',
+        'FirebaseAuthServices.createUserWithEmailAndPassword'
+            'Exception:: ${e.toString()}',
         'Auth',
       );
       throw CustomException(
@@ -99,7 +102,8 @@ class FirebaseAuthServices {
       return credential.user!;
     } on FirebaseAuthException catch (e) {
       AppLogs.errorLog(
-        'FirebaseAuthServices.signInWithEmailAndPassword Exception: ${e.toString()} "Error code: ${e.code}"',
+        'FirebaseAuthServices.signInWithEmailAndPassword '
+            'Exception: ${e.toString()} "Error code: ${e.code}"',
         'Auth',
       );
       if (e.code == 'wrong-password') {
@@ -152,7 +156,8 @@ class FirebaseAuthServices {
       }
     } catch (e) {
       AppLogs.errorLog(
-        'FirebaseAuthServices.signInWithEmailAndPassword Exception: ${e.toString()} ',
+        'FirebaseAuthServices.signInWithEmailAndPassword'
+            'Exception: ${e.toString()} ',
         'Auth',
       );
       throw CustomException(
@@ -165,60 +170,65 @@ class FirebaseAuthServices {
     required AuthErrorMessages authErrorMessages,
   }) async {
     try {
-      // Trigger the Google Sign-In flow
-      final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
+      final signIn = GoogleSignIn.instance;
 
-      // Obtain Google Sign-In authentication details
-      final GoogleSignInAuthentication? googleAuth =
-        await  googleUser?.authentication;
+      // لو المنصة تدعم authenticate (Android/iOS/macOS) هيعرض UI لتسجيل الدخول
+      if (signIn.supportsAuthenticate()) {
+        final user = await signIn.authenticate(); // GoogleSignInAccount
 
-      // Create a new Firebase credential using Google credentials
-      final credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth?.accessToken,
-        idToken: googleAuth?.idToken,
-      );
-      return (await _firebaseAuth.signInWithCredential(credential)).user!;
+        // في v7، tokens موجودة عبر user.authentication (مش Future)
+        final idToken =
+            user.authentication.idToken; // قد تكون null في حالات نادرة
+        if (idToken == null) {
+          throw CustomException(
+            message:
+                authErrorMessages.generalErrorMessage ??
+                'فشل الحصول على idToken من Google.',
+          );
+        }
+
+        final credential = GoogleAuthProvider.credential(
+          idToken: idToken,
+          // accessToken لم يعد متاحًا من الحزمة في v7؛ Firebase يكفيه idToken
+        );
+
+        return (await _firebaseAuth.signInWithCredential(credential)).user!;
+      } else {
+        // (مسار الويب أو أي منصة لا تدعم authenticate)
+        // على الويب يجب استخدام زر Google الرسمي عبر حزمة google_sign_in_web
+        // (renderButton)،
+        // أو استخدم FirebaseAuth.signInWithPopup إذا كنت عامل مسار خاص للويب.
+        throw CustomException(
+          message: 'تسجيل Google غير مدعوم بهذه الطريقة على هذه المنصة.',
+        );
+      }
     } on FirebaseAuthException catch (e) {
       AppLogs.errorLog(
-        'FirebaseAuthServices.signInWithGoogle Exception: ${e.toString()} "Error code: ${e.code}"',
+        'FirebaseAuthServices.signInWithGoogle Exception:' 
+        '${e.toString()} "Error code: ${e.code}"',
         'Auth',
       );
       if (e.code == 'account-exists-with-different-credential') {
-        AppLogs.errorLog(authErrorMessages.accountExistsMessage ?? '', 'Auth');
         throw CustomException(
           message: authErrorMessages.accountExistsMessage ?? '',
         );
       } else if (e.code == 'invalid-credential') {
-        AppLogs.errorLog(
-          authErrorMessages.invalidCredentialMessage ?? '',
-          'Auth',
-        );
         throw CustomException(
           message: authErrorMessages.invalidCredentialMessage ?? '',
         );
       } else if (e.code == 'network-request-failed') {
-        AppLogs.errorLog(
-          authErrorMessages.internetConnectionMessage ?? '',
-          'Auth',
-        );
         throw CustomException(
           message: authErrorMessages.internetConnectionMessage ?? '',
         );
       } else if (e.code == 'user-disabled') {
-        AppLogs.errorLog(authErrorMessages.userDisabledMessage ?? '', 'Auth');
         throw CustomException(
           message: authErrorMessages.userDisabledMessage ?? '',
         );
       } else if (e.code == 'operation-not-allowed') {
-        AppLogs.errorLog(
-          authErrorMessages.operationNotAllowedMessage ?? '',
-          'Auth',
-        );
         throw CustomException(
           message: authErrorMessages.operationNotAllowedMessage ?? '',
         );
       } else {
-        AppLogs.errorLog(authErrorMessages.generalErrorMessage ?? '', 'Auth');
         throw CustomException(
           message: authErrorMessages.generalErrorMessage ?? '',
         );
@@ -290,7 +300,8 @@ class FirebaseAuthServices {
     ).credential(idToken: appleCredential.identityToken, rawNonce: rawNonce);
 
     // Sign in the user with Firebase. If the nonce we generated earlier does
-    // not match the nonce in `appleCredential.identityToken`, sign in will fail.
+    // not match the nonce in `appleCredential.identityToken`,
+    // sign in will fail.
     return (await _firebaseAuth.signInWithCredential(oauthCredential)).user!;
   }
 
@@ -309,7 +320,6 @@ class FirebaseAuthServices {
   Future<void> forgetPassword({required String email}) async {
     try {
       await _firebaseAuth.sendPasswordResetEmail(email: email);
-      print(email);
     } catch (e) {
       // تسجيل التفاصيل بشكل أكبر
       AppLogs.errorLog(
