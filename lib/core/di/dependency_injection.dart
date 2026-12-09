@@ -3,6 +3,7 @@ import 'package:fakahani/core/networking/cache/caching_helper.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/networking/firebase/firebase_auth_services.dart';
 import 'package:fakahani/core/networking/firebase/firestore_services.dart';
+import 'package:fakahani/core/preferences/app_preferences_cubit.dart';
 import 'package:fakahani/core/repos/orders_repo/orders_repo.dart';
 import 'package:fakahani/core/repos/orders_repo/orders_repo_impl.dart';
 import 'package:fakahani/core/repos/products_repo/products_repo.dart';
@@ -25,6 +26,8 @@ final getIt = GetIt.instance;
 
 Future<void> setupGetIt() async {
   await CachingHelper.init();
+  // Reads the initialized cache synchronously: no theme flash.
+  getIt.registerSingleton<AppPreferencesCubit>(AppPreferencesCubit());
   getIt.registerSingleton<FirebaseAuthServices>(FirebaseAuthServices());
   getIt.registerSingleton<DatabaseServices>(FirestoreServices());
   getIt.registerSingleton<AuthRepo>(
