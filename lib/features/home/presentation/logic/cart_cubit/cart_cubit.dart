@@ -31,6 +31,40 @@ class CartCubit extends Cubit<CartState> {
     }
   }
 
+  /// Adds [quantity] units at once (product details counter).
+  /// The repo only knows how to add one unit or set an absolute
+  /// quantity, so a brand-new item is created first and then
+  /// set to the final quantity; an existing item is set
+  /// directly. Local state updates immediately either way.
+  Future<void> addProductWithQuantity(
+    ProductEntity productEntity,
+    int quantity,
+  ) async {
+    if (quantity <= 0) return;
+    final existing = cartEntity.getCartItem(productEntity);
+    final CartItemEntity item;
+    if (existing != null) {
+      existing.quantity += quantity;
+      item = existing;
+    } else {
+      item = CartItemEntity(
+        productEntity: productEntity,
+        quantity: quantity,
+      );
+      cartEntity.addCartItem(item);
+    }
+    emit(CartUpdated(cartEntity));
+
+    try {
+      if (existing == null) {
+        await cartRepo.addProductToCart(productEntity);
+      }
+      await cartRepo.updateCartItemQuantity(item);
+    } catch (_) {
+      // Handle error if needed
+    }
+  }
+
   Future<void> removeCartItem(CartItemEntity cartItemEntity) async {
     cartEntity.removeCartItem(cartItemEntity);
     emit(CartRemove(cartEntity));

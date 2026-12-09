@@ -31,9 +31,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "add_to_cart": MessageLookupByLibrary.simpleMessage("اضافة الى السلة"),
     "address": MessageLookupByLibrary.simpleMessage("العنوان"),
+    "all": MessageLookupByLibrary.simpleMessage("الكل"),
+    "all_products": MessageLookupByLibrary.simpleMessage("كل المنتجات"),
     "app_title": MessageLookupByLibrary.simpleMessage("فكهانى"),
+    "apply_filters": MessageLookupByLibrary.simpleMessage("تطبيق الفلاتر"),
     "arabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "best_selling": MessageLookupByLibrary.simpleMessage("الأكثر مبيعًا"),
+    "calories": MessageLookupByLibrary.simpleMessage("سعرات حرارية"),
     "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
     "cancel_by_user_message": MessageLookupByLibrary.simpleMessage(
       "تم إلغاء تسجيل الدخول بواسطة المستخدم.",
@@ -44,6 +48,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تغيير كلمة المرور",
     ),
     "city": MessageLookupByLibrary.simpleMessage("المدينة"),
+    "clear_filters": MessageLookupByLibrary.simpleMessage("مسح الفلاتر"),
     "confirm_password": MessageLookupByLibrary.simpleMessage(
       "تأكيد كلمة المرور الجديدة",
     ),
@@ -70,6 +75,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "delete_account_failed": MessageLookupByLibrary.simpleMessage(
       "تعذر حذف حسابك. من فضلك سجّل الدخول مرة أخرى وحاول مجددًا.",
     ),
+    "description": MessageLookupByLibrary.simpleMessage("الوصف"),
     "do_not_have_account": MessageLookupByLibrary.simpleMessage(
       "لا تملك حساب؟",
     ),
@@ -110,8 +116,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "empty_cart": MessageLookupByLibrary.simpleMessage("سلة التسوق فارغة"),
     "english": MessageLookupByLibrary.simpleMessage("الإنجليزية"),
+    "expiry": MessageLookupByLibrary.simpleMessage("الصلاحية"),
     "fak": MessageLookupByLibrary.simpleMessage("فكـ"),
     "favorites": MessageLookupByLibrary.simpleMessage("المفضلة"),
+    "featured": MessageLookupByLibrary.simpleMessage("مميز"),
+    "featured_offers": MessageLookupByLibrary.simpleMessage("عروض مميزة"),
+    "filters": MessageLookupByLibrary.simpleMessage("الفلاتر"),
     "floor_number": MessageLookupByLibrary.simpleMessage("رقم الطابق"),
     "forgot_password": MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور"),
     "full_name": MessageLookupByLibrary.simpleMessage("الاسم كامل"),
@@ -138,6 +148,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "good_evening": MessageLookupByLibrary.simpleMessage("مساء الخير !.."),
     "good_morning": MessageLookupByLibrary.simpleMessage("صباح الخير !.."),
     "good_night": MessageLookupByLibrary.simpleMessage("تصبح على خير !.."),
+    "grams": MessageLookupByLibrary.simpleMessage("جرام"),
     "hani": MessageLookupByLibrary.simpleMessage("هانى"),
     "have_account": MessageLookupByLibrary.simpleMessage("تمتلك حساب بالفعل؟"),
     "help": MessageLookupByLibrary.simpleMessage("المساعدة"),
@@ -157,6 +168,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
     "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
     "look_for": MessageLookupByLibrary.simpleMessage("ابحث عن......."),
+    "min_rating": MessageLookupByLibrary.simpleMessage("الحد الأدنى للتقييم"),
+    "months": MessageLookupByLibrary.simpleMessage("شهر"),
     "more": MessageLookupByLibrary.simpleMessage("المزيد"),
     "my_account": MessageLookupByLibrary.simpleMessage("حسابي"),
     "my_orders": MessageLookupByLibrary.simpleMessage("طلباتي"),
@@ -167,11 +180,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "new_password": MessageLookupByLibrary.simpleMessage("كلمة المرور الجديدة"),
     "next": MessageLookupByLibrary.simpleMessage("التالي"),
     "no_products_found": MessageLookupByLibrary.simpleMessage("لا يوجد منتجات"),
+    "no_products_yet": MessageLookupByLibrary.simpleMessage(
+      "لا توجد منتجات بعد",
+    ),
+    "no_reviews_yet": MessageLookupByLibrary.simpleMessage(
+      "لا توجد مراجعات بعد، كن أول من يقيّم هذا المنتج",
+    ),
+    "not_organic": MessageLookupByLibrary.simpleMessage("غير عضوي"),
     "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
+    "only_featured": MessageLookupByLibrary.simpleMessage("المميزة فقط"),
+    "only_organic": MessageLookupByLibrary.simpleMessage("العضوية فقط"),
     "operation_not_allowed_message": MessageLookupByLibrary.simpleMessage(
       "حسابات البريد الإلكتروني/كلمة المرور غير مفعلّة. الرجاء تفعيلها في Firebase.",
     ),
     "or": MessageLookupByLibrary.simpleMessage("أو"),
+    "organic": MessageLookupByLibrary.simpleMessage("عضوي"),
     "otp": MessageLookupByLibrary.simpleMessage("رمز التحقق"),
     "otp_empty": MessageLookupByLibrary.simpleMessage(
       "لا يمكن ترك رمز التحقق فارغًا",
@@ -233,6 +256,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "phone_valid": MessageLookupByLibrary.simpleMessage(
       "الرجاء إدخال رقم هاتف صالح",
     ),
+    "price_range": MessageLookupByLibrary.simpleMessage("نطاق السعر"),
     "privacy_policy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
     "product_added_successfully": MessageLookupByLibrary.simpleMessage(
       "تمت اضافة المنتج بنجاح",
@@ -244,7 +268,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "products_item": MessageLookupByLibrary.simpleMessage(
       "منتجات في سله التسوق",
     ),
+    "quantity": MessageLookupByLibrary.simpleMessage("الكمية"),
     "remove_from_cart": MessageLookupByLibrary.simpleMessage("ازالة من السلة"),
+    "results": MessageLookupByLibrary.simpleMessage("نتيجة"),
+    "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
     "review": MessageLookupByLibrary.simpleMessage("المراجعة"),
     "revision": MessageLookupByLibrary.simpleMessage("المراجعة"),
     "save_address": MessageLookupByLibrary.simpleMessage("حفظ العنوان"),
@@ -254,13 +281,22 @@ class MessageLookup extends MessageLookupByLibrary {
       "بحث عن اسم المنتج",
     ),
     "search_view": MessageLookupByLibrary.simpleMessage("البحث"),
+    "see_all_reviews": MessageLookupByLibrary.simpleMessage("عرض كل المراجعات"),
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
     "shipping": MessageLookupByLibrary.simpleMessage("الشحن"),
+    "shop_now": MessageLookupByLibrary.simpleMessage("تسوق الآن"),
     "shopping": MessageLookupByLibrary.simpleMessage("و تسوق"),
     "sign_in_successfully": MessageLookupByLibrary.simpleMessage(
       "تم تسجيل الدخول بنجاح",
     ),
     "skip": MessageLookupByLibrary.simpleMessage("تخط"),
+    "something_went_wrong": MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
+    "sort_by": MessageLookupByLibrary.simpleMessage("ترتيب حسب"),
+    "sort_name": MessageLookupByLibrary.simpleMessage("الاسم"),
+    "sort_price_asc": MessageLookupByLibrary.simpleMessage("السعر: من الأقل"),
+    "sort_price_desc": MessageLookupByLibrary.simpleMessage("السعر: من الأعلى"),
+    "sort_rating": MessageLookupByLibrary.simpleMessage("الأعلى تقييمًا"),
+    "sort_relevance": MessageLookupByLibrary.simpleMessage("الأنسب"),
     "start_now": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
     "start_typing_to_search": MessageLookupByLibrary.simpleMessage(
       "ابدأ الكتابة للبحث.",
@@ -278,16 +314,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "too_many_requests_message": MessageLookupByLibrary.simpleMessage(
       "تم إرسال العديد من الطلبات. يرجى المحاولة لاحقًا.",
     ),
+    "top_rated": MessageLookupByLibrary.simpleMessage("الأعلى تقييمًا"),
+    "total": MessageLookupByLibrary.simpleMessage("الإجمالي"),
+    "try_different_search": MessageLookupByLibrary.simpleMessage(
+      "جرّب كلمة بحث مختلفة أو عدّل الفلاتر",
+    ),
     "user_disabled_message": MessageLookupByLibrary.simpleMessage(
       "تم تعطيل حساب هذا المستخدم بواسطة المسؤول.",
     ),
     "user_not_found_message": MessageLookupByLibrary.simpleMessage(
       "لم يتم العثور على حساب باستخدام هذا البريد الإلكتروني.",
     ),
+    "view_all": MessageLookupByLibrary.simpleMessage("عرض الكل"),
     "weak_password_error": MessageLookupByLibrary.simpleMessage(
       "كلمة المرور ضعيفة جدًا. يرجى تقديم كلمة مرور أقوى.",
     ),
+    "weight": MessageLookupByLibrary.simpleMessage("الوزن"),
     "welcome_to": MessageLookupByLibrary.simpleMessage("مرحبًا بك في"),
+    "write_review": MessageLookupByLibrary.simpleMessage("اكتب مراجعة"),
     "wrong_password_message": MessageLookupByLibrary.simpleMessage(
       "كلمة المرور خاطئة. يرجى المحاولة مرة أخرى.",
     ),

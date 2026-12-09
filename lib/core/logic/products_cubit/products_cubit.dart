@@ -28,6 +28,36 @@ class ProductsCubit extends Cubit<ProductsState> {
     );
   }
 
+  /// Home data in one load: the full catalogue drives the
+  /// category chips and the featured offers banner, while the
+  /// best-selling section keeps its server ordering
+  /// (`sellingCount`). A best-selling failure only hides that
+  /// section; a catalogue failure is a real error state.
+  Future<void> getHomeProducts() async {
+    emit(ProductsLoading());
+    final result = await productsRepo.getProducts();
+    final products = result.fold<List<ProductEntity>?>(
+      (failure) {
+        emit(ProductsError(failure.message));
+        return null;
+      },
+      (products) => products,
+    );
+    if (products == null) return;
+
+    final bestSellingResult = await productsRepo.getBestSellingProducts();
+    final bestSelling = bestSellingResult.fold(
+      (failure) => <ProductEntity>[],
+      (products) => products,
+    );
+    emit(
+      HomeProductsSuccess(
+        products: products,
+        bestSellingProducts: bestSelling,
+      ),
+    );
+  }
+
   // إضافة المراجعة للمنتج
   Future<void> addReviewToProduct(String productId, ReviewEntity review) async {
     emit(ProductsLoading()); // إظهار حالة التحميل
@@ -47,14 +77,7 @@ class ProductsCubit extends Cubit<ProductsState> {
     final updatedProduct = product.copyWith(isFavorite: !product.isFavorite);
 
     // تحديث واجهة المستخدم مباشرة بدون getProducts
-    if (state is ProductsSuccess) {
-      final updatedProductsList =
-          (state as ProductsSuccess).products.map((prod) {
-            return prod.id == updatedProduct.id ? updatedProduct : prod;
-          }).toList();
-
-      emit(ProductsSuccess(updatedProductsList));
-    }
+    _replaceProduct(updatedProduct);
     try {
       await productsRepo.updateFavoriteStatus(
         productId: updatedProduct.id,
@@ -62,28 +85,45 @@ class ProductsCubit extends Cubit<ProductsState> {
       );
     } catch (e) {
       // رجّع الحالة القديمة لأن التحديث فشل
-      if (state is ProductsSuccess) {
-        final revertedList =
-            (state as ProductsSuccess).products.map((prod) {
-              return prod.id == updatedProduct.id
-                  ? product // الحالة الأصلية
-                  : prod;
-            }).toList();
-
-        emit(ProductsSuccess(revertedList));
+      _replaceProduct(product);
+      // Only surface an error state when no list is on screen
+      // (details/search keep local favorite state and listen
+      // for this); a visible list already reverted in place.
+      if (state is! ProductsSuccess && state is! HomeProductsSuccess) {
+        emit(ProductsError('فشل تحديث المفضلة'));
       }
-
-      emit(ProductsError('فشل تحديث المفضلة'));
     }
   }
+
+  /// Swaps [replacement] into whichever success state is
+  /// current, matching by product id in every held list.
+  void _replaceProduct(ProductEntity replacement) {
+    List<ProductEntity> swap(List<ProductEntity> products) {
+      return products
+          .map((prod) => prod.id == replacement.id ? replacement : prod)
+          .toList();
+    }
+
+    final current = state;
+    if (current is ProductsSuccess) {
+      emit(ProductsSuccess(swap(current.products)));
+    } else if (current is HomeProductsSuccess) {
+      emit(
+        HomeProductsSuccess(
+          products: swap(current.products),
+          bestSellingProducts: swap(current.bestSellingProducts),
+        ),
+      );
+    }
+  }
+
   Future<void> fetchWishlist() async {
-  emit(ProductsLoading());
-  final result = await productsRepo.getWishlist();
+    emit(ProductsLoading());
+    final result = await productsRepo.getWishlist();
 
-  result.fold(
-    (failure) => emit(ProductsError(failure.message)),
-    (wishlist) => emit(ProductsSuccess(wishlist)),
-  );
-}
-
+    result.fold(
+      (failure) => emit(ProductsError(failure.message)),
+      (wishlist) => emit(ProductsSuccess(wishlist)),
+    );
+  }
 }

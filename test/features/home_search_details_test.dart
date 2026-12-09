@@ -1,0 +1,379 @@
+import 'package:dartz/dartz.dart';
+import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/entities/review_entity.dart';
+import 'package:fakahani/core/logic/product_filter/product_filter.dart';
+import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
+import 'package:fakahani/core/networking/errors/failures.dart';
+import 'package:fakahani/core/repos/products_repo/products_repo.dart';
+import 'package:fakahani/core/theming/theming_manager.dart';
+import 'package:fakahani/core/widgets/product_grid_skeleton.dart';
+import 'package:fakahani/core/widgets/products_grid_view.dart';
+import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
+import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
+import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
+import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
+import 'package:fakahani/features/home/presentation/views/widgets/category_chips_row.dart';
+import 'package:fakahani/features/home/presentation/views/widgets/home_offers_banner.dart';
+import 'package:fakahani/features/home/presentation/views/widgets/products_details_view_body.dart';
+import 'package:fakahani/features/search/domain/repos/search_repo.dart';
+import 'package:fakahani/features/search/presentation/logic/search_cubit.dart';
+import 'package:fakahani/features/search/presentation/logic/search_state.dart';
+import 'package:fakahani/features/search/presentation/widgets/search_filter_sheet.dart';
+import 'package:fakahani/generated/l10n.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+ProductEntity _product({
+  String name = 'Mango',
+  num price = 80,
+  bool featured = false,
+  bool organic = false,
+  List<ReviewEntity> reviews = const [],
+}) {
+  return ProductEntity(
+    name: name,
+    id: name,
+    code: name,
+    description: 'Fresh and sweet',
+    price: price,
+    isFeaturedItem: featured,
+    expiryMonth: 6,
+    numberOfCalories: 60,
+    uintAmount: 500,
+    isOrganic: organic,
+    avgRating: 4.8,
+    ratingCount: 12,
+    reviews: reviews,
+  );
+}
+
+class _FakeCartRepo implements CartRepo {
+  final List<String> calls = [];
+  CartEntity cart = CartEntity([]);
+
+  @override
+  Future<void> addProductToCart(ProductEntity productEntity) async {
+    calls.add('add:${productEntity.id}');
+  }
+
+  @override
+  Future<void> removeProductFromCart(
+    CartItemEntity cartItemEntity,
+  ) async {
+    calls.add('remove:${cartItemEntity.productEntity.id}');
+  }
+
+  @override
+  Future<CartEntity> getCart() async => cart;
+
+  @override
+  Future<void> clearCart() async {}
+
+  @override
+  Future<void> updateCartItemQuantity(CartItemEntity updatedItem) async {
+    calls.add(
+      'qty:${updatedItem.productEntity.id}:${updatedItem.quantity}',
+    );
+  }
+}
+
+class _FakeProductsRepo implements ProductsRepo {
+  _FakeProductsRepo(this.products);
+
+  final List<ProductEntity> products;
+  final List<String> favoriteCalls = [];
+
+  @override
+  Future<Either<Failure, List<ProductEntity>>> getProducts() async {
+    return Right(products);
+  }
+
+  @override
+  Future<Either<Failure, List<ProductEntity>>>
+      getBestSellingProducts() async {
+    return Right(products.reversed.toList());
+  }
+
+  @override
+  Future<Either<Failure, void>> addReviewToProduct(
+    String productId,
+    ReviewEntity review,
+  ) async {
+    return const Right(null);
+  }
+
+  @override
+  Future<void> updateFavoriteStatus({
+    required String productId,
+    required bool isFavorite,
+  }) async {
+    favoriteCalls.add('$productId:$isFavorite');
+  }
+
+  @override
+  Future<Either<Failure, List<ProductEntity>>> getWishlist() async {
+    return Right(products.where((p) => p.isFavorite).toList());
+  }
+}
+
+class _FakeSearchRepo implements SearchRepo {
+  _FakeSearchRepo(this.products);
+
+  final List<ProductEntity> products;
+
+  @override
+  Future<List<ProductEntity>> searchProducts(String query) async {
+    return products
+        .where((p) => p.name.toLowerCase().startsWith(query.toLowerCase()))
+        .toList();
+  }
+}
+
+Widget _host(Widget child, {List<BlocProvider> providers = const []}) {
+  return MultiBlocProvider(
+    providers: providers,
+    child: MaterialApp(
+      theme: ThemingManager.light(),
+      locale: const Locale('en'),
+      localizationsDelegates: const [
+        S.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: S.delegate.supportedLocales,
+      home: Scaffold(body: child),
+    ),
+  );
+}
+
+void main() {
+  group('CategoryChipsRow', () {
+    testWidgets('shows real counts and reports selection',
+        (tester) async {
+      ProductCategory? selected;
+      await tester.pumpWidget(
+        _host(
+          CategoryChipsRow(
+            counts: const {
+              ProductCategory.all: 4,
+              ProductCategory.featured: 2,
+              ProductCategory.organic: 0,
+              ProductCategory.topRated: 3,
+            },
+            selected: ProductCategory.all,
+            onSelected: (category) => selected = category,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('All · 4'), findsOneWidget);
+      expect(find.text('Featured · 2'), findsOneWidget);
+      // Zero-count categories are hidden.
+      expect(find.textContaining('Organic'), findsNothing);
+      await tester.tap(find.text('Featured · 2'));
+      expect(selected, ProductCategory.featured);
+    });
+  });
+
+  group('HomeOffersBanner', () {
+    testWidgets('shows featured product with real price, no discount',
+        (tester) async {
+      await tester.pumpWidget(
+        _host(
+          HomeOffersBanner(
+            products: [
+              _product(featured: true),
+              _product(name: 'Apple', price: 40),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Featured Offers'), findsOneWidget);
+      expect(find.text('Mango'), findsOneWidget);
+      expect(find.textContaining('80 EGP'), findsOneWidget);
+      expect(find.textContaining('%'), findsNothing);
+    });
+
+    testWidgets('renders nothing without featured products',
+        (tester) async {
+      await tester.pumpWidget(
+        _host(HomeOffersBanner(products: [_product()])),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Featured Offers'), findsNothing);
+    });
+  });
+
+  group('ProductsGridView', () {
+    testWidgets('add morphs into a cart-synced counter',
+        (tester) async {
+      final cartRepo = _FakeCartRepo();
+      final cartCubit = CartCubit(cartRepo);
+      final productsCubit = ProductsCubit(_FakeProductsRepo([]));
+      addTearDown(cartCubit.close);
+      addTearDown(productsCubit.close);
+      await tester.pumpWidget(
+        _host(
+          CustomScrollView(
+            slivers: [
+              ProductsGridView(products: [_product()]),
+            ],
+          ),
+          providers: [
+            BlocProvider<CartCubit>.value(value: cartCubit),
+            BlocProvider<ProductsCubit>.value(value: productsCubit),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Mango'), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.add));
+      await tester.pumpAndSettle();
+      expect(find.text('1'), findsOneWidget);
+      expect(cartCubit.getQuantityOf(_product()), 1);
+      await tester.tap(find.byIcon(Icons.remove));
+      await tester.pumpAndSettle();
+      expect(cartCubit.getQuantityOf(_product()), 0);
+    });
+  });
+
+  group('ProductGridSkeleton', () {
+    testWidgets('renders shimmer placeholder cards', (tester) async {
+      await tester.pumpWidget(_host(const ProductGridSkeleton()));
+      await tester.pump();
+      expect(find.byType(GridView), findsOneWidget);
+    });
+  });
+
+  group('SearchCubit filter/sort', () {
+    test('search then filter and sort locally', () async {
+      final cubit = SearchCubit(
+        _FakeSearchRepo([
+          _product(name: 'Apple', price: 40, organic: true),
+          _product(name: 'Apricot', price: 90),
+          _product(name: 'Banana', price: 30),
+        ]),
+      );
+      addTearDown(cubit.close);
+      await cubit.search('Ap');
+      var state = cubit.state as SearchSuccess;
+      expect(state.allResults.length, 2);
+      expect(state.results.length, 2);
+
+      cubit.updateCriteria(
+        const ProductFilterCriteria(
+          onlyOrganic: true,
+          sort: ProductSort.priceDesc,
+        ),
+      );
+      state = cubit.state as SearchSuccess;
+      expect(state.results.map((p) => p.name), ['Apple']);
+
+      cubit.clearFilters();
+      state = cubit.state as SearchSuccess;
+      expect(state.results.length, 2);
+
+      cubit.toggleFavoriteLocally('Apple');
+      state = cubit.state as SearchSuccess;
+      expect(
+        state.allResults.firstWhere((p) => p.id == 'Apple').isFavorite,
+        isTrue,
+      );
+    });
+  });
+
+  group('SearchFilterSheet', () {
+    testWidgets('apply reports the edited criteria', (tester) async {
+      ProductFilterCriteria? applied;
+      await tester.pumpWidget(
+        _host(
+          SearchFilterSheet(
+            criteria: const ProductFilterCriteria(),
+            bounds: (min: 30, max: 120),
+            onApply: (criteria) => applied = criteria,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.text('Organic only'), 100);
+      await tester.tap(find.text('Organic only'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.text('Apply Filters'), 100);
+      await tester.tap(find.text('Apply Filters'));
+      await tester.pumpAndSettle();
+      expect(applied?.onlyOrganic, isTrue);
+    });
+  });
+
+  group('ProductsDetailsViewBody', () {
+    testWidgets('shows info, reviews and adds chosen quantity',
+        (tester) async {
+      final cartRepo = _FakeCartRepo();
+      final cartCubit = CartCubit(cartRepo);
+      final productsCubit = ProductsCubit(_FakeProductsRepo([]));
+      addTearDown(cartCubit.close);
+      addTearDown(productsCubit.close);
+      final product = _product(
+        featured: true,
+        organic: true,
+        reviews: [
+          ReviewEntity(
+            id: '1',
+            name: 'Sara',
+            image: '',
+            ratting: 5,
+            date: '2026-12-01',
+            reviewDescription: 'Excellent quality',
+          ),
+        ],
+      );
+      await tester.pumpWidget(
+        _host(
+          ProductsDetailsViewBody(productEntity: product),
+          providers: [
+            BlocProvider<CartCubit>.value(value: cartCubit),
+            BlocProvider<ProductsCubit>.value(value: productsCubit),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Mango'), findsOneWidget);
+      expect(find.textContaining('500 g'), findsWidgets);
+      expect(find.text('Write a Review'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.text('Excellent quality'),
+        200,
+      );
+      expect(find.text('Sara'), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.add).last);
+      await tester.pumpAndSettle();
+      expect(find.text('2'), findsOneWidget);
+      await tester.tap(find.textContaining('Add to Cart'));
+      await tester.pumpAndSettle();
+      expect(cartCubit.getQuantityOf(product), 2);
+      expect(cartRepo.calls, contains('qty:Mango:2'));
+    });
+  });
+
+  group('CartCubit.addProductWithQuantity', () {
+    test('new item is created then set to the final quantity',
+        () async {
+      final repo = _FakeCartRepo();
+      final cubit = CartCubit(repo);
+      addTearDown(cubit.close);
+      await cubit.addProductWithQuantity(_product(), 3);
+      expect(cubit.getQuantityOf(_product()), 3);
+      expect(repo.calls, ['add:Mango', 'qty:Mango:3']);
+
+      await cubit.addProductWithQuantity(_product(), 2);
+      expect(cubit.getQuantityOf(_product()), 5);
+      expect(repo.calls.last, 'qty:Mango:5');
+    });
+  });
+}

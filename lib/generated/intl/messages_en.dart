@@ -31,9 +31,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "add_to_cart": MessageLookupByLibrary.simpleMessage("Add to Cart"),
     "address": MessageLookupByLibrary.simpleMessage("Address"),
+    "all": MessageLookupByLibrary.simpleMessage("All"),
+    "all_products": MessageLookupByLibrary.simpleMessage("All Products"),
     "app_title": MessageLookupByLibrary.simpleMessage("Fakahani"),
+    "apply_filters": MessageLookupByLibrary.simpleMessage("Apply Filters"),
     "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
     "best_selling": MessageLookupByLibrary.simpleMessage("Best Selling"),
+    "calories": MessageLookupByLibrary.simpleMessage("Calories"),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "cancel_by_user_message": MessageLookupByLibrary.simpleMessage(
       "Sign-in canceled by the user.",
@@ -42,6 +46,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "cart_title": MessageLookupByLibrary.simpleMessage("Cart"),
     "change_password": MessageLookupByLibrary.simpleMessage("Change Password"),
     "city": MessageLookupByLibrary.simpleMessage("City"),
+    "clear_filters": MessageLookupByLibrary.simpleMessage("Clear Filters"),
     "confirm_password": MessageLookupByLibrary.simpleMessage(
       "Confirm Password",
     ),
@@ -68,6 +73,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "delete_account_failed": MessageLookupByLibrary.simpleMessage(
       "Could not delete your account. Please sign in again and try again.",
     ),
+    "description": MessageLookupByLibrary.simpleMessage("Description"),
     "do_not_have_account": MessageLookupByLibrary.simpleMessage(
       "Don\'t have an account?",
     ),
@@ -108,8 +114,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "empty_cart": MessageLookupByLibrary.simpleMessage("Cart is empty"),
     "english": MessageLookupByLibrary.simpleMessage("English"),
+    "expiry": MessageLookupByLibrary.simpleMessage("Shelf Life"),
     "fak": MessageLookupByLibrary.simpleMessage("Faka"),
     "favorites": MessageLookupByLibrary.simpleMessage("Favorites"),
+    "featured": MessageLookupByLibrary.simpleMessage("Featured"),
+    "featured_offers": MessageLookupByLibrary.simpleMessage("Featured Offers"),
+    "filters": MessageLookupByLibrary.simpleMessage("Filters"),
     "floor_number": MessageLookupByLibrary.simpleMessage("Flour Number"),
     "forgot_password": MessageLookupByLibrary.simpleMessage("Forgot Password"),
     "full_name": MessageLookupByLibrary.simpleMessage("Full Name"),
@@ -138,6 +148,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "good_evening": MessageLookupByLibrary.simpleMessage("Good Evening !.."),
     "good_morning": MessageLookupByLibrary.simpleMessage("Good Morning !.."),
     "good_night": MessageLookupByLibrary.simpleMessage("Good Night !.."),
+    "grams": MessageLookupByLibrary.simpleMessage("g"),
     "hani": MessageLookupByLibrary.simpleMessage("Hani"),
     "have_account": MessageLookupByLibrary.simpleMessage(
       "Already have an account?",
@@ -159,6 +170,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "login": MessageLookupByLibrary.simpleMessage("Login"),
     "logout": MessageLookupByLibrary.simpleMessage("Logout"),
     "look_for": MessageLookupByLibrary.simpleMessage("Look for......."),
+    "min_rating": MessageLookupByLibrary.simpleMessage("Minimum Rating"),
+    "months": MessageLookupByLibrary.simpleMessage("months"),
     "more": MessageLookupByLibrary.simpleMessage("More"),
     "my_account": MessageLookupByLibrary.simpleMessage("My Account"),
     "my_orders": MessageLookupByLibrary.simpleMessage("My Orders"),
@@ -171,11 +184,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_products_found": MessageLookupByLibrary.simpleMessage(
       "No products found.",
     ),
+    "no_products_yet": MessageLookupByLibrary.simpleMessage("No products yet"),
+    "no_reviews_yet": MessageLookupByLibrary.simpleMessage(
+      "No reviews yet. Be the first to review this product.",
+    ),
+    "not_organic": MessageLookupByLibrary.simpleMessage("Not organic"),
     "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
+    "only_featured": MessageLookupByLibrary.simpleMessage("Featured only"),
+    "only_organic": MessageLookupByLibrary.simpleMessage("Organic only"),
     "operation_not_allowed_message": MessageLookupByLibrary.simpleMessage(
       "Email/password accounts are not enabled. Please enable it in Firebase.",
     ),
     "or": MessageLookupByLibrary.simpleMessage("Or"),
+    "organic": MessageLookupByLibrary.simpleMessage("Organic"),
     "otp": MessageLookupByLibrary.simpleMessage("OTP"),
     "otp_empty": MessageLookupByLibrary.simpleMessage("OTP can\'t be empty"),
     "otp_invalid_format": MessageLookupByLibrary.simpleMessage(
@@ -237,6 +258,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "phone_valid": MessageLookupByLibrary.simpleMessage(
       "Please enter a valid phone number",
     ),
+    "price_range": MessageLookupByLibrary.simpleMessage("Price Range"),
     "privacy_policy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
     "product_added_successfully": MessageLookupByLibrary.simpleMessage(
       "Product added successfully",
@@ -248,9 +270,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "products_item": MessageLookupByLibrary.simpleMessage(
       "products in your shopping cart",
     ),
+    "quantity": MessageLookupByLibrary.simpleMessage("Quantity"),
     "remove_from_cart": MessageLookupByLibrary.simpleMessage(
       "Remove from Cart",
     ),
+    "results": MessageLookupByLibrary.simpleMessage("results"),
+    "retry": MessageLookupByLibrary.simpleMessage("Retry"),
     "review": MessageLookupByLibrary.simpleMessage("Review"),
     "revision": MessageLookupByLibrary.simpleMessage("Revision"),
     "save_address": MessageLookupByLibrary.simpleMessage("Save Address"),
@@ -260,13 +285,28 @@ class MessageLookup extends MessageLookupByLibrary {
       "Search by product name",
     ),
     "search_view": MessageLookupByLibrary.simpleMessage("Search"),
+    "see_all_reviews": MessageLookupByLibrary.simpleMessage("See all reviews"),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "shipping": MessageLookupByLibrary.simpleMessage("Shipping"),
+    "shop_now": MessageLookupByLibrary.simpleMessage("Shop Now"),
     "shopping": MessageLookupByLibrary.simpleMessage("And Shopping"),
     "sign_in_successfully": MessageLookupByLibrary.simpleMessage(
       "Sign in successfully",
     ),
     "skip": MessageLookupByLibrary.simpleMessage("skip"),
+    "something_went_wrong": MessageLookupByLibrary.simpleMessage(
+      "Something went wrong",
+    ),
+    "sort_by": MessageLookupByLibrary.simpleMessage("Sort By"),
+    "sort_name": MessageLookupByLibrary.simpleMessage("Name"),
+    "sort_price_asc": MessageLookupByLibrary.simpleMessage(
+      "Price: Low to High",
+    ),
+    "sort_price_desc": MessageLookupByLibrary.simpleMessage(
+      "Price: High to Low",
+    ),
+    "sort_rating": MessageLookupByLibrary.simpleMessage("Highest Rated"),
+    "sort_relevance": MessageLookupByLibrary.simpleMessage("Most Relevant"),
     "start_now": MessageLookupByLibrary.simpleMessage("Start Now"),
     "start_typing_to_search": MessageLookupByLibrary.simpleMessage(
       "Start typing to search.",
@@ -284,16 +324,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "too_many_requests_message": MessageLookupByLibrary.simpleMessage(
       "Too many requests. Please try again later.",
     ),
+    "top_rated": MessageLookupByLibrary.simpleMessage("Top Rated"),
+    "total": MessageLookupByLibrary.simpleMessage("Total"),
+    "try_different_search": MessageLookupByLibrary.simpleMessage(
+      "Try a different search or adjust the filters",
+    ),
     "user_disabled_message": MessageLookupByLibrary.simpleMessage(
       "This user account has been disabled by an administrator.",
     ),
     "user_not_found_message": MessageLookupByLibrary.simpleMessage(
       "No user found with this email.",
     ),
+    "view_all": MessageLookupByLibrary.simpleMessage("View All"),
     "weak_password_error": MessageLookupByLibrary.simpleMessage(
       "The password provided is too weak.",
     ),
+    "weight": MessageLookupByLibrary.simpleMessage("Weight"),
     "welcome_to": MessageLookupByLibrary.simpleMessage("Welcome to"),
+    "write_review": MessageLookupByLibrary.simpleMessage("Write a Review"),
     "wrong_password_message": MessageLookupByLibrary.simpleMessage(
       "Incorrect password. Please try again.",
     ),
