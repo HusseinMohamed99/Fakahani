@@ -246,6 +246,7 @@ void main() {
       await tester.pumpWidget(_host(const ProductGridSkeleton()));
       await tester.pump();
       expect(find.byType(GridView), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
     });
   });
 
@@ -291,13 +292,29 @@ void main() {
       ProductFilterCriteria? applied;
       await tester.pumpWidget(
         _host(
-          SearchFilterSheet(
-            criteria: const ProductFilterCriteria(),
-            bounds: (min: 30, max: 120),
-            onApply: (criteria) => applied = criteria,
+          Builder(
+            builder: (context) {
+              return ElevatedButton(
+                onPressed: () {
+                  showModalBottomSheet<void>(
+                    context: context,
+                    isScrollControlled: true,
+                    builder: (sheetContext) {
+                      return SearchFilterSheet(
+                        criteria: const ProductFilterCriteria(),
+                        bounds: (min: 30, max: 120),
+                        onApply: (criteria) => applied = criteria,
+                      );
+                    },
+                  );
+                },
+                child: const Text('open filters'),
+              );
+            },
           ),
         ),
       );
+      await tester.tap(find.text('open filters'));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(find.text('Organic only'), 100);
       await tester.tap(find.text('Organic only'));
@@ -363,6 +380,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(cartCubit.getQuantityOf(product), 2);
       expect(cartRepo.calls, contains('qty:Mango:2'));
+      // Let the confirmation snackbar expire before test end.
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
     });
   });
 
