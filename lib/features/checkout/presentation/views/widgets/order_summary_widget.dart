@@ -3,7 +3,6 @@ import 'package:fakahani/core/logic/product_filter/product_filter.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
-import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/widgets/app_section_header.dart';
 import 'package:fakahani/core/widgets/product_labels.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
