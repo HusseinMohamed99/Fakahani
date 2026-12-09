@@ -1193,6 +1193,196 @@ class S {
   String get cancel {
     return Intl.message('Cancel', name: 'cancel', desc: '', args: []);
   }
+  /// `All`
+  String get all {
+    return Intl.message('All', name: 'all', desc: '', args: []);
+  }
+
+  /// `All Products`
+  String get all_products {
+    return Intl.message('All Products', name: 'all_products', desc: '', args: []);
+  }
+
+  /// `Apply Filters`
+  String get apply_filters {
+    return Intl.message('Apply Filters', name: 'apply_filters', desc: '', args: []);
+  }
+
+  /// `Calories`
+  String get calories {
+    return Intl.message('Calories', name: 'calories', desc: '', args: []);
+  }
+
+  /// `Clear Filters`
+  String get clear_filters {
+    return Intl.message('Clear Filters', name: 'clear_filters', desc: '', args: []);
+  }
+
+  /// `Description`
+  String get description {
+    return Intl.message('Description', name: 'description', desc: '', args: []);
+  }
+
+  /// `Shelf Life`
+  String get expiry {
+    return Intl.message('Shelf Life', name: 'expiry', desc: '', args: []);
+  }
+
+  /// `Featured`
+  String get featured {
+    return Intl.message('Featured', name: 'featured', desc: '', args: []);
+  }
+
+  /// `Featured Offers`
+  String get featured_offers {
+    return Intl.message('Featured Offers', name: 'featured_offers', desc: '', args: []);
+  }
+
+  /// `Filters`
+  String get filters {
+    return Intl.message('Filters', name: 'filters', desc: '', args: []);
+  }
+
+  /// `g`
+  String get grams {
+    return Intl.message('g', name: 'grams', desc: '', args: []);
+  }
+
+  /// `Minimum Rating`
+  String get min_rating {
+    return Intl.message('Minimum Rating', name: 'min_rating', desc: '', args: []);
+  }
+
+  /// `months`
+  String get months {
+    return Intl.message('months', name: 'months', desc: '', args: []);
+  }
+
+  /// `No products yet`
+  String get no_products_yet {
+    return Intl.message('No products yet', name: 'no_products_yet', desc: '', args: []);
+  }
+
+  /// `No reviews yet. Be the first to review this product.`
+  String get no_reviews_yet {
+    return Intl.message('No reviews yet. Be the first to review this product.', name: 'no_reviews_yet', desc: '', args: []);
+  }
+
+  /// `Not organic`
+  String get not_organic {
+    return Intl.message('Not organic', name: 'not_organic', desc: '', args: []);
+  }
+
+  /// `Featured only`
+  String get only_featured {
+    return Intl.message('Featured only', name: 'only_featured', desc: '', args: []);
+  }
+
+  /// `Organic only`
+  String get only_organic {
+    return Intl.message('Organic only', name: 'only_organic', desc: '', args: []);
+  }
+
+  /// `Organic`
+  String get organic {
+    return Intl.message('Organic', name: 'organic', desc: '', args: []);
+  }
+
+  /// `Price Range`
+  String get price_range {
+    return Intl.message('Price Range', name: 'price_range', desc: '', args: []);
+  }
+
+  /// `Quantity`
+  String get quantity {
+    return Intl.message('Quantity', name: 'quantity', desc: '', args: []);
+  }
+
+  /// `results`
+  String get results {
+    return Intl.message('results', name: 'results', desc: '', args: []);
+  }
+
+  /// `Retry`
+  String get retry {
+    return Intl.message('Retry', name: 'retry', desc: '', args: []);
+  }
+
+  /// `See all reviews`
+  String get see_all_reviews {
+    return Intl.message('See all reviews', name: 'see_all_reviews', desc: '', args: []);
+  }
+
+  /// `Shop Now`
+  String get shop_now {
+    return Intl.message('Shop Now', name: 'shop_now', desc: '', args: []);
+  }
+
+  /// `Something went wrong`
+  String get something_went_wrong {
+    return Intl.message('Something went wrong', name: 'something_went_wrong', desc: '', args: []);
+  }
+
+  /// `Sort By`
+  String get sort_by {
+    return Intl.message('Sort By', name: 'sort_by', desc: '', args: []);
+  }
+
+  /// `Name`
+  String get sort_name {
+    return Intl.message('Name', name: 'sort_name', desc: '', args: []);
+  }
+
+  /// `Price: Low to High`
+  String get sort_price_asc {
+    return Intl.message('Price: Low to High', name: 'sort_price_asc', desc: '', args: []);
+  }
+
+  /// `Price: High to Low`
+  String get sort_price_desc {
+    return Intl.message('Price: High to Low', name: 'sort_price_desc', desc: '', args: []);
+  }
+
+  /// `Highest Rated`
+  String get sort_rating {
+    return Intl.message('Highest Rated', name: 'sort_rating', desc: '', args: []);
+  }
+
+  /// `Most Relevant`
+  String get sort_relevance {
+    return Intl.message('Most Relevant', name: 'sort_relevance', desc: '', args: []);
+  }
+
+  /// `Top Rated`
+  String get top_rated {
+    return Intl.message('Top Rated', name: 'top_rated', desc: '', args: []);
+  }
+
+  /// `Total`
+  String get total {
+    return Intl.message('Total', name: 'total', desc: '', args: []);
+  }
+
+  /// `Try a different search or adjust the filters`
+  String get try_different_search {
+    return Intl.message('Try a different search or adjust the filters', name: 'try_different_search', desc: '', args: []);
+  }
+
+  /// `View All`
+  String get view_all {
+    return Intl.message('View All', name: 'view_all', desc: '', args: []);
+  }
+
+  /// `Weight`
+  String get weight {
+    return Intl.message('Weight', name: 'weight', desc: '', args: []);
+  }
+
+  /// `Write a Review`
+  String get write_review {
+    return Intl.message('Write a Review', name: 'write_review', desc: '', args: []);
+  }
+
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

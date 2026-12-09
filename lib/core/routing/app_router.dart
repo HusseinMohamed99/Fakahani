@@ -75,7 +75,14 @@ class AppRouters {
               ),
         );
       case Routes.bestSellingView:
-        return MaterialPageRoute(builder: (_) => const BestSellingView());
+        return MaterialPageRoute(
+          builder:
+              (_) => BlocProvider(
+                create: (context) =>
+                    CartCubit(getIt<CartRepo>())..fetchCart(),
+                child: const BestSellingView(),
+              ),
+        );
       case Routes.personalProfileView:
         return MaterialPageRoute(builder: (_) => const PersonalProfileView());
       case Routes.myOrderView:
@@ -89,8 +96,17 @@ class AppRouters {
       case Routes.myWishlistView:
         return MaterialPageRoute(
           builder:
-              (_) => BlocProvider(
-                create: (context) => getIt<ProductsCubit>()..fetchWishlist(),
+              (_) => MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (context) =>
+                        getIt<ProductsCubit>()..fetchWishlist(),
+                  ),
+                  BlocProvider(
+                    create: (context) =>
+                        CartCubit(getIt<CartRepo>())..fetchCart(),
+                  ),
+                ],
                 child: const MyWishlistView(),
               ),
         );
@@ -99,8 +115,16 @@ class AppRouters {
       case Routes.productDetailsView:
         return MaterialPageRoute(
           builder:
-              (_) => BlocProvider(
-                create: (context) => CartCubit(getIt<CartRepo>()),
+              (_) => MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (context) =>
+                        CartCubit(getIt<CartRepo>())..fetchCart(),
+                  ),
+                  BlocProvider(
+                    create: (context) => getIt<ProductsCubit>(),
+                  ),
+                ],
                 child: ProductsDetailsView(
                   productEntity: arguments as ProductEntity,
                 ),
@@ -127,9 +151,20 @@ class AppRouters {
       case Routes.searchView:
         return MaterialPageRoute(
           builder:
-              (_) => BlocProvider(
-                create: (context) => getIt<SearchCubit>(),
-                child: SearchPage(),
+              (_) => MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (context) => getIt<SearchCubit>(),
+                  ),
+                  BlocProvider(
+                    create: (context) =>
+                        CartCubit(getIt<CartRepo>())..fetchCart(),
+                  ),
+                  BlocProvider(
+                    create: (context) => getIt<ProductsCubit>(),
+                  ),
+                ],
+                child: const SearchPage(),
               ),
         );
       case Routes.profileView:
