@@ -18,6 +18,7 @@ import 'package:fakahani/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -76,7 +77,11 @@ class _FakeCartRepo implements CartRepo {
 }
 
 Widget _host(Widget child) {
-  return MaterialApp(
+  // ScreenUtilInit: some shared widgets (secondary app bar)
+  // read .sp sizes and crash without it.
+  return ScreenUtilInit(
+    designSize: const Size(390, 844),
+    builder: (context, _) => MaterialApp(
     theme: ThemingManager.light(),
     locale: const Locale('en'),
     localizationsDelegates: const [
@@ -86,7 +91,8 @@ Widget _host(Widget child) {
       GlobalCupertinoLocalizations.delegate,
     ],
     supportedLocales: S.delegate.supportedLocales,
-    home: Scaffold(body: child),
+      home: Scaffold(body: child),
+    ),
   );
 }
 
