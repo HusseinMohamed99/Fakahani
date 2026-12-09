@@ -2030,7 +2030,31 @@ class S {
   }
 
   String get review_photo_note {
-    return Intl.message("Photo reviews are coming soon", name: 'review_photo_note', desc: '', args: []);
+    return Intl.message("You can attach a photo of the fruit you received to your review", name: 'review_photo_note', desc: '', args: []);
+  }
+
+  String get review_add_photo {
+    return Intl.message("Add a photo", name: 'review_add_photo', desc: '', args: []);
+  }
+
+  String get review_photo_gallery {
+    return Intl.message("From gallery", name: 'review_photo_gallery', desc: '', args: []);
+  }
+
+  String get review_photo_camera {
+    return Intl.message("Take a photo", name: 'review_photo_camera', desc: '', args: []);
+  }
+
+  String get review_remove_photo {
+    return Intl.message("Remove photo", name: 'review_remove_photo', desc: '', args: []);
+  }
+
+  String get review_photo_too_large {
+    return Intl.message("That photo is too large, pick a smaller one", name: 'review_photo_too_large', desc: '', args: []);
+  }
+
+  String get review_photo_pick_failed {
+    return Intl.message("Could not open that photo, please try again", name: 'review_photo_pick_failed', desc: '', args: []);
   }
 
   String get tip_banana_ripeness {

@@ -640,7 +640,7 @@
   "@review_already_submitted": {},
   "review_submit_failed": "Could not submit the review. Please try again.",
   "@review_submit_failed": {},
-  "review_photo_note": "Photo reviews are coming soon",
+  "review_photo_note": "You can attach a photo of the fruit you received to your review",
   "@review_photo_note": {},
   "tip_banana_ripeness": "Yellow with a few brown spots means sweet and ready; green bananas ripen in 2-3 days at room temperature.",
   "@tip_banana_ripeness": {},
@@ -835,5 +835,17 @@
   "gate_retry": "Check again",
   "@gate_retry": {},
   "admin_confirm": "Confirm",
-  "@admin_confirm": {}
+  "@admin_confirm": {},
+  "review_add_photo": "Add a photo",
+  "@review_add_photo": {},
+  "review_photo_gallery": "From gallery",
+  "@review_photo_gallery": {},
+  "review_photo_camera": "Take a photo",
+  "@review_photo_camera": {},
+  "review_remove_photo": "Remove photo",
+  "@review_remove_photo": {},
+  "review_photo_too_large": "That photo is too large, pick a smaller one",
+  "@review_photo_too_large": {},
+  "review_photo_pick_failed": "Could not open that photo, please try again",
+  "@review_photo_pick_failed": {}
 }
