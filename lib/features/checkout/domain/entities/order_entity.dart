@@ -2,19 +2,17 @@ import 'package:fakahani/features/checkout/domain/entities/shipping_address_enti
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 
 class OrderEntity {
-  OrderEntity(this.cartEntity, {this.payWithCash, required this.userID,required this.shippingAddressEntity});
+  OrderEntity(this.cartEntity, {this.payWithCash = true, required this.userID,required this.shippingAddressEntity});
 
   final CartEntity cartEntity;
   bool? payWithCash;
   ShippingAddressEntity shippingAddressEntity;
   final String userID;
 
+  /// Cash on delivery is the only payment method; the delivery fee
+  /// shown in the shipping step is always charged.
   double calculateShippingCost() {
-    if (payWithCash ?? false) {
-      return 0;
-    } else {
-      return 60;
-    }
+    return 60;
   }
 
   double calcualteShippingDiscount() {

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:bloc/bloc.dart';
 import 'package:fakahani/bloc_observer.dart';
+import 'package:fakahani/core/config/app_config.dart';
 import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/helpers/constants/keys.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
@@ -12,7 +13,6 @@ import 'package:fakahani/fakahani_app.dart';
 import 'package:fakahani/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -21,9 +21,6 @@ Future<void> main() async {
   final WidgetsBinding widgetsBinding =
       WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
-
-  // حمّل متغيرات البيئة أولاً (لازم قبل initServices لاستخدام القيم)
-  await dotenv.load();
 
   await initServices();
 
@@ -51,11 +48,15 @@ Future<void> initGoogleSignIn() async {
   final signIn = GoogleSignIn.instance;
 
   await signIn.initialize(
-    // iOS/macOS: استخدم iOS CLIENT_ID من GoogleService-Info.plist (أو من .env)
-    clientId: Platform.isIOS ? dotenv.env['IOS_CLIENT_ID'] : null,
+    // iOS/macOS: استخدم iOS CLIENT_ID من GoogleService-Info.plist (أو من --dart-define)
+    clientId: Platform.isIOS && AppConfig.iosClientId.isNotEmpty
+          ? AppConfig.iosClientId
+          : null,
 
     // Android: مطلوب Web OAuth Client ID كـ serverClientId (من Google Cloud Console)
-    serverClientId: Platform.isAndroid ? dotenv.env['WEB_CLIENT_ID'] : null,
+    serverClientId: Platform.isAndroid && AppConfig.webClientId.isNotEmpty
+          ? AppConfig.webClientId
+          : null,
   );
 
   // (اختياري) محاولة تسجيل صامت لتحسين تجربة المستخدم

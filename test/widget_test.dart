@@ -1,34 +1,34 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:fakahani/core/routing/app_router.dart';
-import 'package:fakahani/fakahani_app.dart';
-import 'package:flutter/material.dart';
+import 'package:fakahani/core/helpers/validations/validation_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(
-      FakahaniApp(
-        appRouter: AppRouters(),
-      ),
-    );
+  group('ValidationManager.isValidEmail', () {
+    test('accepts a well-formed email address', () {
+      expect(ValidationManager.isValidEmail('user@example.com'), isTrue);
+    });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    test('rejects addresses without a domain', () {
+      expect(ValidationManager.isValidEmail('user@'), isFalse);
+      expect(ValidationManager.isValidEmail('user'), isFalse);
+    });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    test('rejects addresses with spaces', () {
+      expect(ValidationManager.isValidEmail('us er@example.com'), isFalse);
+    });
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  group('ValidationManager password helpers', () {
+    test('hasMinLength requires at least 8 characters', () {
+      expect(ValidationManager.hasMinLength('1234567'), isFalse);
+      expect(ValidationManager.hasMinLength('12345678'), isTrue);
+    });
+
+    test('character class helpers detect their class', () {
+      expect(ValidationManager.hasLowerCase('ABCd'), isTrue);
+      expect(ValidationManager.hasUpperCase('abcD'), isTrue);
+      expect(ValidationManager.hasNumber('abc1'), isTrue);
+      expect(ValidationManager.hasSpecialCharacter('abc!'), isTrue);
+      expect(ValidationManager.hasSpecialCharacter('abc1'), isFalse);
+    });
   });
 }

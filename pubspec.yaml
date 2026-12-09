@@ -19,13 +19,11 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.0
-  flutter_dotenv: ^5.2.1
   flutter_facebook_auth: ^7.1.1
   flutter_gen: ^5.8.0
   flutter_localizations:
     sdk: flutter
   flutter_native_splash: ^2.4.4
-  flutter_paypal_payment: ^1.0.8
   flutter_rating_bar: ^4.0.1
   flutter_screenutil: ^5.9.3
   flutter_secure_storage: ^9.2.4
@@ -55,7 +53,6 @@ flutter:
   assets:
     - assets/images/
     - assets/fonts/
-    - .env
   fonts:
     - family: Cairo
       fonts:
