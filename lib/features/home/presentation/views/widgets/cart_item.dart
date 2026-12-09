@@ -4,6 +4,7 @@ import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
+import 'package:fakahani/core/widgets/product_labels.dart';
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:flutter/material.dart';
@@ -23,9 +24,9 @@ class CartItem extends StatelessWidget {
     final colors = context.colors;
     final product = cartItemEntity.productEntity;
     final cubit = context.read<CartCubit>();
-    // Read the live quantity from the cubit so this row always
-    // matches the counters on home/search/wishlist cards.
-    final quantity = cubit.getQuantityOf(product);
+    // Read this exact line's live quantity (ripeness/unit
+    // variants are separate rows).
+    final quantity = cubit.getLineQuantity(cartItemEntity);
     return Container(
       padding: const EdgeInsets.all(AppSpacing.sm),
       decoration: BoxDecoration(
@@ -65,8 +66,10 @@ class CartItem extends StatelessWidget {
                   ],
                 ),
                 Text(
-                  '${formatPriceValue(product.price)} ${localization.egp}'
-                  ' · ${product.uintAmount} ${localization.grams}',
+                  '${formatPriceValue(cartItemEntity.effectiveUnitPrice)} '
+                  '${localization.egp} '
+                  '${perUnitLabel(context, cartItemEntity.effectiveUnit)}'
+                  ' · ${ripenessLabel(context, cartItemEntity.ripeness)}',
                   style: context.textStyles.bodySmall.copyWith(
                     color: colors.onSurfaceVariant,
                   ),

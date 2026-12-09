@@ -1,6 +1,6 @@
-import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
+import 'package:fakahani/core/logic/product_extras/product_extras.dart';
 import 'package:fakahani/core/logic/product_filter/product_filter.dart';
 import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
 import 'package:fakahani/core/logic/products_cubit/products_state.dart';
@@ -12,12 +12,11 @@ import 'package:fakahani/core/widgets/app_section_header.dart';
 import 'package:fakahani/core/widgets/app_state_view.dart';
 import 'package:fakahani/core/widgets/product_grid_skeleton.dart';
 import 'package:fakahani/core/widgets/products_grid_view.dart';
-import 'package:fakahani/core/widgets/storefront_product_card.dart';
-import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
-import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_state.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/category_chips_row.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/custom_home_app_bar.dart';
+import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/home_offers_banner.dart';
+import 'package:fakahani/features/home/presentation/views/widgets/home_storefront_sections.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -125,6 +124,17 @@ class _HomeViewBodyState extends State<HomeViewBody> {
     );
     final showBestSelling = _category == ProductCategory.all &&
         state.bestSellingProducts.isNotEmpty;
+    // Phase 4 PR3 sections exist only when their data does:
+    // harvest/offers hide when empty; the basket falls back
+    // to a labeled composition from the real catalogue.
+    final harvest = harvestProducts(products);
+    final offers = seasonalOffers(products);
+    final baskets = basketsToShow(
+      stored: state.baskets,
+      bestSelling: state.bestSellingProducts,
+      products: products,
+    );
+    final showExtras = _category == ProductCategory.all;
 
     return [
       SliverToBoxAdapter(child: HomeOffersBanner(products: products)),
@@ -139,6 +149,49 @@ class _HomeViewBodyState extends State<HomeViewBody> {
         ),
       ),
       const SliverToBoxAdapter(child: Gaps.h16),
+      if (showExtras && harvest.isNotEmpty) ...[
+        SliverToBoxAdapter(
+          child: AppSectionHeader(
+            title: localization.harvest_of_today,
+          ),
+        ),
+        const SliverToBoxAdapter(child: Gaps.h12),
+        SliverToBoxAdapter(
+          child: HomeProductRow(products: harvest),
+        ),
+        const SliverToBoxAdapter(child: Gaps.h24),
+      ],
+      if (showExtras && offers.isNotEmpty) ...[
+        SliverToBoxAdapter(
+          child: AppSectionHeader(
+            title: localization.seasonal_offers,
+          ),
+        ),
+        const SliverToBoxAdapter(child: Gaps.h12),
+        SliverToBoxAdapter(
+          child: HomeProductRow(
+            products: offers,
+            offersCountdown: true,
+          ),
+        ),
+        const SliverToBoxAdapter(child: Gaps.h24),
+      ],
+      if (showExtras && baskets.isNotEmpty) ...[
+        SliverToBoxAdapter(
+          child: AppSectionHeader(
+            title: localization.weekly_basket,
+            actionLabel: localization.view_basket,
+            onAction: () {
+              context.pushNamed(Routes.weeklyBasketView);
+            },
+          ),
+        ),
+        const SliverToBoxAdapter(child: Gaps.h12),
+        SliverToBoxAdapter(
+          child: WeeklyBasketCard(basket: baskets.first),
+        ),
+        const SliverToBoxAdapter(child: Gaps.h24),
+      ],
       if (showBestSelling) ...[
         SliverToBoxAdapter(
           child: AppSectionHeader(
@@ -151,7 +204,9 @@ class _HomeViewBodyState extends State<HomeViewBody> {
         ),
         const SliverToBoxAdapter(child: Gaps.h12),
         SliverToBoxAdapter(
-          child: _BestSellingRow(products: state.bestSellingProducts),
+          child: HomeProductRow(
+            products: state.bestSellingProducts,
+          ),
         ),
         const SliverToBoxAdapter(child: Gaps.h24),
       ],
@@ -231,67 +286,6 @@ class _BannerSkeleton extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.colors.shimmerBase,
         borderRadius: BorderRadius.circular(AppRadius.xxl),
-      ),
-    );
-  }
-}
-
-/// Horizontal best-selling cards with the same cart/favorite
-/// wiring as the grid.
-class _BestSellingRow extends StatelessWidget {
-  const _BestSellingRow({required this.products});
-
-  final List<ProductEntity> products;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: ProductGridLayout.mainAxisExtent,
-      child: BlocBuilder<CartCubit, CartState>(
-        builder: (context, cartState) {
-          final cartCubit = context.read<CartCubit>();
-          return ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: products.length,
-            separatorBuilder: (context, index) => Gaps.w12,
-            itemBuilder: (context, index) {
-              final product = products[index];
-              return SizedBox(
-                width: 168,
-                child: StorefrontProductCard(
-                  product: product,
-                  quantity: cartCubit.getQuantityOf(product),
-                  onTap: () {
-                    context.pushNamed(
-                      Routes.productDetailsView,
-                      arguments: product,
-                    );
-                  },
-                  onAdd: () => cartCubit.addProduct(product),
-                  onIncrement: () {
-                    final item =
-                        cartCubit.cartEntity.getCartItem(product);
-                    if (item != null) {
-                      cartCubit.increaseQuantity(item);
-                    }
-                  },
-                  onDecrement: () {
-                    final item =
-                        cartCubit.cartEntity.getCartItem(product);
-                    if (item != null) {
-                      cartCubit.decreaseQuantity(item);
-                    }
-                  },
-                  onFavorite: () {
-                    context
-                        .read<ProductsCubit>()
-                        .toggleFavorite(product);
-                  },
-                ),
-              );
-            },
-          );
-        },
       ),
     );
   }

@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
 import 'package:fakahani/core/networking/errors/failures.dart';
+import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 
 abstract class ProductsRepo {
   Future<Either<Failure, List<ProductEntity>>> getProducts();
@@ -15,4 +16,10 @@ abstract class ProductsRepo {
     required bool isFavorite,
   });
   Future<Either<Failure, List<ProductEntity>>> getWishlist();
+
+  /// Predefined weekly baskets from the Firestore `baskets`
+  /// collection; empty when none are stored (the home screen
+  /// then composes a fallback from the real catalogue).
+  Future<Either<Failure, List<WeeklyBasket>>> getWeeklyBaskets() async =>
+      right(const []);
 }

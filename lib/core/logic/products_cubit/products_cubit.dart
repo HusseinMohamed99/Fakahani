@@ -3,6 +3,7 @@ import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
 import 'package:fakahani/core/logic/products_cubit/products_state.dart';
 import 'package:fakahani/core/repos/products_repo/products_repo.dart';
+import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 
 class ProductsCubit extends Cubit<ProductsState> {
   ProductsCubit(this.productsRepo) : super(ProductsInitial());
@@ -50,10 +51,18 @@ class ProductsCubit extends Cubit<ProductsState> {
       (failure) => <ProductEntity>[],
       (products) => products,
     );
+    // A baskets failure only means the fallback basket is
+    // composed from the catalogue; never an error state.
+    final basketsResult = await productsRepo.getWeeklyBaskets();
+    final baskets = basketsResult.fold(
+      (failure) => const <WeeklyBasket>[],
+      (baskets) => baskets,
+    );
     emit(
       HomeProductsSuccess(
         products: products,
         bestSellingProducts: bestSelling,
+        baskets: baskets,
       ),
     );
   }
@@ -112,6 +121,7 @@ class ProductsCubit extends Cubit<ProductsState> {
         HomeProductsSuccess(
           products: swap(current.products),
           bestSellingProducts: swap(current.bestSellingProducts),
+          baskets: current.baskets,
         ),
       );
     }

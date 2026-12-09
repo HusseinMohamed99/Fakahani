@@ -248,12 +248,7 @@ ReorderResult mergeReorder({
   required List<OrderProductModel> orderProducts,
 }) {
   final items = current.cartItems
-      .map(
-        (item) => CartItemEntity(
-          productEntity: item.productEntity,
-          quantity: item.quantity,
-        ),
-      )
+      .map((item) => item.copyWithQuantity(item.quantity))
       .toList();
   var addedItems = 0;
   var addedQuantity = 0;
@@ -264,13 +259,20 @@ ReorderResult mergeReorder({
       continue;
     }
     final index = items.indexWhere(
-      (item) => item.productEntity.code == product.code,
+      (item) =>
+          item.productEntity.code == product.code &&
+          item.ripeness == product.ripeness &&
+          (product.unit == null ||
+              item.effectiveUnit == product.unit),
     );
     if (index >= 0) {
       items[index].quantity += product.quantity;
     } else {
       items.add(
         CartItemEntity(
+          ripeness: product.ripeness,
+          unit: product.unit,
+          unitPrice: product.price,
           productEntity: ProductEntity(
             name: product.name,
             id: product.code,

@@ -1,8 +1,8 @@
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/entities/product_options.dart';
 import 'package:fakahani/core/models/review_model.dart';
 
 class ProductModel {
-
   factory ProductModel.fromEntity(ProductEntity entity) {
     return ProductModel(
       name: entity.name,
@@ -17,10 +17,26 @@ class ProductModel {
       isOrganic: entity.isOrganic,
       avgRating: entity.avgRating,
       ratingCount: entity.ratingCount,
-      sellingCount: 0, // Default value
+      sellingCount: 0,
       reviews: entity.reviews.map(ReviewModel.fromEntity).toList(),
       isFeaturedItem: entity.isFeaturedItem,
       isFavorite: entity.isFavorite,
+      harvestDate: entity.harvestDate,
+      originAr: entity.originAr,
+      originEn: entity.originEn,
+      origin: entity.origin,
+      ripenessTipAr: entity.ripenessTipAr,
+      ripenessTipEn: entity.ripenessTipEn,
+      ripenessTip: entity.ripenessTip,
+      storageTipAr: entity.storageTipAr,
+      storageTipEn: entity.storageTipEn,
+      storageTip: entity.storageTip,
+      unit: entity.unit,
+      pricePerKg: entity.pricePerKg,
+      pricePerPiece: entity.pricePerPiece,
+      offerPrice: entity.offerPrice,
+      offerEndsAt: entity.offerEndsAt,
+      isSeasonalOffer: entity.isSeasonalOffer,
     );
   }
   ProductModel({
@@ -39,32 +55,82 @@ class ProductModel {
     this.ratingCount = 0,
     required this.sellingCount,
     required this.reviews,
-     this.isFavorite = false,
+    this.isFavorite = false,
+    this.harvestDate,
+    this.originAr,
+    this.originEn,
+    this.origin,
+    this.ripenessTipAr,
+    this.ripenessTipEn,
+    this.ripenessTip,
+    this.storageTipAr,
+    this.storageTipEn,
+    this.storageTip,
+    this.unit,
+    this.pricePerKg,
+    this.pricePerPiece,
+    this.offerPrice,
+    this.offerEndsAt,
+    this.isSeasonalOffer = false,
   });
 
+  /// Tolerant parsing: every additive Phase 4 PR3 field is
+  /// optional, and legacy required fields fall back to safe
+  /// defaults instead of crashing the catalogue on one bad
+  /// document. `unitPrice` is read as the price of the
+  /// declared [unit] (kg when no unit is declared).
   factory ProductModel.fromJson(Map<String, dynamic> json) {
+    final unit = ProductUnit.parse(json['unit']);
+    final unitPrice = parseOptionalNum(json['unitPrice']);
     return ProductModel(
-      name: json['name'],
-      id: json['id'],
-      code: json['code'],
-      description: json['description'],
-      price: json['price'],
-      isFeaturedItem: json['isFeaturedItem'],
-      imageURL: json['imageURL'],
-      expiryMonth: json['expiryMonth'],
-      numberOfCalories: json['numberOfCalories'],
-      uintAmount: json['uintAmount'],
-      isOrganic: json['isOrganic'],
-      avgRating: json['avgRating'],
-      ratingCount: json['ratingCount'],
-      sellingCount: json['sellingCount'],
-      reviews:
-          json['reviews'] != null
-              ? List<ReviewModel>.from(
-                json['reviews'].map((e) => ReviewModel.fromJson(e)),
-              )
-              : [],
-               isFavorite: json['isFavorite'] ?? false,
+      name: json['name']?.toString() ?? '',
+      id: json['id']?.toString() ?? '',
+      code: json['code']?.toString() ?? '',
+      description: json['description']?.toString() ?? '',
+      price: (json['price'] as num?) ?? 0,
+      isFeaturedItem: json['isFeaturedItem'] == true,
+      imageURL: json['imageURL']?.toString(),
+      expiryMonth: (json['expiryMonth'] as num?)?.toInt() ?? 0,
+      numberOfCalories:
+          (json['numberOfCalories'] as num?)?.toInt() ?? 0,
+      uintAmount: (json['uintAmount'] as num?)?.toInt() ?? 1,
+      isOrganic: json['isOrganic'] == true,
+      avgRating: (json['avgRating'] as num?) ?? 0,
+      ratingCount: (json['ratingCount'] as num?)?.toInt() ?? 0,
+      sellingCount: (json['sellingCount'] as num?) ?? 0,
+      reviews: (json['reviews'] as List<dynamic>? ?? [])
+          .whereType<Map<dynamic, dynamic>>()
+          .map(
+            (e) => ReviewModel.fromJson(
+              Map<String, dynamic>.from(e),
+            ),
+          )
+          .toList(),
+      isFavorite: json['isFavorite'] == true,
+      harvestDate: parseOptionalDate(json['harvestDate']),
+      originAr: parseOptionalString(
+        json['originAr'] ?? json['governorateAr'],
+      ),
+      originEn: parseOptionalString(
+        json['originEn'] ?? json['governorateEn'],
+      ),
+      origin: parseOptionalString(
+        json['origin'] ?? json['governorate'],
+      ),
+      ripenessTipAr: parseOptionalString(json['ripenessTipAr']),
+      ripenessTipEn: parseOptionalString(json['ripenessTipEn']),
+      ripenessTip: parseOptionalString(json['ripenessTip']),
+      storageTipAr: parseOptionalString(json['storageTipAr']),
+      storageTipEn: parseOptionalString(json['storageTipEn']),
+      storageTip: parseOptionalString(json['storageTip']),
+      unit: unit,
+      pricePerKg: parseOptionalNum(json['pricePerKg']) ??
+          (unit == ProductUnit.piece ? null : unitPrice),
+      pricePerPiece: parseOptionalNum(json['pricePerPiece']) ??
+          (unit == ProductUnit.piece ? unitPrice : null),
+      offerPrice: parseOptionalNum(json['offerPrice']),
+      offerEndsAt: parseOptionalDate(json['offerEndsAt']),
+      isSeasonalOffer: json['isSeasonalOffer'] == true,
     );
   }
 
@@ -85,6 +151,22 @@ class ProductModel {
       ratingCount: ratingCount,
       reviews: reviews.map((e) => e.toEntity()).toList(),
       isFavorite: isFavorite,
+      harvestDate: harvestDate,
+      originAr: originAr,
+      originEn: originEn,
+      origin: origin,
+      ripenessTipAr: ripenessTipAr,
+      ripenessTipEn: ripenessTipEn,
+      ripenessTip: ripenessTip,
+      storageTipAr: storageTipAr,
+      storageTipEn: storageTipEn,
+      storageTip: storageTip,
+      unit: unit,
+      pricePerKg: pricePerKg,
+      pricePerPiece: pricePerPiece,
+      offerPrice: offerPrice,
+      offerEndsAt: offerEndsAt,
+      isSeasonalOffer: isSeasonalOffer,
     );
   }
 
@@ -105,6 +187,24 @@ class ProductModel {
   final List<ReviewModel> reviews;
   final bool isFavorite;
 
+  /// Additive optional Phase 4 PR3 fields (see ProductEntity).
+  final DateTime? harvestDate;
+  final String? originAr;
+  final String? originEn;
+  final String? origin;
+  final String? ripenessTipAr;
+  final String? ripenessTipEn;
+  final String? ripenessTip;
+  final String? storageTipAr;
+  final String? storageTipEn;
+  final String? storageTip;
+  final ProductUnit? unit;
+  final double? pricePerKg;
+  final double? pricePerPiece;
+  final double? offerPrice;
+  final DateTime? offerEndsAt;
+  final bool isSeasonalOffer;
+
   Map<String, dynamic> toJson() {
     return {
       'name': name,
@@ -122,7 +222,25 @@ class ProductModel {
       'ratingCount': ratingCount,
       'sellingCount': sellingCount,
       'reviews': reviews.map((e) => e.toJson()).toList(),
-       'isFavorite': isFavorite, 
+      'isFavorite': isFavorite,
+      if (harvestDate != null)
+        'harvestDate': harvestDate!.toIso8601String(),
+      if (originAr != null) 'originAr': originAr,
+      if (originEn != null) 'originEn': originEn,
+      if (origin != null) 'origin': origin,
+      if (ripenessTipAr != null) 'ripenessTipAr': ripenessTipAr,
+      if (ripenessTipEn != null) 'ripenessTipEn': ripenessTipEn,
+      if (ripenessTip != null) 'ripenessTip': ripenessTip,
+      if (storageTipAr != null) 'storageTipAr': storageTipAr,
+      if (storageTipEn != null) 'storageTipEn': storageTipEn,
+      if (storageTip != null) 'storageTip': storageTip,
+      if (unit != null) 'unit': unit!.storageValue,
+      if (pricePerKg != null) 'pricePerKg': pricePerKg,
+      if (pricePerPiece != null) 'pricePerPiece': pricePerPiece,
+      if (offerPrice != null) 'offerPrice': offerPrice,
+      if (offerEndsAt != null)
+        'offerEndsAt': offerEndsAt!.toIso8601String(),
+      if (isSeasonalOffer) 'isSeasonalOffer': true,
     };
   }
 }

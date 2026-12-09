@@ -1,68 +1,68 @@
 import 'package:bloc/bloc.dart';
-import 'package:equatable/equatable.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/entities/product_options.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
+import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_state.dart';
 
 class CartCubit extends Cubit<CartState> {
-
   CartCubit(this.cartRepo) : super(CartInitial());
   final CartRepo cartRepo;
 
   CartEntity cartEntity = CartEntity([]);
 
   Future<void> addProduct(ProductEntity productEntity) async {
-    if (cartEntity.isExist(productEntity)) {
-      final cartItem = cartEntity.getCartItem(productEntity);
-      cartItem?.increaseQuantity();
-    } else {
-      final cartItem = CartItemEntity(productEntity: productEntity);
-      cartEntity.addCartItem(cartItem);
-    }
+    await addProductWithQuantity(productEntity, 1);
+  }
 
+  /// Adds [quantity] units of one exact line (product +
+  /// [ripeness] + [unit] at [unitPrice]); defaults keep the
+  /// historic behaviour. Local state updates immediately,
+  /// then the merged line is persisted.
+  Future<void> addProductWithQuantity(
+    ProductEntity productEntity,
+    int quantity, {
+    RipenessChoice ripeness = RipenessChoice.readyToEat,
+    ProductUnit? unit,
+    double? unitPrice,
+  }) async {
+    if (quantity <= 0) return;
+    final line = CartItemEntity(
+      productEntity: productEntity,
+      quantity: quantity,
+      ripeness: ripeness,
+      unit: unit,
+      unitPrice: unitPrice,
+    );
+    cartEntity.addCartItem(line);
     emit(CartUpdated(cartEntity));
 
     try {
-      await cartRepo.addProductToCart(productEntity);
+      await cartRepo.addCartItem(line);
     } catch (_) {
-      // Handle error if needed
+      // Local state already updated; reconciled on next fetch.
     }
   }
 
-  /// Adds [quantity] units at once (product details counter).
-  /// The repo only knows how to add one unit or set an absolute
-  /// quantity, so a brand-new item is created first and then
-  /// set to the final quantity; an existing item is set
-  /// directly. Local state updates immediately either way.
-  Future<void> addProductWithQuantity(
-    ProductEntity productEntity,
-    int quantity,
-  ) async {
-    if (quantity <= 0) return;
-    final existing = cartEntity.getCartItem(productEntity);
-    final CartItemEntity item;
-    if (existing != null) {
-      existing.quantity += quantity;
-      item = existing;
-    } else {
-      item = CartItemEntity(
-        productEntity: productEntity,
-        quantity: quantity,
-      );
-      cartEntity.addCartItem(item);
-    }
+  /// Adds a whole weekly basket, merging quantities into
+  /// matching lines, then persists the cart whole. Returns
+  /// the quantity added.
+  Future<int> addBasket(ResolvedBasket basket) async {
+    if (basket.isEmpty) return 0;
+    final result = mergeBasketIntoCart(
+      current: cartEntity,
+      basket: basket,
+    );
+    cartEntity = result.cart;
     emit(CartUpdated(cartEntity));
-
     try {
-      if (existing == null) {
-        await cartRepo.addProductToCart(productEntity);
-      }
-      await cartRepo.updateCartItemQuantity(item);
+      await cartRepo.saveCart(cartEntity);
     } catch (_) {
-      // Handle error if needed
+      // Local state already updated; reconciled on next fetch.
     }
+    return result.addedQuantity;
   }
 
   Future<void> removeCartItem(CartItemEntity cartItemEntity) async {
@@ -101,40 +101,43 @@ class CartCubit extends Cubit<CartState> {
     }
   }
 
-Future<void> increaseQuantity(CartItemEntity cartItemEntity) async {
-  if (!cartEntity.isExist(cartItemEntity.productEntity)) return;
-
-  final item = cartEntity.getCartItem(cartItemEntity.productEntity);
-  item?.increaseQuantity();
-  emit(CartIncreasedItem(cartEntity));
-
-  try {
-    await cartRepo.updateCartItemQuantity(item!);
-  } catch (e) {
-    // التعامل مع الخطأ إن احتجت
-  }
-}
-
-Future<void> decreaseQuantity(CartItemEntity cartItemEntity) async {
-  if (!cartEntity.isExist(cartItemEntity.productEntity)) return;
-
-  final item = cartEntity.getCartItem(cartItemEntity.productEntity);
-  if (item!.quantity > 1) {
-    item.quantity--;
-    emit(CartDecreasedItem(cartEntity));
+  Future<void> increaseQuantity(CartItemEntity cartItemEntity) async {
+    final item = cartEntity.getLine(cartItemEntity);
+    if (item == null) return;
+    item.increaseQuantity();
+    emit(CartIncreasedItem(cartEntity));
 
     try {
       await cartRepo.updateCartItemQuantity(item);
-    } catch (e) {
-      // التعامل مع الخطأ إن احتجت
+    } catch (_) {
+      // Local state already updated.
     }
-  } else {
-    await removeCartItem(item);
   }
-}
 
-int getQuantityOf(ProductEntity product) {
-  final item = cartEntity.getCartItem(product);
-  return item?.quantity ?? 0;
-}
+  Future<void> decreaseQuantity(CartItemEntity cartItemEntity) async {
+    final item = cartEntity.getLine(cartItemEntity);
+    if (item == null) return;
+    if (item.quantity > 1) {
+      item.quantity--;
+      emit(CartDecreasedItem(cartEntity));
+
+      try {
+        await cartRepo.updateCartItemQuantity(item);
+      } catch (_) {
+        // Local state already updated.
+      }
+    } else {
+      await removeCartItem(item);
+    }
+  }
+
+  /// Total across every line of the product (card counters).
+  int getQuantityOf(ProductEntity product) {
+    return cartEntity.getQuantity(product);
+  }
+
+  /// Quantity of one exact line (cart rows).
+  int getLineQuantity(CartItemEntity item) {
+    return cartEntity.getLine(item)?.quantity ?? 0;
+  }
 }

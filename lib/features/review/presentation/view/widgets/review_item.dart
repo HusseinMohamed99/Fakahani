@@ -15,12 +15,16 @@ class ReviewItem extends StatelessWidget {
     required this.ratting,
     required this.date,
     required this.reviewDescription,
+    this.photoUrl,
   });
   final String name;
   final String image;
   final num ratting;
   final String date;
   final String reviewDescription;
+
+  /// Additive optional review photo, shown when present.
+  final String? photoUrl;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -94,6 +98,17 @@ class ReviewItem extends StatelessWidget {
             color: ColorManager.mediumGrey,
           ),
         ),
+        if (photoUrl != null) ...[
+          verticalSpacing(kSpacingDefault),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: CustomCachedNetworkImageWidget(
+              imageURL: photoUrl,
+              width: double.infinity,
+              height: 160,
+            ),
+          ),
+        ],
       ],
     );
   }

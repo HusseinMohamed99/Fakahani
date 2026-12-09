@@ -11,6 +11,9 @@ import 'package:fakahani/core/widgets/app_button.dart';
 import 'package:fakahani/core/widgets/app_state_view.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
 import 'package:fakahani/core/widgets/custom_secondary_app_bar.dart';
+import 'package:fakahani/core/widgets/product_labels.dart';
+import 'package:fakahani/features/checkout/domain/entities/order_status.dart';
+import 'package:fakahani/features/review/presentation/view/widgets/delivered_reviews_section.dart';
 import 'package:fakahani/features/checkout/domain/entities/delivery_slot.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 import 'package:fakahani/features/checkout/presentation/logic/order_cubit/order_cubit.dart';
@@ -149,7 +152,9 @@ class _OrderDetailsBody extends StatelessWidget {
                             ),
                             Text(
                               '${localization.quantity}: '
-                              '${product.quantity}',
+                              '${product.quantity}'
+                              ' · ${ripenessLabel(context, product.ripeness)}'
+                              '${product.unit == null ? '' : ' · ${unitLabel(context, product.unit!)}'}',
                               style: context.textStyles.bodySmall.copyWith(
                                 color: colors.onSurfaceVariant,
                               ),
@@ -318,6 +323,10 @@ class _OrderDetailsBody extends StatelessWidget {
               ],
             ),
           ),
+        ],
+        if (order.orderStatus == OrderStatus.delivered) ...[
+          Gaps.h16,
+          DeliveredReviewsSection(order: order),
         ],
         Gaps.h20,
         ReorderButton(order: order),
