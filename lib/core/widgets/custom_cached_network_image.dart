@@ -1,44 +1,70 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:fakahani/core/theming/color_manager/color_manager.dart';
-import 'package:fakahani/gen/assets.gen.dart';
+import 'package:fakahani/core/theming/app_colors.dart';
+import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shimmer/shimmer.dart';
 
+/// Network image that never shows a broken or empty box:
+/// shimmer placeholder while loading, a token-colored fallback with
+/// an icon on error or when the URL is missing/empty. No hard-coded
+/// fallback URL (the old one embedded a storage token).
 class CustomCachedNetworkImageWidget extends StatelessWidget {
   const CustomCachedNetworkImageWidget({
     super.key,
     required this.imageURL,
     this.width,
     this.height,
-    this.fit,
+    this.fit = BoxFit.cover,
+    this.borderRadius,
   });
 
   final String? imageURL;
-  final double? width, height;
-  final BoxFit? fit;
+  final double? width;
+  final double? height;
+  final BoxFit fit;
+  final BorderRadius? borderRadius;
 
   @override
   Widget build(BuildContext context) {
-    return CachedNetworkImage(
+    final colors = context.colors;
+    final radius = borderRadius ?? BorderRadius.circular(AppRadius.lg);
+    final url = imageURL?.trim() ?? '';
+
+    final Widget image;
+    if (url.isEmpty) {
+      image = _fallback(colors);
+    } else {
+      image = CachedNetworkImage(
+        imageUrl: url,
+        width: width,
+        height: height,
+        fit: fit,
+        placeholder: (context, _) => Shimmer.fromColors(
+          baseColor: colors.shimmerBase,
+          highlightColor: colors.shimmerHighlight,
+          child: Container(
+            width: width,
+            height: height,
+            color: colors.shimmerBase,
+          ),
+        ),
+        errorWidget: (context, _, __) => _fallback(colors),
+      );
+    }
+
+    return ClipRRect(borderRadius: radius, child: image);
+  }
+
+  Widget _fallback(AppColors colors) {
+    return Container(
       width: width,
       height: height,
-      fit: fit,
-      imageUrl: imageURL?.isNotEmpty == true
-          ? imageURL!
-          : 'https://firebasestorage.googleapis.com/v0/b/fakahani-73130.firebasestorage.app/o/Dummy%2Fic_launcher_foreground.png?alt=media&token=bdb0f62e-0b2e-47bb-b4f8-be6e19b5a808',
-      placeholder: (context, url) => const Center(
-        child: SpinKitDoubleBounce(
-          color: ColorManager.mediumGreen,
-          duration: Duration(milliseconds: 3000),
-        ),
-      ),
-      errorWidget: (context, url, error) => SvgPicture.asset(
-        Assets.images.error,
-        fit: BoxFit.fitWidth,
-        width: width,
-        height: height ?? 90.h,
+      color: colors.surfaceVariant,
+      alignment: Alignment.center,
+      child: Icon(
+        Icons.image_not_supported_outlined,
+        color: colors.primary,
+        size: 36,
       ),
     );
   }

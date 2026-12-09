@@ -7,9 +7,16 @@ class CachingHelper {
   CachingHelper._();
 
   static late SharedPreferences _preferences;
+  static bool _isInitialized = false;
+
+  /// Whether [init] has completed. Synchronous readers use this to
+  /// fall back to defaults instead of crashing before bootstrap.
+  static bool get isInitialized => _isInitialized;
+
   // Singleton instance for SharedPreferences.
   static Future<void> init() async {
     _preferences = await SharedPreferences.getInstance();
+    _isInitialized = true;
   }
 
   // Singleton instance for FlutterSecureStorage.
@@ -30,22 +37,29 @@ class CachingHelper {
   }
 
   /// Saves a value in SharedPreferences with the given [key].
-  static Future<void> setData(String key, dynamic value) async {
+  /// Returns whether the write succeeded, so preference holders can
+  /// roll back optimistic state when persistence fails.
+  static Future<bool> setData(String key, dynamic value) async {
     _logAction('Setting data', key, value);
+    if (!_isInitialized) return false;
     final prefs = _preferences;
-
-    if (value is String) {
-      await prefs.setString(key, value);
-    } else if (value is int) {
-      await prefs.setInt(key, value);
-    } else if (value is bool) {
-      await prefs.setBool(key, value);
-    } else if (value is double) {
-      await prefs.setDouble(key, value);
-    } else if (value is List<String>) {
-      await prefs.setStringList(key, value);
-    } else {
+    try {
+      if (value is String) {
+        return await prefs.setString(key, value);
+      } else if (value is int) {
+        return await prefs.setInt(key, value);
+      } else if (value is bool) {
+        return await prefs.setBool(key, value);
+      } else if (value is double) {
+        return await prefs.setDouble(key, value);
+      } else if (value is List<String>) {
+        return await prefs.setStringList(key, value);
+      }
       AppLogs.debugLog('Unsupported value type: ${value.runtimeType}');
+      return false;
+    } catch (error) {
+      AppLogs.errorLog('CachingHelper: failed to save $key: $error');
+      return false;
     }
   }
 
@@ -80,8 +94,8 @@ class CachingHelper {
   /// Gets a String value from SharedPreferences with the given [key].
   static String getString(String key) {
     AppLogs.debugLog('SharedPrefHelper: Getting String value with key: $key');
-    final prefs = _preferences;
-    return prefs.getString(key) ?? '';
+    if (!_isInitialized) return '';
+    return _preferences.getString(key) ?? '';
   }
 
   /// Gets a list of String values from SharedPreferences with the given [key].
