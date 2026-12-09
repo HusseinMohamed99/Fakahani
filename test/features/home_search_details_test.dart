@@ -59,9 +59,7 @@ class _FakeCartRepo implements CartRepo {
   }
 
   @override
-  Future<void> removeProductFromCart(
-    CartItemEntity cartItemEntity,
-  ) async {
+  Future<void> removeProductFromCart(CartItemEntity cartItemEntity) async {
     calls.add('remove:${cartItemEntity.productEntity.id}');
   }
 
@@ -73,9 +71,7 @@ class _FakeCartRepo implements CartRepo {
 
   @override
   Future<void> updateCartItemQuantity(CartItemEntity updatedItem) async {
-    calls.add(
-      'qty:${updatedItem.productEntity.id}:${updatedItem.quantity}',
-    );
+    calls.add('qty:${updatedItem.productEntity.id}:${updatedItem.quantity}');
   }
 }
 
@@ -91,8 +87,7 @@ class _FakeProductsRepo implements ProductsRepo {
   }
 
   @override
-  Future<Either<Failure, List<ProductEntity>>>
-      getBestSellingProducts() async {
+  Future<Either<Failure, List<ProductEntity>>> getBestSellingProducts() async {
     return Right(products.reversed.toList());
   }
 
@@ -132,27 +127,26 @@ class _FakeSearchRepo implements SearchRepo {
 }
 
 Widget _host(Widget child, {List<BlocProvider> providers = const []}) {
-  return MultiBlocProvider(
-    providers: providers,
-    child: MaterialApp(
-      theme: ThemingManager.light(),
-      locale: const Locale('en'),
-      localizationsDelegates: const [
-        S.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      supportedLocales: S.delegate.supportedLocales,
-      home: Scaffold(body: child),
-    ),
+  final app = MaterialApp(
+    theme: ThemingManager.light(),
+    locale: const Locale('en'),
+    localizationsDelegates: const [
+      S.delegate,
+      GlobalMaterialLocalizations.delegate,
+      GlobalWidgetsLocalizations.delegate,
+      GlobalCupertinoLocalizations.delegate,
+    ],
+    supportedLocales: S.delegate.supportedLocales,
+    home: Scaffold(body: child),
   );
+  // MultiBlocProvider asserts providers is not empty.
+  if (providers.isEmpty) return app;
+  return MultiBlocProvider(providers: providers, child: app);
 }
 
 void main() {
   group('CategoryChipsRow', () {
-    testWidgets('shows real counts and reports selection',
-        (tester) async {
+    testWidgets('shows real counts and reports selection', (tester) async {
       ProductCategory? selected;
       await tester.pumpWidget(
         _host(
@@ -179,8 +173,9 @@ void main() {
   });
 
   group('HomeOffersBanner', () {
-    testWidgets('shows featured product with real price, no discount',
-        (tester) async {
+    testWidgets('shows featured product with real price, no discount', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         _host(
           HomeOffersBanner(
@@ -198,19 +193,15 @@ void main() {
       expect(find.textContaining('%'), findsNothing);
     });
 
-    testWidgets('renders nothing without featured products',
-        (tester) async {
-      await tester.pumpWidget(
-        _host(HomeOffersBanner(products: [_product()])),
-      );
+    testWidgets('renders nothing without featured products', (tester) async {
+      await tester.pumpWidget(_host(HomeOffersBanner(products: [_product()])));
       await tester.pumpAndSettle();
       expect(find.text('Featured Offers'), findsNothing);
     });
   });
 
   group('ProductsGridView', () {
-    testWidgets('add morphs into a cart-synced counter',
-        (tester) async {
+    testWidgets('add morphs into a cart-synced counter', (tester) async {
       final cartRepo = _FakeCartRepo();
       final cartCubit = CartCubit(cartRepo);
       final productsCubit = ProductsCubit(_FakeProductsRepo([]));
@@ -327,8 +318,7 @@ void main() {
   });
 
   group('ProductsDetailsViewBody', () {
-    testWidgets('shows info, reviews and adds chosen quantity',
-        (tester) async {
+    testWidgets('shows info, reviews and adds chosen quantity', (tester) async {
       final cartRepo = _FakeCartRepo();
       final cartCubit = CartCubit(cartRepo);
       final productsCubit = ProductsCubit(_FakeProductsRepo([]));
@@ -348,6 +338,10 @@ void main() {
           ),
         ],
       );
+      tester.view.physicalSize = const Size(800, 2400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
       await tester.pumpWidget(
         _host(
           ProductsDetailsViewBody(productEntity: product),
@@ -358,17 +352,25 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      // The hero image pushes the name below the fold.
+      await tester.scrollUntilVisible(
+        find.text('Mango'),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Mango'), findsOneWidget);
       expect(find.textContaining('500 g'), findsWidgets);
 
       await tester.scrollUntilVisible(
         find.text('Excellent quality'),
         200,
+        scrollable: find.byType(Scrollable).first,
       );
       expect(find.text('Sara'), findsOneWidget);
       await tester.scrollUntilVisible(
         find.text('Write a Review'),
         200,
+        scrollable: find.byType(Scrollable).first,
       );
       expect(find.text('Write a Review'), findsOneWidget);
 
@@ -387,8 +389,7 @@ void main() {
   });
 
   group('CartCubit.addProductWithQuantity', () {
-    test('new item is created then set to the final quantity',
-        () async {
+    test('new item is created then set to the final quantity', () async {
       final repo = _FakeCartRepo();
       final cubit = CartCubit(repo);
       addTearDown(cubit.close);
