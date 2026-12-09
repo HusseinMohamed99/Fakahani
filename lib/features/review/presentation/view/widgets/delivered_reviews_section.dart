@@ -46,12 +46,71 @@ class _DeliveredReviewsSectionState
     _reviewedKeys = _store.read();
   }
 
+  Future<ProductEntity?> _resolveProduct(String code) async {
+    List<ProductEntity>? catalogue = _catalogue;
+    if (catalogue == null) {
+      final result = await getIt<ProductsRepo>().getProducts();
+      catalogue = result.fold<List<ProductEntity>>(
+        (_) => <ProductEntity>[],
+        (products) => products,
+      );
+      _catalogue = catalogue;
+    }
+    final List<ProductEntity> products =
+        catalogue ?? const <ProductEntity>[];
+    for (final product in products) {
+      if (product.code == code) return product;
+    }
+    return null;
+  }
+
   Future<bool> _submit({
     required OrderProductModel item,
     required double rating,
     required String text,
   }) async {
-    return false;
+    final product = await _resolveProduct(item.code);
+    if (product == null) return false;
+    // Duplicate guard from the product's own reviews too
+    // (covers reviews submitted from another device).
+    final alreadyOnProduct = product.reviews.any(
+      (review) => review.orderId == widget.order.orderId,
+    );
+    if (alreadyOnProduct) {
+      await _store.markReviewed(
+        orderId: widget.order.orderId,
+        productCode: item.code,
+      );
+      if (mounted) {
+        setState(() => _reviewedKeys = _store.read());
+      }
+      return true;
+    }
+    final user = getUser();
+    final review = ReviewEntity(
+      id: '${user.uId}_${widget.order.orderId}_${item.code}',
+      name: user.name,
+      image: user.image,
+      ratting: rating,
+      date: DateTime.now().toString(),
+      reviewDescription: text,
+      orderId: widget.order.orderId,
+    );
+    final result = await getIt<ProductsRepo>().addReviewToProduct(
+      product.id,
+      review,
+    );
+    final done = result.fold((_) => false, (_) => true);
+    if (done) {
+      await _store.markReviewed(
+        orderId: widget.order.orderId,
+        productCode: item.code,
+      );
+      if (mounted) {
+        setState(() => _reviewedKeys = _store.read());
+      }
+    }
+    return done;
   }
 
   @override
