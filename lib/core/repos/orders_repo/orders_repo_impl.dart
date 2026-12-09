@@ -5,6 +5,7 @@ import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/repos/orders_repo/orders_repo.dart';
 import 'package:fakahani/features/checkout/data/model/order_model.dart';
 import 'package:fakahani/features/checkout/data/model/order_preview_model.dart';
+import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_status.dart';
@@ -31,9 +32,83 @@ class OrdersRepoImpl implements OrdersRepo {
         data: model.toJson(),
         documentID: model.orderId,
       );
+      // Points are earned/redeemed on placement for now
+      // (ideally earning happens on delivery). Best-effort:
+      // the order must not fail if the points update fails.
+      await _applyLoyaltyPoints(orderEntity);
       return const Right(null);
     } catch (e) {
       return Left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Coupon?> getCoupon(String code) async {
+    final normalized = Coupon.normalizeCode(code);
+    if (normalized.isEmpty) return null;
+    try {
+      final byId = await databaseServices.getData(
+        path: FirebaseEndpoints.coupons,
+        documentID: normalized,
+      );
+      if (byId is Map) {
+        return Coupon.fromJson(
+          Map<String, dynamic>.from(byId),
+          documentId: normalized,
+        );
+      }
+      final byField = await databaseServices.getData(
+        path: FirebaseEndpoints.coupons,
+        query: {'field': 'code', 'isEqualTo': normalized},
+      );
+      if (byField is List && byField.isNotEmpty) {
+        final first = byField.first;
+        if (first is Map) {
+          return Coupon.fromJson(Map<String, dynamic>.from(first));
+        }
+      }
+      return null;
+    } catch (_) {
+      // Missing collection / rules denial reads as "no such
+      // coupon" at checkout instead of crashing it.
+      return null;
+    }
+  }
+
+  @override
+  Future<int> getLoyaltyBalance(String userId) async {
+    try {
+      final data = await databaseServices.getData(
+        path: FirebaseEndpoints.usersCollection,
+        documentID: userId,
+      );
+      if (data is Map) {
+        final points = (data['loyaltyPoints'] as num?)?.toInt();
+        return points == null || points < 0 ? 0 : points;
+      }
+      return 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  /// Read-modify-write of the additive `loyaltyPoints` field.
+  /// Not transactional (the generic DatabaseServices has no
+  /// transaction/increment primitive), so simultaneous orders
+  /// could race; failures are swallowed by design.
+  Future<void> _applyLoyaltyPoints(OrderEntity order) async {
+    final delta = order.pointsEarned - order.pointsRedeemed;
+    if (delta == 0) return;
+    try {
+      final balance = await getLoyaltyBalance(order.userID);
+      final next = balance + delta;
+      await databaseServices.updateData(
+        path: FirebaseEndpoints.usersCollection,
+        documentID: order.userID,
+        data: {'loyaltyPoints': next < 0 ? 0 : next},
+      );
+    } catch (_) {
+      // Non-fatal: the order itself already succeeded.
     }
   }
 

@@ -5,4 +5,5 @@ class FirebaseEndpoints {
   static const getProducts = 'products';
   static const isUserExists = 'users';
   static const addOrders = 'orders';
+  static const coupons = 'coupons';
 }

@@ -89,6 +89,51 @@ class _PersonalProfileViewBodyState extends State<PersonalProfileViewBody> {
             ),
           ),
           Gaps.h24,
+          Container(
+            key: const ValueKey('loyalty-balance-card'),
+            padding: const EdgeInsets.all(AppSpacing.md),
+            decoration: BoxDecoration(
+              color: colors.primaryContainer,
+              borderRadius: BorderRadius.circular(AppRadius.lg),
+              border: Border.all(color: colors.border),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.stars_outlined,
+                      color: colors.primary,
+                    ),
+                    Gaps.w8,
+                    Expanded(
+                      child: Text(
+                        localization.loyalty_points,
+                        style: context.textStyles.titleMedium,
+                      ),
+                    ),
+                    Text(
+                      '${widget.user.loyaltyPoints} '
+                      '${localization.points_unit}',
+                      style: context.textStyles.titleMedium.copyWith(
+                        color: colors.primary,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+                Gaps.h8,
+                Text(
+                  localization.loyalty_explanation,
+                  style: context.textStyles.bodyMedium.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Gaps.h24,
           AppSectionHeader(title: localization.personal_information),
           Gaps.h12,
           AppTextField(

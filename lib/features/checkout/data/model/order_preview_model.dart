@@ -14,6 +14,13 @@ class OrderPreviewModel extends OrderPreviewEntity {
     super.addressNote,
     super.paymentMethod,
     super.statusUpdatedAt,
+    super.couponCode,
+    super.couponDiscount,
+    super.pointsRedeemed,
+    super.pointsEarned,
+    super.isGift,
+    super.giftRecipientName,
+    super.giftMessage,
   });
 
   factory OrderPreviewModel.fromJson(Map<String, dynamic> json) {
@@ -43,6 +50,14 @@ class OrderPreviewModel extends OrderPreviewEntity {
       paymentMethod: json['paymentMethod']?.toString(),
       statusUpdatedAt:
           DateTime.tryParse(json['statusUpdatedAt']?.toString() ?? ''),
+      couponCode: json['couponCode']?.toString(),
+      couponDiscount:
+          (json['couponDiscount'] as num?)?.toDouble() ?? 0,
+      pointsRedeemed: (json['pointsRedeemed'] as num?)?.toInt() ?? 0,
+      pointsEarned: (json['pointsEarned'] as num?)?.toInt() ?? 0,
+      isGift: json['isGift'] == true,
+      giftRecipientName: json['giftRecipientName']?.toString(),
+      giftMessage: json['giftMessage']?.toString(),
     );
   }
 
@@ -58,6 +73,14 @@ class OrderPreviewModel extends OrderPreviewEntity {
       if (paymentMethod != null) 'paymentMethod': paymentMethod,
       if (statusUpdatedAt != null)
         'statusUpdatedAt': statusUpdatedAt!.toIso8601String(),
+      if (couponCode != null) 'couponCode': couponCode,
+      if (couponDiscount > 0) 'couponDiscount': couponDiscount,
+      'pointsRedeemed': pointsRedeemed,
+      'pointsEarned': pointsEarned,
+      'isGift': isGift,
+      if (giftRecipientName != null)
+        'giftRecipientName': giftRecipientName,
+      if (giftMessage != null) 'giftMessage': giftMessage,
     };
   }
 }

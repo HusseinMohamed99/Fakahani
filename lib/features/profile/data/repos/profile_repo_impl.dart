@@ -25,16 +25,23 @@ Future<UserEntity> getProfile(String userId) async {
 
   @override
   Future<void> updateProfile(UserEntity user) async {
-    await databaseServices.addData(
-      path: FirebaseEndpoints.usersCollection,
-      documentID: user.uId,
-      data: UserModel(
-        uId: user.uId,
-        name: user.name,
-        email: user.email,
-        image: user.image,
-      ).toMap(),
-    );
+    // Update only the editable name so additive fields on the
+    // user document (loyaltyPoints, push tokens) survive.
+    // A full set() here would wipe them.
+    try {
+      await databaseServices.updateData(
+        path: FirebaseEndpoints.usersCollection,
+        documentID: user.uId,
+        data: {'name': user.name},
+      );
+    } catch (_) {
+      // Document missing (legacy account): create it whole.
+      await databaseServices.addData(
+        path: FirebaseEndpoints.usersCollection,
+        documentID: user.uId,
+        data: UserModel.fromEntity(user).toMap(),
+      );
+    }
   }
 
   @override

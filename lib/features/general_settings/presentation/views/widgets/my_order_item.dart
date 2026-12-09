@@ -6,6 +6,7 @@ import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/order_status_timeline.dart';
+import 'package:fakahani/features/general_settings/presentation/views/widgets/reorder_button.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
@@ -103,6 +104,13 @@ class MyOrderItem extends StatelessWidget {
                           ),
                         ),
                       ],
+                    ),
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: ReorderButton(
+                        order: order,
+                        compact: true,
+                      ),
                     ),
                   ],
                 ),

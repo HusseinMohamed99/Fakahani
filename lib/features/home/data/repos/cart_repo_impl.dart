@@ -116,6 +116,11 @@ Future<void> updateCartItemQuantity(CartItemEntity updatedItem) async {
 
 
   @override
+  Future<void> saveCart(CartEntity cartEntity) async {
+    await _saveCartToDatabase(cartEntity);
+  }
+
+  @override
   Future<void> clearCart() async {
     final CartEntity currentCart = CartEntity([]); // Empty cart
     await _saveCartToDatabase(currentCart); // Save the empty cart

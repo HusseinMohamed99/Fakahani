@@ -65,6 +65,36 @@ class OrderSummaryWidget extends StatelessWidget {
                 localization.payment_method,
                 localization.cash_on_delivery,
               ),
+              if (order.isGift) ...[
+                Gaps.h8,
+                _infoRow(
+                  context,
+                  Icons.card_giftcard_outlined,
+                  localization.gift_order,
+                  order.giftRecipientName?.trim().isNotEmpty == true
+                      ? order.giftRecipientName!.trim()
+                      : localization.gift_recipient,
+                ),
+                if (order.giftMessage?.trim().isNotEmpty == true) ...[
+                  Gaps.h4,
+                  Text(
+                    order.giftMessage!.trim(),
+                    style: context.textStyles.bodyMedium.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ],
+              if (order.pointsEarned > 0) ...[
+                Gaps.h8,
+                _infoRow(
+                  context,
+                  Icons.stars_outlined,
+                  localization.loyalty_points,
+                  '+${order.pointsEarned} '
+                  '${localization.points_unit}',
+                ),
+              ],
               if (order.deliverySlot != null) ...[
                 Gaps.h8,
                 _infoRow(
@@ -78,7 +108,12 @@ class OrderSummaryWidget extends StatelessWidget {
           ),
         ),
         Gaps.h12,
-        CartPriceBreakdown(cart: order.cartEntity),
+        CartPriceBreakdown(
+          cart: order.cartEntity,
+          couponDiscount: order.couponDiscount,
+          loyaltyDiscount: order.pointsRedeemed.toDouble(),
+          couponCode: order.couponCode,
+        ),
       ],
     );
   }

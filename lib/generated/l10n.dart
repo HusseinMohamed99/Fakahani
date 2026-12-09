@@ -1753,6 +1753,138 @@ class S {
     return Intl.message('Notification permission was not granted', name: 'notification_permission_denied', desc: '', args: []);
   }
 
+  String get coupon_and_points {
+    return Intl.message('Coupon & points', name: 'coupon_and_points', desc: '', args: []);
+  }
+
+  String get coupon_code {
+    return Intl.message('Coupon code', name: 'coupon_code', desc: '', args: []);
+  }
+
+  String get coupon_code_hint {
+    return Intl.message('Enter your coupon code', name: 'coupon_code_hint', desc: '', args: []);
+  }
+
+  String get apply_coupon {
+    return Intl.message('Apply', name: 'apply_coupon', desc: '', args: []);
+  }
+
+  String get remove_coupon {
+    return Intl.message('Remove', name: 'remove_coupon', desc: '', args: []);
+  }
+
+  String get coupon_applied {
+    return Intl.message('Coupon applied', name: 'coupon_applied', desc: '', args: []);
+  }
+
+  String get coupon_invalid {
+    return Intl.message('This coupon code is not valid', name: 'coupon_invalid', desc: '', args: []);
+  }
+
+  String get coupon_expired {
+    return Intl.message('This coupon has expired', name: 'coupon_expired', desc: '', args: []);
+  }
+
+  String get coupon_inactive {
+    return Intl.message('This coupon is not active', name: 'coupon_inactive', desc: '', args: []);
+  }
+
+  String get coupon_below_minimum {
+    return Intl.message('Your order is below the minimum for this coupon', name: 'coupon_below_minimum', desc: '', args: []);
+  }
+
+  String get coupon_discount {
+    return Intl.message('Coupon discount', name: 'coupon_discount', desc: '', args: []);
+  }
+
+  String get loyalty_points {
+    return Intl.message('Loyalty points', name: 'loyalty_points', desc: '', args: []);
+  }
+
+  String get points_unit {
+    return Intl.message('points', name: 'points_unit', desc: '', args: []);
+  }
+
+  String get loyalty_discount {
+    return Intl.message('Points discount', name: 'loyalty_discount', desc: '', args: []);
+  }
+
+  String get loyalty_earned {
+    return Intl.message('Points earned', name: 'loyalty_earned', desc: '', args: []);
+  }
+
+  String get loyalty_no_points {
+    return Intl.message('You have no points yet. Earn points with every order.', name: 'loyalty_no_points', desc: '', args: []);
+  }
+
+  String get loyalty_redeem_hint {
+    return Intl.message('Redeem up to', name: 'loyalty_redeem_hint', desc: '', args: []);
+  }
+
+  String get loyalty_below_minimum {
+    return Intl.message('Points can be redeemed from 50 points, up to 20% of the order.', name: 'loyalty_below_minimum', desc: '', args: []);
+  }
+
+  String get loyalty_explanation {
+    return Intl.message('Earn 1 point for every 10 EGP after discounts. Each point is worth 1 EGP when redeemed (from 50 points, up to 20% of the order).', name: 'loyalty_explanation', desc: '', args: []);
+  }
+
+  String get gift_order {
+    return Intl.message('This is a gift', name: 'gift_order', desc: '', args: []);
+  }
+
+  String get gift_order_hint {
+    return Intl.message('Add the recipient name and a message card', name: 'gift_order_hint', desc: '', args: []);
+  }
+
+  String get gift_recipient {
+    return Intl.message('Recipient name', name: 'gift_recipient', desc: '', args: []);
+  }
+
+  String get gift_recipient_required {
+    return Intl.message('Please enter the gift recipient name', name: 'gift_recipient_required', desc: '', args: []);
+  }
+
+  String get gift_message {
+    return Intl.message('Message card', name: 'gift_message', desc: '', args: []);
+  }
+
+  String get gift_message_hint {
+    return Intl.message('Write a short message (optional)', name: 'gift_message_hint', desc: '', args: []);
+  }
+
+  String get reorder {
+    return Intl.message('Reorder', name: 'reorder', desc: '', args: []);
+  }
+
+  String get reorder_confirmation {
+    return Intl.message('Add the items of this order to your cart? Quantities merge with what is already there.', name: 'reorder_confirmation', desc: '', args: []);
+  }
+
+  String get reorder_added {
+    return Intl.message('Added to cart', name: 'reorder_added', desc: '', args: []);
+  }
+
+  String get reorder_skipped {
+    return Intl.message('skipped items', name: 'reorder_skipped', desc: '', args: []);
+  }
+
+  String get reorder_nothing_added {
+    return Intl.message('None of this order items could be added', name: 'reorder_nothing_added', desc: '', args: []);
+  }
+
+  String get reorder_failed {
+    return Intl.message('Could not reorder. Please try again.', name: 'reorder_failed', desc: '', args: []);
+  }
+
+  String get go_to_cart {
+    return Intl.message('Go to cart', name: 'go_to_cart', desc: '', args: []);
+  }
+
+  String get stay_here {
+    return Intl.message('Stay here', name: 'stay_here', desc: '', args: []);
+  }
+
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

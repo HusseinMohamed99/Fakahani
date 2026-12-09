@@ -1,10 +1,21 @@
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/networking/errors/failures.dart';
+import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 
 abstract class OrdersRepo {
   Future<Either<Failure, void>> addOrder({required OrderEntity orderEntity});
+
+  /// Reads a coupon from Firestore `coupons` by code (the
+  /// document id may be the code, or a `code` field may carry
+  /// it). Null when no such coupon exists; never throws for a
+  /// missing collection, so checkout stays graceful.
+  Future<Coupon?> getCoupon(String code);
+
+  /// Loyalty balance from the additive `loyaltyPoints` user
+  /// field; 0 when absent or unreadable.
+  Future<int> getLoyaltyBalance(String userId);
 
   Future<Either<Failure, List<OrderPreviewEntity>>> getUserOrders(
     String userId,

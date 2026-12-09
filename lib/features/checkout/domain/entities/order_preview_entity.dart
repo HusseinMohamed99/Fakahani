@@ -19,6 +19,13 @@ class OrderPreviewEntity {
     this.addressNote,
     this.paymentMethod,
     this.statusUpdatedAt,
+    this.couponCode,
+    this.couponDiscount = 0,
+    this.pointsRedeemed = 0,
+    this.pointsEarned = 0,
+    this.isGift = false,
+    this.giftRecipientName,
+    this.giftMessage,
   });
 
   final String orderId;
@@ -43,6 +50,15 @@ class OrderPreviewEntity {
   /// Additive optional timestamp of the last status change.
   final DateTime? statusUpdatedAt;
 
+  /// Additive Phase 4 PR2 fields; absent on older orders.
+  final String? couponCode;
+  final double couponDiscount;
+  final int pointsRedeemed;
+  final int pointsEarned;
+  final bool isGift;
+  final String? giftRecipientName;
+  final String? giftMessage;
+
   OrderStatus get orderStatus => OrderStatus.parse(status);
 
   bool get canCancel => orderStatus.canCancel;
@@ -60,7 +76,8 @@ class OrderPreviewEntity {
   /// carry the fixed 60 fee; deriving it keeps the breakdown
   /// summing to the stored total even for older orders.
   double get deliveryFee {
-    final derived = totalPrice - subtotal;
+    final payable = subtotal - couponDiscount - pointsRedeemed;
+    final derived = totalPrice - (payable > 0 ? payable : 0);
     return derived >= 0 ? derived : CartEntity.deliveryFee;
   }
 
@@ -81,6 +98,13 @@ class OrderPreviewEntity {
       addressNote: addressNote ?? this.addressNote,
       paymentMethod: paymentMethod,
       statusUpdatedAt: statusUpdatedAt ?? this.statusUpdatedAt,
+      couponCode: couponCode,
+      couponDiscount: couponDiscount,
+      pointsRedeemed: pointsRedeemed,
+      pointsEarned: pointsEarned,
+      isGift: isGift,
+      giftRecipientName: giftRecipientName,
+      giftMessage: giftMessage,
     );
   }
 }

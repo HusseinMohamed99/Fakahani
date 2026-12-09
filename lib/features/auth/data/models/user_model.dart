@@ -7,6 +7,7 @@ class UserModel extends UserEntity {
     required super.email,
     required super.uId,
     required super.image,
+    super.loyaltyPoints,
   });
   factory UserModel.fromFirebaseUser(User user) {
     return UserModel(
@@ -20,10 +21,11 @@ class UserModel extends UserEntity {
   }
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
-      name: json['name'],
-      email: json['email'],
-      uId: json['uId'],
-      image: json['image'],
+      name: json['name']?.toString() ?? '',
+      email: json['email']?.toString() ?? '',
+      uId: json['uId']?.toString() ?? '',
+      image: json['image']?.toString() ?? '',
+      loyaltyPoints: (json['loyaltyPoints'] as num?)?.toInt() ?? 0,
     );
   }
   factory UserModel.fromEntity(UserEntity userEntity) {
@@ -32,9 +34,16 @@ class UserModel extends UserEntity {
       email: userEntity.email,
       uId: userEntity.uId,
       image: userEntity.image,
+      loyaltyPoints: userEntity.loyaltyPoints,
     );
   }
-  Map<String, String> toMap() {
-    return {'name': name, 'email': email, 'uId': uId, 'image': image};
+  Map<String, dynamic> toMap() {
+    return {
+      'name': name,
+      'email': email,
+      'uId': uId,
+      'image': image,
+      'loyaltyPoints': loyaltyPoints,
+    };
   }
 }

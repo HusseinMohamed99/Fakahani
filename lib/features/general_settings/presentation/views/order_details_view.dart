@@ -17,6 +17,7 @@ import 'package:fakahani/features/checkout/presentation/logic/order_cubit/order_
 import 'package:fakahani/features/checkout/presentation/logic/order_cubit/order_state.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/delivery_slot_selector.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/order_status_timeline.dart';
+import 'package:fakahani/features/general_settings/presentation/views/widgets/reorder_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart' hide TextDirection;
@@ -168,6 +169,20 @@ class _OrderDetailsBody extends StatelessWidget {
                 label: localization.subtotal,
                 value: _money(context, order.subtotal),
               ),
+              if (order.couponDiscount > 0)
+                _BreakdownRow(
+                  label: order.couponCode == null
+                      ? localization.coupon_discount
+                      : '${localization.coupon_discount} '
+                          '(${order.couponCode})',
+                  value: '-${_money(context, order.couponDiscount)}',
+                ),
+              if (order.pointsRedeemed > 0)
+                _BreakdownRow(
+                  label: localization.loyalty_discount,
+                  value:
+                      '-${_money(context, order.pointsRedeemed.toDouble())}',
+                ),
               _BreakdownRow(
                 label: localization.delivery_fee,
                 value: _money(context, order.deliveryFee),
@@ -254,7 +269,59 @@ class _OrderDetailsBody extends StatelessWidget {
             ],
           ),
         ),
+        if (order.isGift ||
+            order.pointsEarned > 0 ||
+            order.pointsRedeemed > 0) ...[
+          Gaps.h16,
+          _SectionCard(
+            title: localization.coupon_and_points,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (order.isGift) ...[
+                  Text(
+                    '${localization.gift_order}: '
+                    '${order.giftRecipientName ?? ''}',
+                    style: context.textStyles.bodyLarge.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  if (order.giftMessage?.trim().isNotEmpty ==
+                      true) ...[
+                    Gaps.h4,
+                    Text(
+                      order.giftMessage!.trim(),
+                      style: context.textStyles.bodyMedium.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ],
+                if (order.pointsRedeemed > 0) ...[
+                  Gaps.h4,
+                  Text(
+                    '${localization.loyalty_discount}: '
+                    '${order.pointsRedeemed} '
+                    '${localization.points_unit}',
+                    style: context.textStyles.bodyMedium,
+                  ),
+                ],
+                if (order.pointsEarned > 0) ...[
+                  Gaps.h4,
+                  Text(
+                    '${localization.loyalty_earned}: '
+                    '+${order.pointsEarned} '
+                    '${localization.points_unit}',
+                    style: context.textStyles.bodyMedium,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
         Gaps.h20,
+        ReorderButton(order: order),
+        Gaps.h12,
         if (order.canEdit || order.canCancel) ...[
           AppButton.outlined(
             key: const ValueKey('edit-order-button'),

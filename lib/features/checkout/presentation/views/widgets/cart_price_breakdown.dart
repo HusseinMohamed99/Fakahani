@@ -3,22 +3,39 @@ import 'package:fakahani/core/logic/product_filter/product_filter.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
+import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 import 'package:flutter/material.dart';
 
 /// The one honest price breakdown, shared by the cart screen and
-/// the checkout summary: subtotal, fixed delivery fee, total.
+/// the checkout summary: subtotal, coupon/loyalty discounts when
+/// applied, fixed delivery fee, total =
+/// max(subtotal - coupon - loyalty, 0) + 60.
 /// [CartEntity.minOrderAmount] is 0 (no minimum-order rule
 /// exists), so no minimum notice is shown or enforced.
 class CartPriceBreakdown extends StatelessWidget {
-  const CartPriceBreakdown({super.key, required this.cart});
+  const CartPriceBreakdown({
+    super.key,
+    required this.cart,
+    this.couponDiscount = 0,
+    this.loyaltyDiscount = 0,
+    this.couponCode,
+  });
 
   final CartEntity cart;
+  final double couponDiscount;
+  final double loyaltyDiscount;
+  final String? couponCode;
 
   @override
   Widget build(BuildContext context) {
     final localization = context.localization;
     final colors = context.colors;
+    final breakdown = PriceBreakdown.compute(
+      subtotal: cart.subtotal,
+      couponDiscount: couponDiscount,
+      loyaltyDiscount: loyaltyDiscount,
+    );
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
@@ -33,6 +50,26 @@ class CartPriceBreakdown extends StatelessWidget {
             localization.subtotal,
             '${formatPriceValue(cart.subtotal)} ${localization.egp}',
           ),
+          if (breakdown.couponDiscount > 0) ...[
+            Gaps.h8,
+            _row(
+              context,
+              couponCode == null
+                  ? localization.coupon_discount
+                  : '${localization.coupon_discount} ($couponCode)',
+              '-${formatPriceValue(breakdown.couponDiscount)} '
+              '${localization.egp}',
+            ),
+          ],
+          if (breakdown.loyaltyDiscount > 0) ...[
+            Gaps.h8,
+            _row(
+              context,
+              localization.loyalty_discount,
+              '-${formatPriceValue(breakdown.loyaltyDiscount)} '
+              '${localization.egp}',
+            ),
+          ],
           Gaps.h8,
           _row(
             context,
@@ -43,7 +80,7 @@ class CartPriceBreakdown extends StatelessWidget {
           _row(
             context,
             localization.total,
-            '${formatPriceValue(cart.totalWithDelivery)} '
+            '${formatPriceValue(breakdown.total)} '
             '${localization.egp}',
             emphasize: true,
           ),
