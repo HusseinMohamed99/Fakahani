@@ -34,6 +34,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "app_title": MessageLookupByLibrary.simpleMessage("فكهانى"),
     "arabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "best_selling": MessageLookupByLibrary.simpleMessage("الأكثر مبيعًا"),
+    "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
     "cancel_by_user_message": MessageLookupByLibrary.simpleMessage(
       "تم إلغاء تسجيل الدخول بواسطة المستخدم.",
     ),
@@ -61,6 +62,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "current_password": MessageLookupByLibrary.simpleMessage(
       "كلمة المرور الحالية",
+    ),
+    "delete_account": MessageLookupByLibrary.simpleMessage("حذف الحساب"),
+    "delete_account_confirmation": MessageLookupByLibrary.simpleMessage(
+      "هل أنت متأكد أنك تريد حذف حسابك؟ هذا الإجراء نهائي ولا يمكن التراجع عنه.",
+    ),
+    "delete_account_failed": MessageLookupByLibrary.simpleMessage(
+      "تعذر حذف حسابك. من فضلك سجّل الدخول مرة أخرى وحاول مجددًا.",
     ),
     "do_not_have_account": MessageLookupByLibrary.simpleMessage(
       "لا تملك حساب؟",
@@ -263,7 +271,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms_of_service": MessageLookupByLibrary.simpleMessage(
       "الشروط والأحكام الخاصة بنا",
     ),
+    "theme_dark": MessageLookupByLibrary.simpleMessage("داكن"),
+    "theme_light": MessageLookupByLibrary.simpleMessage("فاتح"),
     "theme_mode": MessageLookupByLibrary.simpleMessage("الوضع"),
+    "theme_system": MessageLookupByLibrary.simpleMessage("حسب النظام"),
     "too_many_requests_message": MessageLookupByLibrary.simpleMessage(
       "تم إرسال العديد من الطلبات. يرجى المحاولة لاحقًا.",
     ),

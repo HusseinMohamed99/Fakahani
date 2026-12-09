@@ -34,6 +34,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "app_title": MessageLookupByLibrary.simpleMessage("Fakahani"),
     "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
     "best_selling": MessageLookupByLibrary.simpleMessage("Best Selling"),
+    "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "cancel_by_user_message": MessageLookupByLibrary.simpleMessage(
       "Sign-in canceled by the user.",
     ),
@@ -59,6 +60,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "current_password": MessageLookupByLibrary.simpleMessage(
       "Current Password",
+    ),
+    "delete_account": MessageLookupByLibrary.simpleMessage("Delete Account"),
+    "delete_account_confirmation": MessageLookupByLibrary.simpleMessage(
+      "Are you sure you want to delete your account? This action is permanent and cannot be undone.",
+    ),
+    "delete_account_failed": MessageLookupByLibrary.simpleMessage(
+      "Could not delete your account. Please sign in again and try again.",
     ),
     "do_not_have_account": MessageLookupByLibrary.simpleMessage(
       "Don\'t have an account?",
@@ -269,7 +277,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms_of_service": MessageLookupByLibrary.simpleMessage(
       "Terms of Service",
     ),
+    "theme_dark": MessageLookupByLibrary.simpleMessage("Dark"),
+    "theme_light": MessageLookupByLibrary.simpleMessage("Light"),
     "theme_mode": MessageLookupByLibrary.simpleMessage("Theme Mode"),
+    "theme_system": MessageLookupByLibrary.simpleMessage("System"),
     "too_many_requests_message": MessageLookupByLibrary.simpleMessage(
       "Too many requests. Please try again later.",
     ),

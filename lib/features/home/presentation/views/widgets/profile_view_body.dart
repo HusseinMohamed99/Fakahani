@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
+import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/networking/firebase/firebase_auth_services.dart';
@@ -10,6 +13,7 @@ import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/features/home/presentation/logic/home_cubit/home_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/avatar_image_widget.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/general_settings_list_view.dart';
+import 'package:fakahani/features/home/presentation/views/widgets/preferences_settings_widgets.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -71,6 +75,28 @@ class ProfileViewBody extends StatelessWidget {
                             trailing: const Icon(Icons.arrow_forward_ios),
                           ),
                         ),
+                      ),
+                    ),
+                    SliverToBoxAdapter(
+                      child: DeleteAccountTile(
+                        onDeleteAccount: () async {
+                          final homeCubit = context.read<HomeCubit>();
+                          final deleted = await homeCubit.deleteAccount();
+                          if (!context.mounted) return deleted;
+                          if (deleted) {
+                            unawaited(
+                              context.pushNamedAndRemoveUntil(
+                                Routes.loginView,
+                                predicate: (route) => false,
+                              ),
+                            );
+                          } else {
+                            context.showSnackBar(
+                              context.localization.delete_account_failed,
+                            );
+                          }
+                          return deleted;
+                        },
                       ),
                     ),
                   ],

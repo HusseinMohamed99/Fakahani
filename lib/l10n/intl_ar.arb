@@ -270,7 +270,19 @@
       "confirm_password":"تأكيد كلمة المرور الجديدة",
       "@confirm_password": {},
       "save_changes":"حفظ التغييرات",
-      "@save_changes": {}
-      
-
+      "@save_changes": {},
+      "theme_light":"فاتح",
+      "@theme_light": {},
+      "theme_dark":"داكن",
+      "@theme_dark": {},
+      "theme_system":"حسب النظام",
+      "@theme_system": {},
+      "delete_account":"حذف الحساب",
+      "@delete_account": {},
+      "delete_account_confirmation":"هل أنت متأكد أنك تريد حذف حسابك؟ هذا الإجراء نهائي ولا يمكن التراجع عنه.",
+      "@delete_account_confirmation": {},
+      "delete_account_failed":"تعذر حذف حسابك. من فضلك سجّل الدخول مرة أخرى وحاول مجددًا.",
+      "@delete_account_failed": {},
+      "cancel":"إلغاء",
+      "@cancel": {}
 }

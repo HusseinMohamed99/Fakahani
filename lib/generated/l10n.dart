@@ -1148,6 +1148,51 @@ class S {
       args: [],
     );
   }
+
+  /// `Light`
+  String get theme_light {
+    return Intl.message('Light', name: 'theme_light', desc: '', args: []);
+  }
+
+  /// `Dark`
+  String get theme_dark {
+    return Intl.message('Dark', name: 'theme_dark', desc: '', args: []);
+  }
+
+  /// `System`
+  String get theme_system {
+    return Intl.message('System', name: 'theme_system', desc: '', args: []);
+  }
+
+  /// `Delete Account`
+  String get delete_account {
+    return Intl.message('Delete Account', name: 'delete_account', desc: '', args: []);
+  }
+
+  /// `Are you sure you want to delete your account? This action is permanent and cannot be undone.`
+  String get delete_account_confirmation {
+    return Intl.message(
+      'Are you sure you want to delete your account? This action is permanent and cannot be undone.',
+      name: 'delete_account_confirmation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not delete your account. Please sign in again and try again.`
+  String get delete_account_failed {
+    return Intl.message(
+      'Could not delete your account. Please sign in again and try again.',
+      name: 'delete_account_failed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel`
+  String get cancel {
+    return Intl.message('Cancel', name: 'cancel', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
