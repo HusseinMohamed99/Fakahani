@@ -33,8 +33,6 @@ jobs:
         working-directory: android
         env:
           FIREBASE_CLI_TOKEN: ${{ secrets.FIREBASE_CLI_TOKEN }}
-          PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
-          PAYPAL_SECRET_KEY: ${{ secrets.PAYPAL_SECRET_KEY }}
           WEB_CLIENT_ID: ${{ secrets.WEB_CLIENT_ID }}
           IOS_CLIENT_ID: ${{ secrets.IOS_CLIENT_ID }}
         run: |
