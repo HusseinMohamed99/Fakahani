@@ -59,7 +59,7 @@ class _OfferBannerCard extends StatelessWidget {
           );
         },
         child: SizedBox(
-          width: width.clamp(260, 420),
+          width: width.clamp(260, 420).toDouble(),
           child: Row(
             children: [
               Expanded(

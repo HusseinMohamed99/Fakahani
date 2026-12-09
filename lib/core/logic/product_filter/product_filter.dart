@@ -189,7 +189,7 @@ ProductRatingSummary productRatingSummary(ProductEntity product) {
   var total = 0.0;
   for (final review in product.reviews) {
     total += review.ratting;
-    final bucket = review.ratting.round().clamp(1, 5);
+    final bucket = review.ratting.round().clamp(1, 5).toInt();
     distribution[bucket] = distribution[bucket]! + 1;
   }
   return ProductRatingSummary(
