@@ -286,6 +286,17 @@ void main() {
   });
 
   group('widgets', () {
+    setUp(() {
+      final view = TestWidgetsFlutterBinding.ensureInitialized()
+          .platformDispatcher
+          .views
+          .first;
+      view.physicalSize = const Size(1080, 2400);
+      view.devicePixelRatio = 1;
+      addTearDown(view.resetPhysicalSize);
+      addTearDown(view.resetDevicePixelRatio);
+    });
+
     testWidgets('cart shows breakdown and checkout total', (tester) async {
       final cubit = CartCubit(_FakeCartRepo());
       addTearDown(cubit.close);
@@ -388,7 +399,6 @@ void main() {
       await tester.enterText(fields.at(1), '01000000000');
       await tester.enterText(fields.at(2), 'Street 9');
       await tester.enterText(fields.at(3), 'Cairo');
-      await tester.scrollUntilVisible(find.text('Save Address'), 120);
       await tester.tap(find.text('Save Address'));
       await tester.pumpAndSettle();
       expect(find.text('Hussein'), findsOneWidget);
