@@ -15,7 +15,6 @@ import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.
 import 'package:fakahani/features/review/data/reviewed_orders_store.dart';
 import 'package:fakahani/features/review/domain/review_eligibility.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 
 /// Post-delivery reviews on the order details screen: one
 /// rating + text form per distinct product, submitted
@@ -96,7 +95,7 @@ class _DeliveredReviewsSectionState
       product.id,
       review,
     );
-    final done = result.isRight();
+    final done = result.fold((_) => false, (_) => true);
     if (done) {
       await _store.markReviewed(
         orderId: widget.order.orderId,
@@ -246,19 +245,24 @@ class _ProductReviewFormState extends State<_ProductReviewForm> {
             ],
           )
         else ...[
-          RatingBar.builder(
-            initialRating: _rating,
-            minRating: 1,
-            allowHalfRating: true,
-            itemSize: 30,
-            itemPadding:
-                const EdgeInsets.symmetric(horizontal: 2),
-            itemBuilder: (context, _) => Icon(
-              Icons.star,
-              color: colors.accent,
-            ),
-            onRatingUpdate: (rating) =>
-                setState(() => _rating = rating),
+          Row(
+            children: [
+              for (var star = 1; star <= 5; star++)
+                IconButton(
+                  key: ValueKey(
+                    'review-star-${widget.item.code}-$star',
+                  ),
+                  onPressed: () =>
+                      setState(() => _rating = star.toDouble()),
+                  icon: Icon(
+                    _rating >= star
+                        ? Icons.star
+                        : Icons.star_border,
+                    color: colors.accent,
+                    size: 30,
+                  ),
+                ),
+            ],
           ),
           Gaps.h8,
           TextField(
