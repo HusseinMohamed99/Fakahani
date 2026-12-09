@@ -196,7 +196,10 @@ class _DeleteAccountTileState extends State<DeleteAccountTile> {
         leading: Icon(Icons.delete_outline_rounded, color: colors.error),
         title: Text(
           context.localization.delete_account,
-          style: context.textStyles.titleSmall.copyWith(color: colors.error),
+          style: context.textStyles.bodyLarge.copyWith(
+            color: colors.error,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         trailing: _isDeleting
             ? const SizedBox(
@@ -240,7 +243,12 @@ class _SettingsTile extends StatelessWidget {
       child: ListTile(
         key: tileKey,
         leading: Icon(icon, color: colors.primary),
-        title: Text(title, style: context.textStyles.titleSmall),
+        title: Text(
+          title,
+          style: context.textStyles.bodyLarge.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
