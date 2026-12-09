@@ -73,6 +73,11 @@ class _FakeCartRepo implements CartRepo {
   Future<void> updateCartItemQuantity(CartItemEntity updatedItem) async {
     calls.add('qty:${updatedItem.productEntity.id}:${updatedItem.quantity}');
   }
+
+  @override
+  Future<void> saveCart(CartEntity cartEntity) async {
+    cart = cartEntity;
+  }
 }
 
 class _FakeProductsRepo implements ProductsRepo {

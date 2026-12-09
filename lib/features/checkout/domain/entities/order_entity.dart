@@ -1,3 +1,4 @@
+import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
 import 'package:fakahani/features/checkout/domain/entities/delivery_slot.dart';
 import 'package:fakahani/features/checkout/domain/entities/shipping_address_entity.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
@@ -20,24 +21,52 @@ class OrderEntity {
   /// the order as an additive optional field.
   DeliverySlot? deliverySlot;
 
-  /// Cash on delivery is the only payment method; the delivery fee
-  /// shown in the shipping step is always charged.
+  /// Applied coupon (additive): code + EGP discount, set only
+  /// after the coupon validated against Firestore.
+  String? couponCode;
+  double couponDiscount = 0;
+
+  /// Loyalty points redeemed on this order (1 point = 1 EGP).
+  int pointsRedeemed = 0;
+
+  /// Gift order (additive): recipient name is required when
+  /// [isGift]; the message card is optional.
+  bool isGift = false;
+  String? giftRecipientName;
+  String? giftMessage;
+
+  double get subtotal => cartEntity.subtotal;
+
+  PriceBreakdown get breakdown => PriceBreakdown.compute(
+        subtotal: subtotal,
+        couponDiscount: couponDiscount,
+        loyaltyDiscount: LoyaltyRules.discountFor(pointsRedeemed),
+      );
+
+  /// Points this order earns, on the subtotal left after
+  /// coupon and redeemed-points discounts.
+  int get pointsEarned =>
+      LoyaltyRules.pointsEarned(breakdown.subtotalAfterDiscounts);
+
+  /// Cash on delivery is the only payment method; the delivery
+  /// fee shown in the shipping step is always charged.
   double calculateShippingCost() {
     return CartEntity.deliveryFee;
   }
 
   double calcualteShippingDiscount() {
-    return 0;
+    return breakdown.couponDiscount + breakdown.loyaltyDiscount;
   }
 
+  /// max(subtotal - coupon - loyalty, 0) + fixed 60 fee.
   double calculateTotalPriceAfterDiscountAndShipping() {
-    return cartEntity.calculateTotalPrice() +
-        calculateShippingCost() -
-        calcualteShippingDiscount();
+    return breakdown.total;
   }
 
   @override
   String toString() {
-    return 'OrderEntity{userID: $userID, cartEntity: $cartEntity, payWithCash: $payWithCash, shippingAddressEntity: $shippingAddressEntity}';
+    return 'OrderEntity{userID: $userID, cartEntity: $cartEntity, '
+        'payWithCash: $payWithCash, '
+        'shippingAddressEntity: $shippingAddressEntity}';
   }
 }

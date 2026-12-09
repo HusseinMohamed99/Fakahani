@@ -3,6 +3,7 @@ import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/widgets/app_button.dart';
+import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/presentation/logic/order_cubit/order_cubit.dart';
 import 'package:fakahani/features/checkout/presentation/logic/order_cubit/order_state.dart';
@@ -76,6 +77,16 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
     final order = context.read<OrderEntity>();
     if (order.cartEntity.cartItems.isEmpty) {
       context.showSnackBar(context.localization.empty_cart);
+      return;
+    }
+    final gift = validateGift(
+      isGift: order.isGift,
+      recipientName: order.giftRecipientName,
+    );
+    if (gift == GiftStatus.recipientRequired) {
+      context.showSnackBar(
+        context.localization.gift_recipient_required,
+      );
       return;
     }
     if (!order.shippingAddressEntity.isComplete) {

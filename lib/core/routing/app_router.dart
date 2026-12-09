@@ -23,6 +23,7 @@ import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/best_selling_view.dart';
+import 'package:fakahani/features/home/presentation/views/cart_view.dart';
 import 'package:fakahani/features/home/presentation/views/main_view.dart';
 import 'package:fakahani/features/home/presentation/views/products_details_view.dart';
 import 'package:fakahani/features/notifications/presentation/logic/notifications_cubit.dart';
@@ -33,6 +34,7 @@ import 'package:fakahani/features/profile/presentation/pages/personal_profile_vi
 import 'package:fakahani/features/review/presentation/view/review_view.dart';
 import 'package:fakahani/features/search/presentation/logic/search_cubit.dart';
 import 'package:fakahani/features/search/presentation/search_view.dart';
+import 'package:fakahani/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -169,6 +171,20 @@ class AppRouters {
               child: const NotificationsView(),
             );
           },
+        );
+      case Routes.cartView:
+        return MaterialPageRoute(
+          builder:
+              (context) => BlocProvider(
+                create: (context) =>
+                    CartCubit(getIt<CartRepo>())..fetchCart(),
+                child: Scaffold(
+                  appBar: AppBar(
+                    title: Text(S.of(context).cart_title),
+                  ),
+                  body: const SafeArea(child: CartView()),
+                ),
+              ),
         );
       case Routes.checkoutView:
         return MaterialPageRoute(

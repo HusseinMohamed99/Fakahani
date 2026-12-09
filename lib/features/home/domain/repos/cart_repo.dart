@@ -8,4 +8,7 @@ abstract class CartRepo {
   Future<CartEntity> getCart();
   Future<void> clearCart();
   Future<void> updateCartItemQuantity(CartItemEntity updatedItem);
+
+  /// Persists a whole cart (used by reorder merging).
+  Future<void> saveCart(CartEntity cartEntity);
 }

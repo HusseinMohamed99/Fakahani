@@ -1,0 +1,305 @@
+import 'dart:math' as math;
+
+import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/features/checkout/data/model/order_product_model.dart';
+import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
+import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
+
+/// Phase 4 PR2 pure logic: coupons, loyalty points, gift
+/// validation, the discounted price breakdown and reorder
+/// merging. No Firebase or widget code lives here, so every
+/// rule is unit-testable. Coupons themselves are read from the
+/// Firestore `coupons` collection; none are hardcoded.
+
+enum CouponStatus {
+  valid,
+  notFound,
+  inactive,
+  expired,
+  belowMinimum,
+  invalidDefinition,
+}
+
+class Coupon {
+  const Coupon({
+    required this.code,
+    this.percentOff,
+    this.fixedOff,
+    this.minSubtotal = 0,
+    this.maxDiscount,
+    this.expiresAt,
+    this.active = true,
+  });
+
+  /// Parses a Firestore coupon document. Expected fields:
+  /// `code` (string), `percentOff` or `fixedOff` (number),
+  /// optional `minSubtotal`, `maxDiscount`, `expiresAt`
+  /// (ISO-8601 string) and `active` (bool, default true).
+  /// The document id may be the code itself.
+  factory Coupon.fromJson(
+    Map<String, dynamic> json, {
+    String? documentId,
+  }) {
+    double? numOrNull(Object? v) => (v as num?)?.toDouble();
+    return Coupon(
+      code: normalizeCode(
+        json['code']?.toString() ?? documentId ?? '',
+      ),
+      percentOff: numOrNull(json['percentOff']),
+      fixedOff: numOrNull(json['fixedOff']),
+      minSubtotal: numOrNull(json['minSubtotal']) ?? 0,
+      maxDiscount: numOrNull(json['maxDiscount']),
+      expiresAt: DateTime.tryParse(
+        json['expiresAt']?.toString() ?? '',
+      ),
+      active: json['active'] != false,
+    );
+  }
+
+  final String code;
+
+  /// Percentage discount (e.g. 10 means 10% off the subtotal).
+  final double? percentOff;
+
+  /// Fixed EGP amount off the subtotal.
+  final double? fixedOff;
+  final double minSubtotal;
+
+  /// Optional cap for percentage coupons.
+  final double? maxDiscount;
+  final DateTime? expiresAt;
+  final bool active;
+
+  static String normalizeCode(String raw) =>
+      raw.trim().toUpperCase();
+
+  CouponResult validate({
+    required double subtotal,
+    DateTime? now,
+  }) {
+    if (!active) return const CouponResult(CouponStatus.inactive);
+    final expiry = expiresAt;
+    if (expiry != null && !(now ?? DateTime.now()).isBefore(expiry)) {
+      return const CouponResult(CouponStatus.expired);
+    }
+    if (subtotal < minSubtotal) {
+      return const CouponResult(CouponStatus.belowMinimum);
+    }
+    final percent = percentOff;
+    final fixed = fixedOff;
+    double discount;
+    if (percent != null && percent > 0) {
+      discount = subtotal * percent / 100;
+      final cap = maxDiscount;
+      if (cap != null && cap >= 0) {
+        discount = math.min(discount, cap);
+      }
+    } else if (fixed != null && fixed > 0) {
+      discount = fixed;
+    } else {
+      return const CouponResult(CouponStatus.invalidDefinition);
+    }
+    discount = math.min(discount, math.max(subtotal, 0));
+    return CouponResult(
+      CouponStatus.valid,
+      discount: _round2(discount),
+    );
+  }
+}
+
+class CouponResult {
+  const CouponResult(this.status, {this.discount = 0});
+
+  final CouponStatus status;
+  final double discount;
+
+  bool get isValid => status == CouponStatus.valid;
+}
+
+/// Loyalty rules, named so they can be tuned in one place.
+abstract final class LoyaltyRules {
+  /// Earn 1 point per full 10 EGP of the subtotal that
+  /// remains after coupon and redeemed-points discounts.
+  static const double egpPerEarnedPoint = 10;
+
+  /// One redeemed point is worth 1 EGP.
+  static const double egpPerRedeemedPoint = 1;
+
+  /// Smallest redemption allowed in one order.
+  static const int minRedeemPoints = 50;
+
+  /// Redeemed points may cover at most this share of the
+  /// subtotal after the coupon discount.
+  static const double maxRedeemShare = 0.20;
+
+  static int pointsEarned(double subtotalAfterDiscounts) {
+    if (subtotalAfterDiscounts <= 0) return 0;
+    return (subtotalAfterDiscounts / egpPerEarnedPoint).floor();
+  }
+
+  /// Points that may actually be redeemed now: capped by the
+  /// balance, by [maxRedeemShare] and by the amount payable;
+  /// 0 when below [minRedeemPoints].
+  static int redeemablePoints({
+    required int balance,
+    required double subtotalAfterCoupon,
+  }) {
+    if (balance <= 0 || subtotalAfterCoupon <= 0) return 0;
+    final shareCap =
+        (subtotalAfterCoupon * maxRedeemShare / egpPerRedeemedPoint)
+            .floor();
+    final payableCap =
+        (subtotalAfterCoupon / egpPerRedeemedPoint).floor();
+    final allowed = math.min(balance, math.min(shareCap, payableCap));
+    return allowed >= minRedeemPoints ? allowed : 0;
+  }
+
+  static double discountFor(int points) =>
+      points <= 0 ? 0 : points * egpPerRedeemedPoint;
+}
+
+/// The one discounted breakdown:
+/// total = max(subtotal - coupon - loyalty, 0) + delivery fee.
+/// An empty cart totals 0 (no fee on nothing).
+class PriceBreakdown {
+  const PriceBreakdown({
+    required this.subtotal,
+    required this.couponDiscount,
+    required this.loyaltyDiscount,
+    required this.deliveryFee,
+    required this.total,
+  });
+
+  factory PriceBreakdown.compute({
+    required double subtotal,
+    double couponDiscount = 0,
+    double loyaltyDiscount = 0,
+    double deliveryFee = CartEntity.deliveryFee,
+  }) {
+    final coupon = _round2(
+      math.min(math.max(couponDiscount, 0), math.max(subtotal, 0)),
+    );
+    final loyalty = _round2(
+      math.min(
+        math.max(loyaltyDiscount, 0),
+        math.max(subtotal - coupon, 0),
+      ),
+    );
+    final payable = math.max(subtotal - coupon - loyalty, 0.0);
+    return PriceBreakdown(
+      subtotal: subtotal,
+      couponDiscount: coupon,
+      loyaltyDiscount: loyalty,
+      deliveryFee: subtotal <= 0 ? 0 : deliveryFee,
+      total: subtotal <= 0 ? 0 : _round2(payable + deliveryFee),
+    );
+  }
+
+  final double subtotal;
+  final double couponDiscount;
+  final double loyaltyDiscount;
+  final double deliveryFee;
+  final double total;
+
+  double get subtotalAfterDiscounts =>
+      math.max(subtotal - couponDiscount - loyaltyDiscount, 0);
+}
+
+enum GiftStatus { valid, recipientRequired }
+
+/// A gift order needs a recipient name; the message card is
+/// optional. Non-gift orders are always valid here.
+GiftStatus validateGift({
+  required bool isGift,
+  String? recipientName,
+}) {
+  if (!isGift) return GiftStatus.valid;
+  if ((recipientName ?? '').trim().isEmpty) {
+    return GiftStatus.recipientRequired;
+  }
+  return GiftStatus.valid;
+}
+
+class ReorderResult {
+  const ReorderResult({
+    required this.cart,
+    required this.addedItems,
+    required this.addedQuantity,
+    required this.skippedItems,
+  });
+
+  final CartEntity cart;
+
+  /// Distinct order lines merged into the cart.
+  final int addedItems;
+  final int addedQuantity;
+
+  /// Order lines skipped (no product code or bad quantity);
+  /// reported to the user, never silently dropped.
+  final int skippedItems;
+}
+
+/// Merges a past order's snapshot lines into [current],
+/// adding quantities for products already in the cart
+/// (matched by product code). Snapshot name/price/image are
+/// kept for newly added lines, exactly as ordered before.
+ReorderResult mergeReorder({
+  required CartEntity current,
+  required List<OrderProductModel> orderProducts,
+}) {
+  final items = current.cartItems
+      .map(
+        (item) => CartItemEntity(
+          productEntity: item.productEntity,
+          quantity: item.quantity,
+        ),
+      )
+      .toList();
+  var addedItems = 0;
+  var addedQuantity = 0;
+  var skipped = 0;
+  for (final product in orderProducts) {
+    if (product.code.trim().isEmpty || product.quantity <= 0) {
+      skipped++;
+      continue;
+    }
+    final index = items.indexWhere(
+      (item) => item.productEntity.code == product.code,
+    );
+    if (index >= 0) {
+      items[index].quantity += product.quantity;
+    } else {
+      items.add(
+        CartItemEntity(
+          productEntity: ProductEntity(
+            name: product.name,
+            id: product.code,
+            code: product.code,
+            description: '',
+            price: product.price,
+            isFeaturedItem: false,
+            imageURL: product.imageUrl.isEmpty
+                ? null
+                : product.imageUrl,
+            expiryMonth: 0,
+            numberOfCalories: 0,
+            uintAmount: 1,
+            reviews: const [],
+          ),
+          quantity: product.quantity,
+        ),
+      );
+    }
+    addedItems++;
+    addedQuantity += product.quantity;
+  }
+  return ReorderResult(
+    cart: CartEntity(items),
+    addedItems: addedItems,
+    addedQuantity: addedQuantity,
+    skippedItems: skipped,
+  );
+}
+
+double _round2(double value) =>
+    double.parse(value.toStringAsFixed(2));

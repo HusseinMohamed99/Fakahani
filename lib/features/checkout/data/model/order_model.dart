@@ -12,6 +12,13 @@ class OrderModel {
     required this.paymentMethod,
     required this.orderId,
     this.deliverySlot,
+    this.couponCode,
+    this.couponDiscount = 0,
+    this.pointsRedeemed = 0,
+    this.pointsEarned = 0,
+    this.isGift = false,
+    this.giftRecipientName,
+    this.giftMessage,
   });
 
   factory OrderModel.fromEntity(OrderEntity orderEntity) => OrderModel(
@@ -31,6 +38,17 @@ class OrderModel {
     // Cash on delivery is the only payment method.
     paymentMethod: 'Cash',
     deliverySlot: orderEntity.deliverySlot?.id,
+    couponCode: orderEntity.couponCode,
+    couponDiscount: orderEntity.breakdown.couponDiscount,
+    pointsRedeemed: orderEntity.pointsRedeemed,
+    pointsEarned: orderEntity.pointsEarned,
+    isGift: orderEntity.isGift,
+    giftRecipientName: orderEntity.isGift
+        ? orderEntity.giftRecipientName?.trim()
+        : null,
+    giftMessage: orderEntity.isGift
+        ? orderEntity.giftMessage?.trim()
+        : null,
   );
   final double totalPrice;
   final String uId;
@@ -43,6 +61,15 @@ class OrderModel {
   /// orders placed before delivery slots existed.
   final String? deliverySlot;
 
+  /// Additive Phase 4 PR2 fields; absent on older orders.
+  final String? couponCode;
+  final double couponDiscount;
+  final int pointsRedeemed;
+  final int pointsEarned;
+  final bool isGift;
+  final String? giftRecipientName;
+  final String? giftMessage;
+
   Map<String, dynamic> toJson() => {
     'orderId': orderId,
     'totalPrice': totalPrice,
@@ -53,5 +80,15 @@ class OrderModel {
     'orderProducts': orderProductModels.map((e) => e.toJson()).toList(),
     'paymentMethod': paymentMethod,
     if (deliverySlot != null) 'deliverySlot': deliverySlot,
+    if (couponCode != null && couponDiscount > 0)
+      'couponCode': couponCode,
+    if (couponDiscount > 0) 'couponDiscount': couponDiscount,
+    'pointsRedeemed': pointsRedeemed,
+    'pointsEarned': pointsEarned,
+    'isGift': isGift,
+    if (isGift && (giftRecipientName ?? '').isNotEmpty)
+      'giftRecipientName': giftRecipientName,
+    if (isGift && (giftMessage ?? '').isNotEmpty)
+      'giftMessage': giftMessage,
   };
 }

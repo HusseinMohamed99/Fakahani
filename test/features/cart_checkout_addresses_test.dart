@@ -74,6 +74,9 @@ class _FakeCartRepo implements CartRepo {
 
   @override
   Future<void> updateCartItemQuantity(CartItemEntity updatedItem) async {}
+
+  @override
+  Future<void> saveCart(CartEntity cartEntity) async {}
 }
 
 Widget _host(Widget child) {
