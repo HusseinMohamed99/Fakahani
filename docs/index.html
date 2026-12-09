@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فاكهاني — فاكهة طازة لحد بابك</title>
+<meta name="description" content="فاكهاني: فاكهة طازة توصلك لحد الباب، والدفع عند الاستلام. Fakahani: fresh fruit to your door, cash on delivery.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23A21CAF'/%3E%3Ctext x='50' y='72' font-size='58' font-weight='900' fill='white' text-anchor='middle' font-family='Tahoma,sans-serif'%3E%D9%81%3C/text%3E%3Ccircle cx='50' cy='26' r='7' fill='%23FACC15'/%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--magenta:#A21CAF;--plum:#4A044E;--yellow:#FACC15;--bg:#FDF4FF;--card:#fff;--text:#3B0764;--muted:#7E5A8A}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px}
+  header{background:linear-gradient(140deg,var(--magenta),var(--plum));color:#fff;padding:44px 0 52px;text-align:center}
+  .icon{width:104px;height:104px;border-radius:28px;background:var(--magenta);border:3px solid rgba(255,255,255,.55);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 16px;position:relative;
+    font-size:64px;font-weight:900;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+  .icon::after{content:"";position:absolute;top:14px;width:15px;height:15px;border-radius:50%;background:var(--yellow)}
+  h1{font-size:clamp(34px,8vw,54px);font-weight:900}
+  .tagline{font-size:clamp(16px,4.4vw,21px);opacity:.95;margin:6px auto 22px;max-width:560px}
+  .download{display:inline-block;background:var(--yellow);color:var(--plum);font-weight:900;font-size:18px;
+    padding:13px 34px;border-radius:999px;text-decoration:none}
+  .rating{margin-top:14px;font-size:14px;opacity:.9}
+  .lang{position:absolute;top:16px;inset-inline-end:16px;background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.6);
+    border-radius:999px;padding:6px 16px;font-weight:800;cursor:pointer;font-size:14px}
+  header{position:relative}
+  section{padding:38px 0 6px}
+  h2{font-size:clamp(23px,5.6vw,30px);font-weight:900;margin-bottom:16px}
+  h2 .hl{background:linear-gradient(transparent 60%,#FDE68A 60%);padding:0 4px}
+  .banner{background:linear-gradient(140deg,var(--magenta),var(--plum));color:#fff;border-radius:26px;
+    padding:30px 24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .banner .icon{margin:0;width:84px;height:84px;font-size:52px;border-radius:22px;flex:0 0 auto}
+  .banner h3{font-size:clamp(21px,5vw,28px);font-weight:900}
+  .banner p{opacity:.95;max-width:560px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}
+  .card{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(74,4,78,.08)}
+  .card h3{font-size:18px;font-weight:900;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:15px}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--yellow);margin-inline-end:8px}
+  ul{list-style:none}
+  ul li{background:var(--card);border-radius:14px;padding:12px 16px;margin-bottom:10px;box-shadow:0 6px 18px rgba(74,4,78,.06)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(74,4,78,.08)}
+  td{padding:13px 16px;border-bottom:1px solid #F5D0FE;font-size:15px;word-break:break-word}
+  td:first-child{font-weight:900;width:42%}
+  tr:last-child td{border-bottom:none}
+  footer{padding:40px 0 46px;text-align:center;color:var(--muted);font-size:14.5px}
+  footer a{color:var(--magenta);font-weight:800}
+  [data-en]{display:none}
+  html[lang="en"] [data-ar]{display:none}
+  html[lang="en"] [data-en]{display:revert}
+</style>
+</head>
+<body>
+<header>
+  <button class="lang" id="langBtn" type="button">English</button>
+  <div class="wrap">
+    <div class="icon" aria-hidden="true">ف</div>
+    <h1><span data-ar>فاكهاني</span><span data-en>Fakahani</span></h1>
+    <p class="tagline">
+      <span data-ar>فاكهة طازة من السوق لباب بيتك — والدفع عند الاستلام، من غير كارت.</span>
+      <span data-en>Fresh fruit from the market to your door — cash on delivery, no card needed.</span>
+    </p>
+    <span class="download"><span data-ar>قريبًا</span><span data-en>Coming soon</span></span>
+    <p class="rating"><span data-ar>لا توجد تقييمات بعد</span><span data-en>No ratings yet</span></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2><span class="hl"><span data-ar>ما الجديد في 2.0.0</span><span data-en>What's new in 2.0.0</span></span></h2>
+    <ul>
+      <li><span data-ar>هوية جديدة بالكامل، وعربي وإنجليزي بتبديل فعلي، ووضع فاتح وداكن.</span><span data-en>A brand-new identity, real Arabic/English switching, light and dark themes.</span></li>
+      <li><span data-ar>سلة الأسبوع الجاهزة، و«قطفة النهاردة»، وعروض موسمية.</span><span data-en>The ready-made weekly basket, harvest of today, and seasonal offers.</span></li>
+      <li><span data-ar>تتبع حالة الطلب، وكوبونات خصم، ونقاط ولاء، وإعادة طلب بضغطة واحدة.</span><span data-en>Live order tracking, coupons, loyalty points, and one-tap reorder.</span></li>
+      <li><span data-ar>عناوين محفوظة ومواعيد توصيل، وسعر نهائي واضح قبل تأكيد الطلب.</span><span data-en>Saved addresses, delivery slots, and a clear final price before you confirm.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="hl"><span data-ar>لمحة عن التطبيق</span><span data-en>A look at the app</span></span></h2>
+    <div class="banner">
+      <div class="icon" aria-hidden="true">ف</div>
+      <div>
+        <h3><span data-ar>فاكهاني — طازة النهاردة، تدفع عند الباب</span><span data-en>Fakahani — fresh today, pay at the door</span></h3>
+        <p><span data-ar>اتصفح فاكهة الموسم، اختار سلة الأسبوع أو كوّن طلبك، حدد عنوانك وميعاد التوصيل، وتابع طلبك لحد ما يوصلك.</span><span data-en>Browse seasonal fruit, pick the weekly basket or build your own order, choose your address and delivery slot, and track it to your door.</span></p>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="card"><h3><span class="dot"></span><span data-ar>بحث وفلترة وترتيب</span><span data-en>Search, filter, sort</span></h3><p><span data-ar>دوّر على فاكهتك بالاسم أو السعر أو التقييم، واعرف مصدرها ودرجة نضجها.</span><span data-en>Find fruit by name, price or rating, with origin and ripeness info.</span></p></div>
+      <div class="card"><h3><span class="dot"></span><span data-ar>سلة الأسبوع</span><span data-en>Weekly basket</span></h3><p><span data-ar>تشكيلة موسمية جاهزة بسعر واحد، توصلك في الميعاد اللي تختاره.</span><span data-en>A ready seasonal mix for one price, delivered in your chosen slot.</span></p></div>
+      <div class="card"><h3><span class="dot"></span><span data-ar>تتبع لحظي</span><span data-en>Live tracking</span></h3><p><span data-ar>من استلام الطلب لحد بابك، مع إشعارات بكل خطوة.</span><span data-en>From order received to your door, with a notification at every step.</span></p></div>
+      <div class="card"><h3><span class="dot"></span><span data-ar>كوبونات ونقاط</span><span data-en>Coupons &amp; points</span></h3><p><span data-ar>خصومات بكوبونات، ونقاط ولاء بتتحول لخصم في طلبك الجاي.</span><span data-en>Coupon discounts and loyalty points that become savings.</span></p></div>
+      <div class="card"><h3><span class="dot"></span><span data-ar>إهداء سلة</span><span data-en>Gift a basket</span></h3><p><span data-ar>ابعت سلة فاكهة للي تحبهم مع كارت رسالة منك.</span><span data-en>Send a fruit basket to someone you love, with your message card.</span></p></div>
+      <div class="card"><h3><span class="dot"></span><span data-ar>عربي وإنجليزي</span><span data-en>Arabic &amp; English</span></h3><p><span data-ar>واجهة كاملة باللغتين، ووضع فاتح وداكن على مزاجك.</span><span data-en>A full interface in both languages, light and dark themes.</span></p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="hl"><span data-ar>بيانات التطبيق</span><span data-en>App data</span></span></h2>
+    <table>
+      <tr><td><span data-ar>الإصدار</span><span data-en>Version</span></td><td>2.0.0</td></tr>
+      <tr><td><span data-ar>الحجم</span><span data-en>Size</span></td><td><span data-ar>يُقاس مع أول إصدار موقّع</span><span data-en>Measured with the first signed release</span></td></tr>
+      <tr><td><span data-ar>آخر تحديث</span><span data-en>Last update</span></td><td><span data-ar>قيد الإصدار</span><span data-en>Release in preparation</span></td></tr>
+      <tr><td><span data-ar>التنزيلات</span><span data-en>Downloads</span></td><td><span data-ar>لم يُنشر بعد</span><span data-en>Not published yet</span></td></tr>
+      <tr><td><span data-ar>التقييم</span><span data-en>Rating</span></td><td><span data-ar>لا توجد تقييمات بعد</span><span data-en>No ratings yet</span></td></tr>
+      <tr><td><span data-ar>الدفع</span><span data-en>Payment</span></td><td><span data-ar>عند الاستلام فقط</span><span data-en>Cash on delivery only</span></td></tr>
+      <tr><td><span data-ar>رسوم التوصيل</span><span data-en>Delivery fee</span></td><td><span data-ar>٦٠ جنيهًا ثابتة</span><span data-en>Flat 60 EGP</span></td></tr>
+      <tr><td><span data-ar>الإعلانات والمشتريات الداخلية</span><span data-en>Ads &amp; in-app purchases</span></td><td><span data-ar>لا إعلانات ولا مشتريات داخلية</span><span data-en>No ads, no in-app purchases</span></td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="hl"><span data-ar>بكل وضوح</span><span data-en>In plain words</span></span></h2>
+    <ul>
+      <li><span data-ar>الدفع نقدًا عند الاستلام فقط — التطبيق لا يطلب بيانات كارت ولا يخزنها.</span><span data-en>You pay cash on delivery only — the app never asks for or stores card details.</span></li>
+      <li><span data-ar>رسوم التوصيل ٦٠ جنيهًا ثابتة، والسعر النهائي بيظهر كامل قبل تأكيد الطلب.</span><span data-en>The delivery fee is a flat 60 EGP, and the full final price is shown before you confirm.</span></li>
+      <li><span data-ar>بنستخدم حسابك وعناوينك وطلباتك لتشغيل الخدمة بس، وتقدر تحذف حسابك من داخل التطبيق في أي وقت.</span><span data-en>Your account, addresses and orders are used only to run the service, and you can delete your account in the app at any time.</span></li>
+      <li><span data-ar>التطبيق لسه قيد الإصدار — زرار التنزيل هيشتغل أول ما النسخة الموقعة تجهز.</span><span data-en>The app is still being released — the download button goes live once the signed build is ready.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="hl"><span data-ar>الدعم</span><span data-en>Support</span></span></h2>
+    <p><span data-ar>لأي استفسار أو مشكلة، تواصل معنا عبر صفحة المشروع على GitHub:</span><span data-en>For questions or issues, reach us through the project page on GitHub:</span>
+    <a href="https://github.com/HusseinMohamed99/Fakhani">github.com/HusseinMohamed99/Fakhani</a></p>
+  </section>
+</main>
+
+<footer>
+  <span data-ar>فاكهاني © 2026 — فاكهة طازة، بكل وضوح.</span>
+  <span data-en>Fakahani © 2026 — fresh fruit, in plain words.</span>
+</footer>
+
+<script>
+  var btn = document.getElementById('langBtn');
+  btn.addEventListener('click', function () {
+    var html = document.documentElement;
+    var toEn = html.lang !== 'en';
+    html.lang = toEn ? 'en' : 'ar';
+    html.dir = toEn ? 'ltr' : 'rtl';
+    btn.textContent = toEn ? 'العربية' : 'English';
+    document.title = toEn ? 'Fakahani — Fresh fruit to your door' : 'فاكهاني — فاكهة طازة لحد بابك';
+  });
+</script>
+</body>
+</html>

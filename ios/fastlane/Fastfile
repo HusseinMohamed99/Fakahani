@@ -1,0 +1,25 @@
+# Fakahani iOS lanes. Signing requires the owner's Apple Developer account;
+# these lanes are ready but not run in CI.
+default_platform(:ios)
+
+platform :ios do
+  desc "Build an iOS release (no codesign) for verification"
+  lane :build do
+    sh("cd ../.. && flutter pub get")
+    sh("cd ../.. && flutter build ios --release --no-codesign")
+  end
+
+  desc "Build + upload to TestFlight (needs Apple signing set up on the Mac)"
+  lane :beta do
+    UI.user_error!("Set up Apple signing (team + certificates) before running beta") if ENV["APPLE_TEAM_ID"].nil?
+    sh("cd ../.. && flutter build ipa --release")
+    upload_to_testflight(skip_waiting_for_build_processing: true)
+  end
+
+  desc "Build + upload to the App Store (needs Apple signing set up on the Mac)"
+  lane :release do
+    UI.user_error!("Set up Apple signing (team + certificates) before running release") if ENV["APPLE_TEAM_ID"].nil?
+    sh("cd ../.. && flutter build ipa --release")
+    upload_to_app_store(skip_metadata: true, skip_screenshots: true)
+  end
+end

@@ -1,11 +1,9 @@
 name: fakahani
-version: "1.0.3+3"
+version: "2.0.0+4"
 publish_to: none
 environment:
   sdk: ^3.8.0
-description: Fakahani is a mobile application that provides a platform for users
-  to buy and sell products and services. It is a platform that connects buyers
-  and sellers in a secure and easy way.
+description: Fakahani (فاكهاني) — fresh fruit e-commerce app for Egypt, Arabic/English, cash on delivery.
 dependencies:
   bloc: ^9.0.0
   cached_network_image: ^3.4.1
