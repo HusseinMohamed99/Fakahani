@@ -1,19 +1,14 @@
-import 'package:fakahani/core/config/app_config.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
-import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
-import 'package:fakahani/core/helpers/functions/app_logs.dart';
 import 'package:fakahani/core/helpers/responsive/spacing.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
-import 'package:fakahani/features/checkout/domain/entities/paypal_payment_entity/paypal_payment_entity.dart';
 import 'package:fakahani/features/checkout/presentation/logic/order_cubit/order_cubit.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_steps.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_steps_page_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_paypal_payment/flutter_paypal_payment.dart';
 
 class CheckOutViewBody extends StatefulWidget {
   const CheckOutViewBody({super.key});
@@ -95,7 +90,7 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
             } else if (currentStepPage == 1) {
               _handleAddressSectionValidation(context);
             } else {
-              _processPayment(context);
+              _placeOrder(context);
             }
           },
         ),
@@ -122,7 +117,7 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
       case 1:
         return context.localization.next;
       case 2:
-        return 'الدفع عبر PayPal';
+        return 'تأكيد الطلب';
       default:
         return context.localization.next;
     }
@@ -141,41 +136,11 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
     }
   }
 
-  void _processPayment(BuildContext context) {
-    if (!AppConfig.hasPaypalCredentials) {
-      context.showSnackBar('الدفع عبر PayPal غير مهيأ حاليًا');
-      return;
-    }
+  Future<void> _placeOrder(BuildContext context) async {
+    // Cash on delivery is the only payment method: placing the order
+    // is the final step, with no online payment gateway involved.
     final orderEntity = context.read<OrderEntity>();
-    final PaypalPaymentEntity paypalPaymentEntity =
-        PaypalPaymentEntity.fromEntity(orderEntity);
-    AppLogs.infoLog(paypalPaymentEntity.toJson().toString());
     final addOrderCubit = context.read<OrderCubit>();
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder:
-            (BuildContext context) => PaypalCheckoutView(
-              sandboxMode: true,
-              clientId: AppConfig.paypalClientId,
-              secretKey: AppConfig.paypalSecretKey,
-              transactions: [paypalPaymentEntity.toJson()],
-              note: 'Contact us for any questions on your order.',
-              onSuccess: (Map params) async {
-                context.pop();
-                context.showSnackBar('تمت عملية الدفع بنجاح');
-                AppLogs.successLog('onSuccess: $params');
-                await addOrderCubit.addOrder(orderEntity: orderEntity);
-              },
-              onError: (error) {
-                AppLogs.errorLog(error.toString());
-                context.showSnackBar('لقد حدث خطأ أثناء عملية الدفع');
-                context.pop();
-              },
-              onCancel: () {
-                AppLogs.closeLog('cancelled:');
-              },
-            ),
-      ),
-    );
+    await addOrderCubit.addOrder(orderEntity: orderEntity);
   }
 }

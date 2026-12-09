@@ -6,9 +6,7 @@ platform :android do
     sh("flutter clean")
     sh("flutter pub get")
     sh("flutter build apk --release --no-tree-shake-icons " \
-         "--dart-define=PAYPAL_CLIENT_ID=#{ENV['PAYPAL_CLIENT_ID']} " \
-         "--dart-define=PAYPAL_SECRET_KEY=#{ENV['PAYPAL_SECRET_KEY']} " \
-         "--dart-define=WEB_CLIENT_ID=#{ENV['WEB_CLIENT_ID']} " \
+                 "--dart-define=WEB_CLIENT_ID=#{ENV['WEB_CLIENT_ID']} " \
          "--dart-define=IOS_CLIENT_ID=#{ENV['IOS_CLIENT_ID']}")
     
     firebase_app_distribution(

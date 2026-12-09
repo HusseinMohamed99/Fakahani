@@ -1,4 +1,3 @@
-import 'package:fakahani/core/config/app_config.dart';
 import 'package:fakahani/core/helpers/validations/validation_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -30,14 +29,6 @@ void main() {
       expect(ValidationManager.hasNumber('abc1'), isTrue);
       expect(ValidationManager.hasSpecialCharacter('abc!'), isTrue);
       expect(ValidationManager.hasSpecialCharacter('abc1'), isFalse);
-    });
-  });
-
-  group('AppConfig', () {
-    test('PayPal is unconfigured without dart-define credentials', () {
-      // CI runs tests without --dart-define secrets, so checkout must
-      // report itself unconfigured instead of opening with empty keys.
-      expect(AppConfig.hasPaypalCredentials, isFalse);
     });
   });
 }

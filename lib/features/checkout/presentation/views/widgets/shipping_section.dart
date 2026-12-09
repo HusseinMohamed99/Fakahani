@@ -18,7 +18,7 @@ class ShippingSection extends StatefulWidget {
 
 class _ShippingSectionState extends State<ShippingSection>
     with AutomaticKeepAliveClientMixin {
-  int selectedIndex = -1;
+  int selectedIndex = 0;
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -35,18 +35,6 @@ class _ShippingSectionState extends State<ShippingSection>
             selectedIndex = 0;
             setState(() {});
             orderEntity.payWithCash = true;
-          },
-        ),
-        verticalSpacing(kSpacingDefault),
-        ShippingItem(
-          title: 'الدفع اونلاين',
-          subTitle: 'يرجي تحديد طريقه الدفع',
-          price: orderEntity.cartEntity.calculateTotalPrice().toString(),
-          isSelected: selectedIndex == 1,
-          onTap: () {
-            selectedIndex = 1;
-            setState(() {});
-            orderEntity.payWithCash = false;
           },
         ),
       ],
