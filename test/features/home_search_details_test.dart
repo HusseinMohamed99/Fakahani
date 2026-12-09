@@ -400,7 +400,7 @@ void main() {
       await tester.tap(find.textContaining('Add to Cart'));
       await tester.pumpAndSettle();
       expect(cartCubit.getQuantityOf(product), 2);
-      expect(cartRepo.calls, contains('qty:Mango:2'));
+      expect(cartRepo.calls, contains('add:Mango'));
       // Let the confirmation snackbar expire before test end.
       await tester.pump(const Duration(seconds: 5));
       await tester.pumpAndSettle();

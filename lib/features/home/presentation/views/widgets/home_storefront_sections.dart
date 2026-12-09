@@ -10,7 +10,7 @@ import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
 import 'package:fakahani/core/widgets/product_labels.dart';
-import 'package:fakahani/core/widgets/products_grid_view.dart';
+import 'package:fakahani/core/widgets/product_grid_skeleton.dart';
 import 'package:fakahani/core/widgets/storefront_product_card.dart';
 import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
