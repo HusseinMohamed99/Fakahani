@@ -191,7 +191,7 @@ class _BasketDetails extends StatelessWidget {
               children: [
                 Text(localization.basket_stored_price),
                 Text(
-                  '${formatPriceValue(storedPrice)} '
+                  '${formatPriceValue(storedPrice!)} '
                   '${localization.egp}',
                 ),
               ],
