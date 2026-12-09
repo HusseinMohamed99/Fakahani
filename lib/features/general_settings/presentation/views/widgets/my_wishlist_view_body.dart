@@ -1,7 +1,9 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/logic/product_filter/product_filter.dart';
 import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
 import 'package:fakahani/core/logic/products_cubit/products_state.dart';
+import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/widgets/app_state_view.dart';
 import 'package:fakahani/core/widgets/product_grid_skeleton.dart';
@@ -33,6 +35,9 @@ class MyWishlistViewBody extends StatelessWidget {
                       icon: Icons.favorite_border,
                       title: localization.favorites,
                       message: localization.no_products_yet,
+                      actionLabel: localization.shop_now,
+                      onAction: () =>
+                          context.pushNamed(Routes.bestSellingView),
                     ),
                   );
                 }

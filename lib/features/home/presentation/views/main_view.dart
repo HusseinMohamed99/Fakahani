@@ -36,7 +36,10 @@ class _MainViewState extends State<MainView> {
       value: isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: Scaffold(
         body: SafeArea(
-          child: MainViewBodyBlocListener(currentViewIndex: currentViewIndex),
+          child: MainViewBodyBlocListener(
+            currentViewIndex: currentViewIndex,
+            onBrowseFromCart: () => _onItemTapped(0),
+          ),
         ),
         bottomNavigationBar: BlocBuilder<CartCubit, CartState>(
           builder: (context, state) {

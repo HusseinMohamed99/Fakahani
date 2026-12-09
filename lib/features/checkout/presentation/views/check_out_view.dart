@@ -1,8 +1,8 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
-import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/functions/get_user.dart';
-import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
+import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/widgets/custom_secondary_app_bar.dart';
+import 'package:fakahani/features/checkout/data/checkout_local_store.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/shipping_address_entity.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/add_order_cubit_bloc_builder.dart';
@@ -13,6 +13,7 @@ import 'package:provider/provider.dart';
 
 class CheckOutView extends StatefulWidget {
   const CheckOutView({super.key, required this.cartEntity});
+
   final CartEntity cartEntity;
 
   @override
@@ -20,15 +21,23 @@ class CheckOutView extends StatefulWidget {
 }
 
 class _CheckOutViewState extends State<CheckOutView> {
-  late OrderEntity orderEntity;
+  late final OrderEntity orderEntity;
 
   @override
   void initState() {
     super.initState();
+    // Restore the last delivery slot and the default saved
+    // address (both local) so checkout starts prefilled; the
+    // user can still change either in its step.
+    final savedAddress = SavedAddressesStore().selected;
     orderEntity = OrderEntity(
       userID: getUser().uId,
       widget.cartEntity,
-      shippingAddressEntity: ShippingAddressEntity(),
+      payWithCash: true,
+      shippingAddressEntity:
+          savedAddress?.toShippingAddressEntity() ??
+              ShippingAddressEntity(),
+      deliverySlot: DeliverySlotStore().restore(),
     );
   }
 
@@ -42,10 +51,13 @@ class _CheckOutViewState extends State<CheckOutView> {
       body: Provider.value(
         value: orderEntity,
         child: const SafeArea(
-          child: AddOrderCubitBlocBuilder(child: CheckOutViewBody()),
-        ).allPadding(
-          vPadding: kPaddingDefaultVertical,
-          hPadding: kPaddingDefaultHorizontal,
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSpacing.pageHorizontal,
+              vertical: AppSpacing.md,
+            ),
+            child: AddOrderCubitBlocBuilder(child: CheckOutViewBody()),
+          ),
         ),
       ),
     );

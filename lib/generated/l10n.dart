@@ -1383,6 +1383,181 @@ class S {
     return Intl.message('Write a Review', name: 'write_review', desc: '', args: []);
   }
 
+  /// `Add Address`
+  String get add_address {
+    return Intl.message('Add Address', name: 'add_address', desc: '', args: []);
+  }
+
+  /// `Address saved`
+  String get address_saved {
+    return Intl.message('Address saved', name: 'address_saved', desc: '', args: []);
+  }
+
+  /// `Cart cleared`
+  String get cart_cleared {
+    return Intl.message('Cart cleared', name: 'cart_cleared', desc: '', args: []);
+  }
+
+  /// `Cash on Delivery`
+  String get cash_on_delivery {
+    return Intl.message('Cash on Delivery', name: 'cash_on_delivery', desc: '', args: []);
+  }
+
+  /// `Pay in cash when your order arrives`
+  String get cash_on_delivery_message {
+    return Intl.message('Pay in cash when your order arrives', name: 'cash_on_delivery_message', desc: '', args: []);
+  }
+
+  /// `Checkout`
+  String get checkout {
+    return Intl.message('Checkout', name: 'checkout', desc: '', args: []);
+  }
+
+  /// `Choose a Saved Address`
+  String get choose_saved_address {
+    return Intl.message('Choose a Saved Address', name: 'choose_saved_address', desc: '', args: []);
+  }
+
+  /// `Clear Cart`
+  String get clear_cart {
+    return Intl.message('Clear Cart', name: 'clear_cart', desc: '', args: []);
+  }
+
+  /// `Remove all items from your cart?`
+  String get clear_cart_confirmation {
+    return Intl.message('Remove all items from your cart?', name: 'clear_cart_confirmation', desc: '', args: []);
+  }
+
+  /// `Confirm Order`
+  String get confirm_order {
+    return Intl.message('Confirm Order', name: 'confirm_order', desc: '', args: []);
+  }
+
+  /// `Delete`
+  String get delete {
+    return Intl.message('Delete', name: 'delete', desc: '', args: []);
+  }
+
+  /// `Delete Address`
+  String get delete_address {
+    return Intl.message('Delete Address', name: 'delete_address', desc: '', args: []);
+  }
+
+  /// `Delete this saved address?`
+  String get delete_address_confirmation {
+    return Intl.message('Delete this saved address?', name: 'delete_address_confirmation', desc: '', args: []);
+  }
+
+  /// `Delivery Address`
+  String get delivery_address {
+    return Intl.message('Delivery Address', name: 'delivery_address', desc: '', args: []);
+  }
+
+  /// `Delivery Fee`
+  String get delivery_fee {
+    return Intl.message('Delivery Fee', name: 'delivery_fee', desc: '', args: []);
+  }
+
+  /// `Delivery Time`
+  String get delivery_time {
+    return Intl.message('Delivery Time', name: 'delivery_time', desc: '', args: []);
+  }
+
+  /// `Edit`
+  String get edit {
+    return Intl.message('Edit', name: 'edit', desc: '', args: []);
+  }
+
+  /// `Edit Address`
+  String get edit_address {
+    return Intl.message('Edit Address', name: 'edit_address', desc: '', args: []);
+  }
+
+  /// `Email cannot be changed here`
+  String get email_read_only_note {
+    return Intl.message('Email cannot be changed here', name: 'email_read_only_note', desc: '', args: []);
+  }
+
+  /// `Add some fresh fruit to get started`
+  String get empty_cart_message {
+    return Intl.message('Add some fresh fruit to get started', name: 'empty_cart_message', desc: '', args: []);
+  }
+
+  /// `Minimum order is`
+  String get min_order_notice {
+    return Intl.message('Minimum order is', name: 'min_order_notice', desc: '', args: []);
+  }
+
+  /// `No saved addresses yet`
+  String get no_saved_addresses {
+    return Intl.message('No saved addresses yet', name: 'no_saved_addresses', desc: '', args: []);
+  }
+
+  /// `Could not place the order`
+  String get order_failed {
+    return Intl.message('Could not place the order', name: 'order_failed', desc: '', args: []);
+  }
+
+  /// `Order Placed Successfully`
+  String get order_success {
+    return Intl.message('Order Placed Successfully', name: 'order_success', desc: '', args: []);
+  }
+
+  /// `We will deliver it at your chosen time. Pay in cash on delivery.`
+  String get order_success_message {
+    return Intl.message('We will deliver it at your chosen time. Pay in cash on delivery.', name: 'order_success_message', desc: '', args: []);
+  }
+
+  /// `Order Summary`
+  String get order_summary {
+    return Intl.message('Order Summary', name: 'order_summary', desc: '', args: []);
+  }
+
+  /// `Password must be at least 6 characters`
+  String get password_too_short {
+    return Intl.message('Password must be at least 6 characters', name: 'password_too_short', desc: '', args: []);
+  }
+
+  /// `Payment Method`
+  String get payment_method {
+    return Intl.message('Payment Method', name: 'payment_method', desc: '', args: []);
+  }
+
+  /// `Profile updated`
+  String get profile_updated {
+    return Intl.message('Profile updated', name: 'profile_updated', desc: '', args: []);
+  }
+
+  /// `This field is required`
+  String get required_field {
+    return Intl.message('This field is required', name: 'required_field', desc: '', args: []);
+  }
+
+  /// `Save this address for next time`
+  String get save_address_for_next_time {
+    return Intl.message('Save this address for next time', name: 'save_address_for_next_time', desc: '', args: []);
+  }
+
+  /// `Saved Addresses`
+  String get saved_addresses {
+    return Intl.message('Saved Addresses', name: 'saved_addresses', desc: '', args: []);
+  }
+
+  /// `Subtotal`
+  String get subtotal {
+    return Intl.message('Subtotal', name: 'subtotal', desc: '', args: []);
+  }
+
+  /// `Today`
+  String get today {
+    return Intl.message('Today', name: 'today', desc: '', args: []);
+  }
+
+  /// `Tomorrow`
+  String get tomorrow {
+    return Intl.message('Tomorrow', name: 'tomorrow', desc: '', args: []);
+  }
+
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

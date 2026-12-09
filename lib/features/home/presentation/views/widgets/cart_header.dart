@@ -1,36 +1,35 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
-import 'package:fakahani/core/theming/color_manager/color_manager.dart';
-import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/core/theming/app_colors.dart';
+import 'package:fakahani/core/theming/app_spacing.dart';
+import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+/// Magenta count banner at the top of the cart.
 class CartHeader extends StatelessWidget {
   const CartHeader({super.key, required this.itemCount});
+
   final num itemCount;
+
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     return Container(
-      height: 41.h,
-      alignment: Alignment.center,
-      padding: const EdgeInsets.symmetric(horizontal: 91, vertical: 10),
-      clipBehavior: Clip.antiAlias,
-      decoration: const BoxDecoration(color: ColorManager.lighterGreen),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            context.localization.you_have,
-            style: TextStyleManager.regular13(context: context).copyWith(
-              color: ColorManager.primaryGreen,
-            ),
-          ),
-          Text(
-            ' $itemCount ${context.localization.products_item}',
-            style: TextStyleManager.regular13(context: context).copyWith(
-              color: ColorManager.primaryGreen,
-            ),
-          ),
-        ],
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm,
+      ),
+      decoration: BoxDecoration(
+        color: colors.primaryContainer,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+      ),
+      child: Text(
+        '${context.localization.you_have} $itemCount '
+        '${context.localization.products_item}',
+        textAlign: TextAlign.center,
+        style: context.textStyles.labelLarge.copyWith(
+          color: colors.onPrimaryContainer,
+        ),
       ),
     );
   }
