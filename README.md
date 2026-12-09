@@ -1,87 +1,55 @@
-# Fakahani - E-Commerce Fruit App
+# Fakahani — فاكهاني
 
-Welcome to **Fakahani**, the ultimate E-commerce fruit app! Fakahani makes browsing, purchasing, and managing your fruit-related orders easier than ever with a smooth and user-friendly interface. Experience hassle-free fruit shopping with secure login options, flexible payment methods, real-time order tracking, and more.
+تطبيق فاكهة مصري: فاكهة طازة توصلك لحد الباب، والدفع عند الاستلام.
+A fresh-fruit e-commerce app for Egypt — Arabic/English, cash on delivery.
 
-[![forthebadge](https://forthebadge.com/images/badges/made-with-flutter.svg)](https://flutter.dev/)
+Version **2.0.0+4** · Package `com.hsmsoftware.fakahani` · Flutter + Cubit
 
-## Languages and Technologies
+## ما يقدمه التطبيق / Features
 
-![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white)
-![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white)
+- تصفح وبحث وفلترة وترتيب، وتصنيفات وعروض موسمية و«قطفة النهاردة».
+- سلة الأسبوع الجاهزة، وكوبونات خصم، ونقاط ولاء، وإهداء سلة.
+- عناوين محفوظة ومواعيد توصيل، وسعر نهائي واضح قبل التأكيد
+  (الدفع عند الاستلام فقط، رسوم توصيل ثابتة ٦٠ جنيهًا).
+- تتبع حالة الطلب، إشعارات، إلغاء/تعديل قبل التحضير، إعادة طلب سابق.
+- عربي/إنجليزي، وضع فاتح وداكن، حذف الحساب من داخل التطبيق.
+- لوحة إدارة بسيطة (للحسابات المصرّح لها فقط) للمنتجات والطلبات والكوبونات.
 
-![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)
+## التقنية / Tech
 
-![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white)
+- Flutter, Dart, Cubit (flutter_bloc) + get_it
+- Firebase Auth, Cloud Firestore, Firebase Cloud Messaging,
+  Firebase Remote Config (force-update / maintenance gate)
+- Sentry (DSN via `--dart-define=SENTRY_DSN=...` only, never in code)
+- cached_network_image + shimmer for product photography
+- GitHub Actions CI (analyze + test) and Fastlane lanes
 
-## Features
+> ملحوظة صادقة: لا يوجد دفع إلكتروني في التطبيق حاليًا — الدفع عند الاستلام فقط.
+> Honest note: there is no online payment in the app today — cash on delivery only.
 
-### 1. **Sign In with Google, Apple, and Facebook**
+## التشغيل / Run
 
-- Users can sign in using their Google, Apple, or Facebook accounts for a seamless and secure login process.
+```sh
+flutter pub get
+flutter run \
+  --dart-define=WEB_CLIENT_ID=<google-web-client-id> \
+  --dart-define=IOS_CLIENT_ID=<google-ios-client-id> \
+  --dart-define=SENTRY_DSN=<optional-sentry-dsn>
+```
 
-### 2. **Search and Filter**
+Firebase configuration files (`google-services.json`,
+`GoogleService-Info.plist`) belong to the owner's Firebase project and are
+registered for `com.hsmsoftware.fakahani`.
 
-- Quickly search for your favourite fruits or filter by categories,
-     price, and more to find exactly what you're looking for.
+## الإصدار / Release
 
-### 3. **Notifications**
+- Android: `cd android && bundle exec fastlane android build|beta|release`
+- iOS: `cd ios && bundle exec fastlane ios build|beta|release`
+- App Distribution needs `FIREBASE_ANDROID_APP_ID` and
+  `FIREBASE_CLI_TOKEN` in the environment / CI secrets.
+- Launcher icons: `python3 tool/generate_app_icons.py`
+  (source: `assets/icon/app_icon.svg`).
 
-- Stay updated with real-time notifications for:
-- Order Status
-- New arrivals
-- Special promotions and discounts
+## التواصل / Contact
 
-### 4. **Cart**
-
-- Add fruits to your cart and view the total price. You can easily edit the cart before proceeding to checkout.
-
-### 5. **Review**
-
-- After purchasing, leave ratings and reviews for products to help other customers make informed decisions.
-
-### 6. **Payment Options**
-
-- Choose from various secure payment methods:
-- **Visa**
-- **Mastercard**
-- **PayPal**
-- **Apple Pay**
-
-### 7. **Tracking Order**
-
-- Track your order status from purchase to delivery in real time.
-
-### 8. **Theming**
-
-- Customize your app’s look with different themes, including:
-- **Light mode** for a vibrant interface
-- **Dark mode** for a sleek and modern experience
-
-### 9. **Localization**
-
-- The app supports multiple languages, making it accessible to users from different regions.
-
-### 10. **Wishlist**
-
-- Add your favourite fruits to the wishlist and purchase them later when you are ready.
-
-## 🛠️ Technologies Used
-
-- **📱 Flutter**: A cross-platform framework for building natively compiled applications.
-- **👩‍💻 Dart** Programming languages used for development.
-- **📊 Firebase Authentication**: For easy and secure login using Google, Apple, and Facebook.
-- **💳 Stripe & PayPal SDK**: For payment processing.
-- **✉ Firebase Cloud Messaging (FCM)**: To send real-time notifications.
-- **🔵 Bloc/Cubit**: State management for managing app state.
-- **🌐 Dio** and **Retrofit**: For handling API requests and responses.
-- **🚀 CI/CD**: with Firebase App Distribution, Fastlane, and GitHub Actions: Streamlined the development process by automating workflows and deployments.
-- **🍓 Flutter flavors**: Seamlessly adapted the app for various environments.
-
-## 📞 Contact
-
-For any inquiries or support, feel free to reach out:
-
-- Email: <hussein.mohmed1907@gmail.com>
-
-- GitHub: <https://github.com/HusseinMohamed99/Fakahani>
+- GitHub: <https://github.com/HusseinMohamed99/Fakhani>

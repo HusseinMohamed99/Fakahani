@@ -1,21 +1,52 @@
+# Fakahani Android lanes. All secrets come from the environment / CI secrets.
+# Nothing secret is stored in this repo.
 default_platform(:android)
 
+def dart_defines
+  defines = []
+  %w[WEB_CLIENT_ID IOS_CLIENT_ID SENTRY_DSN].each do |key|
+    value = ENV[key]
+    defines << "--dart-define=#{key}=#{value}" if value && !value.empty?
+  end
+  defines.join(" ")
+end
+
 platform :android do
-  desc "Lane for Android Firebase App Distribution"
-  lane :firebase_distribution do
-    sh("flutter clean")
-    sh("flutter pub get")
-    sh("flutter build apk --release --no-tree-shake-icons " \
-                 "--dart-define=WEB_CLIENT_ID=#{ENV['WEB_CLIENT_ID']} " \
-         "--dart-define=IOS_CLIENT_ID=#{ENV['IOS_CLIENT_ID']}")
-    
+  desc "Build a release APK"
+  lane :build do
+    sh("cd ../.. && flutter pub get")
+    sh("cd ../.. && flutter build apk --release #{dart_defines}")
+  end
+
+  desc "Build + upload to Firebase App Distribution (needs FIREBASE_ANDROID_APP_ID + FIREBASE_CLI_TOKEN env)"
+  lane :beta do
+    app_id = ENV["FIREBASE_ANDROID_APP_ID"]
+    token = ENV["FIREBASE_CLI_TOKEN"]
+    UI.user_error!("Set FIREBASE_ANDROID_APP_ID (from the new Firebase project)") if app_id.nil? || app_id.empty?
+    UI.user_error!("Set FIREBASE_CLI_TOKEN in the environment / CI secrets") if token.nil? || token.empty?
+    build
     firebase_app_distribution(
-      app: "1:993626480061:android:a73e2f88dc6701ee0d06d4",
-      firebase_cli_token: ENV["FIREBASE_CLI_TOKEN"],
+      app: app_id,
+      firebase_cli_token: token,
       android_artifact_type: "APK",
-      android_artifact_path: "build/app/outputs/flutter-apk/app-release.apk",
-      testers: "hussein.mohmed1907@gmail.com",
+      android_artifact_path: "../build/app/outputs/flutter-apk/app-release.apk",
+      testers: ENV["FIREBASE_TESTERS"] || "",
       release_notes: ENV["RELEASE_NOTES"] || "Internal testing build"
     )
+  end
+
+  desc "Alias for beta (existing distribution workflow)"
+  lane :firebase_distribution do
+    beta
+  end
+
+  desc "Build a signed release AAB (signing via android/key.properties, never in repo)"
+  lane :release do
+    unless File.exist?(File.expand_path("../key.properties", __dir__))
+      UI.user_error!("android/key.properties is missing - create the release keystore outside the repo first")
+    end
+    sh("cd ../.. && flutter pub get")
+    sh("cd ../.. && flutter build appbundle --release #{dart_defines}")
+    UI.success("AAB: build/app/outputs/bundle/release/app-release.aab")
   end
 end
