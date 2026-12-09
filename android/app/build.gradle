@@ -50,9 +50,12 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-         signingConfig= signingConfigs.release
+            // Release signing reads android/key.properties (storePassword,
+            // keyPassword, keyAlias, storeFile relative to android/app).
+            // Without key.properties, fall back to debug signing so local
+            // and CI builds still work; never ship a debug-signed build.
+            signingConfig = keystorePropertiesFile.exists() ?
+                    signingConfigs.release : signingConfigs.debug
            minifyEnabled false
         shrinkResources false
         }

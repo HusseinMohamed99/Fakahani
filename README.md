@@ -52,4 +52,4 @@ registered for `com.hsmsoftware.fakahani`.
 
 ## التواصل / Contact
 
-- GitHub: <https://github.com/HusseinMohamed99/Fakhani>
+- GitHub: <https://github.com/HusseinMohamed99/Fakahani>
