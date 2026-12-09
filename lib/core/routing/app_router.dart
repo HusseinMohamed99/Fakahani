@@ -26,6 +26,7 @@ import 'package:fakahani/features/home/presentation/views/best_selling_view.dart
 import 'package:fakahani/features/home/presentation/views/cart_view.dart';
 import 'package:fakahani/features/home/presentation/views/main_view.dart';
 import 'package:fakahani/features/home/presentation/views/products_details_view.dart';
+import 'package:fakahani/features/home/presentation/views/weekly_basket_view.dart';
 import 'package:fakahani/features/notifications/presentation/logic/notifications_cubit.dart';
 import 'package:fakahani/features/notifications/presentation/views/notifications_view.dart';
 import 'package:fakahani/features/on_boarding/presentation/views/on_boarding_view.dart';
@@ -171,6 +172,23 @@ class AppRouters {
               child: const NotificationsView(),
             );
           },
+        );
+      case Routes.weeklyBasketView:
+        return MaterialPageRoute(
+          builder:
+              (_) => MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (context) =>
+                        getIt<ProductsCubit>()..getHomeProducts(),
+                  ),
+                  BlocProvider(
+                    create: (context) =>
+                        CartCubit(getIt<CartRepo>())..fetchCart(),
+                  ),
+                ],
+                child: const WeeklyBasketView(),
+              ),
         );
       case Routes.cartView:
         return MaterialPageRoute(

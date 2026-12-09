@@ -17,6 +17,7 @@ class ReviewListView extends StatelessWidget {
         ratting: productEntity.reviews[index].ratting,
         date: productEntity.reviews[index].date,
         reviewDescription: productEntity.reviews[index].reviewDescription,
+        photoUrl: productEntity.reviews[index].photoUrl,
       ),
       separatorBuilder: (context, index) => verticalSpacing(kSpacingDefault),
       itemCount: productEntity.reviews.length,

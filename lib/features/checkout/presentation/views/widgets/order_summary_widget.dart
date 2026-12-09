@@ -4,6 +4,7 @@ import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/app_section_header.dart';
+import 'package:fakahani/core/widgets/product_labels.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/cart_price_breakdown.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/delivery_slot_selector.dart';
@@ -39,11 +40,27 @@ class OrderSummaryWidget extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: Text(
-                        '${item.productEntity.name} × ${item.quantity}',
-                        style: context.textStyles.bodyMedium,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                      child: Column(
+                        crossAxisAlignment:
+                            CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${item.productEntity.name} '
+                            '× ${item.quantity}',
+                            style: context.textStyles.bodyMedium,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          Text(
+                            '${ripenessLabel(context, item.ripeness)}'
+                            ' · ${unitLabel(context, item.effectiveUnit)}',
+                            style: context.textStyles.bodySmall
+                                .copyWith(
+                              color: context
+                                  .colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     Gaps.w12,

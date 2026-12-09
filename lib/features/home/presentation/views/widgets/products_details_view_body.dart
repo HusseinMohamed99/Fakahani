@@ -1,7 +1,9 @@
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/entities/product_options.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
+import 'package:fakahani/core/logic/product_extras/product_extras.dart';
 import 'package:fakahani/core/logic/product_filter/product_filter.dart';
 import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
 import 'package:fakahani/core/logic/products_cubit/products_state.dart';
@@ -12,6 +14,7 @@ import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/app_button.dart';
 import 'package:fakahani/core/widgets/app_section_header.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
+import 'package:fakahani/core/widgets/product_labels.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_state.dart';
 import 'package:flutter/material.dart';
@@ -35,6 +38,8 @@ class _ProductsDetailsViewBodyState
     extends State<ProductsDetailsViewBody> {
   int _quantity = 1;
   late bool _isFavorite;
+  RipenessChoice _ripeness = RipenessChoice.readyToEat;
+  ProductUnit? _unit;
 
   ProductEntity get product => widget.productEntity;
 
@@ -88,27 +93,55 @@ class _ProductsDetailsViewBodyState
                   Gaps.h8,
                   _ratingRow(context),
                   Gaps.h12,
-                  Row(
-                    children: [
-                      Text(
-                        '${formatPriceValue(product.price)} '
-                        '${localization.egp}',
-                        style: context.textStyles.price.copyWith(
+                  _priceRow(context),
+                  if (harvestOriginLabel(context, product) !=
+                      null) ...[
+                    Gaps.h8,
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.eco_outlined,
+                          size: 18,
                           color: colors.primary,
-                          fontSize: 22,
                         ),
-                      ),
-                      Gaps.w8,
-                      Text(
-                        '/ ${localization.kilo} · '
-                        '${product.uintAmount} ${localization.grams}',
-                        style: context.textStyles.bodyMedium.copyWith(
-                          color: colors.onSurfaceVariant,
+                        Gaps.w4,
+                        Expanded(
+                          child: Text(
+                            harvestOriginLabel(context, product)!,
+                            style: context.textStyles.bodyMedium
+                                .copyWith(
+                              color: colors.primary,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
+                      ],
+                    ),
+                  ],
+                  if (offerCountdownLabel(context, product) !=
+                      null) ...[
+                    Gaps.h8,
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.timer_outlined,
+                          size: 18,
+                          color: colors.primary,
+                        ),
+                        Gaps.w4,
+                        Text(
+                          offerCountdownLabel(context, product)!,
+                          style: context.textStyles.bodyMedium
+                              .copyWith(
+                            color: colors.primary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                   Gaps.h20,
+                  _choicesSection(context),
                   _infoTiles(context),
                   if (product.description.trim().isNotEmpty) ...[
                     Gaps.h24,
@@ -122,6 +155,8 @@ class _ProductsDetailsViewBodyState
                     ),
                   ],
                   Gaps.h24,
+                  _tipsSection(context),
+                  Gaps.h24,
                   _reviewsSection(context),
                   Gaps.h24,
                 ],
@@ -131,6 +166,174 @@ class _ProductsDetailsViewBodyState
           ],
         ),
       ),
+    );
+  }
+
+  ProductUnit get _selectedUnit =>
+      _unit ?? product.defaultUnit;
+
+  double get _selectedUnitPrice =>
+      priceForUnit(product, _selectedUnit);
+
+  Widget _priceRow(BuildContext context) {
+    final localization = context.localization;
+    final colors = context.colors;
+    final options = unitPriceOptions(product);
+    final offerLive = hasActiveOffer(product) &&
+        effectivePrice(product) < product.price;
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.xxs,
+      children: [
+        Text(
+          '${formatPriceValue(_selectedUnitPrice)} '
+          '${localization.egp}',
+          style: context.textStyles.price.copyWith(
+            color: colors.primary,
+            fontSize: 22,
+          ),
+        ),
+        if (offerLive)
+          Text(
+            '${formatPriceValue(product.price)} '
+            '${localization.egp}',
+            style: context.textStyles.bodyMedium.copyWith(
+              color: colors.onSurfaceVariant,
+              decoration: TextDecoration.lineThrough,
+            ),
+          ),
+        Text(
+          options.length > 1
+              ? perUnitLabel(context, _selectedUnit)
+              : '/ ${localization.kilo} · '
+                  '${product.uintAmount} ${localization.grams}',
+          style: context.textStyles.bodyMedium.copyWith(
+            color: colors.onSurfaceVariant,
+          ),
+        ),
+        if (options.length == 1 &&
+            (product.pricePerKg != null ||
+                product.pricePerPiece != null))
+          Text(
+            perUnitLabel(context, options.first.unit),
+            style: context.textStyles.bodyMedium.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// Unit choice (only when both prices are stored) and
+  /// ripeness choice; both are stored on the cart line.
+  Widget _choicesSection(BuildContext context) {
+    final localization = context.localization;
+    final options = unitPriceOptions(product);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (options.length > 1) ...[
+          Text(
+            localization.unit_choice,
+            style: context.textStyles.titleMedium,
+          ),
+          Gaps.h8,
+          Wrap(
+            spacing: AppSpacing.sm,
+            children: [
+              for (final option in options)
+                ChoiceChip(
+                  key: ValueKey('unit-${option.unit.name}'),
+                  label: Text(
+                    '${unitLabel(context, option.unit)} · '
+                    '${formatPriceValue(option.price)} '
+                    '${localization.egp}',
+                  ),
+                  selected: _selectedUnit == option.unit,
+                  onSelected: (_) =>
+                      setState(() => _unit = option.unit),
+                ),
+            ],
+          ),
+          Gaps.h16,
+        ],
+        Text(
+          localization.ripeness_choice,
+          style: context.textStyles.titleMedium,
+        ),
+        Gaps.h8,
+        Wrap(
+          spacing: AppSpacing.sm,
+          children: [
+            for (final choice in RipenessChoice.values)
+              ChoiceChip(
+                key: ValueKey('ripeness-${choice.name}'),
+                label: Text(ripenessLabel(context, choice)),
+                selected: _ripeness == choice,
+                onSelected: (_) =>
+                    setState(() => _ripeness = choice),
+              ),
+          ],
+        ),
+        Gaps.h20,
+      ],
+    );
+  }
+
+  Widget _tipsSection(BuildContext context) {
+    final localization = context.localization;
+    final colors = context.colors;
+    Widget tip(IconData icon, String title, String body) {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(AppSpacing.md),
+        decoration: BoxDecoration(
+          color: colors.surfaceVariant,
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, color: colors.primary),
+            Gaps.w12,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: context.textStyles.labelLarge,
+                  ),
+                  Gaps.h4,
+                  Text(
+                    body,
+                    style: context.textStyles.bodyMedium.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Column(
+      children: [
+        tip(
+          Icons.eco_outlined,
+          localization.ripeness_tip,
+          ripenessTipLabel(context, product),
+        ),
+        Gaps.h12,
+        tip(
+          Icons.kitchen_outlined,
+          localization.storage_tip,
+          storageTipLabel(context, product),
+        ),
+      ],
     );
   }
 
@@ -325,7 +528,7 @@ class _ProductsDetailsViewBodyState
   Widget _bottomBar(BuildContext context) {
     final localization = context.localization;
     final colors = context.colors;
-    final total = product.price * _quantity;
+    final total = _selectedUnitPrice * _quantity;
     return Container(
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.pageHorizontal,
@@ -357,9 +560,13 @@ class _ProductsDetailsViewBodyState
                     '${formatPriceValue(total)} ${localization.egp}',
                 icon: Icons.shopping_cart_outlined,
                 onPressed: () {
-                  context
-                      .read<CartCubit>()
-                      .addProductWithQuantity(product, _quantity);
+                  context.read<CartCubit>().addProductWithQuantity(
+                        product,
+                        _quantity,
+                        ripeness: _ripeness,
+                        unit: _selectedUnit,
+                        unitPrice: _selectedUnitPrice,
+                      );
                 },
               ),
             ),
@@ -583,6 +790,21 @@ class _ReviewTile extends StatelessWidget {
             Text(
               review.reviewDescription,
               style: context.textStyles.bodyMedium,
+            ),
+          ],
+          if (review.photoUrl != null) ...[
+            Gaps.h8,
+            ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              child: SizedBox(
+                height: 160,
+                width: double.infinity,
+                child: CustomCachedNetworkImageWidget(
+                  imageURL: review.photoUrl,
+                  width: double.infinity,
+                  height: 160,
+                ),
+              ),
             ),
           ],
         ],

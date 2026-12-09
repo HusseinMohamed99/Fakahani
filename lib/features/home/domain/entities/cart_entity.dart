@@ -14,21 +14,23 @@ class CartEntity {
 
   final List<CartItemEntity> cartItems;
 
+  /// Adds a line, merging quantities when the exact line
+  /// (product + ripeness + unit) is already in the cart.
   void addCartItem(CartItemEntity cartItemEntity) {
     final index = cartItems.indexWhere(
-      (item) => item.productEntity == cartItemEntity.productEntity,
+      (item) => item.sameLineAs(cartItemEntity),
     );
 
     if (index == -1) {
       cartItems.add(cartItemEntity);
     } else {
-      cartItems[index].increaseQuantity();
+      cartItems[index].quantity += cartItemEntity.quantity;
     }
   }
 
   void removeCartItem(CartItemEntity cartItemEntity) {
     cartItems.removeWhere(
-      (item) => item.productEntity == cartItemEntity.productEntity,
+      (item) => item.sameLineAs(cartItemEntity),
     );
   }
 
@@ -38,16 +40,29 @@ class CartEntity {
     );
   }
 
-CartItemEntity? getCartItem(ProductEntity product) {
-  try {
-    return cartItems.firstWhere(
-      (item) => item.productEntity == product,
-    );
-  } catch (_) {
+  /// The line card counters act on: the default
+  /// (ready-to-eat, default unit) line when present, else the
+  /// first line of the product.
+  CartItemEntity? getCartItem(ProductEntity product) {
+    CartItemEntity? first;
+    for (final item in cartItems) {
+      if (item.productEntity != product) continue;
+      first ??= item;
+      if (item.lineKey ==
+          CartItemEntity(productEntity: product).lineKey) {
+        return item;
+      }
+    }
+    return first;
+  }
+
+  /// The exact line matching [item]'s ripeness/unit, if any.
+  CartItemEntity? getLine(CartItemEntity item) {
+    for (final candidate in cartItems) {
+      if (candidate.sameLineAs(item)) return candidate;
+    }
     return null;
   }
-}
-
 
   double calculateTotalPrice() {
     final total = cartItems.fold<double>(
@@ -73,11 +88,11 @@ CartItemEntity? getCartItem(ProductEntity product) {
   int get totalQuantity =>
       cartItems.fold(0, (sum, item) => sum + item.quantity);
 
+  /// Total quantity of [product] across all its lines
+  /// (ripeness/unit variants included) for card counters.
   int getQuantity(ProductEntity product) {
-    final item = cartItems.firstWhere(
-      (item) => item.productEntity == product,
-      orElse: () => CartItemEntity(productEntity: product, quantity: 0),
-    );
-    return item.quantity;
+    return cartItems
+        .where((item) => item.productEntity == product)
+        .fold(0, (sum, item) => sum + item.quantity);
   }
 }

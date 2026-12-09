@@ -11,6 +11,8 @@ class SharedPrefKeys {
   static const String pushNotificationsEnabled =
       'pushNotificationsEnabled';
   static const String pushPromptDismissed = 'pushPromptDismissed';
+  static const String reviewedOrderProducts =
+      'reviewedOrderProducts';
 }
 
 bool isLoggedInUser = false;

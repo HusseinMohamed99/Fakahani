@@ -17,6 +17,8 @@ class AppProductCard extends StatelessWidget {
     required this.priceLabel,
     this.imageUrl,
     this.weightLabel,
+    this.subtitleLabel,
+    this.originalPriceLabel,
     this.rating,
     this.quantity = 0,
     this.isFavorite = false,
@@ -32,6 +34,12 @@ class AppProductCard extends StatelessWidget {
   final String priceLabel;
   final String? imageUrl;
   final String? weightLabel;
+
+  /// Optional second line (harvest/origin, offer countdown).
+  final String? subtitleLabel;
+
+  /// Optional pre-offer price, shown struck through.
+  final String? originalPriceLabel;
   final double? rating;
   final int quantity;
   final bool isFavorite;
@@ -149,16 +157,46 @@ class AppProductCard extends StatelessWidget {
                   ],
                 ),
               ],
+              if (subtitleLabel != null) ...[
+                Gaps.h4,
+                Text(
+                  subtitleLabel!,
+                  style: textStyles.bodySmall.copyWith(
+                    color: colors.primary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
               const Spacer(),
               Gaps.h12,
               Row(
                 children: [
                   Expanded(
-                    child: Text(
-                      priceLabel,
-                      style: textStyles.price.copyWith(color: colors.primary),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (originalPriceLabel != null)
+                          Text(
+                            originalPriceLabel!,
+                            style: textStyles.bodySmall.copyWith(
+                              color: colors.onSurfaceVariant,
+                              decoration:
+                                  TextDecoration.lineThrough,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        Text(
+                          priceLabel,
+                          style: textStyles.price
+                              .copyWith(color: colors.primary),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
                     ),
                   ),
                   _AddOrCounter(

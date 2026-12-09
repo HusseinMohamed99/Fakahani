@@ -1885,6 +1885,234 @@ class S {
     return Intl.message('Stay here', name: 'stay_here', desc: '', args: []);
   }
 
+  String get weekly_basket {
+    return Intl.message("Weekly basket", name: 'weekly_basket', desc: '', args: []);
+  }
+
+  String get weekly_basket_subtitle {
+    return Intl.message("A ready basket for the week, added to your cart in one tap", name: 'weekly_basket_subtitle', desc: '', args: []);
+  }
+
+  String get basket_fallback_note {
+    return Intl.message("Composed from our best-selling and featured fruits at their real prices", name: 'basket_fallback_note', desc: '', args: []);
+  }
+
+  String get basket_items_total {
+    return Intl.message("Items total", name: 'basket_items_total', desc: '', args: []);
+  }
+
+  String get basket_stored_price {
+    return Intl.message("Basket price", name: 'basket_stored_price', desc: '', args: []);
+  }
+
+  String get basket_price_note {
+    return Intl.message("Cart lines are priced at the real product prices shown", name: 'basket_price_note', desc: '', args: []);
+  }
+
+  String get basket_missing_items {
+    return Intl.message("Unavailable items skipped", name: 'basket_missing_items', desc: '', args: []);
+  }
+
+  String get add_basket_to_cart {
+    return Intl.message("Add basket to cart", name: 'add_basket_to_cart', desc: '', args: []);
+  }
+
+  String get basket_added {
+    return Intl.message("Basket added to cart", name: 'basket_added', desc: '', args: []);
+  }
+
+  String get view_basket {
+    return Intl.message("View basket", name: 'view_basket', desc: '', args: []);
+  }
+
+  String get no_basket_available {
+    return Intl.message("No weekly basket is available right now", name: 'no_basket_available', desc: '', args: []);
+  }
+
+  String get harvest_of_today {
+    return Intl.message("Today's harvest", name: 'harvest_of_today', desc: '', args: []);
+  }
+
+  String get harvested_today {
+    return Intl.message("Harvested today", name: 'harvested_today', desc: '', args: []);
+  }
+
+  String get harvested_yesterday {
+    return Intl.message("Harvested yesterday", name: 'harvested_yesterday', desc: '', args: []);
+  }
+
+  String get origin_label {
+    return Intl.message("Origin", name: 'origin_label', desc: '', args: []);
+  }
+
+  String get seasonal_offers {
+    return Intl.message("Seasonal offers", name: 'seasonal_offers', desc: '', args: []);
+  }
+
+  String get offer_ends_in {
+    return Intl.message("Ends in", name: 'offer_ends_in', desc: '', args: []);
+  }
+
+  String get countdown_days {
+    return Intl.message("d", name: 'countdown_days', desc: '', args: []);
+  }
+
+  String get countdown_hours {
+    return Intl.message("h", name: 'countdown_hours', desc: '', args: []);
+  }
+
+  String get countdown_minutes {
+    return Intl.message("m", name: 'countdown_minutes', desc: '', args: []);
+  }
+
+  String get ripeness_choice {
+    return Intl.message("How ripe do you want it?", name: 'ripeness_choice', desc: '', args: []);
+  }
+
+  String get ripeness_ready {
+    return Intl.message("Ready to eat", name: 'ripeness_ready', desc: '', args: []);
+  }
+
+  String get ripeness_ripen_at_home {
+    return Intl.message("Ripen at home", name: 'ripeness_ripen_at_home', desc: '', args: []);
+  }
+
+  String get unit_choice {
+    return Intl.message("Selling unit", name: 'unit_choice', desc: '', args: []);
+  }
+
+  String get unit_kg {
+    return Intl.message("kg", name: 'unit_kg', desc: '', args: []);
+  }
+
+  String get unit_piece {
+    return Intl.message("piece", name: 'unit_piece', desc: '', args: []);
+  }
+
+  String get per_kg {
+    return Intl.message("per kg", name: 'per_kg', desc: '', args: []);
+  }
+
+  String get per_piece {
+    return Intl.message("per piece", name: 'per_piece', desc: '', args: []);
+  }
+
+  String get ripeness_tip {
+    return Intl.message("Ripeness tip", name: 'ripeness_tip', desc: '', args: []);
+  }
+
+  String get storage_tip {
+    return Intl.message("Storage tip", name: 'storage_tip', desc: '', args: []);
+  }
+
+  String get rate_your_order {
+    return Intl.message("Rate your order", name: 'rate_your_order', desc: '', args: []);
+  }
+
+  String get rate_product_hint {
+    return Intl.message("Write your review (optional)", name: 'rate_product_hint', desc: '', args: []);
+  }
+
+  String get submit_review {
+    return Intl.message("Submit review", name: 'submit_review', desc: '', args: []);
+  }
+
+  String get review_submitted {
+    return Intl.message("Thanks! Your review was submitted", name: 'review_submitted', desc: '', args: []);
+  }
+
+  String get review_already_submitted {
+    return Intl.message("You reviewed this item", name: 'review_already_submitted', desc: '', args: []);
+  }
+
+  String get review_submit_failed {
+    return Intl.message("Could not submit the review. Please try again.", name: 'review_submit_failed', desc: '', args: []);
+  }
+
+  String get review_photo_note {
+    return Intl.message("Photo reviews are coming soon", name: 'review_photo_note', desc: '', args: []);
+  }
+
+  String get tip_banana_ripeness {
+    return Intl.message("Yellow with a few brown spots means sweet and ready; green bananas ripen in 2-3 days at room temperature.", name: 'tip_banana_ripeness', desc: '', args: []);
+  }
+
+  String get tip_banana_storage {
+    return Intl.message("Keep at room temperature away from other fruit; refrigerate only once ripe to slow browning.", name: 'tip_banana_storage', desc: '', args: []);
+  }
+
+  String get tip_mango_ripeness {
+    return Intl.message("A ripe mango gives slightly to gentle pressure and smells sweet near the stem.", name: 'tip_mango_ripeness', desc: '', args: []);
+  }
+
+  String get tip_mango_storage {
+    return Intl.message("Ripen at room temperature, then refrigerate and eat within a few days.", name: 'tip_mango_storage', desc: '', args: []);
+  }
+
+  String get tip_avocado_ripeness {
+    return Intl.message("Ready when it yields to gentle pressure in your palm; hard fruit needs a few days.", name: 'tip_avocado_ripeness', desc: '', args: []);
+  }
+
+  String get tip_avocado_storage {
+    return Intl.message("Ripen on the counter; once ripe, refrigerate to hold it for a few more days.", name: 'tip_avocado_storage', desc: '', args: []);
+  }
+
+  String get tip_berries_ripeness {
+    return Intl.message("Berries do not ripen after picking; choose deep, even color with no soft spots.", name: 'tip_berries_ripeness', desc: '', args: []);
+  }
+
+  String get tip_berries_storage {
+    return Intl.message("Refrigerate unwashed in a breathable container and wash just before eating.", name: 'tip_berries_storage', desc: '', args: []);
+  }
+
+  String get tip_citrus_ripeness {
+    return Intl.message("Citrus is picked ripe; heavier fruit for its size is juicier.", name: 'tip_citrus_ripeness', desc: '', args: []);
+  }
+
+  String get tip_citrus_storage {
+    return Intl.message("Keep at room temperature for a week, or refrigerate for longer storage.", name: 'tip_citrus_storage', desc: '', args: []);
+  }
+
+  String get tip_melon_ripeness {
+    return Intl.message("A ripe melon smells sweet at the blossom end and sounds hollow when tapped.", name: 'tip_melon_ripeness', desc: '', args: []);
+  }
+
+  String get tip_melon_storage {
+    return Intl.message("Keep whole at room temperature; refrigerate once cut and cover the flesh.", name: 'tip_melon_storage', desc: '', args: []);
+  }
+
+  String get tip_apple_pear_ripeness {
+    return Intl.message("Apples are ready firm and crisp; pears ripen from the inside, so check near the stem.", name: 'tip_apple_pear_ripeness', desc: '', args: []);
+  }
+
+  String get tip_apple_pear_storage {
+    return Intl.message("Refrigerate in the crisper drawer away from strong-smelling foods.", name: 'tip_apple_pear_storage', desc: '', args: []);
+  }
+
+  String get tip_stone_ripeness {
+    return Intl.message("Ripe stone fruit is fragrant and gives slightly; avoid hard, green-tinged fruit.", name: 'tip_stone_ripeness', desc: '', args: []);
+  }
+
+  String get tip_stone_storage {
+    return Intl.message("Ripen at room temperature, then refrigerate and eat within 2-3 days.", name: 'tip_stone_storage', desc: '', args: []);
+  }
+
+  String get tip_grapes_ripeness {
+    return Intl.message("Grapes do not ripen after picking; plump, firmly attached berries are freshest.", name: 'tip_grapes_ripeness', desc: '', args: []);
+  }
+
+  String get tip_grapes_storage {
+    return Intl.message("Refrigerate unwashed in a ventilated bag and rinse before eating.", name: 'tip_grapes_storage', desc: '', args: []);
+  }
+
+  String get tip_generic_ripeness {
+    return Intl.message("Ripe fruit usually smells sweet and gives slightly to gentle pressure.", name: 'tip_generic_ripeness', desc: '', args: []);
+  }
+
+  String get tip_generic_storage {
+    return Intl.message("Keep at room temperature until ripe, then refrigerate to keep it fresh longer.", name: 'tip_generic_storage', desc: '', args: []);
+  }
+
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

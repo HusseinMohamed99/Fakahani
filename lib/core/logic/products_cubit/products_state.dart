@@ -1,4 +1,5 @@
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 
 abstract class ProductsState {}
 
@@ -19,9 +20,15 @@ final class HomeProductsSuccess extends ProductsState {
   HomeProductsSuccess({
     required this.products,
     required this.bestSellingProducts,
+    this.baskets = const [],
   });
   final List<ProductEntity> products;
   final List<ProductEntity> bestSellingProducts;
+
+  /// Stored weekly baskets; empty when the collection has
+  /// none or could not be read (fallback is composed in UI
+  /// logic from the catalogue, never an error screen).
+  final List<WeeklyBasket> baskets;
 }
 
 final class ProductsError extends ProductsState {

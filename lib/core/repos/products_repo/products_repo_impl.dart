@@ -7,6 +7,7 @@ import 'package:fakahani/core/models/product_model.dart';
 import 'package:fakahani/core/networking/errors/failures.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/repos/products_repo/products_repo.dart';
+import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 
 class ProductsRepoImpl extends ProductsRepo {
   ProductsRepoImpl(this.databaseServices);
@@ -81,6 +82,29 @@ class ProductsRepoImpl extends ProductsRepo {
       isFavorite: isFavorite,
     );
   }
+
+@override
+Future<Either<Failure, List<WeeklyBasket>>> getWeeklyBaskets() async {
+  try {
+    final data = await databaseServices.getData(
+      path: FirebaseEndpoints.baskets,
+      query: {},
+    );
+    if (data is! List) return right(const []);
+    final baskets = data
+        .whereType<Map<dynamic, dynamic>>()
+        .map(
+          (e) => WeeklyBasket.fromJson(
+            Map<String, dynamic>.from(e),
+          ),
+        )
+        .where((basket) => basket.items.isNotEmpty)
+        .toList();
+    return right(baskets);
+  } catch (e) {
+    return left(ServerFailure(e.toString()));
+  }
+}
 
 @override
 Future<Either<Failure, List<ProductEntity>>> getWishlist() async {
