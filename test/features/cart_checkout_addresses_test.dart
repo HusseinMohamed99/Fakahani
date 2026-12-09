@@ -62,6 +62,9 @@ class _FakeCartRepo implements CartRepo {
   Future<void> addProductToCart(ProductEntity productEntity) async {}
 
   @override
+  Future<void> addCartItem(CartItemEntity cartItemEntity) async {}
+
+  @override
   Future<void> removeProductFromCart(CartItemEntity cartItemEntity) async {}
 
   @override

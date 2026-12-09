@@ -10,6 +10,7 @@ import 'package:fakahani/core/widgets/product_grid_skeleton.dart';
 import 'package:fakahani/core/widgets/products_grid_view.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
+import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/category_chips_row.dart';
@@ -56,6 +57,14 @@ class _FakeCartRepo implements CartRepo {
   @override
   Future<void> addProductToCart(ProductEntity productEntity) async {
     calls.add('add:${productEntity.id}');
+  }
+
+  @override
+  Future<void> addCartItem(CartItemEntity cartItemEntity) async {
+    calls.add('add:${cartItemEntity.productEntity.id}');
+    cart.addCartItem(
+      cartItemEntity.copyWithQuantity(cartItemEntity.quantity),
+    );
   }
 
   @override
@@ -115,6 +124,11 @@ class _FakeProductsRepo implements ProductsRepo {
   @override
   Future<Either<Failure, List<ProductEntity>>> getWishlist() async {
     return Right(products.where((p) => p.isFavorite).toList());
+  }
+
+  @override
+  Future<Either<Failure, List<WeeklyBasket>>> getWeeklyBaskets() async {
+    return const Right([]);
   }
 }
 
@@ -400,11 +414,12 @@ void main() {
       addTearDown(cubit.close);
       await cubit.addProductWithQuantity(_product(), 3);
       expect(cubit.getQuantityOf(_product()), 3);
-      expect(repo.calls, ['add:Mango', 'qty:Mango:3']);
+      // One merged line write (product + ripeness + unit).
+      expect(repo.calls, ['add:Mango']);
 
       await cubit.addProductWithQuantity(_product(), 2);
       expect(cubit.getQuantityOf(_product()), 5);
-      expect(repo.calls.last, 'qty:Mango:5');
+      expect(repo.calls.last, 'add:Mango');
     });
   });
 }
