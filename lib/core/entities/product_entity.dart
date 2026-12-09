@@ -55,6 +55,10 @@ class ProductEntity extends Equatable {
       offerPrice: parseOptionalNum(map['offerPrice']),
       offerEndsAt: parseOptionalDate(map['offerEndsAt']),
       isSeasonalOffer: map['isSeasonalOffer'] == true,
+      nameAr: parseOptionalString(map['nameAr']),
+      nameEn: parseOptionalString(map['nameEn']),
+      stock: (map['stock'] as num?)?.toInt(),
+      isActive: map['isActive'] != false,
     );
   }
   const ProductEntity({
@@ -89,6 +93,10 @@ class ProductEntity extends Equatable {
     this.offerPrice,
     this.offerEndsAt,
     this.isSeasonalOffer = false,
+    this.nameAr,
+    this.nameEn,
+    this.stock,
+    this.isActive = true,
   });
 
   final String name;
@@ -134,6 +142,24 @@ class ProductEntity extends Equatable {
   final double? offerPrice;
   final DateTime? offerEndsAt;
   final bool isSeasonalOffer;
+
+  /// Additive optional Phase 4 PR4 admin fields. Absent on
+  /// older products: no localized name (the shared [name]
+  /// shows), unknown stock, and active in the storefront.
+  final String? nameAr;
+  final String? nameEn;
+  final int? stock;
+  final bool isActive;
+
+  /// Display name for the locale, falling back to [name].
+  String nameFor({required bool isArabic}) =>
+      localizedOptional(
+        isArabic: isArabic,
+        arabic: nameAr,
+        english: nameEn,
+        shared: name,
+      ) ??
+      name;
 
   /// Unit this product is sold by when the customer does not
   /// choose: the declared unit, else kg (the historic label).
@@ -206,6 +232,10 @@ class ProductEntity extends Equatable {
         offerPrice: offerPrice,
         offerEndsAt: offerEndsAt,
         isSeasonalOffer: isSeasonalOffer,
+        nameAr: nameAr,
+        nameEn: nameEn,
+        stock: stock,
+        isActive: isActive,
       );
 
   static ProductEntity fromModel(ProductModel model) =>
@@ -245,6 +275,10 @@ class ProductEntity extends Equatable {
     double? offerPrice,
     DateTime? offerEndsAt,
     bool? isSeasonalOffer,
+    String? nameAr,
+    String? nameEn,
+    int? stock,
+    bool? isActive,
   }) {
     return ProductEntity(
       name: name ?? this.name,
@@ -278,6 +312,10 @@ class ProductEntity extends Equatable {
       offerPrice: offerPrice ?? this.offerPrice,
       offerEndsAt: offerEndsAt ?? this.offerEndsAt,
       isSeasonalOffer: isSeasonalOffer ?? this.isSeasonalOffer,
+      nameAr: nameAr ?? this.nameAr,
+      nameEn: nameEn ?? this.nameEn,
+      stock: stock ?? this.stock,
+      isActive: isActive ?? this.isActive,
     );
   }
 

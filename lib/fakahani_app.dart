@@ -3,6 +3,7 @@ import 'package:fakahani/core/helpers/adaptive/adaptive_layout.dart';
 import 'package:fakahani/core/helpers/constants/keys.dart';
 import 'package:fakahani/core/preferences/app_preferences_cubit.dart';
 import 'package:fakahani/core/preferences/app_preferences_state.dart';
+import 'package:fakahani/core/remote_config/app_gate_view.dart';
 import 'package:fakahani/core/routing/app_router.dart';
 import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/theming_manager.dart';
@@ -64,6 +65,10 @@ class FakahaniApp extends StatelessWidget {
                     ],
                     supportedLocales: S.delegate.supportedLocales,
                     onGenerateRoute: appRouter.generateRoute,
+                    // Remote Config force-update / maintenance
+                    // gate; defaults never block the app.
+                    builder: (context, child) =>
+                        AppGateView(child: child ?? const SizedBox.shrink()),
                     title: 'Fakahani',
                     initialRoute: getInitialRoute(),
                   );

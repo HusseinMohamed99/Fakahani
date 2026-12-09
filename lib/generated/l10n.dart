@@ -2113,6 +2113,314 @@ class S {
     return Intl.message("Keep at room temperature until ripe, then refrigerate to keep it fresh longer.", name: 'tip_generic_storage', desc: '', args: []);
   }
 
+  String get admin_title {
+    return Intl.message("Admin", name: 'admin_title', desc: '', args: []);
+  }
+
+  String get admin_products {
+    return Intl.message("Products", name: 'admin_products', desc: '', args: []);
+  }
+
+  String get admin_orders {
+    return Intl.message("Orders", name: 'admin_orders', desc: '', args: []);
+  }
+
+  String get admin_coupons {
+    return Intl.message("Coupons", name: 'admin_coupons', desc: '', args: []);
+  }
+
+  String get admin_baskets {
+    return Intl.message("Baskets", name: 'admin_baskets', desc: '', args: []);
+  }
+
+  String get admin_denied_title {
+    return Intl.message("Admin access only", name: 'admin_denied_title', desc: '', args: []);
+  }
+
+  String get admin_denied_message {
+    return Intl.message("This area is for store admins. If you should have access, ask the owner to enable it on your account.", name: 'admin_denied_message', desc: '', args: []);
+  }
+
+  String get admin_checking {
+    return Intl.message("Checking access\u2026", name: 'admin_checking', desc: '', args: []);
+  }
+
+  String get admin_saved {
+    return Intl.message("Saved successfully", name: 'admin_saved', desc: '', args: []);
+  }
+
+  String get admin_failed {
+    return Intl.message("Something went wrong. Check your connection and try again.", name: 'admin_failed', desc: '', args: []);
+  }
+
+  String get admin_empty_products {
+    return Intl.message("No products yet. Add the first one.", name: 'admin_empty_products', desc: '', args: []);
+  }
+
+  String get admin_empty_orders {
+    return Intl.message("No orders in this state.", name: 'admin_empty_orders', desc: '', args: []);
+  }
+
+  String get admin_empty_coupons {
+    return Intl.message("No coupons yet. Create the first one.", name: 'admin_empty_coupons', desc: '', args: []);
+  }
+
+  String get admin_empty_baskets {
+    return Intl.message("No weekly baskets yet. Create the first one.", name: 'admin_empty_baskets', desc: '', args: []);
+  }
+
+  String get admin_search_products {
+    return Intl.message("Search by name or code", name: 'admin_search_products', desc: '', args: []);
+  }
+
+  String get admin_add_product {
+    return Intl.message("Add product", name: 'admin_add_product', desc: '', args: []);
+  }
+
+  String get admin_edit_product {
+    return Intl.message("Edit product", name: 'admin_edit_product', desc: '', args: []);
+  }
+
+  String get admin_add_coupon {
+    return Intl.message("Add coupon", name: 'admin_add_coupon', desc: '', args: []);
+  }
+
+  String get admin_edit_coupon {
+    return Intl.message("Edit coupon", name: 'admin_edit_coupon', desc: '', args: []);
+  }
+
+  String get admin_add_basket {
+    return Intl.message("Add basket", name: 'admin_add_basket', desc: '', args: []);
+  }
+
+  String get admin_edit_basket {
+    return Intl.message("Edit basket", name: 'admin_edit_basket', desc: '', args: []);
+  }
+
+  String get admin_name {
+    return Intl.message("Name", name: 'admin_name', desc: '', args: []);
+  }
+
+  String get admin_name_ar {
+    return Intl.message("Name (Arabic)", name: 'admin_name_ar', desc: '', args: []);
+  }
+
+  String get admin_name_en {
+    return Intl.message("Name (English)", name: 'admin_name_en', desc: '', args: []);
+  }
+
+  String get admin_code {
+    return Intl.message("Code", name: 'admin_code', desc: '', args: []);
+  }
+
+  String get admin_price {
+    return Intl.message("Price (EGP)", name: 'admin_price', desc: '', args: []);
+  }
+
+  String get admin_image_url {
+    return Intl.message("Image URL", name: 'admin_image_url', desc: '', args: []);
+  }
+
+  String get admin_stock {
+    return Intl.message("Stock quantity (optional)", name: 'admin_stock', desc: '', args: []);
+  }
+
+  String get admin_description {
+    return Intl.message("Description", name: 'admin_description', desc: '', args: []);
+  }
+
+  String get admin_unit {
+    return Intl.message("Selling unit", name: 'admin_unit', desc: '', args: []);
+  }
+
+  String get admin_unit_none {
+    return Intl.message("Not set", name: 'admin_unit_none', desc: '', args: []);
+  }
+
+  String get admin_unit_kg {
+    return Intl.message("Kilogram", name: 'admin_unit_kg', desc: '', args: []);
+  }
+
+  String get admin_unit_piece {
+    return Intl.message("Piece", name: 'admin_unit_piece', desc: '', args: []);
+  }
+
+  String get admin_price_per_kg {
+    return Intl.message("Price per kg (optional)", name: 'admin_price_per_kg', desc: '', args: []);
+  }
+
+  String get admin_price_per_piece {
+    return Intl.message("Price per piece (optional)", name: 'admin_price_per_piece', desc: '', args: []);
+  }
+
+  String get admin_offer_price {
+    return Intl.message("Offer price (optional)", name: 'admin_offer_price', desc: '', args: []);
+  }
+
+  String get admin_offer_ends {
+    return Intl.message("Offer ends (YYYY-MM-DD, optional)", name: 'admin_offer_ends', desc: '', args: []);
+  }
+
+  String get admin_harvest_date {
+    return Intl.message("Harvest date (YYYY-MM-DD, optional)", name: 'admin_harvest_date', desc: '', args: []);
+  }
+
+  String get admin_origin_ar {
+    return Intl.message("Origin / governorate (Arabic)", name: 'admin_origin_ar', desc: '', args: []);
+  }
+
+  String get admin_origin_en {
+    return Intl.message("Origin / governorate (English)", name: 'admin_origin_en', desc: '', args: []);
+  }
+
+  String get admin_featured {
+    return Intl.message("Featured", name: 'admin_featured', desc: '', args: []);
+  }
+
+  String get admin_active {
+    return Intl.message("Active in store", name: 'admin_active', desc: '', args: []);
+  }
+
+  String get admin_inactive {
+    return Intl.message("Hidden from store", name: 'admin_inactive', desc: '', args: []);
+  }
+
+  String get admin_organic {
+    return Intl.message("Organic", name: 'admin_organic', desc: '', args: []);
+  }
+
+  String get admin_seasonal_offer {
+    return Intl.message("Seasonal offer", name: 'admin_seasonal_offer', desc: '', args: []);
+  }
+
+  String get admin_delete_confirm {
+    return Intl.message("Delete this item permanently?", name: 'admin_delete_confirm', desc: '', args: []);
+  }
+
+  String get admin_percent_off {
+    return Intl.message("Percent off % (optional)", name: 'admin_percent_off', desc: '', args: []);
+  }
+
+  String get admin_fixed_off {
+    return Intl.message("Fixed amount off EGP (optional)", name: 'admin_fixed_off', desc: '', args: []);
+  }
+
+  String get admin_min_subtotal {
+    return Intl.message("Minimum subtotal (EGP)", name: 'admin_min_subtotal', desc: '', args: []);
+  }
+
+  String get admin_max_discount {
+    return Intl.message("Max discount cap (optional)", name: 'admin_max_discount', desc: '', args: []);
+  }
+
+  String get admin_expires_at {
+    return Intl.message("Expiry (YYYY-MM-DD, optional)", name: 'admin_expires_at', desc: '', args: []);
+  }
+
+  String get admin_coupon_active {
+    return Intl.message("Coupon active", name: 'admin_coupon_active', desc: '', args: []);
+  }
+
+  String get admin_deactivate {
+    return Intl.message("Deactivate", name: 'admin_deactivate', desc: '', args: []);
+  }
+
+  String get admin_basket_id {
+    return Intl.message("Basket id", name: 'admin_basket_id', desc: '', args: []);
+  }
+
+  String get admin_basket_items {
+    return Intl.message("Items, one per line: code or code x quantity", name: 'admin_basket_items', desc: '', args: []);
+  }
+
+  String get admin_basket_price {
+    return Intl.message("Basket price (optional)", name: 'admin_basket_price', desc: '', args: []);
+  }
+
+  String get admin_order_status_change {
+    return Intl.message("Change status", name: 'admin_order_status_change', desc: '', args: []);
+  }
+
+  String get admin_order_status_confirm {
+    return Intl.message("Move this order to the new status? The customer will see the update.", name: 'admin_order_status_confirm', desc: '', args: []);
+  }
+
+  String get admin_all_statuses {
+    return Intl.message("All", name: 'admin_all_statuses', desc: '', args: []);
+  }
+
+  String get admin_cash_on_delivery {
+    return Intl.message("Cash on delivery", name: 'admin_cash_on_delivery', desc: '', args: []);
+  }
+
+  String get admin_err_name {
+    return Intl.message("A name is required", name: 'admin_err_name', desc: '', args: []);
+  }
+
+  String get admin_err_code {
+    return Intl.message("A code without spaces is required", name: 'admin_err_code', desc: '', args: []);
+  }
+
+  String get admin_err_price {
+    return Intl.message("Enter a price greater than zero", name: 'admin_err_price', desc: '', args: []);
+  }
+
+  String get admin_err_stock {
+    return Intl.message("Stock cannot be negative", name: 'admin_err_stock', desc: '', args: []);
+  }
+
+  String get admin_err_image {
+    return Intl.message("Image URL must start with http:// or https://", name: 'admin_err_image', desc: '', args: []);
+  }
+
+  String get admin_err_offer {
+    return Intl.message("Offer price must be positive and below the price", name: 'admin_err_offer', desc: '', args: []);
+  }
+
+  String get admin_err_date {
+    return Intl.message("Enter a valid date like 2026-12-31", name: 'admin_err_date', desc: '', args: []);
+  }
+
+  String get admin_err_coupon_discount {
+    return Intl.message("Set a percent or a fixed discount", name: 'admin_err_coupon_discount', desc: '', args: []);
+  }
+
+  String get admin_err_coupon_percent {
+    return Intl.message("Percent must be between 1 and 100", name: 'admin_err_coupon_percent', desc: '', args: []);
+  }
+
+  String get admin_err_coupon_amount {
+    return Intl.message("Amounts cannot be negative or zero here", name: 'admin_err_coupon_amount', desc: '', args: []);
+  }
+
+  String get admin_err_basket_items {
+    return Intl.message("Add at least one item line: code or code x quantity", name: 'admin_err_basket_items', desc: '', args: []);
+  }
+
+  String get gate_force_update_title {
+    return Intl.message("Please update Fakahani", name: 'gate_force_update_title', desc: '', args: []);
+  }
+
+  String get gate_force_update_message {
+    return Intl.message("This version is no longer supported. Update the app to keep ordering fresh fruit.", name: 'gate_force_update_message', desc: '', args: []);
+  }
+
+  String get gate_maintenance_title {
+    return Intl.message("We are doing maintenance", name: 'gate_maintenance_title', desc: '', args: []);
+  }
+
+  String get gate_maintenance_message {
+    return Intl.message("Fakahani is briefly unavailable while we improve it. Please try again soon.", name: 'gate_maintenance_message', desc: '', args: []);
+  }
+
+  String get gate_retry {
+    return Intl.message("Check again", name: 'gate_retry', desc: '', args: []);
+  }
+
+  String get admin_confirm {
+    return Intl.message("Confirm", name: 'admin_confirm', desc: '', args: []);
+  }
+
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

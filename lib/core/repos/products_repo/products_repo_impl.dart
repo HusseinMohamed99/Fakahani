@@ -26,8 +26,10 @@ class ProductsRepoImpl extends ProductsRepo {
                 },
               )
               as List<Map<String, dynamic>>;
-      final List<ProductEntity> products =
-          data.map((e) => ProductModel.fromJson(e).toEntity()).toList();
+      final List<ProductEntity> products = data
+          .map((e) => ProductModel.fromJson(e).toEntity())
+          .where((ProductEntity product) => product.isActive)
+          .toList();
       return right(products);
     } catch (e) {
       return left(ServerFailure('Error: $e'));
@@ -45,8 +47,10 @@ class ProductsRepoImpl extends ProductsRepo {
               as List<Map<String, dynamic>>;
       final List<ProductModel> products =
           data.map(ProductModel.fromJson).toList();
-      final List<ProductEntity> productsEntity =
-          products.map((e) => e.toEntity()).toList();
+      final List<ProductEntity> productsEntity = products
+          .map((e) => e.toEntity())
+          .where((ProductEntity product) => product.isActive)
+          .toList();
       return right(productsEntity);
     } catch (e) {
       return left(ServerFailure(e.toString()));

@@ -10,6 +10,9 @@ import 'package:fakahani/core/repos/orders_repo/orders_repo.dart';
 import 'package:fakahani/core/repos/orders_repo/orders_repo_impl.dart';
 import 'package:fakahani/core/repos/products_repo/products_repo.dart';
 import 'package:fakahani/core/repos/products_repo/products_repo_impl.dart';
+import 'package:fakahani/features/admin/data/admin_repo_impl.dart';
+import 'package:fakahani/features/admin/domain/admin_repo.dart';
+import 'package:fakahani/features/admin/presentation/logic/admin_cubit.dart';
 import 'package:fakahani/features/auth/data/repos/auth_repo_impl.dart';
 import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
 import 'package:fakahani/features/checkout/presentation/logic/order_cubit/order_cubit.dart';
@@ -47,6 +50,10 @@ Future<void> setupGetIt() async {
   getIt.registerSingleton<OrdersRepo>(
     OrdersRepoImpl(getIt<DatabaseServices>()),
   );
+  getIt.registerSingleton<AdminRepo>(
+    AdminRepoImpl(getIt<DatabaseServices>()),
+  );
+  getIt.registerFactory(() => AdminCubit(getIt<AdminRepo>()));
   getIt.registerLazySingleton<SearchRepo>(() => SearchRepoImpl(getIt()));
   getIt.registerFactory(() => SearchCubit(getIt<SearchRepo>()));
   getIt.registerSingleton<ProfileRepo>(ProfileRepoImpl(getIt()));

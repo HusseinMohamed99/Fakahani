@@ -5,6 +5,7 @@ class UserEntity {
     required this.uId,
     required this.image,
     this.loyaltyPoints = 0,
+    this.isAdmin = false,
   });
   late String name;
   late String email;
@@ -14,4 +15,8 @@ class UserEntity {
   /// Additive loyalty balance; 0 when the user document has
   /// no `loyaltyPoints` field yet.
   int loyaltyPoints;
+
+  /// Additive admin flag; false unless the user document
+  /// carries `isAdmin: true` (set manually in Firestore).
+  bool isAdmin;
 }

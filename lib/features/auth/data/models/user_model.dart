@@ -8,6 +8,7 @@ class UserModel extends UserEntity {
     required super.uId,
     required super.image,
     super.loyaltyPoints,
+    super.isAdmin,
   });
   factory UserModel.fromFirebaseUser(User user) {
     return UserModel(
@@ -26,6 +27,7 @@ class UserModel extends UserEntity {
       uId: json['uId']?.toString() ?? '',
       image: json['image']?.toString() ?? '',
       loyaltyPoints: (json['loyaltyPoints'] as num?)?.toInt() ?? 0,
+      isAdmin: json['isAdmin'] == true,
     );
   }
   factory UserModel.fromEntity(UserEntity userEntity) {
@@ -35,6 +37,7 @@ class UserModel extends UserEntity {
       uId: userEntity.uId,
       image: userEntity.image,
       loyaltyPoints: userEntity.loyaltyPoints,
+      isAdmin: userEntity.isAdmin,
     );
   }
   Map<String, dynamic> toMap() {
