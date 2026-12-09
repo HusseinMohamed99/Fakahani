@@ -10,9 +10,11 @@ class MainViewBodyBlocListener extends StatelessWidget {
   const MainViewBodyBlocListener({
     super.key,
     required this.currentViewIndex,
+    this.onBrowseFromCart,
   });
 
   final int currentViewIndex;
+  final VoidCallback? onBrowseFromCart;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +31,10 @@ class MainViewBodyBlocListener extends StatelessWidget {
           );
         }
       },
-      child: MainViewBody(currentViewIndex: currentViewIndex),
+      child: MainViewBody(
+        currentViewIndex: currentViewIndex,
+        onBrowseFromCart: onBrowseFromCart,
+      ),
     );
   }
 }

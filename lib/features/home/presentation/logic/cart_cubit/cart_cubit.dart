@@ -77,8 +77,28 @@ class CartCubit extends Cubit<CartState> {
   }
 
   Future<void> fetchCart() async {
-    cartEntity = await cartRepo.getCart();
-    emit(CartFetched(cartEntity));
+    emit(CartLoading());
+    try {
+      cartEntity = await cartRepo.getCart();
+      emit(CartFetched(cartEntity));
+    } catch (e) {
+      emit(CartError(e.toString()));
+    }
+  }
+
+  /// Clears the whole cart locally first (so every counter and
+  /// the wishlist sync immediately), then persists the empty
+  /// cart through the existing repo call.
+  Future<void> clearCart() async {
+    if (cartEntity.cartItems.isEmpty) return;
+    cartEntity.clear();
+    emit(CartCleared());
+    try {
+      await cartRepo.clearCart();
+    } catch (_) {
+      // Local state already cleared; a failed remote clear is
+      // reconciled on the next fetch.
+    }
   }
 
 Future<void> increaseQuantity(CartItemEntity cartItemEntity) async {

@@ -11,11 +11,14 @@ class OrderModel {
     required this.orderProductModels,
     required this.paymentMethod,
     required this.orderId,
+    this.deliverySlot,
   });
 
   factory OrderModel.fromEntity(OrderEntity orderEntity) => OrderModel(
     orderId: const Uuid().v4(),
-    totalPrice: orderEntity.cartEntity.calculateTotalPrice(),
+    // Final amount the customer pays on delivery:
+    // subtotal + fixed 60 delivery fee.
+    totalPrice: orderEntity.calculateTotalPriceAfterDiscountAndShipping(),
     uId: orderEntity.userID,
     shippingAddressModel: ShippingAddressModel.fromEntity(
       orderEntity.shippingAddressEntity,
@@ -25,7 +28,9 @@ class OrderModel {
             .map((e) => OrderProductModel.fromEntity(cartItemEntity: e))
             .toList(),
 
-    paymentMethod: orderEntity.payWithCash! ? 'Cash' : 'Paypal',
+    // Cash on delivery is the only payment method.
+    paymentMethod: 'Cash',
+    deliverySlot: orderEntity.deliverySlot?.id,
   );
   final double totalPrice;
   final String uId;
@@ -33,6 +38,10 @@ class OrderModel {
   final List<OrderProductModel> orderProductModels;
   final String paymentMethod;
   final String orderId;
+
+  /// Additive optional field (e.g. 'today_9_12'); absent on
+  /// orders placed before delivery slots existed.
+  final String? deliverySlot;
 
   Map<String, dynamic> toJson() => {
     'orderId': orderId,
@@ -43,5 +52,6 @@ class OrderModel {
     'shippingAddressModel': shippingAddressModel.toJson(),
     'orderProducts': orderProductModels.map((e) => e.toJson()).toList(),
     'paymentMethod': paymentMethod,
+    if (deliverySlot != null) 'deliverySlot': deliverySlot,
   };
 }

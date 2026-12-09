@@ -16,8 +16,20 @@ class ShippingAddressEntity {
   String? floar;
   String? floarDetails;
 
+  /// Required for placing an order: name, phone, address, city.
+  bool get isComplete =>
+      (name?.trim().isNotEmpty ?? false) &&
+      (phone?.trim().isNotEmpty ?? false) &&
+      (address?.trim().isNotEmpty ?? false) &&
+      (city?.trim().isNotEmpty ?? false);
+
+  String get summary => [
+        address?.trim() ?? '',
+        city?.trim() ?? '',
+        floar?.trim() ?? '',
+        floarDetails?.trim() ?? '',
+      ].where((part) => part.isNotEmpty).join(', ');
+
   @override
-  String toString() {
-    return '$address $city $floar $floarDetails';
-  }
+  String toString() => summary;
 }

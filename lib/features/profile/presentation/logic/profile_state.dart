@@ -11,7 +11,10 @@ class ProfileLoaded extends ProfileState {
   final UserEntity user;
 }
 
-class ProfileUpdated extends ProfileState {}
+class ProfileUpdated extends ProfileState {
+  ProfileUpdated(this.user);
+  final UserEntity user;
+}
 
 class ProfileError extends ProfileState {
   ProfileError(this.message);

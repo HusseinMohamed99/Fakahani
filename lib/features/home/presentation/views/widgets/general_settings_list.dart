@@ -10,8 +10,7 @@ import 'package:flutter/material.dart';
 /// wired to a real destination or action: the old dead "payments"
 /// entry and the commented-out language/theme switches are gone
 /// (language and theme are real now, via AppPreferencesCubit).
-/// Saved addresses land in a later PR, so there is deliberately no
-/// addresses entry yet.
+/// Saved addresses are stored locally on this device.
 List<Widget> generalSettingsList(BuildContext context) => [
   GeneralSettingsWidget(
     title: context.localization.personal_profile,
@@ -25,6 +24,13 @@ List<Widget> generalSettingsList(BuildContext context) => [
     leadingIcon: Assets.images.box,
     onPressed: () {
       context.pushNamed(Routes.myOrderView);
+    },
+  ),
+  GeneralSettingsWidget(
+    title: context.localization.saved_addresses,
+    leadingIcon: Assets.images.location,
+    onPressed: () {
+      context.pushNamed(Routes.savedAddressesView);
     },
   ),
   GeneralSettingsWidget(

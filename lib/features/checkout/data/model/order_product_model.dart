@@ -7,7 +7,9 @@ class OrderProductModel {
     return OrderProductModel(
       name: cartItemEntity.productEntity.name,
       code: cartItemEntity.productEntity.code,
-      imageUrl: cartItemEntity.productEntity.imageURL!,
+      // imageURL is nullable (a product may have no image);
+      // never crash order placement over a missing image.
+      imageUrl: cartItemEntity.productEntity.imageURL ?? '',
       price: cartItemEntity.productEntity.price.toDouble(),
       quantity: cartItemEntity.quantity,
     );

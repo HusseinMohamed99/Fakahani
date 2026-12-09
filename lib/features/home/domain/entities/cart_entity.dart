@@ -4,6 +4,14 @@ import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 class CartEntity {
   CartEntity(this.cartItems);
 
+  /// Fixed cash-on-delivery fee, shown in every breakdown.
+  static const double deliveryFee = 60;
+
+  /// No minimum-order rule exists in the app today, so this is
+  /// disabled (0): the breakdown stays honest and checkout is
+  /// never blocked by an invented threshold.
+  static const double minOrderAmount = 0;
+
   final List<CartItemEntity> cartItems;
 
   void addCartItem(CartItemEntity cartItemEntity) {
@@ -53,6 +61,17 @@ CartItemEntity? getCartItem(ProductEntity product) {
   void clear() {
     cartItems.clear();
   }
+
+  double get subtotal => calculateTotalPrice();
+
+  double get totalWithDelivery =>
+      cartItems.isEmpty ? 0 : subtotal + deliveryFee;
+
+  bool get meetsMinimumOrder =>
+      minOrderAmount <= 0 || subtotal >= minOrderAmount;
+
+  int get totalQuantity =>
+      cartItems.fold(0, (sum, item) => sum + item.quantity);
 
   int getQuantity(ProductEntity product) {
     final item = cartItems.firstWhere(

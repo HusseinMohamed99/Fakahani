@@ -1,14 +1,19 @@
-import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
-import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
-import 'package:fakahani/core/helpers/responsive/spacing.dart';
-import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
-import 'package:fakahani/core/theming/color_manager/color_manager.dart';
-import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/logic/product_filter/product_filter.dart';
+import 'package:fakahani/core/theming/app_colors.dart';
+import 'package:fakahani/core/theming/app_spacing.dart';
+import 'package:fakahani/core/theming/app_text_styles.dart';
+import 'package:fakahani/core/widgets/app_section_header.dart';
+import 'package:fakahani/features/checkout/data/checkout_local_store.dart';
+import 'package:fakahani/features/checkout/domain/entities/delivery_slot.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
+import 'package:fakahani/features/checkout/presentation/views/widgets/delivery_slot_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+/// Step 1: cash on delivery (the only payment method) plus the
+/// delivery time slot. The slot is stored on the order and
+/// persisted locally as the last selection.
 class ShippingSection extends StatefulWidget {
   const ShippingSection({super.key});
 
@@ -18,24 +23,75 @@ class ShippingSection extends StatefulWidget {
 
 class _ShippingSectionState extends State<ShippingSection>
     with AutomaticKeepAliveClientMixin {
-  int selectedIndex = 0;
+  late DeliverySlot _selectedSlot;
+
+  @override
+  void initState() {
+    super.initState();
+    final order = context.read<OrderEntity>();
+    _selectedSlot = order.deliverySlot ?? DeliverySlotStore().restore();
+    order.deliverySlot = _selectedSlot;
+    order.payWithCash = true;
+  }
+
+  void _onSlotSelected(DeliverySlot slot) {
+    setState(() => _selectedSlot = slot);
+    context.read<OrderEntity>().deliverySlot = slot;
+    DeliverySlotStore().save(slot);
+  }
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    final orderEntity = context.read<OrderEntity>();
-    return Column(
+    final localization = context.localization;
+    final colors = context.colors;
+    final order = context.read<OrderEntity>();
+    return ListView(
       children: [
-        verticalSpacing(kSpacingXLarge),
-        ShippingItem(
-          title: 'الدفع عند الاستلام',
-          subTitle: 'التسليم من المكان',
-          price: (orderEntity.cartEntity.calculateTotalPrice() + 60).toString(),
-          isSelected: selectedIndex == 0,
-          onTap: () {
-            selectedIndex = 0;
-            setState(() {});
-            orderEntity.payWithCash = true;
-          },
+        AppSectionHeader(title: localization.payment_method),
+        Gaps.h12,
+        Container(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          decoration: BoxDecoration(
+            color: colors.primaryContainer,
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+            border: Border.all(color: colors.primary, width: 2),
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.payments_outlined, color: colors.primary),
+              Gaps.w12,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      localization.cash_on_delivery,
+                      style: context.textStyles.titleMedium,
+                    ),
+                    Text(
+                      localization.cash_on_delivery_message,
+                      style: context.textStyles.bodySmall.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Text(
+                '${formatPriceValue(order.cartEntity.totalWithDelivery)} '
+                '${localization.egp}',
+                style: context.textStyles.titleMedium.copyWith(
+                  color: colors.primary,
+                ),
+              ),
+            ],
+          ),
+        ),
+        Gaps.h24,
+        DeliverySlotSelector(
+          selected: _selectedSlot,
+          onSelected: _onSlotSelected,
         ),
       ],
     );
@@ -43,125 +99,4 @@ class _ShippingSectionState extends State<ShippingSection>
 
   @override
   bool get wantKeepAlive => true;
-}
-
-class ShippingItem extends StatelessWidget {
-  const ShippingItem({
-    super.key,
-    required this.title,
-    required this.subTitle,
-    required this.price,
-    required this.isSelected,
-    required this.onTap,
-  });
-  final String title, subTitle, price;
-  final bool isSelected;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 300),
-        width: context.width,
-        padding: EdgeInsets.symmetric(
-          vertical: kPaddingDefaultVertical.h,
-          horizontal: kPaddingDefaultHorizontal.h,
-        ),
-        clipBehavior: Clip.antiAlias,
-        decoration: ShapeDecoration(
-          color: ColorManager.transparentGreen,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(4),
-            side: BorderSide(
-              color:
-                  isSelected
-                      ? ColorManager.primaryGreen
-                      : ColorManager.transparentGreen,
-            ),
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: kSpacingSmaller.w,
-          children: [
-            isSelected
-                ? const ActiveShippingItemDot()
-                : const InActiveShippingItemDot(),
-            Expanded(
-              child: Row(
-                children: [
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: kSpacingSmaller.h,
-                    children: [
-                      Text(
-                        title,
-                        style: TextStyleManager.semiBold13(
-                          context: context,
-                          color: ColorManager.darkBlack,
-                        ),
-                      ),
-                      Text(
-                        subTitle,
-                        textAlign: TextAlign.right,
-                        style: TextStyleManager.regular13(context: context),
-                      ),
-                    ],
-                  ),
-                  const Spacer(),
-                  Text(
-                    '$price جنيه',
-                    textAlign: TextAlign.end,
-                    style: TextStyleManager.bold13(
-                      context: context,
-                      color: ColorManager.primaryGreen,
-                    ),
-                  ),
-                ],
-              ).onlyPadding(
-                leftPadding: kPaddingSmallHorizontal,
-                rightPadding: kPaddingSmallHorizontal,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class ActiveShippingItemDot extends StatelessWidget {
-  const ActiveShippingItemDot({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 18,
-      height: 18,
-      decoration: const ShapeDecoration(
-        color: ColorManager.primaryGreen,
-        shape: OvalBorder(
-          side: BorderSide(width: 4, color: ColorManager.pureWhite),
-        ),
-      ),
-    );
-  }
-}
-
-class InActiveShippingItemDot extends StatelessWidget {
-  const InActiveShippingItemDot({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 18.w,
-      height: 18.h,
-      decoration: const ShapeDecoration(
-        shape: OvalBorder(side: BorderSide(color: ColorManager.mediumGrey)),
-      ),
-    );
-  }
 }

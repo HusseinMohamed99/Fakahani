@@ -1,83 +1,108 @@
-import 'package:fakahani/core/helpers/constants/constants.dart';
-import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
-import 'package:fakahani/core/theming/color_manager/color_manager.dart';
-import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/logic/product_filter/product_filter.dart';
+import 'package:fakahani/core/theming/app_colors.dart';
+import 'package:fakahani/core/theming/app_spacing.dart';
+import 'package:fakahani/core/theming/app_text_styles.dart';
+import 'package:fakahani/core/widgets/app_section_header.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
-import 'package:fakahani/features/checkout/presentation/views/widgets/payment_item.dart';
+import 'package:fakahani/features/checkout/presentation/views/widgets/cart_price_breakdown.dart';
+import 'package:fakahani/features/checkout/presentation/views/widgets/delivery_slot_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+/// Step 3 summary: every item with quantity and line total, the
+/// shared price breakdown, cash on delivery, and the chosen
+/// delivery slot. The address card sits below this widget.
 class OrderSummaryWidget extends StatelessWidget {
   const OrderSummaryWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final localization = context.localization;
+    final colors = context.colors;
     final order = context.read<OrderEntity>();
-    return PaymentItem(
-      title: 'ملخص الطلب',
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AppSectionHeader(title: localization.order_summary),
+        Gaps.h12,
+        Container(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          decoration: BoxDecoration(
+            color: colors.surface,
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+            border: Border.all(color: colors.border),
+          ),
+          child: Column(
             children: [
-              Text(
-                'المجموع الفرعي :',
-                style: TextStyleManager.regular13(
-                  context: context,
-                  color: ColorManager.darkGrey,
+              for (final item in order.cartEntity.cartItems) ...[
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${item.productEntity.name} × ${item.quantity}',
+                        style: context.textStyles.bodyMedium,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    Gaps.w12,
+                    Text(
+                      '${formatPriceValue(item.calculateTotalPrice())} '
+                      '${localization.egp}',
+                      style: context.textStyles.bodyMedium.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
                 ),
+                Gaps.h8,
+              ],
+              const Divider(height: AppSpacing.md),
+              _infoRow(
+                context,
+                Icons.payments_outlined,
+                localization.payment_method,
+                localization.cash_on_delivery,
               ),
-              Text(
-                '${order.cartEntity.calculateTotalPrice()} جنيه',
-                style: TextStyleManager.semiBold16(
-                  context: context,
-                  color: ColorManager.darkBlack,
+              if (order.deliverySlot != null) ...[
+                Gaps.h8,
+                _infoRow(
+                  context,
+                  Icons.schedule_outlined,
+                  localization.delivery_time,
+                  deliverySlotLabel(context, order.deliverySlot!),
                 ),
-              ),
+              ],
             ],
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                ' التوصيل :',
-                style: TextStyleManager.regular13(
-                  context: context,
-                  color: ColorManager.darkGrey,
-                ),
-              ),
-              Text(
-                '${Constants.paymentFees} جنيه',
-                style: TextStyleManager.semiBold16(
-                  context: context,
-                  color: ColorManager.darkGrey,
-                ),
-              ),
-            ],
+        ),
+        Gaps.h12,
+        CartPriceBreakdown(cart: order.cartEntity),
+      ],
+    );
+  }
+
+  Widget _infoRow(
+    BuildContext context,
+    IconData icon,
+    String label,
+    String value,
+  ) {
+    return Row(
+      children: [
+        Icon(icon, size: 20, color: context.colors.primary),
+        Gaps.w8,
+        Expanded(
+          child: Text(label, style: context.textStyles.bodyMedium),
+        ),
+        Text(
+          value,
+          style: context.textStyles.bodyMedium.copyWith(
+            fontWeight: FontWeight.w700,
           ),
-          const Divider(thickness: .5, color: Color(0xFFCACECE)),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'الكلي',
-                style: TextStyleManager.bold16(
-                  context: context,
-                  color: ColorManager.darkBlack,
-                ),
-              ),
-              Text(
-                '${order.cartEntity.calculateTotalPrice() + int.parse(Constants.paymentFees)} جنيه',
-                style: TextStyleManager.bold16(
-                  context: context,
-                  color: ColorManager.darkBlack,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

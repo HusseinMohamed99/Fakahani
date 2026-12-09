@@ -1,117 +1,135 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
-import 'package:fakahani/core/helpers/responsive/spacing.dart';
-import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
-import 'package:fakahani/core/theming/color_manager/color_manager.dart';
-import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/core/logic/product_filter/product_filter.dart';
+import 'package:fakahani/core/theming/app_colors.dart';
+import 'package:fakahani/core/theming/app_spacing.dart';
+import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
-import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_state.dart';
-import 'package:fakahani/features/home/presentation/views/widgets/custom_item_action_button.dart';
-import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
+/// One cart row: real photo (cached + shimmer), unit price,
+/// quantity counter synced to [CartCubit] (the same cubit the
+/// wishlist/home counters read), line total, and remove.
 class CartItem extends StatelessWidget {
   const CartItem({super.key, required this.cartItemEntity});
+
   final CartItemEntity cartItemEntity;
+
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<CartCubit, CartState>(
-      buildWhen: (previous, current) {
-        if (current is CartItemUpdated) {
-          if (current.cartItemEntity == cartItemEntity) {
-            return true;
-          }
-        }
-        return false;
-      },
-      builder: (context, state) {
-        return Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: kPaddingDefaultHorizontal.w,
-            vertical: kPaddingSmallVertical.h,
+    final localization = context.localization;
+    final colors = context.colors;
+    final product = cartItemEntity.productEntity;
+    final cubit = context.read<CartCubit>();
+    // Read the live quantity from the cubit so this row always
+    // matches the counters on home/search/wishlist cards.
+    final quantity = cubit.getQuantityOf(product);
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: colors.border),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CustomCachedNetworkImageWidget(
+            imageURL: product.imageURL,
+            width: 72,
+            height: 72,
           ),
-          decoration: const ShapeDecoration(
-            shape: RoundedRectangleBorder(
-              side: BorderSide(
-                strokeAlign: BorderSide.strokeAlignCenter,
-                color: ColorManager.softGray,
-              ),
-            ),
-          ),
-          child: IntrinsicHeight(
-            child: Row(
+          Gaps.w12,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 73.w,
-                  height: 92.h,
-                  decoration: const BoxDecoration(
-                    color: ColorManager.lighterBlue,
-                  ),
-                  child: CustomCachedNetworkImageWidget(
-                    imageURL: cartItemEntity.productEntity.imageURL!,
-                    fit: BoxFit.fitWidth,
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        product.name,
+                        style: context.textStyles.titleMedium,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.delete_outline),
+                      color: colors.error,
+                      tooltip: localization.remove_from_cart,
+                      onPressed: () => cubit.removeCartItem(cartItemEntity),
+                    ),
+                  ],
+                ),
+                Text(
+                  '${formatPriceValue(product.price)} ${localization.egp}'
+                  ' · ${product.uintAmount} ${localization.grams}',
+                  style: context.textStyles.bodySmall.copyWith(
+                    color: colors.onSurfaceVariant,
                   ),
                 ),
-                horizontalSpacing(kSpacingDefault),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Text(
-                            cartItemEntity.productEntity.name,
-                            style: TextStyleManager.bold13(
-                              context: context,
-                            ).copyWith(color: ColorManager.darkBlack),
-                          ),
-                          const Spacer(),
-                          GestureDetector(
-                            onTap: () {
-                              context.read<CartCubit>().removeCartItem(
-                                cartItemEntity,
-                              );
-                            },
-                            child: SvgPicture.asset(Assets.images.trash),
-                          ),
-                        ],
+                Gaps.h8,
+                Row(
+                  children: [
+                    _CounterButton(
+                      icon: Icons.remove,
+                      onPressed: () => cubit.decreaseQuantity(cartItemEntity),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.sm,
                       ),
-                      Text(
-                        '${cartItemEntity.calculateTotalPrice()} ${context.localization.kilo}',
-                        textAlign: TextAlign.right,
-                        style: TextStyleManager.regular13(
-                          context: context,
-                        ).copyWith(color: ColorManager.vibrantOrange),
+                      child: Text(
+                        '$quantity',
+                        style: context.textStyles.titleMedium,
                       ),
-                      Row(
-                        children: [
-                          CartItemActionButtons(
-                            cartItemEntity: cartItemEntity,
-                            productEntity: cartItemEntity.productEntity,
-                            cartCubit: context.read<CartCubit>(),
-                          ),
-                          const Spacer(),
-                          Text(
-                            '${cartItemEntity.calculateTotalPrice()} ${context.localization.egp}',
-                            style: TextStyleManager.bold16(
-                              context: context,
-                            ).copyWith(color: ColorManager.vibrantOrange),
-                          ),
-                        ],
+                    ),
+                    _CounterButton(
+                      icon: Icons.add,
+                      onPressed: () => cubit.increaseQuantity(cartItemEntity),
+                    ),
+                    const Spacer(),
+                    Text(
+                      '${formatPriceValue(cartItemEntity.calculateTotalPrice())} '
+                      '${localization.egp}',
+                      style: context.textStyles.titleMedium.copyWith(
+                        color: colors.primary,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
-        );
-      },
+        ],
+      ),
+    );
+  }
+}
+
+class _CounterButton extends StatelessWidget {
+  const _CounterButton({required this.icon, required this.onPressed});
+
+  final IconData icon;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Material(
+      color: colors.primaryContainer,
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      child: InkWell(
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.xs),
+          child: Icon(icon, size: 20, color: colors.onPrimaryContainer),
+        ),
+      ),
     );
   }
 }

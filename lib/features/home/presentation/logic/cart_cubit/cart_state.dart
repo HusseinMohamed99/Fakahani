@@ -25,6 +25,11 @@ class CartItemUpdated extends CartState {
 
 class CartCleared extends CartState {}
 
+class CartError extends CartState {
+  CartError(this.message);
+  final String message;
+}
+
 class CartIncreasedItem extends CartState {
   CartIncreasedItem(this.cartEntity);
   final CartEntity cartEntity;
