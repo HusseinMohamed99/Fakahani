@@ -52,5 +52,9 @@
             <string>en</string>
             <string>ar</string>
       </array>
-	</dict>
+		<key>NSCameraUsageDescription</key>
+	<string>Fakahani uses the camera so you can attach a photo to your review.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Fakahani accesses your photos so you can attach a photo to your review.</string>
+</dict>
 </plist>

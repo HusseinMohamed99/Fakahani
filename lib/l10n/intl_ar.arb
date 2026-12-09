@@ -640,7 +640,7 @@
   "@review_already_submitted": {},
   "review_submit_failed": "معرفناش نبعت التقييم. حاول تاني.",
   "@review_submit_failed": {},
-  "review_photo_note": "تقييمات بالصور جاية قريب",
+  "review_photo_note": "تقدر تضيف صورة للفاكهة اللي وصلتك مع تقييمك",
   "@review_photo_note": {},
   "tip_banana_ripeness": "الأصفر مع نقط بني بسيطة يعني مستوي وحلو؛ والموز الأخضر بيستوي في يومين تلاتة بره التلاجة.",
   "@tip_banana_ripeness": {},
@@ -835,5 +835,17 @@
   "gate_retry": "تحقق مرة أخرى",
   "@gate_retry": {},
   "admin_confirm": "تأكيد",
-  "@admin_confirm": {}
+  "@admin_confirm": {},
+  "review_add_photo": "ضيف صورة",
+  "@review_add_photo": {},
+  "review_photo_gallery": "من المعرض",
+  "@review_photo_gallery": {},
+  "review_photo_camera": "بالكاميرا",
+  "@review_photo_camera": {},
+  "review_remove_photo": "شيل الصورة",
+  "@review_remove_photo": {},
+  "review_photo_too_large": "الصورة كبيرة أوي، اختار صورة أصغر",
+  "@review_photo_too_large": {},
+  "review_photo_pick_failed": "ما قدرناش نفتح الصورة، جرّب تاني",
+  "@review_photo_pick_failed": {}
 }

@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:fakahani/features/review/data/review_photo.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:flutter/material.dart';
@@ -31,8 +32,19 @@ class CustomCachedNetworkImageWidget extends StatelessWidget {
     final url = imageURL?.trim() ?? '';
 
     final Widget image;
+    final inlineBytes = decodeReviewPhoto(url);
     if (url.isEmpty) {
       image = _fallback(colors);
+    } else if (inlineBytes != null) {
+      // Inline base64 photo (review photos until Firebase
+      // Storage is wired).
+      image = Image.memory(
+        inlineBytes,
+        width: width,
+        height: height,
+        fit: fit,
+        errorBuilder: (context, _, __) => _fallback(colors),
+      );
     } else {
       image = CachedNetworkImage(
         imageUrl: url,

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
@@ -13,17 +15,21 @@ import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
 import 'package:fakahani/features/checkout/data/model/order_product_model.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 import 'package:fakahani/features/review/data/reviewed_orders_store.dart';
+import 'package:fakahani/features/review/data/review_photo.dart';
 import 'package:fakahani/features/review/domain/review_eligibility.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 
 /// Post-delivery reviews on the order details screen: one
 /// rating + text form per distinct product, submitted
 /// through the existing products repo review flow. A local
 /// marker (plus `orderId` on the review itself) prevents a
-/// duplicate review per order + product. Photo upload needs
-/// the `image_picker` package (not a dependency yet), so no
-/// fake attach button is shown — only an honest note; a
-/// stored `photoUrl` is displayed wherever reviews render.
+/// duplicate review per order + product. A photo can be
+/// attached with `image_picker` (gallery or camera),
+/// previewed and removed before submitting; it is stored
+/// inline (see review_photo.dart) in `photoUrl` and
+/// displayed wherever reviews render.
 class DeliveredReviewsSection extends StatefulWidget {
   const DeliveredReviewsSection({super.key, required this.order});
 
@@ -68,6 +74,7 @@ class _DeliveredReviewsSectionState
     required OrderProductModel item,
     required double rating,
     required String text,
+    String? photoUrl,
   }) async {
     final product = await _resolveProduct(item.code);
     if (product == null) return false;
@@ -95,6 +102,7 @@ class _DeliveredReviewsSectionState
       date: DateTime.now().toString(),
       reviewDescription: text,
       orderId: widget.order.orderId,
+      photoUrl: photoUrl,
     );
     final result = await getIt<ProductsRepo>().addReviewToProduct(
       product.id,
@@ -157,10 +165,11 @@ class _DeliveredReviewsSectionState
                 productCode: code,
                 reviewedKeys: _reviewedKeys,
               ),
-              onSubmit: (rating, text) => _submit(
+              onSubmit: (rating, text, photoUrl) => _submit(
                 item: itemsByCode[code]!,
                 rating: rating,
                 text: text,
+                photoUrl: photoUrl,
               ),
             ),
             if (code != codes.last) const Divider(height: 32),
@@ -180,7 +189,11 @@ class _ProductReviewForm extends StatefulWidget {
 
   final OrderProductModel item;
   final bool alreadyReviewed;
-  final Future<bool> Function(double rating, String text) onSubmit;
+  final Future<bool> Function(
+    double rating,
+    String text,
+    String? photoUrl,
+  ) onSubmit;
 
   @override
   State<_ProductReviewForm> createState() =>
@@ -191,6 +204,68 @@ class _ProductReviewFormState extends State<_ProductReviewForm> {
   final TextEditingController _controller = TextEditingController();
   double _rating = 5;
   bool _submitting = false;
+  String? _photoDataUri;
+  Uint8List? _photoBytes;
+
+  Future<void> _pickPhoto(ImageSource source) async {
+    final localization = context.localization;
+    try {
+      final picked = await ImagePicker().pickImage(
+        source: source,
+        maxWidth: 900,
+        maxHeight: 900,
+        imageQuality: 55,
+      );
+      if (picked == null || !mounted) return;
+      final bytes = await picked.readAsBytes();
+      final encoded = encodeReviewPhoto(bytes);
+      if (!mounted) return;
+      if (encoded == null) {
+        context.showSnackBar(localization.review_photo_too_large);
+        return;
+      }
+      setState(() {
+        _photoBytes = bytes;
+        _photoDataUri = encoded;
+      });
+    } on PlatformException {
+      // Permission denied or no camera/gallery available.
+      if (mounted) {
+        context.showSnackBar(localization.review_photo_pick_failed);
+      }
+    } catch (_) {
+      if (mounted) {
+        context.showSnackBar(localization.review_photo_pick_failed);
+      }
+    }
+  }
+
+  Future<void> _choosePhotoSource() async {
+    final localization = context.localization;
+    final source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(localization.review_photo_gallery),
+              onTap: () =>
+                  Navigator.pop(sheetContext, ImageSource.gallery),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(localization.review_photo_camera),
+              onTap: () =>
+                  Navigator.pop(sheetContext, ImageSource.camera),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (source != null && mounted) await _pickPhoto(source);
+  }
 
   @override
   void dispose() {
@@ -280,6 +355,47 @@ class _ProductReviewFormState extends State<_ProductReviewForm> {
             ),
           ),
           Gaps.h12,
+          if (_photoBytes != null) ...[
+            Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadius.md),
+                  child: Image.memory(
+                    _photoBytes!,
+                    height: 160,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                PositionedDirectional(
+                  top: 8,
+                  end: 8,
+                  child: IconButton.filled(
+                    key: ValueKey(
+                      'remove-review-photo-${widget.item.code}',
+                    ),
+                    tooltip: localization.review_remove_photo,
+                    onPressed: _submitting
+                        ? null
+                        : () => setState(() {
+                              _photoBytes = null;
+                              _photoDataUri = null;
+                            }),
+                    icon: const Icon(Icons.close),
+                  ),
+                ),
+              ],
+            ),
+            Gaps.h12,
+          ] else ...[
+            OutlinedButton.icon(
+              key: ValueKey('add-review-photo-${widget.item.code}'),
+              onPressed: _submitting ? null : _choosePhotoSource,
+              icon: const Icon(Icons.add_a_photo_outlined),
+              label: Text(localization.review_add_photo),
+            ),
+            Gaps.h12,
+          ],
           AppButton.primary(
             key: ValueKey('submit-review-${widget.item.code}'),
             label: localization.submit_review,
@@ -292,6 +408,7 @@ class _ProductReviewFormState extends State<_ProductReviewForm> {
                     final done = await widget.onSubmit(
                       _rating,
                       _controller.text.trim(),
+                      _photoDataUri,
                     );
                     if (!mounted) return;
                     setState(() => _submitting = false);
