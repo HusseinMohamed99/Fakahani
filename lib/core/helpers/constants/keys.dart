@@ -7,6 +7,10 @@ class SharedPrefKeys {
   static const String savedAddresses = 'savedAddresses';
   static const String selectedAddressId = 'selectedAddressId';
   static const String deliverySlotId = 'deliverySlotId';
+  static const String readNotificationIds = 'readNotificationIds';
+  static const String pushNotificationsEnabled =
+      'pushNotificationsEnabled';
+  static const String pushPromptDismissed = 'pushPromptDismissed';
 }
 
 bool isLoggedInUser = false;

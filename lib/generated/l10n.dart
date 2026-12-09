@@ -1558,6 +1558,201 @@ class S {
     return Intl.message('Tomorrow', name: 'tomorrow', desc: '', args: []);
   }
 
+  /// `Received`
+  String get order_status_received {
+    return Intl.message('Received', name: 'order_status_received', desc: '', args: []);
+  }
+
+  /// `Preparing`
+  String get order_status_preparing {
+    return Intl.message('Preparing', name: 'order_status_preparing', desc: '', args: []);
+  }
+
+  /// `On the way`
+  String get order_status_on_the_way {
+    return Intl.message('On the way', name: 'order_status_on_the_way', desc: '', args: []);
+  }
+
+  /// `Delivered`
+  String get order_status_delivered {
+    return Intl.message('Delivered', name: 'order_status_delivered', desc: '', args: []);
+  }
+
+  /// `Cancelled`
+  String get order_status_cancelled {
+    return Intl.message('Cancelled', name: 'order_status_cancelled', desc: '', args: []);
+  }
+
+  /// `Track Order`
+  String get track_order {
+    return Intl.message('Track Order', name: 'track_order', desc: '', args: []);
+  }
+
+  /// `Order Details`
+  String get order_details {
+    return Intl.message('Order Details', name: 'order_details', desc: '', args: []);
+  }
+
+  /// `Order Items`
+  String get order_items {
+    return Intl.message('Order Items', name: 'order_items', desc: '', args: []);
+  }
+
+  /// `Order`
+  String get order_number {
+    return Intl.message('Order', name: 'order_number', desc: '', args: []);
+  }
+
+  /// `Placed on`
+  String get order_placed_on {
+    return Intl.message('Placed on', name: 'order_placed_on', desc: '', args: []);
+  }
+
+  /// `Cancel Order`
+  String get cancel_order {
+    return Intl.message('Cancel Order', name: 'cancel_order', desc: '', args: []);
+  }
+
+  /// `Cancel this order? You can only cancel before preparation starts.`
+  String get cancel_order_confirmation {
+    return Intl.message('Cancel this order? You can only cancel before preparation starts.', name: 'cancel_order_confirmation', desc: '', args: []);
+  }
+
+  /// `Order cancelled`
+  String get order_cancelled_success {
+    return Intl.message('Order cancelled', name: 'order_cancelled_success', desc: '', args: []);
+  }
+
+  /// `Could not cancel the order`
+  String get cancel_order_failed {
+    return Intl.message('Could not cancel the order', name: 'cancel_order_failed', desc: '', args: []);
+  }
+
+  /// `Edit Order`
+  String get edit_order {
+    return Intl.message('Edit Order', name: 'edit_order', desc: '', args: []);
+  }
+
+  /// `Delivery note`
+  String get address_note {
+    return Intl.message('Delivery note', name: 'address_note', desc: '', args: []);
+  }
+
+  /// `e.g. Ring the bell twice`
+  String get address_note_hint {
+    return Intl.message('e.g. Ring the bell twice', name: 'address_note_hint', desc: '', args: []);
+  }
+
+  /// `Order updated`
+  String get order_updated {
+    return Intl.message('Order updated', name: 'order_updated', desc: '', args: []);
+  }
+
+  /// `Could not update the order`
+  String get order_update_failed {
+    return Intl.message('Could not update the order', name: 'order_update_failed', desc: '', args: []);
+  }
+
+  /// `This order can no longer be edited or cancelled because preparation has started.`
+  String get order_not_editable {
+    return Intl.message('This order can no longer be edited or cancelled because preparation has started.', name: 'order_not_editable', desc: '', args: []);
+  }
+
+  /// `No orders yet`
+  String get no_orders {
+    return Intl.message('No orders yet', name: 'no_orders', desc: '', args: []);
+  }
+
+  /// `Your orders will appear here after you place one.`
+  String get no_orders_message {
+    return Intl.message('Your orders will appear here after you place one.', name: 'no_orders_message', desc: '', args: []);
+  }
+
+  /// `Could not load your orders`
+  String get orders_load_failed {
+    return Intl.message('Could not load your orders', name: 'orders_load_failed', desc: '', args: []);
+  }
+
+  /// `Address not available`
+  String get address_not_available {
+    return Intl.message('Address not available', name: 'address_not_available', desc: '', args: []);
+  }
+
+  /// `Delivery time not set`
+  String get delivery_slot_not_set {
+    return Intl.message('Delivery time not set', name: 'delivery_slot_not_set', desc: '', args: []);
+  }
+
+  /// `No notifications yet`
+  String get notifications_empty {
+    return Intl.message('No notifications yet', name: 'notifications_empty', desc: '', args: []);
+  }
+
+  /// `Updates about your orders will appear here.`
+  String get notifications_empty_message {
+    return Intl.message('Updates about your orders will appear here.', name: 'notifications_empty_message', desc: '', args: []);
+  }
+
+  /// `Could not load notifications`
+  String get notifications_load_failed {
+    return Intl.message('Could not load notifications', name: 'notifications_load_failed', desc: '', args: []);
+  }
+
+  /// `Mark all as read`
+  String get mark_all_read {
+    return Intl.message('Mark all as read', name: 'mark_all_read', desc: '', args: []);
+  }
+
+  /// `Unread`
+  String get unread {
+    return Intl.message('Unread', name: 'unread', desc: '', args: []);
+  }
+
+  /// `Order update`
+  String get order_update_notification {
+    return Intl.message('Order update', name: 'order_update_notification', desc: '', args: []);
+  }
+
+  /// `Push notifications`
+  String get push_notifications {
+    return Intl.message('Push notifications', name: 'push_notifications', desc: '', args: []);
+  }
+
+  /// `Get notified when your order status changes`
+  String get push_notifications_subtitle {
+    return Intl.message('Get notified when your order status changes', name: 'push_notifications_subtitle', desc: '', args: []);
+  }
+
+  /// `Enable notifications`
+  String get enable_notifications {
+    return Intl.message('Enable notifications', name: 'enable_notifications', desc: '', args: []);
+  }
+
+  /// `Turn on notifications to follow your order from preparation to delivery.`
+  String get enable_notifications_message {
+    return Intl.message('Turn on notifications to follow your order from preparation to delivery.', name: 'enable_notifications_message', desc: '', args: []);
+  }
+
+  /// `Not now`
+  String get not_now {
+    return Intl.message('Not now', name: 'not_now', desc: '', args: []);
+  }
+
+  /// `Notifications enabled`
+  String get notifications_enabled {
+    return Intl.message('Notifications enabled', name: 'notifications_enabled', desc: '', args: []);
+  }
+
+  /// `Notifications turned off`
+  String get notifications_disabled {
+    return Intl.message('Notifications turned off', name: 'notifications_disabled', desc: '', args: []);
+  }
+
+  /// `Notification permission was not granted`
+  String get notification_permission_denied {
+    return Intl.message('Notification permission was not granted', name: 'notification_permission_denied', desc: '', args: []);
+  }
+
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -42,4 +42,5 @@ List<Widget> generalSettingsList(BuildContext context) => [
   ),
   const LanguageSettingsTile(),
   const ThemeSettingsTile(),
+  const PushNotificationsTile(),
 ];

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:bloc/bloc.dart';
@@ -7,11 +8,13 @@ import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/helpers/constants/keys.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/networking/cache/caching_helper.dart';
+import 'package:fakahani/core/notifications/push_notification_service.dart';
 import 'package:fakahani/core/networking/firebase/firebase_auth_services.dart';
 import 'package:fakahani/core/routing/app_router.dart';
 import 'package:fakahani/fakahani_app.dart';
 import 'package:fakahani/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -35,8 +38,17 @@ Future<void> initServices() async {
   // تهيئة Google Sign-In (v7.1.1) قبل استخدامه
   await initGoogleSignIn();
 
+  // Push receive plumbing: background handler + foreground
+  // listener. Permission is NOT requested here — only after
+  // the user opts in (settings toggle / notifications prompt).
+  // Guarded inside the service; never blocks startup.
+  FirebaseMessaging.onBackgroundMessage(
+    firebaseMessagingBackgroundHandler,
+  );
+
   // باقي الخدمات
   await setupGetIt();
+  unawaited(getIt<PushNotificationService>().initialize());
   await ScreenUtil.ensureScreenSize();
   Bloc.observer = MyBlocObserver();
   await checkIfOnBoarding();

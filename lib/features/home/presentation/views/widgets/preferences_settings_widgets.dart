@@ -1,6 +1,9 @@
 import 'dart:async';
 
+import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
+import 'package:fakahani/core/notifications/push_notification_service.dart';
 import 'package:fakahani/core/preferences/app_preferences_cubit.dart';
 import 'package:fakahani/core/preferences/app_preferences_state.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
@@ -339,4 +342,92 @@ void _showOptionsSheet(
       ),
     ),
   );
+}
+
+/// Push notifications opt-in. Turning it on requests the
+/// system permission and registers the FCM token on the user
+/// document; turning it off unregisters the token. The choice
+/// is persisted by [PushNotificationService]. When DI is not
+/// set up (bare widget tests) the tile renders disabled-off.
+class PushNotificationsTile extends StatefulWidget {
+  const PushNotificationsTile({super.key, this.pushService});
+
+  final PushNotificationService? pushService;
+
+  @override
+  State<PushNotificationsTile> createState() =>
+      _PushNotificationsTileState();
+}
+
+class _PushNotificationsTileState extends State<PushNotificationsTile> {
+  bool _isBusy = false;
+
+  PushNotificationService? get _push =>
+      widget.pushService ??
+      (getIt.isRegistered<PushNotificationService>()
+          ? getIt<PushNotificationService>()
+          : null);
+
+  Future<void> _onChanged(bool enabled) async {
+    final push = _push;
+    if (push == null || _isBusy) return;
+    setState(() => _isBusy = true);
+    try {
+      if (enabled) {
+        final granted = await push.requestPermissionAndRegister();
+        await push.setEnabled(granted);
+        if (!mounted) return;
+        context.showSnackBar(
+          granted
+              ? context.localization.notifications_enabled
+              : context.localization.notification_permission_denied,
+        );
+      } else {
+        await push.setEnabled(false);
+        await push.unregister();
+        if (!mounted) return;
+        context.showSnackBar(
+          context.localization.notifications_disabled,
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isBusy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final localization = context.localization;
+    return Card(
+      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+      color: colors.surface,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        side: BorderSide(color: colors.border),
+      ),
+      child: SwitchListTile(
+        key: const ValueKey('push-notifications-tile'),
+        secondary: Icon(
+          Icons.notifications_outlined,
+          color: colors.primary,
+        ),
+        title: Text(
+          localization.push_notifications,
+          style: context.textStyles.bodyLarge.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        subtitle: Text(
+          localization.push_notifications_subtitle,
+          style: context.textStyles.bodySmall.copyWith(
+            color: colors.onSurfaceVariant,
+          ),
+        ),
+        value: _push?.isEnabled ?? false,
+        onChanged: _isBusy ? null : (value) => unawaited(_onChanged(value)),
+      ),
+    );
+  }
 }
