@@ -1,6 +1,7 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/routing/routes.dart';
+import 'package:fakahani/features/admin/presentation/views/widgets/admin_settings_tile.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/general_settings_widget.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/preferences_settings_widgets.dart';
 import 'package:fakahani/gen/assets.gen.dart';
@@ -43,4 +44,6 @@ List<Widget> generalSettingsList(BuildContext context) => [
   const LanguageSettingsTile(),
   const ThemeSettingsTile(),
   const PushNotificationsTile(),
+  // Visible only to admins; renders nothing otherwise.
+  const AdminSettingsTile(),
 ];

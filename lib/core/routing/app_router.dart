@@ -4,6 +4,9 @@ import 'package:fakahani/core/helpers/functions/get_user.dart';
 import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
 import 'package:fakahani/core/repos/orders_repo/orders_repo.dart';
 import 'package:fakahani/core/routing/routes.dart';
+import 'package:fakahani/features/admin/presentation/logic/admin_cubit.dart';
+import 'package:fakahani/features/admin/presentation/views/admin_view.dart';
+import 'package:fakahani/features/auth/domain/entities/user_entity.dart';
 import 'package:fakahani/features/auth/domain/repo/auth_repo.dart';
 import 'package:fakahani/features/auth/presentation/forget_password/presentation/logic/forget_password_cubit.dart';
 import 'package:fakahani/features/auth/presentation/forget_password/presentation/view/forget_password_view.dart';
@@ -237,6 +240,24 @@ class AppRouters {
                   ),
                 ],
                 child: const SearchPage(),
+              ),
+        );
+      case Routes.adminView:
+        // Route guard: AdminCubit.start re-checks the user
+        // document's isAdmin flag before loading any data;
+        // non-admins only see the denied state.
+        final UserEntity? adminUser = tryGetUser();
+        return MaterialPageRoute(
+          builder:
+              (_) => BlocProvider(
+                create:
+                    (_) =>
+                        getIt<AdminCubit>()..start(
+                          userId: adminUser?.uId ?? '',
+                          email: adminUser?.email,
+                          cachedIsAdmin: adminUser?.isAdmin ?? false,
+                        ),
+                child: const AdminView(),
               ),
         );
       case Routes.profileView:

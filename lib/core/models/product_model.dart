@@ -37,6 +37,10 @@ class ProductModel {
       offerPrice: entity.offerPrice,
       offerEndsAt: entity.offerEndsAt,
       isSeasonalOffer: entity.isSeasonalOffer,
+      nameAr: entity.nameAr,
+      nameEn: entity.nameEn,
+      stock: entity.stock,
+      isActive: entity.isActive,
     );
   }
   ProductModel({
@@ -72,6 +76,10 @@ class ProductModel {
     this.offerPrice,
     this.offerEndsAt,
     this.isSeasonalOffer = false,
+    this.nameAr,
+    this.nameEn,
+    this.stock,
+    this.isActive = true,
   });
 
   /// Tolerant parsing: every additive Phase 4 PR3 field is
@@ -131,6 +139,10 @@ class ProductModel {
       offerPrice: parseOptionalNum(json['offerPrice']),
       offerEndsAt: parseOptionalDate(json['offerEndsAt']),
       isSeasonalOffer: json['isSeasonalOffer'] == true,
+      nameAr: parseOptionalString(json['nameAr']),
+      nameEn: parseOptionalString(json['nameEn']),
+      stock: (json['stock'] as num?)?.toInt(),
+      isActive: json['isActive'] != false,
     );
   }
 
@@ -167,6 +179,10 @@ class ProductModel {
       offerPrice: offerPrice,
       offerEndsAt: offerEndsAt,
       isSeasonalOffer: isSeasonalOffer,
+      nameAr: nameAr,
+      nameEn: nameEn,
+      stock: stock,
+      isActive: isActive,
     );
   }
 
@@ -205,6 +221,13 @@ class ProductModel {
   final DateTime? offerEndsAt;
   final bool isSeasonalOffer;
 
+  /// Additive optional Phase 4 PR4 admin fields (see
+  /// ProductEntity).
+  final String? nameAr;
+  final String? nameEn;
+  final int? stock;
+  final bool isActive;
+
   Map<String, dynamic> toJson() {
     return {
       'name': name,
@@ -241,6 +264,10 @@ class ProductModel {
       if (offerEndsAt != null)
         'offerEndsAt': offerEndsAt!.toIso8601String(),
       if (isSeasonalOffer) 'isSeasonalOffer': true,
+      if (nameAr != null) 'nameAr': nameAr,
+      if (nameEn != null) 'nameEn': nameEn,
+      if (stock != null) 'stock': stock,
+      'isActive': isActive,
     };
   }
 }

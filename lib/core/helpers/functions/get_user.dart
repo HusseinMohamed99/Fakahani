@@ -14,6 +14,19 @@ UserEntity getUser() {
 /// The cached user id, or null when nobody is signed in (or the
 /// cache is not ready). For optional features — notifications,
 /// push token registration — that must never crash signed-out.
+/// The cached user, or null when nobody is signed in (or the
+/// cache is not ready). For optional features — the admin
+/// entry — that must never crash signed-out.
+UserEntity? tryGetUser() {
+  try {
+    if (!CachingHelper.isInitialized) return null;
+    final UserEntity user = getUser();
+    return user.uId.isEmpty ? null : user;
+  } catch (_) {
+    return null;
+  }
+}
+
 String? tryGetUserId() {
   try {
     if (!CachingHelper.isInitialized) return null;
