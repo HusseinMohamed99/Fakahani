@@ -17,11 +17,11 @@ class OrderProductModel {
 
   factory OrderProductModel.fromJson(Map<String, dynamic> json) {
     return OrderProductModel(
-      name: json['name'],
-      code: json['code'],
-      imageUrl: json['imageUrl'],
-      price: (json['price'] as num).toDouble(),
-      quantity: json['quantity'],
+      name: json['name']?.toString() ?? '',
+      code: json['code']?.toString() ?? '',
+      imageUrl: json['imageUrl']?.toString() ?? '',
+      price: (json['price'] as num?)?.toDouble() ?? 0,
+      quantity: (json['quantity'] as num?)?.toInt() ?? 0,
     );
   }
 

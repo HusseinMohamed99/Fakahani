@@ -1,6 +1,16 @@
 import 'package:fakahani/features/checkout/domain/entities/shipping_address_entity.dart';
 
-class ShippingAddressModel {
+class ShippingAddressModel extends ShippingAddressEntity {
+  ShippingAddressModel({
+    super.name,
+    super.address,
+    super.city,
+    super.email,
+    super.phone,
+    super.floar,
+    super.floarDetails,
+  });
+
   factory ShippingAddressModel.fromEntity(
     ShippingAddressEntity shippingAddressEntity,
   ) {
@@ -14,22 +24,19 @@ class ShippingAddressModel {
       floarDetails: shippingAddressEntity.floarDetails,
     );
   }
-  ShippingAddressModel({
-    this.name,
-    this.address,
-    this.city,
-    this.email,
-    this.phone,
-    this.floar,
-    this.floarDetails,
-  });
-  String? name;
-  String? address;
-  String? city;
-  String? email;
-  String? phone;
-  String? floar;
-  String? floarDetails;
+
+  factory ShippingAddressModel.fromJson(Map<String, dynamic> json) {
+    return ShippingAddressModel(
+      name: json['name']?.toString(),
+      address: json['address']?.toString(),
+      city: json['city']?.toString(),
+      email: json['email']?.toString(),
+      phone: json['phone']?.toString(),
+      floar: json['floar']?.toString(),
+      floarDetails: json['floarDetails']?.toString(),
+    );
+  }
+
   @override
   String toString() {
     return '$address $city $floar $floarDetails';

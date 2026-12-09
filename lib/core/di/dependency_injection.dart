@@ -1,4 +1,6 @@
+import 'package:fakahani/core/helpers/functions/get_user.dart';
 import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
+import 'package:fakahani/core/notifications/push_notification_service.dart';
 import 'package:fakahani/core/networking/cache/caching_helper.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/networking/firebase/firebase_auth_services.dart';
@@ -14,6 +16,8 @@ import 'package:fakahani/features/checkout/presentation/logic/order_cubit/order_
 import 'package:fakahani/features/home/data/repos/cart_repo_impl.dart';
 import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
+import 'package:fakahani/features/notifications/data/notifications_read_store.dart';
+import 'package:fakahani/features/notifications/presentation/logic/notifications_cubit.dart';
 import 'package:fakahani/features/profile/data/repos/profile_repo_impl.dart';
 import 'package:fakahani/features/profile/domain/repos/profile_repo.dart';
 import 'package:fakahani/features/profile/presentation/logic/profile_cubit.dart';
@@ -57,5 +61,20 @@ Future<void> setupGetIt() async {
   getIt.registerFactory(() => CartCubit(getIt<CartRepo>()));
   getIt.registerFactory(() => ProductsCubit(getIt<ProductsRepo>()));
 
-getIt.registerFactory(() => OrderCubit(getIt()));
+  getIt.registerFactory(() => OrderCubit(getIt()));
+
+  /// Notifications: one shared cubit for the bell badge and
+  /// the center; push receive plumbing (guarded, opt-in).
+  getIt.registerLazySingleton<NotificationsCubit>(
+    () => NotificationsCubit(
+      getIt<OrdersRepo>(),
+      const CachingNotificationsReadStore(),
+    ),
+  );
+  getIt.registerLazySingleton<PushNotificationService>(
+    () => PushNotificationService(
+      databaseServices: getIt<DatabaseServices>(),
+      userIdProvider: tryGetUserId,
+    ),
+  );
 }

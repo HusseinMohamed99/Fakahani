@@ -1,0 +1,115 @@
+import 'dart:async';
+
+import 'package:equatable/equatable.dart';
+import 'package:fakahani/core/repos/orders_repo/orders_repo.dart';
+import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
+import 'package:fakahani/features/notifications/data/notifications_read_store.dart';
+import 'package:fakahani/features/notifications/domain/app_notification.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class NotificationsState extends Equatable {
+  const NotificationsState({
+    this.items = const [],
+    this.isLoading = false,
+    this.errorMessage,
+  });
+
+  final List<AppNotification> items;
+  final bool isLoading;
+  final String? errorMessage;
+
+  int get unreadCount => NotificationDerivation.unreadCount(items);
+
+  NotificationsState copyWith({
+    List<AppNotification>? items,
+    bool? isLoading,
+    String? errorMessage,
+    bool clearError = false,
+  }) {
+    return NotificationsState(
+      items: items ?? this.items,
+      isLoading: isLoading ?? this.isLoading,
+      errorMessage: clearError ? null : errorMessage ?? this.errorMessage,
+    );
+  }
+
+  @override
+  List<Object?> get props => [items, isLoading, errorMessage];
+}
+
+/// Drives the notifications center and the header bell badge
+/// from the user's live orders. One shared instance (DI lazy
+/// singleton) so the badge and the center never disagree.
+class NotificationsCubit extends Cubit<NotificationsState> {
+  NotificationsCubit(this._ordersRepo, this._readStore)
+      : super(const NotificationsState());
+
+  final OrdersRepo _ordersRepo;
+  final NotificationsReadStore _readStore;
+  StreamSubscription<List<OrderPreviewEntity>>? _subscription;
+  String? _userId;
+  List<OrderPreviewEntity> _orders = const [];
+
+  /// Starts (or restarts for a different user) the orders
+  /// stream. Safe to call repeatedly, e.g. from the bell and
+  /// from the notifications route.
+  void ensureStarted(String userId) {
+    if (userId.isEmpty || _userId == userId) return;
+    _userId = userId;
+    emit(state.copyWith(isLoading: true, clearError: true));
+    _subscription?.cancel();
+    _subscription = _ordersRepo.watchUserOrders(userId).listen(
+      (orders) {
+        _orders = orders;
+        if (!isClosed) {
+          emit(
+            NotificationsState(
+              items: NotificationDerivation.fromOrders(
+                orders,
+                _readStore.readIds(),
+              ),
+            ),
+          );
+        }
+      },
+      onError: (Object error) {
+        if (!isClosed) {
+          emit(
+            state.copyWith(
+              isLoading: false,
+              errorMessage: error.toString(),
+            ),
+          );
+        }
+      },
+    );
+  }
+
+  Future<void> markRead(String notificationId) async {
+    final ids = _readStore.readIds()..add(notificationId);
+    await _readStore.saveReadIds(ids);
+    _rederive(ids);
+  }
+
+  Future<void> markAllRead() async {
+    final ids = _readStore.readIds()
+      ..addAll(state.items.map((item) => item.id));
+    await _readStore.saveReadIds(ids);
+    _rederive(ids);
+  }
+
+  void _rederive(Set<String> readIds) {
+    if (isClosed) return;
+    emit(
+      NotificationsState(
+        items: NotificationDerivation.fromOrders(_orders, readIds),
+      ),
+    );
+  }
+
+  @override
+  Future<void> close() async {
+    await _subscription?.cancel();
+    return super.close();
+  }
+}

@@ -11,11 +11,13 @@ import 'package:fakahani/features/auth/presentation/logic/signin_cubit/signin_cu
 import 'package:fakahani/features/auth/presentation/logic/signup_cubit/signup_cubit.dart';
 import 'package:fakahani/features/auth/presentation/signin/signin_view.dart';
 import 'package:fakahani/features/auth/presentation/signup/signup_view.dart';
+import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 import 'package:fakahani/features/checkout/presentation/logic/order_cubit/order_cubit.dart';
 import 'package:fakahani/features/checkout/presentation/views/check_out_view.dart';
 import 'package:fakahani/features/checkout/presentation/views/saved_addresses_view.dart';
 import 'package:fakahani/features/general_settings/presentation/views/about_us_view.dart';
 import 'package:fakahani/features/general_settings/presentation/views/my_order_view.dart';
+import 'package:fakahani/features/general_settings/presentation/views/order_details_view.dart';
 import 'package:fakahani/features/general_settings/presentation/views/my_wishlist_view.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
@@ -23,6 +25,7 @@ import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.
 import 'package:fakahani/features/home/presentation/views/best_selling_view.dart';
 import 'package:fakahani/features/home/presentation/views/main_view.dart';
 import 'package:fakahani/features/home/presentation/views/products_details_view.dart';
+import 'package:fakahani/features/notifications/presentation/logic/notifications_cubit.dart';
 import 'package:fakahani/features/notifications/presentation/views/notifications_view.dart';
 import 'package:fakahani/features/on_boarding/presentation/views/on_boarding_view.dart';
 import 'package:fakahani/features/profile/presentation/logic/profile_cubit.dart';
@@ -90,8 +93,28 @@ class AppRouters {
         return MaterialPageRoute(
           builder:
               (_) => BlocProvider(
-              create: (_) => getIt<OrderCubit>()..fetchUserOrders(getUser().uId),
+                create:
+                    (_) =>
+                        getIt<OrderCubit>()
+                          ..watchUserOrders(getUser().uId),
                 child: const MyOrderView(),
+              ),
+        );
+      case Routes.orderDetailsView:
+        final order = arguments;
+        if (order is! OrderPreviewEntity) {
+          return MaterialPageRoute(
+            builder: (_) => const OrderDetailsMissingView(),
+          );
+        }
+        return MaterialPageRoute(
+          builder:
+              (_) => BlocProvider(
+                create:
+                    (_) =>
+                        getIt<OrderCubit>()
+                          ..watchUserOrders(getUser().uId),
+                child: OrderDetailsView(order: order),
               ),
         );
       case Routes.myWishlistView:
@@ -136,7 +159,17 @@ class AppRouters {
               ),
         );
       case Routes.notificationView:
-        return MaterialPageRoute(builder: (_) => const NotificationsView());
+        return MaterialPageRoute(
+          builder: (_) {
+            final cubit = getIt<NotificationsCubit>();
+            final userId = tryGetUserId();
+            if (userId != null) cubit.ensureStarted(userId);
+            return BlocProvider<NotificationsCubit>.value(
+              value: cubit,
+              child: const NotificationsView(),
+            );
+          },
+        );
       case Routes.checkoutView:
         return MaterialPageRoute(
           builder:

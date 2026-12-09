@@ -5,7 +5,10 @@ import 'package:fakahani/core/helpers/functions/app_logs.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
 
 class FirestoreServices implements DatabaseServices {
-  FirebaseFirestore firestore = FirebaseFirestore.instance;
+  // Lazy: constructing the service (e.g. in DI or tests) must
+  // not crash before Firebase.initializeApp has run; only an
+  // actual call touches the instance.
+  FirebaseFirestore get firestore => FirebaseFirestore.instance;
 
   @override
   Future<void> addData({
@@ -120,6 +123,36 @@ class FirestoreServices implements DatabaseServices {
       AppLogs.errorLog('Error updating data: $e');
       rethrow;
     }
+  }
+
+  @override
+  Stream<List<Map<String, dynamic>>> watchWhere({
+    required String path,
+    required String field,
+    required Object isEqualTo,
+  }) {
+    return firestore
+        .collection(path)
+        .where(field, isEqualTo: isEqualTo)
+        .snapshots()
+        .map((snapshot) => snapshot.docs.map((doc) => doc.data()).toList());
+  }
+
+  @override
+  Future<bool> updateWhere({
+    required String path,
+    required String field,
+    required Object isEqualTo,
+    required Map<String, dynamic> data,
+  }) async {
+    final snapshot = await firestore
+        .collection(path)
+        .where(field, isEqualTo: isEqualTo)
+        .limit(1)
+        .get();
+    if (snapshot.docs.isEmpty) return false;
+    await snapshot.docs.first.reference.update(data);
+    return true;
   }
 
   @override

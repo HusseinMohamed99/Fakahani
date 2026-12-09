@@ -17,4 +17,5 @@ class Routes {
   static const profileView = '/profileView';
   static const forgotPasswordView = '/forgotPasswordView';
   static const savedAddressesView = '/savedAddressesView';
+  static const orderDetailsView = '/orderDetailsView';
 }

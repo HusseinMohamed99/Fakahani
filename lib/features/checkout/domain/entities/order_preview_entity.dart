@@ -1,17 +1,86 @@
 import 'package:fakahani/features/checkout/data/model/order_product_model.dart';
+import 'package:fakahani/features/checkout/domain/entities/order_status.dart';
+import 'package:fakahani/features/checkout/domain/entities/shipping_address_entity.dart';
+import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 
+/// A placed order as read back from Firestore. The original
+/// fields are unchanged; Phase 4 adds optional, additive fields
+/// (address, delivery slot, note, status timestamp) that are
+/// simply absent on orders placed before they existed.
 class OrderPreviewEntity {
-
   OrderPreviewEntity({
     required this.orderId,
     required this.totalPrice,
     required this.status,
     required this.date,
     required this.orderProducts,
+    this.shippingAddress,
+    this.deliverySlotId,
+    this.addressNote,
+    this.paymentMethod,
+    this.statusUpdatedAt,
   });
+
   final String orderId;
   final double totalPrice;
+
+  /// Raw status string as stored; use [orderStatus] in the UI.
   final String status;
   final DateTime date;
   final List<OrderProductModel> orderProducts;
+  final ShippingAddressEntity? shippingAddress;
+
+  /// Additive optional field, e.g. `today_9_12`.
+  final String? deliverySlotId;
+
+  /// Additive optional free-text note for the courier, editable
+  /// before preparation starts.
+  final String? addressNote;
+
+  /// Always cash on delivery today; kept for display honesty.
+  final String? paymentMethod;
+
+  /// Additive optional timestamp of the last status change.
+  final DateTime? statusUpdatedAt;
+
+  OrderStatus get orderStatus => OrderStatus.parse(status);
+
+  bool get canCancel => orderStatus.canCancel;
+  bool get canEdit => orderStatus.canEdit;
+
+  int get totalQuantity =>
+      orderProducts.fold(0, (sum, product) => sum + product.quantity);
+
+  double get subtotal => orderProducts.fold(
+        0,
+        (sum, product) => sum + product.price * product.quantity,
+      );
+
+  /// The delivery fee inside [totalPrice]. New orders always
+  /// carry the fixed 60 fee; deriving it keeps the breakdown
+  /// summing to the stored total even for older orders.
+  double get deliveryFee {
+    final derived = totalPrice - subtotal;
+    return derived >= 0 ? derived : CartEntity.deliveryFee;
+  }
+
+  OrderPreviewEntity copyWith({
+    String? status,
+    String? deliverySlotId,
+    String? addressNote,
+    DateTime? statusUpdatedAt,
+  }) {
+    return OrderPreviewEntity(
+      orderId: orderId,
+      totalPrice: totalPrice,
+      status: status ?? this.status,
+      date: date,
+      orderProducts: orderProducts,
+      shippingAddress: shippingAddress,
+      deliverySlotId: deliverySlotId ?? this.deliverySlotId,
+      addressNote: addressNote ?? this.addressNote,
+      paymentMethod: paymentMethod,
+      statusUpdatedAt: statusUpdatedAt ?? this.statusUpdatedAt,
+    );
+  }
 }

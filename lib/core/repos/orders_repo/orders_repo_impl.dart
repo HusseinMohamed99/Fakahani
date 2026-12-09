@@ -2,25 +2,34 @@ import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/helpers/constants/firebase_endpoints.dart';
 import 'package:fakahani/core/networking/errors/failures.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
-import 'package:fakahani/core/networking/firebase/firestore_services.dart';
 import 'package:fakahani/core/repos/orders_repo/orders_repo.dart';
 import 'package:fakahani/features/checkout/data/model/order_model.dart';
 import 'package:fakahani/features/checkout/data/model/order_preview_model.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
+import 'package:fakahani/features/checkout/domain/entities/order_status.dart';
 
 class OrdersRepoImpl implements OrdersRepo {
   OrdersRepoImpl(this.databaseServices);
 
   final DatabaseServices databaseServices;
+
+  static const String _ordersPath = FirebaseEndpoints.addOrders;
+
   @override
   Future<Either<Failure, void>> addOrder({
     required OrderEntity orderEntity,
   }) async {
     try {
+      final model = OrderModel.fromEntity(orderEntity);
+      // The document id is the order id from now on, so tracking
+      // and updates can address the document directly. Older
+      // orders (auto-id documents) are still found through the
+      // `orderId` field queries below.
       await databaseServices.addData(
-        path: FirebaseEndpoints.addOrders,
-        data: OrderModel.fromEntity(orderEntity).toJson(),
+        path: _ordersPath,
+        data: model.toJson(),
+        documentID: model.orderId,
       );
       return const Right(null);
     } catch (e) {
@@ -34,36 +43,136 @@ class OrdersRepoImpl implements OrdersRepo {
   ) async {
     try {
       final result = await databaseServices.getData(
-        path: 'orders',
+        path: _ordersPath,
         query: {'field': 'uId', 'isEqualTo': userId},
       );
-
-      final orders =
-          (result as List).map((e) => OrderPreviewModel.fromJson(e)).toList();
-
-      return Right(orders);
+      return Right(_parseOrders(result));
     } catch (e) {
       return Left(ServerFailure('فشل تحميل الطلبات: $e'));
     }
   }
-@override
-Future<Either<Failure, OrderPreviewEntity>> trackOrder(String orderId) async {
-  try {
+
+  @override
+  Stream<List<OrderPreviewEntity>> watchUserOrders(String userId) {
+    return databaseServices
+        .watchWhere(path: _ordersPath, field: 'uId', isEqualTo: userId)
+        .map(_parseOrders);
+  }
+
+  @override
+  Future<Either<Failure, OrderPreviewEntity>> trackOrder(
+    String orderId,
+  ) async {
+    try {
+      final order = await _findOrder(orderId);
+      if (order == null) {
+        return Left(ServerFailure('الطلب غير موجود'));
+      }
+      return Right(order);
+    } catch (e) {
+      return Left(ServerFailure('فشل تتبع الطلب'));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> cancelOrder({
+    required String orderId,
+    required String userId,
+  }) async {
+    try {
+      final guard = await _guardEditable(orderId, userId);
+      if (guard != null) return Left(guard);
+      final updated = await databaseServices.updateWhere(
+        path: _ordersPath,
+        field: 'orderId',
+        isEqualTo: orderId,
+        data: {
+          'status': OrderStatus.cancelled.firestoreValue,
+          'statusUpdatedAt': DateTime.now().toIso8601String(),
+        },
+      );
+      if (!updated) return Left(ServerFailure('الطلب غير موجود'));
+      return const Right(null);
+    } catch (e) {
+      return Left(ServerFailure('فشل إلغاء الطلب: $e'));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> updateOrderDelivery({
+    required String orderId,
+    required String userId,
+    String? deliverySlotId,
+    String? addressNote,
+  }) async {
+    try {
+      final guard = await _guardEditable(orderId, userId);
+      if (guard != null) return Left(guard);
+      final updated = await databaseServices.updateWhere(
+        path: _ordersPath,
+        field: 'orderId',
+        isEqualTo: orderId,
+        data: {
+          if (deliverySlotId != null) 'deliverySlot': deliverySlotId,
+          if (addressNote != null) 'addressNote': addressNote,
+          'statusUpdatedAt': DateTime.now().toIso8601String(),
+        },
+      );
+      if (!updated) return Left(ServerFailure('الطلب غير موجود'));
+      return const Right(null);
+    } catch (e) {
+      return Left(ServerFailure('فشل تعديل الطلب: $e'));
+    }
+  }
+
+  List<OrderPreviewEntity> _parseOrders(dynamic result) {
+    final orders = (result as List)
+        .whereType<Map<dynamic, dynamic>>()
+        .map((e) => OrderPreviewModel.fromJson(Map<String, dynamic>.from(e)))
+        .toList();
+    orders.sort((a, b) => b.date.compareTo(a.date));
+    return orders;
+  }
+
+  /// Finds an order by its `orderId` field (works for both the
+  /// old auto-id documents and the new id-addressed ones),
+  /// falling back to a direct document read.
+  Future<OrderPreviewEntity?> _findOrder(String orderId) async {
+    final result = await databaseServices.getData(
+      path: _ordersPath,
+      query: {'field': 'orderId', 'isEqualTo': orderId},
+    );
+    final orders = _parseOrders(result);
+    if (orders.isNotEmpty) return orders.first;
     final data = await databaseServices.getData(
-      path: 'orders',
+      path: _ordersPath,
       documentID: orderId,
     );
-
-    if (data == null) {
-      return Left(ServerFailure('الطلب غير موجود'));
-    }
-
-    final order = OrderPreviewModel.fromJson(data);
-
-    return Right(order);
-  } catch (e) {
-    return Left(ServerFailure('فشل تتبع الطلب'));
+    if (data == null) return null;
+    return OrderPreviewModel.fromJson(
+      Map<String, dynamic>.from(data as Map),
+    );
   }
-}
 
+  /// Returns a failure when the order may not be cancelled or
+  /// edited by [userId], or null when the write may proceed.
+  /// The status is re-read from Firestore here so a stale UI
+  /// cannot cancel an order that already entered preparation.
+  Future<Failure?> _guardEditable(String orderId, String userId) async {
+    final result = await databaseServices.getData(
+      path: _ordersPath,
+      query: {'field': 'orderId', 'isEqualTo': orderId},
+    );
+    final docs = (result as List).whereType<Map<dynamic, dynamic>>().toList();
+    if (docs.isEmpty) return ServerFailure('الطلب غير موجود');
+    final doc = Map<String, dynamic>.from(docs.first);
+    if (doc['uId']?.toString() != userId) {
+      return ServerFailure('الطلب غير موجود');
+    }
+    final status = OrderStatus.parse(doc['status']?.toString());
+    if (!status.canCancel) {
+      return ServerFailure('لا يمكن تعديل الطلب بعد بدء التجهيز');
+    }
+    return null;
+  }
 }

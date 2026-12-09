@@ -10,3 +10,16 @@ UserEntity getUser() {
   final userEntity = UserModel.fromJson(jsonDecode(jsonString));
   return userEntity;
 }
+
+/// The cached user id, or null when nobody is signed in (or the
+/// cache is not ready). For optional features — notifications,
+/// push token registration — that must never crash signed-out.
+String? tryGetUserId() {
+  try {
+    if (!CachingHelper.isInitialized) return null;
+    final id = getUser().uId;
+    return id.isEmpty ? null : id;
+  } catch (_) {
+    return null;
+  }
+}
