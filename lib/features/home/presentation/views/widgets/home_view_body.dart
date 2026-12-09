@@ -227,7 +227,7 @@ class _BannerSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 168,
+      height: 192,
       decoration: BoxDecoration(
         color: context.colors.shimmerBase,
         borderRadius: BorderRadius.circular(AppRadius.xxl),

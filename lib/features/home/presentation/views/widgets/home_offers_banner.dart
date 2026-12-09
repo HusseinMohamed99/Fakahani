@@ -24,7 +24,7 @@ class HomeOffersBanner extends StatelessWidget {
     final featured = featuredProducts(products);
     if (featured.isEmpty) return const SizedBox.shrink();
     return SizedBox(
-      height: 168,
+      height: 192,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: featured.length,
@@ -64,7 +64,10 @@ class _OfferBannerCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg,
+                      vertical: AppSpacing.md,
+                    ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,

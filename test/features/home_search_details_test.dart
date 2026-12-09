@@ -343,17 +343,22 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Mango'), findsOneWidget);
       expect(find.textContaining('500 g'), findsWidgets);
-      expect(find.text('Write a Review'), findsOneWidget);
 
       await tester.scrollUntilVisible(
         find.text('Excellent quality'),
         200,
       );
       expect(find.text('Sara'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Write a Review'),
+        200,
+      );
+      expect(find.text('Write a Review'), findsOneWidget);
 
       await tester.tap(find.byIcon(Icons.add).last);
       await tester.pumpAndSettle();
-      expect(find.text('2'), findsOneWidget);
+      // Total in the add-to-cart label reflects quantity 2.
+      expect(find.textContaining('160 EGP'), findsOneWidget);
       await tester.tap(find.textContaining('Add to Cart'));
       await tester.pumpAndSettle();
       expect(cartCubit.getQuantityOf(product), 2);
