@@ -1,3 +1,4 @@
+import 'package:fakahani/core/config/app_config.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
@@ -12,7 +13,6 @@ import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_steps_page_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_paypal_payment/flutter_paypal_payment.dart';
 
 class CheckOutViewBody extends StatefulWidget {
@@ -142,6 +142,10 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
   }
 
   void _processPayment(BuildContext context) {
+    if (!AppConfig.hasPaypalCredentials) {
+      context.showSnackBar('الدفع عبر PayPal غير مهيأ حاليًا');
+      return;
+    }
     final orderEntity = context.read<OrderEntity>();
     final PaypalPaymentEntity paypalPaymentEntity =
         PaypalPaymentEntity.fromEntity(orderEntity);
@@ -152,8 +156,8 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
         builder:
             (BuildContext context) => PaypalCheckoutView(
               sandboxMode: true,
-              clientId: dotenv.env['kPaypalClientID'],
-              secretKey: dotenv.env['kPaypalSecretKey'],
+              clientId: AppConfig.paypalClientId,
+              secretKey: AppConfig.paypalSecretKey,
               transactions: [paypalPaymentEntity.toJson()],
               note: 'Contact us for any questions on your order.',
               onSuccess: (Map params) async {

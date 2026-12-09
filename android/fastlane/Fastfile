@@ -5,7 +5,11 @@ platform :android do
   lane :firebase_distribution do
     sh("flutter clean")
     sh("flutter pub get")
-    sh("flutter build apk --release --no-tree-shake-icons")
+    sh("flutter build apk --release --no-tree-shake-icons " \
+         "--dart-define=PAYPAL_CLIENT_ID=#{ENV['PAYPAL_CLIENT_ID']} " \
+         "--dart-define=PAYPAL_SECRET_KEY=#{ENV['PAYPAL_SECRET_KEY']} " \
+         "--dart-define=WEB_CLIENT_ID=#{ENV['WEB_CLIENT_ID']} " \
+         "--dart-define=IOS_CLIENT_ID=#{ENV['IOS_CLIENT_ID']}")
     
     firebase_app_distribution(
       app: "1:993626480061:android:a73e2f88dc6701ee0d06d4",
@@ -13,9 +17,7 @@ platform :android do
       android_artifact_type: "APK",
       android_artifact_path: "build/app/outputs/flutter-apk/app-release.apk",
       testers: "hussein.mohmed1907@gmail.com",
-      release_notes: "Testing Release v1.0.1 ✅"
+      release_notes: ENV["RELEASE_NOTES"] || "Internal testing build"
     )
-  rescue => e
-    UI.error("Error: #{e.message}")
   end
 end
