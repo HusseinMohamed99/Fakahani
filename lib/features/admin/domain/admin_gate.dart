@@ -14,8 +14,10 @@
 const Set<String> adminAllowlistUids = <String>{};
 
 /// Emails (lowercase) allowed into admin regardless of the
-/// user document. Empty by default.
-const Set<String> adminAllowlistEmails = <String>{};
+/// user document. The owner's admin account.
+const Set<String> adminAllowlistEmails = <String>{
+  'hussein.mohamed.software@gmail.com',
+};
 
 /// Pure gate decision. [documentIsAdmin] is the `isAdmin`
 /// field read from the user document (null when the document
