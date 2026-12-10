@@ -232,11 +232,8 @@ void main() {
       final repo = ProductsRepoImpl(db, userIdProvider: () => null);
       final wishlist = await repo.getWishlist();
       expect(wishlist.getOrElse(() => [_product('x')]), isEmpty);
-      expect(
-        () => repo.updateFavoriteStatus(
-          productId: 'p1',
-          isFavorite: true,
-        ),
+      await expectLater(
+        repo.updateFavoriteStatus(productId: 'p1', isFavorite: true),
         throwsStateError,
       );
       final products =
