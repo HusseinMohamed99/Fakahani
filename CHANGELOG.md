@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.1+5 — الأدمن والكتالوج / Admin & catalog
+
+- صلاحية أدمن لصاحب التطبيق، وكتالوج فاكهة حقيقي: ٨ تصنيفات و٢٤ منتجًا
+  بأسعار بداية يمكن تعديلها من لوحة الأدمن.
+- Owner admin access and a real fruit catalog: 8 categories and 24
+  products with starter prices editable from the admin panel.
+
 ## 2.0.0+4 — التجديد الكامل / The renewal
 
 هوية جديدة بالكامل وتجربة أعيد بناؤها، مع الحفاظ على الحسابات والطلبات.
