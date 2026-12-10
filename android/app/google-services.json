@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "993626480061",
-    "project_id": "fakahani-73130",
-    "storage_bucket": "fakahani-73130.firebasestorage.app"
+    "project_number": "990510477669",
+    "project_id": "fakahani-63f3a",
+    "storage_bucket": "fakahani-63f3a.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:993626480061:android:a73e2f88dc6701ee0d06d4",
+        "mobilesdk_app_id": "1:990510477669:android:d934402e9b58a6cd96318c",
         "android_client_info": {
-          "package_name": "com.Dev.fakahani"
+          "package_name": "com.hsmsoftware.fakahani"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyD7ap6wSV__8BYaRWHZGDaNPUygHkR-hgY"
+          "current_key": "AIzaSyCoMTMwIDe-dv8-VSB8Z66NDyOCtIfm0bc"
         }
       ],
       "services": {
