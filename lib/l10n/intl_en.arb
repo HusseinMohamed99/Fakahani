@@ -384,6 +384,8 @@
   "@delivery_address": {},
   "delivery_fee": "Delivery Fee",
   "@delivery_fee": {},
+  "free_delivery": "Free",
+  "@free_delivery": {},
   "delivery_time": "Delivery Time",
   "@delivery_time": {},
   "edit": "Edit",

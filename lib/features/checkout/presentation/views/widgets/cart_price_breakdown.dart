@@ -78,7 +78,10 @@ class CartPriceBreakdown extends StatelessWidget {
           _row(
             context,
             localization.delivery_fee,
-            '${formatPriceValue(CartEntity.deliveryFee)} ${localization.egp}',
+            breakdown.deliveryFee == 0 && cart.subtotal > 0
+                ? localization.free_delivery
+                : '${formatPriceValue(breakdown.deliveryFee)} '
+                      '${localization.egp}',
           ),
           const Divider(height: AppSpacing.lg),
           _row(
@@ -91,8 +94,9 @@ class CartPriceBreakdown extends StatelessWidget {
           ValueListenableBuilder<AppRemoteConfig>(
             valueListenable: RemoteConfigService.config,
             builder: (context, config, _) {
-              final remaining =
-                  cart.remainingForMinimumOrder(config.minOrderEgp);
+              final remaining = cart.remainingForMinimumOrder(
+                config.minOrderEgp,
+              );
               if (config.minOrderEgp <= 0 || remaining <= 0) {
                 return const SizedBox.shrink();
               }

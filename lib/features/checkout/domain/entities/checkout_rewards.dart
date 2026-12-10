@@ -36,22 +36,15 @@ class Coupon {
   /// optional `minSubtotal`, `maxDiscount`, `expiresAt`
   /// (ISO-8601 string) and `active` (bool, default true).
   /// The document id may be the code itself.
-  factory Coupon.fromJson(
-    Map<String, dynamic> json, {
-    String? documentId,
-  }) {
+  factory Coupon.fromJson(Map<String, dynamic> json, {String? documentId}) {
     double? numOrNull(Object? v) => (v as num?)?.toDouble();
     return Coupon(
-      code: normalizeCode(
-        json['code']?.toString() ?? documentId ?? '',
-      ),
+      code: normalizeCode(json['code']?.toString() ?? documentId ?? ''),
       percentOff: numOrNull(json['percentOff']),
       fixedOff: numOrNull(json['fixedOff']),
       minSubtotal: numOrNull(json['minSubtotal']) ?? 0,
       maxDiscount: numOrNull(json['maxDiscount']),
-      expiresAt: DateTime.tryParse(
-        json['expiresAt']?.toString() ?? '',
-      ),
+      expiresAt: DateTime.tryParse(json['expiresAt']?.toString() ?? ''),
       active: json['active'] != false,
     );
   }
@@ -70,13 +63,9 @@ class Coupon {
   final DateTime? expiresAt;
   final bool active;
 
-  static String normalizeCode(String raw) =>
-      raw.trim().toUpperCase();
+  static String normalizeCode(String raw) => raw.trim().toUpperCase();
 
-  CouponResult validate({
-    required double subtotal,
-    DateTime? now,
-  }) {
+  CouponResult validate({required double subtotal, DateTime? now}) {
     if (!active) return const CouponResult(CouponStatus.inactive);
     final expiry = expiresAt;
     if (expiry != null && !(now ?? DateTime.now()).isBefore(expiry)) {
@@ -100,10 +89,7 @@ class Coupon {
       return const CouponResult(CouponStatus.invalidDefinition);
     }
     discount = math.min(discount, math.max(subtotal, 0));
-    return CouponResult(
-      CouponStatus.valid,
-      discount: _round2(discount),
-    );
+    return CouponResult(CouponStatus.valid, discount: _round2(discount));
   }
 }
 
@@ -146,10 +132,8 @@ abstract final class LoyaltyRules {
   }) {
     if (balance <= 0 || subtotalAfterCoupon <= 0) return 0;
     final shareCap =
-        (subtotalAfterCoupon * maxRedeemShare / egpPerRedeemedPoint)
-            .floor();
-    final payableCap =
-        (subtotalAfterCoupon / egpPerRedeemedPoint).floor();
+        (subtotalAfterCoupon * maxRedeemShare / egpPerRedeemedPoint).floor();
+    final payableCap = (subtotalAfterCoupon / egpPerRedeemedPoint).floor();
     final allowed = math.min(balance, math.min(shareCap, payableCap));
     return allowed >= minRedeemPoints ? allowed : 0;
   }
@@ -189,24 +173,27 @@ class PriceBreakdown {
     required double subtotal,
     double couponDiscount = 0,
     double loyaltyDiscount = 0,
-    double deliveryFee = CartEntity.deliveryFee,
+    double? deliveryFee,
   }) {
+    final fee =
+        deliveryFee ??
+        CartEntity.deliveryFeeFor(
+          subtotal: subtotal,
+          hasCoupon: couponDiscount > 0,
+        );
     final coupon = _round2(
       math.min(math.max(couponDiscount, 0), math.max(subtotal, 0)),
     );
     final loyalty = _round2(
-      math.min(
-        math.max(loyaltyDiscount, 0),
-        math.max(subtotal - coupon, 0),
-      ),
+      math.min(math.max(loyaltyDiscount, 0), math.max(subtotal - coupon, 0)),
     );
     final payable = math.max(subtotal - coupon - loyalty, 0.0);
     return PriceBreakdown(
       subtotal: subtotal,
       couponDiscount: coupon,
       loyaltyDiscount: loyalty,
-      deliveryFee: subtotal <= 0 ? 0 : deliveryFee,
-      total: subtotal <= 0 ? 0 : _round2(payable + deliveryFee),
+      deliveryFee: subtotal <= 0 ? 0 : fee,
+      total: subtotal <= 0 ? 0 : _round2(payable + fee),
     );
   }
 
@@ -224,10 +211,7 @@ enum GiftStatus { valid, recipientRequired }
 
 /// A gift order needs a recipient name; the message card is
 /// optional. Non-gift orders are always valid here.
-GiftStatus validateGift({
-  required bool isGift,
-  String? recipientName,
-}) {
+GiftStatus validateGift({required bool isGift, String? recipientName}) {
   if (!isGift) return GiftStatus.valid;
   if ((recipientName ?? '').trim().isEmpty) {
     return GiftStatus.recipientRequired;
@@ -277,8 +261,7 @@ ReorderResult mergeReorder({
       (item) =>
           item.productEntity.code == product.code &&
           item.ripeness == product.ripeness &&
-          (product.unit == null ||
-              item.effectiveUnit == product.unit),
+          (product.unit == null || item.effectiveUnit == product.unit),
     );
     if (index >= 0) {
       items[index].quantity += product.quantity;
@@ -295,9 +278,7 @@ ReorderResult mergeReorder({
             description: '',
             price: product.price,
             isFeaturedItem: false,
-            imageURL: product.imageUrl.isEmpty
-                ? null
-                : product.imageUrl,
+            imageURL: product.imageUrl.isEmpty ? null : product.imageUrl,
             expiryMonth: 0,
             numberOfCalories: 0,
             uintAmount: 1,
@@ -318,5 +299,4 @@ ReorderResult mergeReorder({
   );
 }
 
-double _round2(double value) =>
-    double.parse(value.toStringAsFixed(2));
+double _round2(double value) => double.parse(value.toStringAsFixed(2));

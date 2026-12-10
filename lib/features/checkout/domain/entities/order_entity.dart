@@ -38,27 +38,28 @@ class OrderEntity {
   double get subtotal => cartEntity.subtotal;
 
   PriceBreakdown get breakdown => PriceBreakdown.compute(
-        subtotal: subtotal,
-        couponDiscount: couponDiscount,
-        loyaltyDiscount: LoyaltyRules.discountFor(pointsRedeemed),
-      );
+    subtotal: subtotal,
+    couponDiscount: couponDiscount,
+    loyaltyDiscount: LoyaltyRules.discountFor(pointsRedeemed),
+  );
 
   /// Points this order earns, on the subtotal left after
   /// coupon and redeemed-points discounts.
   int get pointsEarned =>
       LoyaltyRules.pointsEarned(breakdown.subtotalAfterDiscounts);
 
-  /// Cash on delivery is the only payment method; the delivery
-  /// fee shown in the shipping step is always charged.
+  /// Cash on delivery is the only payment method. Delivery is
+  /// free at subtotal >= 1500 EGP unless a coupon is used.
   double calculateShippingCost() {
-    return CartEntity.deliveryFee;
+    return breakdown.deliveryFee;
   }
 
   double calcualteShippingDiscount() {
     return breakdown.couponDiscount + breakdown.loyaltyDiscount;
   }
 
-  /// max(subtotal - coupon - loyalty, 0) + fixed 60 fee.
+  /// max(subtotal - coupon - loyalty, 0) + delivery fee
+  /// (60, or 0 at subtotal >= 1500 without a coupon).
   double calculateTotalPriceAfterDiscountAndShipping() {
     return breakdown.total;
   }

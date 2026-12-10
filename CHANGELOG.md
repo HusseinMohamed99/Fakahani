@@ -6,6 +6,10 @@
   بأسعار بداية يمكن تعديلها من لوحة الأدمن.
 - Owner admin access and a real fruit catalog: 8 categories and 24
   products with starter prices editable from the admin panel.
+- Delivery fee 60 EGP, free for orders of 1500 EGP or more unless a
+  discount coupon is used (then the 60 EGP fee applies).
+- رسوم التوصيل ٦٠ جنيهًا، ومجانية للطلبات من ١٥٠٠ جنيه فأكثر ما لم
+  يُستخدم كوبون خصم (حينها تُطبق رسوم ٦٠ جنيهًا).
 
 ## 2.0.0+4 — التجديد الكامل / The renewal
 

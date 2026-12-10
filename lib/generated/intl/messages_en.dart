@@ -364,6 +364,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "delete_address_confirmation": MessageLookupByLibrary.simpleMessage("Delete this saved address?"),
     "delivery_address": MessageLookupByLibrary.simpleMessage("Delivery Address"),
     "delivery_fee": MessageLookupByLibrary.simpleMessage("Delivery Fee"),
+    "free_delivery": MessageLookupByLibrary.simpleMessage("Free"),
     "delivery_time": MessageLookupByLibrary.simpleMessage("Delivery Time"),
     "edit": MessageLookupByLibrary.simpleMessage("Edit"),
     "edit_address": MessageLookupByLibrary.simpleMessage("Edit Address"),
