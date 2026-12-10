@@ -39,9 +39,19 @@ void main() {
       );
     });
 
-    test('allowlist is empty by default and works when set', () {
+    test('owner email is allowlisted and allowlist works when set', () {
       expect(adminAllowlistUids, isEmpty);
-      expect(adminAllowlistEmails, isEmpty);
+      expect(
+        adminAllowlistEmails,
+        contains('hussein.mohamed.software@gmail.com'),
+      );
+      expect(
+        isAdminUser(
+          documentIsAdmin: false,
+          email: 'Hussein.Mohamed.Software@Gmail.com',
+        ),
+        isTrue,
+      );
       expect(
         isAdminUser(
           documentIsAdmin: false,
