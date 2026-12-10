@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:equatable/equatable.dart';
+import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/repos/orders_repo/orders_repo.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 import 'package:fakahani/features/notifications/data/notifications_read_store.dart';
@@ -41,11 +42,23 @@ class NotificationsState extends Equatable {
 /// from the user's live orders. One shared instance (DI lazy
 /// singleton) so the badge and the center never disagree.
 class NotificationsCubit extends Cubit<NotificationsState> {
-  NotificationsCubit(this._ordersRepo, this._readStore)
-      : super(const NotificationsState());
+  NotificationsCubit(
+    this._ordersRepo,
+    this._readStore, {
+    DatabaseServices? databaseServices,
+  })  : _databaseServices = databaseServices,
+        super(const NotificationsState());
 
   final OrdersRepo _ordersRepo;
   final NotificationsReadStore _readStore;
+  final DatabaseServices? _databaseServices;
+
+  /// Notification ids already written to
+  /// `users/{uid}/notifications` this session. The document
+  /// id embeds order+status, so re-writing is idempotent;
+  /// this set just avoids redundant writes. Push *sending*
+  /// still needs a trusted server — this is the in-app entry.
+  final Set<String> _persistedIds = {};
   StreamSubscription<List<OrderPreviewEntity>>? _subscription;
   String? _userId;
   List<OrderPreviewEntity> _orders = const [];
@@ -61,6 +74,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     _subscription = _ordersRepo.watchUserOrders(userId).listen(
       (orders) {
         _orders = orders;
+        _persistEntries(orders);
         if (!isClosed) {
           emit(
             NotificationsState(
@@ -83,6 +97,37 @@ class NotificationsCubit extends Cubit<NotificationsState> {
         }
       },
     );
+  }
+
+  /// Writes one in-app notification entry per order status
+  /// to the owner's subcollection, so the history survives
+  /// reinstalls and is deleted with the account. Best-effort:
+  /// the derived list above works regardless.
+  void _persistEntries(List<OrderPreviewEntity> orders) {
+    final db = _databaseServices;
+    final userId = _userId;
+    if (db == null || userId == null || userId.isEmpty) return;
+    for (final order in orders) {
+      final id = AppNotification.idFor(
+        order.orderId,
+        order.orderStatus,
+      );
+      if (!_persistedIds.add(id)) continue;
+      db
+          .addData(
+            path: 'users/$userId/notifications',
+            documentID: id,
+            data: {
+              'orderId': order.orderId,
+              'status': order.orderStatus.name,
+              'createdAt': (order.statusUpdatedAt ?? order.date)
+                  .toIso8601String(),
+            },
+          )
+          .catchError((Object _) {
+            _persistedIds.remove(id);
+          });
+    }
   }
 
   Future<void> markRead(String notificationId) async {

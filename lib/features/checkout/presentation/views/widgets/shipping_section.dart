@@ -1,4 +1,7 @@
+import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/networking/firebase/database_service.dart';
+import 'package:fakahani/features/checkout/data/checkout_sync_store.dart';
 import 'package:fakahani/core/logic/product_filter/product_filter.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
@@ -38,6 +41,18 @@ class _ShippingSectionState extends State<ShippingSection>
     setState(() => _selectedSlot = slot);
     context.read<OrderEntity>().deliverySlot = slot;
     DeliverySlotStore().save(slot);
+    // Mirror the slot preference (with addresses) to the
+    // user document; local copy stays the offline fallback.
+    if (getIt.isRegistered<DatabaseServices>()) {
+      final addresses = SavedAddressesStore();
+      CheckoutSyncStore(getIt<DatabaseServices>()).push(
+        CheckoutPrefs(
+          addresses: addresses.load(),
+          selectedAddressId: addresses.selectedId,
+          deliverySlotId: slot.id,
+        ),
+      );
+    }
   }
 
   @override

@@ -36,7 +36,10 @@ class CartCubit extends Cubit<CartState> {
       unit: unit,
       unitPrice: unitPrice,
     );
-    cartEntity.addCartItem(line);
+    // Stock cap: adding beyond known stock (or an
+    // out-of-stock product) adds only what exists.
+    final added = cartEntity.addCartItem(line);
+    if (added <= 0) return;
     emit(CartUpdated(cartEntity));
 
     try {
@@ -103,7 +106,7 @@ class CartCubit extends Cubit<CartState> {
 
   Future<void> increaseQuantity(CartItemEntity cartItemEntity) async {
     final item = cartEntity.getLine(cartItemEntity);
-    if (item == null) return;
+    if (item == null || !item.canIncrease) return;
     item.increaseQuantity();
     emit(CartIncreasedItem(cartEntity));
 

@@ -1,4 +1,7 @@
+import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/networking/firebase/database_service.dart';
+import 'package:fakahani/features/checkout/data/checkout_sync_store.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
@@ -36,10 +39,49 @@ class _SavedAddressesViewState extends State<SavedAddressesView> {
   late List<SavedAddress> _addresses = _store.load();
   String? _selectedId;
 
+  CheckoutSyncStore? get _sync => getIt.isRegistered<DatabaseServices>()
+      ? CheckoutSyncStore(getIt<DatabaseServices>())
+      : null;
+
   @override
   void initState() {
     super.initState();
     _selectedId = _store.selectedId;
+    _pullRemote();
+  }
+
+  /// Cross-device sync: merge the user-document copy into
+  /// local storage (remote wins when present; local is pushed
+  /// up on first sync). Best-effort, local stays fallback.
+  Future<void> _pullRemote() async {
+    final sync = _sync;
+    if (sync == null || widget.store != null) return;
+    final remote = await sync.pull();
+    final local = CheckoutPrefs(
+      addresses: _store.load(),
+      selectedAddressId: _store.selectedId,
+    );
+    final merged = mergeCheckoutPrefs(local: local, remote: remote);
+    await _store.replaceAll(
+      merged.addresses,
+      merged.selectedAddressId,
+    );
+    if (remote.isEmpty && !local.isEmpty) {
+      await sync.push(merged);
+    }
+    if (mounted) _refresh();
+  }
+
+  void _pushRemote() {
+    final sync = _sync;
+    if (sync == null || widget.store != null) return;
+    sync.push(
+      CheckoutPrefs(
+        addresses: _store.load(),
+        selectedAddressId: _store.selectedId,
+        deliverySlotId: DeliverySlotStore().savedId,
+      ),
+    );
   }
 
   void _refresh() {
@@ -51,6 +93,7 @@ class _SavedAddressesViewState extends State<SavedAddressesView> {
 
   Future<void> _onTapAddress(SavedAddress address) async {
     await _store.select(address.id);
+    _pushRemote();
     if (!mounted) return;
     if (widget.picker) {
       Navigator.of(context).pop(address);
@@ -72,6 +115,7 @@ class _SavedAddressesViewState extends State<SavedAddressesView> {
     } else {
       await _store.update(result);
     }
+    _pushRemote();
     if (mounted) _refresh();
   }
 
@@ -96,6 +140,7 @@ class _SavedAddressesViewState extends State<SavedAddressesView> {
     );
     if (confirmed != true || !mounted) return;
     await _store.delete(address.id);
+    _pushRemote();
     if (mounted) _refresh();
   }
 

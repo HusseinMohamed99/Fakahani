@@ -586,5 +586,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "gate_maintenance_message": MessageLookupByLibrary.simpleMessage("فاكهاني غير متاح مؤقتًا أثناء التحسين. حاول مرة أخرى قريبًا."),
     "gate_retry": MessageLookupByLibrary.simpleMessage("تحقق مرة أخرى"),
     "admin_confirm": MessageLookupByLibrary.simpleMessage("تأكيد"),
+    "out_of_stock": MessageLookupByLibrary.simpleMessage("غير متوفر حاليًا"),
+    "stock_left_prefix": MessageLookupByLibrary.simpleMessage("متبقي"),
+    "stock_left_suffix": MessageLookupByLibrary.simpleMessage("فقط"),
+    "min_order_remaining_prefix": MessageLookupByLibrary.simpleMessage("أضف"),
+    "min_order_remaining_suffix": MessageLookupByLibrary.simpleMessage("للوصول إلى الحد الأدنى للطلب"),
   };
 }

@@ -64,6 +64,8 @@ class StorefrontProductCard extends StatelessWidget {
           : null,
       quantity: quantity,
       isFavorite: product.isFavorite,
+      isOutOfStock: product.stock != null && product.stock! <= 0,
+      stockLabel: _stockLabel(context),
       badgeLabel: product.isFeaturedItem
           ? localization.featured
           : (product.isOrganic ? localization.organic : null),
@@ -73,5 +75,20 @@ class StorefrontProductCard extends StatelessWidget {
       onDecrement: onDecrement,
       onFavorite: onFavorite,
     );
+  }
+
+  /// Real-stock label only: out of stock at 0, a low-stock
+  /// note at 5 or fewer, nothing when stock is unknown or
+  /// plentiful.
+  String? _stockLabel(BuildContext context) {
+    final localization = context.localization;
+    final stock = product.stock;
+    if (stock == null) return null;
+    if (stock <= 0) return localization.out_of_stock;
+    if (stock <= 5) {
+      return '${localization.stock_left_prefix} $stock '
+          '${localization.stock_left_suffix}';
+    }
+    return null;
   }
 }

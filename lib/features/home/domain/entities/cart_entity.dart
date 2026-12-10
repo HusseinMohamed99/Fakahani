@@ -7,26 +7,68 @@ class CartEntity {
   /// Fixed cash-on-delivery fee, shown in every breakdown.
   static const double deliveryFee = 60;
 
-  /// No minimum-order rule exists in the app today, so this is
-  /// disabled (0): the breakdown stays honest and checkout is
-  /// never blocked by an invented threshold.
+  /// Historic constant kept for compatibility; the real
+  /// minimum lives in Remote Config (`min_order_egp`).
   static const double minOrderAmount = 0;
+
+  /// (`min_order_egp`, default 0 = no minimum); these helpers
+  /// only do the math for a given minimum.
+  static double remainingForMinimum({
+    required double subtotal,
+    required double minOrderEgp,
+  }) {
+    if (minOrderEgp <= 0 || subtotal >= minOrderEgp) return 0;
+    return double.parse(
+      (minOrderEgp - subtotal).toStringAsFixed(2),
+    );
+  }
+
+  static bool meetsMinimum({
+    required double subtotal,
+    required double minOrderEgp,
+  }) =>
+      remainingForMinimum(
+        subtotal: subtotal,
+        minOrderEgp: minOrderEgp,
+      ) ==
+      0;
 
   final List<CartItemEntity> cartItems;
 
   /// Adds a line, merging quantities when the exact line
   /// (product + ripeness + unit) is already in the cart.
-  void addCartItem(CartItemEntity cartItemEntity) {
+  /// Quantity is capped at known stock; an out-of-stock
+  /// product (stock 0) is never added. Unknown stock is
+  /// unlimited. Returns the quantity actually added.
+  int addCartItem(CartItemEntity cartItemEntity) {
     final index = cartItems.indexWhere(
       (item) => item.sameLineAs(cartItemEntity),
     );
-
     if (index == -1) {
+      final allowed = cartItemEntity.clampToStock();
+      if (allowed <= 0) return 0;
       cartItems.add(cartItemEntity);
-    } else {
-      cartItems[index].quantity += cartItemEntity.quantity;
+      return allowed;
     }
+    final existing = cartItems[index];
+    final before = existing.quantity;
+    existing.quantity += cartItemEntity.quantity;
+    existing.clampToStock();
+    return existing.quantity - before;
   }
+
+  /// Lines whose quantity exceeds known stock (stock dropped
+  /// after adding, or a restored cart). Checkout surfaces
+  /// these instead of silently ordering what is not there.
+  List<CartItemEntity> get overStockLines => cartItems
+      .where(
+        (item) =>
+            item.stockCap != null && item.quantity > item.stockCap!,
+      )
+      .toList();
+
+  bool get hasOutOfStockLine =>
+      cartItems.any((item) => item.isOutOfStock);
 
   void removeCartItem(CartItemEntity cartItemEntity) {
     cartItems.removeWhere(
@@ -82,8 +124,16 @@ class CartEntity {
   double get totalWithDelivery =>
       cartItems.isEmpty ? 0 : subtotal + deliveryFee;
 
-  bool get meetsMinimumOrder =>
-      minOrderAmount <= 0 || subtotal >= minOrderAmount;
+  bool get meetsMinimumOrder => true;
+
+  bool meetsMinimumOrderFor(double minOrderEgp) =>
+      meetsMinimum(subtotal: subtotal, minOrderEgp: minOrderEgp);
+
+  double remainingForMinimumOrder(double minOrderEgp) =>
+      remainingForMinimum(
+        subtotal: subtotal,
+        minOrderEgp: minOrderEgp,
+      );
 
   int get totalQuantity =>
       cartItems.fold(0, (sum, item) => sum + item.quantity);

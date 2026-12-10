@@ -847,5 +847,15 @@
   "review_photo_too_large": "الصورة كبيرة أوي، اختار صورة أصغر",
   "@review_photo_too_large": {},
   "review_photo_pick_failed": "ما قدرناش نفتح الصورة، جرّب تاني",
-  "@review_photo_pick_failed": {}
+  "@review_photo_pick_failed": {},
+  "out_of_stock": "غير متوفر حاليًا",
+  "@out_of_stock": {},
+  "stock_left_prefix": "متبقي",
+  "@stock_left_prefix": {},
+  "stock_left_suffix": "فقط",
+  "@stock_left_suffix": {},
+  "min_order_remaining_prefix": "أضف",
+  "@min_order_remaining_prefix": {},
+  "min_order_remaining_suffix": "للوصول إلى الحد الأدنى للطلب",
+  "@min_order_remaining_suffix": {}
 }

@@ -40,7 +40,32 @@ class CartItemEntity extends Equatable {
 
   bool sameLineAs(CartItemEntity other) => lineKey == other.lineKey;
 
-  void increaseQuantity() => quantity++;
+  /// Known stock cap for this line; null = unknown stock,
+  /// honestly unlimited (never invent a cap).
+  int? get stockCap {
+    final stock = productEntity.stock;
+    if (stock == null) return null;
+    return stock < 0 ? 0 : stock;
+  }
+
+  bool get isOutOfStock => stockCap == 0;
+
+  /// Whether one more unit fits in known stock.
+  bool get canIncrease =>
+      stockCap == null || quantity < stockCap!;
+
+  void increaseQuantity() {
+    if (canIncrease) quantity++;
+  }
+
+  /// Clamps [quantity] to known stock; returns the quantity
+  /// actually allowed (0 when out of stock).
+  int clampToStock() {
+    final cap = stockCap;
+    if (cap != null && quantity > cap) quantity = cap;
+    if (quantity < 0) quantity = 0;
+    return quantity;
+  }
 
   double calculateTotalPrice() {
     return effectiveUnitPrice * quantity.toDouble();

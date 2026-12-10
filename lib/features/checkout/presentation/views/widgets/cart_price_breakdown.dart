@@ -1,5 +1,7 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/logic/product_filter/product_filter.dart';
+import 'package:fakahani/core/remote_config/app_gate.dart';
+import 'package:fakahani/core/remote_config/remote_config_service.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
@@ -11,8 +13,10 @@ import 'package:flutter/material.dart';
 /// the checkout summary: subtotal, coupon/loyalty discounts when
 /// applied, fixed delivery fee, total =
 /// max(subtotal - coupon - loyalty, 0) + 60.
-/// [CartEntity.minOrderAmount] is 0 (no minimum-order rule
-/// exists), so no minimum notice is shown or enforced.
+/// The minimum order comes from Remote Config
+/// `min_order_egp` (default 0 = no minimum, nothing shown);
+/// when the owner sets one, the remaining amount to reach
+/// it is shown clearly.
 class CartPriceBreakdown extends StatelessWidget {
   const CartPriceBreakdown({
     super.key,
@@ -84,17 +88,32 @@ class CartPriceBreakdown extends StatelessWidget {
             '${localization.egp}',
             emphasize: true,
           ),
-          if (CartEntity.minOrderAmount > 0 && !cart.meetsMinimumOrder) ...[
-            Gaps.h8,
-            Text(
-              '${localization.min_order_notice} '
-              '${formatPriceValue(CartEntity.minOrderAmount)} '
-              '${localization.egp}',
-              style: context.textStyles.bodySmall.copyWith(
-                color: colors.error,
-              ),
-            ),
-          ],
+          ValueListenableBuilder<AppRemoteConfig>(
+            valueListenable: RemoteConfigService.config,
+            builder: (context, config, _) {
+              final remaining =
+                  cart.remainingForMinimumOrder(config.minOrderEgp);
+              if (config.minOrderEgp <= 0 || remaining <= 0) {
+                return const SizedBox.shrink();
+              }
+              return Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.sm),
+                child: Text(
+                  '${localization.min_order_notice} '
+                  '${formatPriceValue(config.minOrderEgp)} '
+                  '${localization.egp} · '
+                  '${localization.min_order_remaining_prefix} '
+                  '${formatPriceValue(remaining)} '
+                  '${localization.egp} '
+                  '${localization.min_order_remaining_suffix}',
+                  style: context.textStyles.bodySmall.copyWith(
+                    color: colors.error,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              );
+            },
+          ),
         ],
       ),
     );
