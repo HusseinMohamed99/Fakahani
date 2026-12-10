@@ -30,8 +30,8 @@ class CachingHelperKeyValueStore implements CheckoutKeyValueStore {
 }
 
 /// Saved addresses + selected address, persisted locally as a
-/// JSON list. No Firestore wiring: addresses belong to this
-/// device until a real addresses backend exists.
+/// JSON list (offline fallback). CheckoutSyncStore mirrors
+/// them to the user document for cross-device use.
 class SavedAddressesStore {
   SavedAddressesStore([CheckoutKeyValueStore? store])
       : _store = store ?? const CachingHelperKeyValueStore();
@@ -101,6 +101,17 @@ class SavedAddressesStore {
     }
   }
 
+  /// Replaces the local copy wholesale (remote merge result)
+  /// and the selection, keeping local storage the offline
+  /// fallback that mirrors the synced prefs.
+  Future<void> replaceAll(
+    List<SavedAddress> addresses,
+    String? selectedId,
+  ) async {
+    await _persist(addresses);
+    await select(selectedId);
+  }
+
   Future<void> _persist(List<SavedAddress> addresses) {
     return _store.write(
       SharedPrefKeys.savedAddresses,
@@ -126,5 +137,18 @@ class DeliverySlotStore {
 
   Future<void> save(DeliverySlot slot) {
     return _store.write(SharedPrefKeys.deliverySlotId, slot.id);
+  }
+
+  String? get savedId {
+    final value = _store.read(SharedPrefKeys.deliverySlotId).trim();
+    return value.isEmpty ? null : value;
+  }
+
+  Future<void> saveId(String? id) async {
+    if (id == null || id.isEmpty) {
+      await _store.remove(SharedPrefKeys.deliverySlotId);
+    } else {
+      await _store.write(SharedPrefKeys.deliverySlotId, id);
+    }
   }
 }

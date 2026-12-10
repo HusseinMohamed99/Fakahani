@@ -216,13 +216,13 @@ BasketMergeResult mergeBasketIntoCart({
   final cart = CartEntity(items);
   var added = 0;
   for (final line in basket.lines) {
-    cart.addCartItem(
+    // Stock-capped: report only what actually entered.
+    added += cart.addCartItem(
       CartItemEntity(
         productEntity: line.product,
         quantity: line.quantity,
       ),
     );
-    added += line.quantity;
   }
   return BasketMergeResult(cart: cart, addedQuantity: added);
 }

@@ -1,4 +1,7 @@
+import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/networking/firebase/database_service.dart';
+import 'package:fakahani/features/checkout/data/checkout_sync_store.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/widgets/app_button.dart';
@@ -116,6 +119,15 @@ class _AddressInputSectionState extends State<AddressInputSection>
     if (!alreadySaved) {
       await store.add(address);
       await store.select(address.id);
+      if (getIt.isRegistered<DatabaseServices>()) {
+        CheckoutSyncStore(getIt<DatabaseServices>()).push(
+          CheckoutPrefs(
+            addresses: store.load(),
+            selectedAddressId: store.selectedId,
+            deliverySlotId: DeliverySlotStore().savedId,
+          ),
+        );
+      }
     }
     if (mounted) context.showSnackBar(localization.address_saved);
   }

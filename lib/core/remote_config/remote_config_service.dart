@@ -53,6 +53,9 @@ class RemoteConfigService {
         RemoteConfigKeys.maintenanceMessageEn: remoteConfig.getString(
           RemoteConfigKeys.maintenanceMessageEn,
         ),
+        RemoteConfigKeys.minOrderEgp: remoteConfig.getDouble(
+          RemoteConfigKeys.minOrderEgp,
+        ),
       });
     } catch (_) {
       // Offline / not configured: defaults keep the app open.

@@ -2057,6 +2057,26 @@ class S {
     return Intl.message("Could not open that photo, please try again", name: 'review_photo_pick_failed', desc: '', args: []);
   }
 
+  String get out_of_stock {
+    return Intl.message("Out of stock", name: 'out_of_stock', desc: '', args: []);
+  }
+
+  String get stock_left_prefix {
+    return Intl.message("Only", name: 'stock_left_prefix', desc: '', args: []);
+  }
+
+  String get stock_left_suffix {
+    return Intl.message("left", name: 'stock_left_suffix', desc: '', args: []);
+  }
+
+  String get min_order_remaining_prefix {
+    return Intl.message("Add", name: 'min_order_remaining_prefix', desc: '', args: []);
+  }
+
+  String get min_order_remaining_suffix {
+    return Intl.message("more to reach the minimum order", name: 'min_order_remaining_suffix', desc: '', args: []);
+  }
+
   String get tip_banana_ripeness {
     return Intl.message("Yellow with a few brown spots means sweet and ready; green bananas ripen in 2-3 days at room temperature.", name: 'tip_banana_ripeness', desc: '', args: []);
   }

@@ -1,4 +1,8 @@
+import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/networking/firebase/database_service.dart';
+import 'package:fakahani/features/checkout/data/checkout_sync_store.dart';
+import 'package:fakahani/features/checkout/domain/entities/delivery_slot.dart';
 import 'package:fakahani/core/helpers/functions/get_user.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/widgets/custom_secondary_app_bar.dart';
@@ -39,6 +43,46 @@ class _CheckOutViewState extends State<CheckOutView> {
               ShippingAddressEntity(),
       deliverySlot: DeliverySlotStore().restore(),
     );
+    _pullSyncedPrefs();
+  }
+
+  /// Merges the user-document checkout prefs (addresses +
+  /// slot) into local storage and prefills the order when
+  /// the customer has not typed anything yet. Local copy is
+  /// the offline fallback; failures are silent.
+  Future<void> _pullSyncedPrefs() async {
+    if (!getIt.isRegistered<DatabaseServices>()) return;
+    final sync = CheckoutSyncStore(getIt<DatabaseServices>());
+    final remote = await sync.pull();
+    if (remote.isEmpty) return;
+    final addressesStore = SavedAddressesStore();
+    final slotStore = DeliverySlotStore();
+    final merged = mergeCheckoutPrefs(
+      local: CheckoutPrefs(
+        addresses: addressesStore.load(),
+        selectedAddressId: addressesStore.selectedId,
+        deliverySlotId: slotStore.savedId,
+      ),
+      remote: remote,
+    );
+    await addressesStore.replaceAll(
+      merged.addresses,
+      merged.selectedAddressId,
+    );
+    await slotStore.saveId(merged.deliverySlotId);
+    if (!mounted) return;
+    setState(() {
+      final selected = merged.selectedAddress;
+      if (selected != null &&
+          !orderEntity.shippingAddressEntity.isComplete) {
+        orderEntity.shippingAddressEntity =
+            selected.toShippingAddressEntity();
+      }
+      final slot = DeliverySlots.fromId(merged.deliverySlotId);
+      if (slot != null && slot.isAvailableAt(DateTime.now())) {
+        orderEntity.deliverySlot = slot;
+      }
+    });
   }
 
   @override

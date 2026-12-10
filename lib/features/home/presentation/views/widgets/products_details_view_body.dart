@@ -43,6 +43,17 @@ class _ProductsDetailsViewBodyState
 
   ProductEntity get product => widget.productEntity;
 
+  /// Known stock 0 = out of stock; unknown stock is
+  /// unlimited (historic 99 cap for the stepper only).
+  bool get _isOutOfStock =>
+      product.stock != null && product.stock! <= 0;
+
+  int get _maxQuantity {
+    final stock = product.stock;
+    if (stock == null) return 99;
+    return stock < 1 ? 1 : stock;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -549,17 +560,22 @@ class _ProductsDetailsViewBodyState
               onDecrement: _quantity > 1
                   ? () => setState(() => _quantity--)
                   : null,
-              onIncrement: _quantity < 99
+              onIncrement: _quantity < _maxQuantity
                   ? () => setState(() => _quantity++)
                   : null,
             ),
             Gaps.w12,
             Expanded(
               child: AppButton.primary(
-                label: '${localization.add_to_cart} · '
-                    '${formatPriceValue(total)} ${localization.egp}',
+                label: _isOutOfStock
+                    ? localization.out_of_stock
+                    : '${localization.add_to_cart} · '
+                        '${formatPriceValue(total)} '
+                        '${localization.egp}',
                 icon: Icons.shopping_cart_outlined,
-                onPressed: () {
+                onPressed: _isOutOfStock
+                    ? null
+                    : () {
                   context.read<CartCubit>().addProductWithQuantity(
                         product,
                         _quantity,

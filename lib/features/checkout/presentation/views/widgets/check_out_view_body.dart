@@ -1,4 +1,6 @@
 import 'package:fakahani/core/di/dependency_injection.dart';
+import 'package:fakahani/core/logic/product_filter/product_filter.dart';
+import 'package:fakahani/core/remote_config/remote_config_service.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
@@ -86,6 +88,27 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
     if (gift == GiftStatus.recipientRequired) {
       context.showSnackBar(
         context.localization.gift_recipient_required,
+      );
+      return;
+    }
+    // Known-stock guard: never place an order for more than
+    // exists (stock may have dropped since adding).
+    if (order.cartEntity.hasOutOfStockLine ||
+        order.cartEntity.overStockLines.isNotEmpty) {
+      context.showSnackBar(context.localization.out_of_stock);
+      return;
+    }
+    // Minimum order only when Remote Config sets one (> 0);
+    // the breakdown already showed the remaining amount.
+    final minOrder = RemoteConfigService.config.value.minOrderEgp;
+    final remaining =
+        order.cartEntity.remainingForMinimumOrder(minOrder);
+    if (minOrder > 0 && remaining > 0) {
+      context.showSnackBar(
+        '${context.localization.min_order_remaining_prefix} '
+        '${formatPriceValue(remaining)} '
+        '${context.localization.egp} '
+        '${context.localization.min_order_remaining_suffix}',
       );
       return;
     }

@@ -76,6 +76,7 @@ Future<void> setupGetIt() async {
     () => NotificationsCubit(
       getIt<OrdersRepo>(),
       const CachingNotificationsReadStore(),
+      databaseServices: getIt<DatabaseServices>(),
     ),
   );
   getIt.registerLazySingleton<PushNotificationService>(

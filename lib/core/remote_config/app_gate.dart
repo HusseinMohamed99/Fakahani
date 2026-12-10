@@ -19,6 +19,7 @@ abstract final class RemoteConfigKeys {
   static const String maintenanceMode = 'maintenance_mode';
   static const String maintenanceMessageAr = 'maintenance_message_ar';
   static const String maintenanceMessageEn = 'maintenance_message_en';
+  static const String minOrderEgp = 'min_order_egp';
 }
 
 /// In-code defaults: with no console parameters (or fully
@@ -30,6 +31,10 @@ const Map<String, Object> remoteConfigDefaults = <String, Object>{
   RemoteConfigKeys.maintenanceMode: false,
   RemoteConfigKeys.maintenanceMessageAr: '',
   RemoteConfigKeys.maintenanceMessageEn: '',
+  // 0 = no minimum order. The owner sets a real value in
+  // the console only when the shop actually has one;
+  // the app never invents a minimum.
+  RemoteConfigKeys.minOrderEgp: 0,
 };
 
 /// Parsed Remote Config values.
@@ -41,6 +46,7 @@ class AppRemoteConfig {
     this.maintenanceMode = false,
     this.maintenanceMessageAr = '',
     this.maintenanceMessageEn = '',
+    this.minOrderEgp = 0,
   });
 
   /// Tolerant parsing from raw parameter values (strings,
@@ -51,6 +57,14 @@ class AppRemoteConfig {
       final Object? raw = values[key];
       final String text = raw?.toString().trim() ?? '';
       return text.isEmpty ? fallback : text;
+    }
+
+    double minOrderValue() {
+      final Object? raw = values[RemoteConfigKeys.minOrderEgp];
+      final double parsed = raw is num
+          ? raw.toDouble()
+          : double.tryParse(raw?.toString().trim() ?? '') ?? 0;
+      return parsed > 0 ? parsed : 0;
     }
 
     bool boolValue(String key) {
@@ -80,6 +94,7 @@ class AppRemoteConfig {
         RemoteConfigKeys.maintenanceMessageEn,
         '',
       ),
+      minOrderEgp: minOrderValue(),
     );
   }
 
@@ -89,6 +104,10 @@ class AppRemoteConfig {
   final bool maintenanceMode;
   final String maintenanceMessageAr;
   final String maintenanceMessageEn;
+
+  /// Minimum order subtotal in EGP from Remote Config
+  /// `min_order_egp`; 0 (the default) means no minimum.
+  final double minOrderEgp;
 
   String maintenanceMessage({required bool isArabic}) {
     final String primary =

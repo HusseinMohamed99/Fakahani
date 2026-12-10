@@ -596,5 +596,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "gate_maintenance_message": MessageLookupByLibrary.simpleMessage("Fakahani is briefly unavailable while we improve it. Please try again soon."),
     "gate_retry": MessageLookupByLibrary.simpleMessage("Check again"),
     "admin_confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
+    "out_of_stock": MessageLookupByLibrary.simpleMessage("Out of stock"),
+    "stock_left_prefix": MessageLookupByLibrary.simpleMessage("Only"),
+    "stock_left_suffix": MessageLookupByLibrary.simpleMessage("left"),
+    "min_order_remaining_prefix": MessageLookupByLibrary.simpleMessage("Add"),
+    "min_order_remaining_suffix": MessageLookupByLibrary.simpleMessage("more to reach the minimum order"),
   };
 }

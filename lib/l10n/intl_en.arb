@@ -847,5 +847,15 @@
   "review_photo_too_large": "That photo is too large, pick a smaller one",
   "@review_photo_too_large": {},
   "review_photo_pick_failed": "Could not open that photo, please try again",
-  "@review_photo_pick_failed": {}
+  "@review_photo_pick_failed": {},
+  "out_of_stock": "Out of stock",
+  "@out_of_stock": {},
+  "stock_left_prefix": "Only",
+  "@stock_left_prefix": {},
+  "stock_left_suffix": "left",
+  "@stock_left_suffix": {},
+  "min_order_remaining_prefix": "Add",
+  "@min_order_remaining_prefix": {},
+  "min_order_remaining_suffix": "more to reach the minimum order",
+  "@min_order_remaining_suffix": {}
 }

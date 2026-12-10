@@ -22,6 +22,8 @@ class AppProductCard extends StatelessWidget {
     this.rating,
     this.quantity = 0,
     this.isFavorite = false,
+    this.isOutOfStock = false,
+    this.stockLabel,
     this.badgeLabel,
     this.onTap,
     this.onAdd,
@@ -43,6 +45,13 @@ class AppProductCard extends StatelessWidget {
   final double? rating;
   final int quantity;
   final bool isFavorite;
+
+  /// Known stock is 0: the add/counter control is replaced
+  /// by an honest out-of-stock label.
+  final bool isOutOfStock;
+
+  /// Optional low-stock note ("Only 3 left") from real stock.
+  final String? stockLabel;
   final String? badgeLabel;
   final VoidCallback? onTap;
   final VoidCallback? onAdd;
@@ -157,6 +166,18 @@ class AppProductCard extends StatelessWidget {
                   ],
                 ),
               ],
+              if (stockLabel != null) ...[
+                Gaps.h4,
+                Text(
+                  stockLabel!,
+                  style: textStyles.bodySmall.copyWith(
+                    color: colors.error,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
               if (subtitleLabel != null) ...[
                 Gaps.h4,
                 Text(
@@ -199,12 +220,21 @@ class AppProductCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  _AddOrCounter(
-                    quantity: quantity,
-                    onAdd: onAdd,
-                    onIncrement: onIncrement,
-                    onDecrement: onDecrement,
-                  ),
+                  if (isOutOfStock)
+                    Text(
+                      stockLabel ?? '',
+                      style: textStyles.labelLarge.copyWith(
+                        color: colors.error,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    )
+                  else
+                    _AddOrCounter(
+                      quantity: quantity,
+                      onAdd: onAdd,
+                      onIncrement: onIncrement,
+                      onDecrement: onDecrement,
+                    ),
                 ],
               ),
             ],
