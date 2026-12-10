@@ -23,19 +23,39 @@ class OrdersRepoImpl implements OrdersRepo {
   }) async {
     try {
       final model = OrderModel.fromEntity(orderEntity);
-      // The document id is the order id from now on, so tracking
-      // and updates can address the document directly. Older
-      // orders (auto-id documents) are still found through the
-      // `orderId` field queries below.
-      await databaseServices.addData(
-        path: _ordersPath,
-        data: model.toJson(),
-        documentID: model.orderId,
-      );
-      // Points are earned/redeemed on placement for now
-      // (ideally earning happens on delivery). Best-effort:
-      // the order must not fail if the points update fails.
-      await _applyLoyaltyPoints(orderEntity);
+      // `userId` duplicates the historic `uId` field: the
+      // published security rules authorize order documents by
+      // `userId`, while older queries read `uId`. Both are
+      // written so neither side breaks.
+      final data = <String, dynamic>{
+        ...model.toJson(),
+        'userId': orderEntity.userID,
+      };
+      final db = databaseServices;
+      if (db is TransactionalDatabaseServices) {
+        // Order creation + loyalty earn/redeem in ONE
+        // transaction: no double-spend, no lost points, and
+        // the order never lands without its points (or the
+        // points without the order). A redemption the balance
+        // cannot cover fails the whole placement honestly.
+        await (db as TransactionalDatabaseServices).createOrderWithLoyalty(
+          orderId: model.orderId,
+          orderData: data,
+          userId: orderEntity.userID,
+          pointsEarned: orderEntity.pointsEarned,
+          pointsRedeemed: orderEntity.pointsRedeemed,
+        );
+      } else {
+        // Test-fake fallback only; production always has the
+        // transactional service. The document id is the order
+        // id, so tracking can address the document directly.
+        await databaseServices.addData(
+          path: _ordersPath,
+          data: data,
+          documentID: model.orderId,
+        );
+        await _applyLoyaltyPoints(orderEntity);
+      }
       return const Right(null);
     } catch (e) {
       return Left(ServerFailure(e.toString()));
@@ -92,10 +112,9 @@ class OrdersRepoImpl implements OrdersRepo {
     }
   }
 
-  /// Read-modify-write of the additive `loyaltyPoints` field.
-  /// Not transactional (the generic DatabaseServices has no
-  /// transaction/increment primitive), so simultaneous orders
-  /// could race; failures are swallowed by design.
+  /// Legacy read-modify-write of `loyaltyPoints`, kept only
+  /// for the non-transactional test-fake fallback above.
+  /// Production goes through the Firestore transaction.
   Future<void> _applyLoyaltyPoints(OrderEntity order) async {
     final delta = order.pointsEarned - order.pointsRedeemed;
     if (delta == 0) return;

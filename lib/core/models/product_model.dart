@@ -114,7 +114,8 @@ class ProductModel {
             ),
           )
           .toList(),
-      isFavorite: json['isFavorite'] == true,
+      // Per-user only; see ProductEntity.fromMap.
+      isFavorite: false,
       harvestDate: parseOptionalDate(json['harvestDate']),
       originAr: parseOptionalString(
         json['originAr'] ?? json['governorateAr'],
@@ -245,7 +246,6 @@ class ProductModel {
       'ratingCount': ratingCount,
       'sellingCount': sellingCount,
       'reviews': reviews.map((e) => e.toJson()).toList(),
-      'isFavorite': isFavorite,
       if (harvestDate != null)
         'harvestDate': harvestDate!.toIso8601String(),
       if (originAr != null) 'originAr': originAr,

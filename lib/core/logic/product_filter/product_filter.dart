@@ -1,4 +1,5 @@
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/logic/search_normalization/search_normalization.dart';
 
 /// Storefront grouping derived only from fields the backend
 /// actually sends. There is no category field on
@@ -122,12 +123,16 @@ List<ProductEntity> applyProductFilter(
   List<ProductEntity> products,
   ProductFilterCriteria criteria,
 ) {
-  final query = criteria.query.trim().toLowerCase();
+  final query = normalizeSearchText(criteria.query);
   final filtered = <(int, ProductEntity)>[];
   for (var i = 0; i < products.length; i++) {
     final product = products[i];
     if (!productInCategory(product, criteria.category)) continue;
-    if (query.isNotEmpty && !product.name.toLowerCase().contains(query)) {
+    if (query.isNotEmpty &&
+        !anySearchFieldMatches(
+          [product.name, product.nameAr, product.nameEn, product.code],
+          query,
+        )) {
       continue;
     }
     if (criteria.minPrice != null && product.price < criteria.minPrice!) {
@@ -148,8 +153,9 @@ List<ProductEntity> applyProductFilter(
       ProductSort.priceAsc => a.$2.price.compareTo(b.$2.price),
       ProductSort.priceDesc => b.$2.price.compareTo(a.$2.price),
       ProductSort.rating => b.$2.avgRating.compareTo(a.$2.avgRating),
-      ProductSort.nameAsc =>
-        a.$2.name.toLowerCase().compareTo(b.$2.name.toLowerCase()),
+      ProductSort.nameAsc => normalizeSearchText(
+          a.$2.name,
+        ).compareTo(normalizeSearchText(b.$2.name)),
     };
     return result != 0 ? result : a.$1.compareTo(b.$1);
   }

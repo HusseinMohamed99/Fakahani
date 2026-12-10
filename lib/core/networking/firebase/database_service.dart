@@ -49,9 +49,30 @@ abstract class DatabaseServices {
     String productId,
     Map<String, dynamic> reviewData,
   );
+}
 
-  Future<void> updateFavoriteStatus({
-    required String productId,
-    required bool isFavorite,
+/// Atomic multi-document operations the generic CRUD surface
+/// cannot express. Implemented by the Firestore service;
+/// repositories check for it and fall back to the plain CRUD
+/// path only where a test fake does not provide it.
+abstract interface class TransactionalDatabaseServices {
+  /// Creates the order document and applies the loyalty
+  /// earn/redeem to `users/{userId}.loyaltyPoints` in ONE
+  /// Firestore transaction: either both land or neither does,
+  /// so points can never be double-spent or lost on a partial
+  /// failure. Throws [StateError] when the order already
+  /// exists or the balance cannot cover [pointsRedeemed].
+  Future<void> createOrderWithLoyalty({
+    required String orderId,
+    required Map<String, dynamic> orderData,
+    required String userId,
+    required int pointsEarned,
+    required int pointsRedeemed,
   });
+
+  /// Deletes `users/{userId}` and its known subcollections
+  /// (favorites, addresses, notifications). Called before the
+  /// Auth account itself is deleted, while the owner is still
+  /// signed in and the rules still allow the writes.
+  Future<void> deleteUserDocumentTree(String userId);
 }

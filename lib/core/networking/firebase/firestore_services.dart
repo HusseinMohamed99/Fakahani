@@ -3,8 +3,10 @@ import 'package:fakahani/core/entities/review_entity.dart';
 import 'package:fakahani/core/helpers/constants/firebase_keys.dart';
 import 'package:fakahani/core/helpers/functions/app_logs.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
+import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
 
-class FirestoreServices implements DatabaseServices {
+class FirestoreServices
+    implements DatabaseServices, TransactionalDatabaseServices {
   // Lazy: constructing the service (e.g. in DI or tests) must
   // not crash before Firebase.initializeApp has run; only an
   // actual call touches the instance.
@@ -181,12 +183,75 @@ class FirestoreServices implements DatabaseServices {
   }
 
   @override
-  Future<void> updateFavoriteStatus({
-    required String productId,
-    required bool isFavorite,
+  Future<void> createOrderWithLoyalty({
+    required String orderId,
+    required Map<String, dynamic> orderData,
+    required String userId,
+    required int pointsEarned,
+    required int pointsRedeemed,
   }) async {
-    await firestore.collection('products').doc(productId).update({
-      'isFavorite': isFavorite,
+    final orderRef = firestore.collection('orders').doc(orderId);
+    final userRef = firestore.collection('users').doc(userId);
+    await firestore.runTransaction((transaction) async {
+      final orderSnapshot = await transaction.get(orderRef);
+      if (orderSnapshot.exists) {
+        throw StateError('order-already-exists');
+      }
+      final userSnapshot = await transaction.get(userRef);
+      final rawBalance = userSnapshot.data()?['loyaltyPoints'];
+      final balance = rawBalance is num && rawBalance > 0
+          ? rawBalance.toInt()
+          : 0;
+      final next = LoyaltyRules.balanceAfter(
+        balance: balance,
+        earned: pointsEarned,
+        redeemed: pointsRedeemed,
+      );
+      if (next == null) {
+        throw StateError('insufficient-loyalty-points');
+      }
+      transaction.set(orderRef, orderData);
+      if (pointsEarned != 0 || pointsRedeemed != 0) {
+        transaction.set(
+          userRef,
+          {'loyaltyPoints': next},
+          SetOptions(merge: true),
+        );
+      }
     });
+  }
+
+  @override
+  Future<void> deleteUserDocumentTree(String userId) async {
+    final userRef = firestore.collection('users').doc(userId);
+    // Firestore never cascades: every subcollection document
+    // must be deleted explicitly, in bounded batches, while
+    // the owner is still signed in.
+    for (final subcollection in const [
+      'favorites',
+      'addresses',
+      'notifications',
+    ]) {
+      while (true) {
+        final snapshot =
+            await userRef.collection(subcollection).limit(200).get();
+        if (snapshot.docs.isEmpty) break;
+        final batch = firestore.batch();
+        for (final doc in snapshot.docs) {
+          batch.delete(doc.reference);
+        }
+        await batch.commit();
+        if (snapshot.docs.length < 200) break;
+      }
+    }
+    await userRef.delete();
+    // The cart lives in its own top-level document; removing
+    // it is best-effort so a rules denial there can never
+    // block deleting the account itself.
+    try {
+      await firestore.collection('cart').doc(userId).delete();
+    } catch (_) {
+      // Orphaned cart doc holds no account credentials.
+    }
   }
 }
