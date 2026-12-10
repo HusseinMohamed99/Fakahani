@@ -2057,6 +2057,38 @@ class S {
     return Intl.message("Could not open that photo, please try again", name: 'review_photo_pick_failed', desc: '', args: []);
   }
 
+  String get admin_seed_categories {
+    return Intl.message("Seed categories", name: 'admin_seed_categories', desc: '', args: []);
+  }
+
+  String get admin_seed_done_prefix {
+    return Intl.message("Seeded", name: 'admin_seed_done_prefix', desc: '', args: []);
+  }
+
+  String get admin_seed_done_suffix {
+    return Intl.message("categories", name: 'admin_seed_done_suffix', desc: '', args: []);
+  }
+
+  String get admin_empty_guided {
+    return Intl.message("Start here: seed the categories, then add your first product with its real price and photo.", name: 'admin_empty_guided', desc: '', args: []);
+  }
+
+  String get catalog_empty_message {
+    return Intl.message("The shop is being stocked. Check back soon — no products are listed yet.", name: 'catalog_empty_message', desc: '', args: []);
+  }
+
+  String get increase_quantity {
+    return Intl.message("Increase quantity", name: 'increase_quantity', desc: '', args: []);
+  }
+
+  String get decrease_quantity {
+    return Intl.message("Decrease quantity", name: 'decrease_quantity', desc: '', args: []);
+  }
+
+  String get terms_of_use {
+    return Intl.message("Terms of Use", name: 'terms_of_use', desc: '', args: []);
+  }
+
   String get out_of_stock {
     return Intl.message("Out of stock", name: 'out_of_stock', desc: '', args: []);
   }

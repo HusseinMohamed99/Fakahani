@@ -175,4 +175,31 @@ class AdminCubit extends Cubit<AdminState> {
       _run(adminRepo.saveBasket(basket));
 
   Future<void> deleteBasket(String id) => _run(adminRepo.deleteBasket(id));
+
+  /// Idempotent category seed; returns how many categories
+  /// were newly added, or null on failure (error surfaced in
+  /// state like every other admin action).
+  Future<int?> seedCategories() async {
+    emit(
+      state.copyWith(
+        busy: true,
+        clearError: true,
+        actionSucceeded: false,
+      ),
+    );
+    final result = await adminRepo.seedCategories();
+    if (isClosed) return null;
+    return result.fold(
+      (failure) {
+        emit(
+          state.copyWith(busy: false, errorMessage: failure.message),
+        );
+        return null;
+      },
+      (added) {
+        emit(state.copyWith(busy: false, actionSucceeded: true));
+        return added;
+      },
+    );
+  }
 }

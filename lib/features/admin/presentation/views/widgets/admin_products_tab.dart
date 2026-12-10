@@ -49,7 +49,7 @@ class _AdminProductsTabState extends State<AdminProductsTab> {
         ),
         Expanded(
           child: visible.isEmpty
-              ? Center(child: Text(localization.admin_empty_products))
+              ? _emptyState(context)
               : ListView.builder(
                   itemCount: visible.length,
                   itemBuilder: (BuildContext context, int index) {
@@ -103,13 +103,78 @@ class _AdminProductsTabState extends State<AdminProductsTab> {
         ),
         Padding(
           padding: const EdgeInsets.all(16),
-          child: FilledButton.icon(
-            onPressed: () => _edit(context, null),
-            icon: const Icon(Icons.add),
-            label: Text(localization.admin_add_product),
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () => _seedCategories(context),
+                  icon: const Icon(Icons.category_outlined),
+                  label: Text(localization.admin_seed_categories),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: () => _edit(context, null),
+                  icon: const Icon(Icons.add),
+                  label: Text(localization.admin_add_product),
+                ),
+              ),
+            ],
           ),
         ),
       ],
+    );
+  }
+
+  /// Guided first-run state when the catalogue is truly
+  /// empty (not just filtered): seed categories, then add
+  /// the first real product. A search with no hits keeps the
+  /// plain message.
+  Widget _emptyState(BuildContext context) {
+    final localization = context.localization;
+    if (widget.products.isNotEmpty) {
+      return Center(child: Text(localization.admin_empty_products));
+    }
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Icon(
+              Icons.storefront_outlined,
+              size: 56,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              localization.admin_empty_products,
+              style: Theme.of(context).textTheme.titleMedium,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              localization.admin_empty_guided,
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _seedCategories(BuildContext context) async {
+    final localization = context.localization;
+    final added = await context.read<AdminCubit>().seedCategories();
+    if (added == null || !context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          '${localization.admin_seed_done_prefix} $added '
+          '${localization.admin_seed_done_suffix}',
+        ),
+      ),
     );
   }
 

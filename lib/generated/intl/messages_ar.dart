@@ -591,5 +591,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "stock_left_suffix": MessageLookupByLibrary.simpleMessage("فقط"),
     "min_order_remaining_prefix": MessageLookupByLibrary.simpleMessage("أضف"),
     "min_order_remaining_suffix": MessageLookupByLibrary.simpleMessage("للوصول إلى الحد الأدنى للطلب"),
+    "admin_seed_categories": MessageLookupByLibrary.simpleMessage("إضافة التصنيفات الأساسية"),
+    "admin_seed_done_prefix": MessageLookupByLibrary.simpleMessage("تمت إضافة"),
+    "admin_seed_done_suffix": MessageLookupByLibrary.simpleMessage("تصنيف"),
+    "admin_empty_guided": MessageLookupByLibrary.simpleMessage("ابدأ من هنا: أضف التصنيفات الأساسية، وبعدها أضف أول منتج بسعره وصورته الحقيقية."),
+    "catalog_empty_message": MessageLookupByLibrary.simpleMessage("بنجهّز المحل دلوقتي. ارجع قريب — لسه مفيش منتجات معروضة."),
+    "increase_quantity": MessageLookupByLibrary.simpleMessage("زيادة الكمية"),
+    "decrease_quantity": MessageLookupByLibrary.simpleMessage("تقليل الكمية"),
+    "terms_of_use": MessageLookupByLibrary.simpleMessage("شروط الاستخدام"),
   };
 }

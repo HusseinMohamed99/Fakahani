@@ -358,6 +358,7 @@ class _ProductsDetailsViewBodyState
           child: CustomCachedNetworkImageWidget(
             imageURL: product.imageURL,
             width: double.infinity,
+            memCacheWidth: 1200,
             height: double.infinity,
             borderRadius: BorderRadius.circular(AppRadius.xxl),
           ),
@@ -855,6 +856,7 @@ class _QuantityCounter extends StatelessWidget {
             onPressed: onDecrement,
             icon: const Icon(Icons.remove),
             color: colors.primary,
+            tooltip: context.localization.decrease_quantity,
           ),
           Text(
             '$quantity',
@@ -864,6 +866,7 @@ class _QuantityCounter extends StatelessWidget {
             onPressed: onIncrement,
             icon: const Icon(Icons.add),
             color: colors.primary,
+            tooltip: context.localization.increase_quantity,
           ),
         ],
       ),

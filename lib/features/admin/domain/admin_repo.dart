@@ -61,4 +61,10 @@ abstract class AdminRepo {
   Future<Either<Failure, void>> saveBasket(WeeklyBasket basket);
 
   Future<Either<Failure, void>> deleteBasket(String id);
+
+  /// Seeds the starter categories (names ar/en only) into
+  /// the `categories` collection. Idempotent: existing
+  /// category ids are skipped, unknown ones untouched.
+  /// Returns how many were newly added.
+  Future<Either<Failure, int>> seedCategories();
 }

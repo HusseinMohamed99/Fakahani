@@ -110,6 +110,7 @@ class _HomeViewBodyState extends State<HomeViewBody> {
           hasScrollBody: false,
           child: AppStateView.empty(
             title: localization.no_products_yet,
+            message: localization.catalog_empty_message,
             actionLabel: localization.retry,
             onAction: () =>
                 context.read<ProductsCubit>().getHomeProducts(),

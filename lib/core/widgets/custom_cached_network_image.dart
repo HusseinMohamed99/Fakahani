@@ -17,6 +17,7 @@ class CustomCachedNetworkImageWidget extends StatelessWidget {
     this.height,
     this.fit = BoxFit.cover,
     this.borderRadius,
+    this.memCacheWidth,
   });
 
   final String? imageURL;
@@ -24,6 +25,11 @@ class CustomCachedNetworkImageWidget extends StatelessWidget {
   final double? height;
   final BoxFit fit;
   final BorderRadius? borderRadius;
+
+  /// Decode width cap so grid thumbnails do not decode
+  /// full-resolution photos into memory. Defaults to a
+  /// grid-sized 600px; hero/details images pass ~1200.
+  final int? memCacheWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +57,7 @@ class CustomCachedNetworkImageWidget extends StatelessWidget {
         width: width,
         height: height,
         fit: fit,
+        memCacheWidth: memCacheWidth ?? _defaultCacheWidth,
         placeholder: (context, _) => Shimmer.fromColors(
           baseColor: colors.shimmerBase,
           highlightColor: colors.shimmerHighlight,
@@ -65,6 +72,14 @@ class CustomCachedNetworkImageWidget extends StatelessWidget {
     }
 
     return ClipRRect(borderRadius: radius, child: image);
+  }
+
+  int get _defaultCacheWidth {
+    final w = width;
+    if (w != null && w.isFinite && w > 0) {
+      return (w * 2).round().clamp(100, 1200);
+    }
+    return 600;
   }
 
   Widget _fallback(AppColors colors) {

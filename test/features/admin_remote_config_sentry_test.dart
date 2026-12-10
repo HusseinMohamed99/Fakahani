@@ -565,4 +565,7 @@ class _FakeAdminRepo implements AdminRepo {
   @override
   Future<Either<Failure, void>> deleteBasket(String id) async =>
       right(null);
+
+  @override
+  Future<Either<Failure, int>> seedCategories() async => right(0);
 }

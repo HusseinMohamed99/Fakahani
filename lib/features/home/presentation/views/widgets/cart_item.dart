@@ -79,6 +79,7 @@ class CartItem extends StatelessWidget {
                   children: [
                     _CounterButton(
                       icon: Icons.remove,
+                      label: localization.decrease_quantity,
                       onPressed: () => cubit.decreaseQuantity(cartItemEntity),
                     ),
                     Padding(
@@ -92,6 +93,7 @@ class CartItem extends StatelessWidget {
                     ),
                     _CounterButton(
                       icon: Icons.add,
+                      label: localization.increase_quantity,
                       onPressed: () => cubit.increaseQuantity(cartItemEntity),
                     ),
                     const Spacer(),
@@ -114,15 +116,23 @@ class CartItem extends StatelessWidget {
 }
 
 class _CounterButton extends StatelessWidget {
-  const _CounterButton({required this.icon, required this.onPressed});
+  const _CounterButton({
+    required this.icon,
+    required this.onPressed,
+    required this.label,
+  });
 
   final IconData icon;
   final VoidCallback onPressed;
+  final String label;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    return Material(
+    return Semantics(
+      button: true,
+      label: label,
+      child: Material(
       color: colors.primaryContainer,
       borderRadius: BorderRadius.circular(AppRadius.md),
       child: InkWell(
@@ -132,6 +142,7 @@ class _CounterButton extends StatelessWidget {
           padding: const EdgeInsets.all(AppSpacing.xs),
           child: Icon(icon, size: 20, color: colors.onPrimaryContainer),
         ),
+      ),
       ),
     );
   }

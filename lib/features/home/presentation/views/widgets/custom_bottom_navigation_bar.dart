@@ -43,7 +43,11 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
               final entity = entry.value;
               return Expanded(
                 flex: index == selectedIndex ? 3 : 2,
-                child: GestureDetector(
+                child: Semantics(
+                  button: true,
+                  selected: index == selectedIndex,
+                  label: entity.title,
+                  child: GestureDetector(
                   onTap: () {
                     setState(() {
                       selectedIndex = index;
@@ -56,6 +60,7 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
                   child: NavigationBarItem(
                     isSelectedItem: selectedIndex == index,
                     bottomNavigationBarEntity: entity,
+                  ),
                   ),
                 ),
               );
