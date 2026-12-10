@@ -37,9 +37,12 @@ flutter run \
   --dart-define=SENTRY_DSN=<optional-sentry-dsn>
 ```
 
-Firebase configuration files (`google-services.json`,
-`GoogleService-Info.plist`) belong to the owner's Firebase project and are
-registered for `com.hsmsoftware.fakahani`.
+Firebase project: **`fakahani-63f3a`**. Configuration files
+(`android/app/google-services.json`, `ios/Runner/GoogleService-Info.plist`)
+are registered for `com.hsmsoftware.fakahani`.
+Security rules live in `firestore.rules` / `storage.rules` at the repo
+root — publish them in the Firebase console (they do not deploy
+themselves).
 
 ## الإصدار / Release
 

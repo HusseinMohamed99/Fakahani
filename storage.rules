@@ -1,0 +1,49 @@
+rules_version = '2';
+
+// Fakahani — Cloud Storage security rules.
+// NOTE: this file in the repo does not publish itself. Publish it in the
+// Firebase console (Storage → Rules) or via `firebase deploy
+// --only storage` for project fakahani-63f3a.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Product/basket imagery: public read; writes are admin-managed
+    // from the console for now (no in-app admin upload path yet).
+    match /products/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /baskets/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Review photos: public read; a signed-in user writes only under
+    // their own folder, images only, max 5 MB.
+    match /reviews/{uid}/{fileName} {
+      allow read: if true;
+      allow write: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Profile photos: owner writes, public read.
+    match /users/{uid}/{fileName} {
+      allow read: if true;
+      allow write: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Everything else: denied by default.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
