@@ -4,8 +4,21 @@ import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 class CartEntity {
   CartEntity(this.cartItems);
 
-  /// Fixed cash-on-delivery fee, shown in every breakdown.
+  /// Cash-on-delivery fee, shown in every breakdown.
   static const double deliveryFee = 60;
+
+  /// Orders at or above this subtotal (EGP) deliver free —
+  /// unless a discount coupon is used, then the fee applies.
+  static const double freeDeliveryThreshold = 1500;
+
+  static double deliveryFeeFor({
+    required double subtotal,
+    bool hasCoupon = false,
+  }) {
+    if (subtotal <= 0) return 0;
+    if (!hasCoupon && subtotal >= freeDeliveryThreshold) return 0;
+    return deliveryFee;
+  }
 
   /// Historic constant kept for compatibility; the real
   /// minimum lives in Remote Config (`min_order_egp`).
@@ -18,20 +31,13 @@ class CartEntity {
     required double minOrderEgp,
   }) {
     if (minOrderEgp <= 0 || subtotal >= minOrderEgp) return 0;
-    return double.parse(
-      (minOrderEgp - subtotal).toStringAsFixed(2),
-    );
+    return double.parse((minOrderEgp - subtotal).toStringAsFixed(2));
   }
 
   static bool meetsMinimum({
     required double subtotal,
     required double minOrderEgp,
-  }) =>
-      remainingForMinimum(
-        subtotal: subtotal,
-        minOrderEgp: minOrderEgp,
-      ) ==
-      0;
+  }) => remainingForMinimum(subtotal: subtotal, minOrderEgp: minOrderEgp) == 0;
 
   final List<CartItemEntity> cartItems;
 
@@ -61,25 +67,17 @@ class CartEntity {
   /// after adding, or a restored cart). Checkout surfaces
   /// these instead of silently ordering what is not there.
   List<CartItemEntity> get overStockLines => cartItems
-      .where(
-        (item) =>
-            item.stockCap != null && item.quantity > item.stockCap!,
-      )
+      .where((item) => item.stockCap != null && item.quantity > item.stockCap!)
       .toList();
 
-  bool get hasOutOfStockLine =>
-      cartItems.any((item) => item.isOutOfStock);
+  bool get hasOutOfStockLine => cartItems.any((item) => item.isOutOfStock);
 
   void removeCartItem(CartItemEntity cartItemEntity) {
-    cartItems.removeWhere(
-      (item) => item.sameLineAs(cartItemEntity),
-    );
+    cartItems.removeWhere((item) => item.sameLineAs(cartItemEntity));
   }
 
   bool isExist(ProductEntity product) {
-    return cartItems.any(
-      (cartItem) => cartItem.productEntity == product,
-    );
+    return cartItems.any((cartItem) => cartItem.productEntity == product);
   }
 
   /// The line card counters act on: the default
@@ -90,8 +88,7 @@ class CartEntity {
     for (final item in cartItems) {
       if (item.productEntity != product) continue;
       first ??= item;
-      if (item.lineKey ==
-          CartItemEntity(productEntity: product).lineKey) {
+      if (item.lineKey == CartItemEntity(productEntity: product).lineKey) {
         return item;
       }
     }
@@ -122,7 +119,7 @@ class CartEntity {
   double get subtotal => calculateTotalPrice();
 
   double get totalWithDelivery =>
-      cartItems.isEmpty ? 0 : subtotal + deliveryFee;
+      cartItems.isEmpty ? 0 : subtotal + deliveryFeeFor(subtotal: subtotal);
 
   bool get meetsMinimumOrder => true;
 
@@ -130,10 +127,7 @@ class CartEntity {
       meetsMinimum(subtotal: subtotal, minOrderEgp: minOrderEgp);
 
   double remainingForMinimumOrder(double minOrderEgp) =>
-      remainingForMinimum(
-        subtotal: subtotal,
-        minOrderEgp: minOrderEgp,
-      );
+      remainingForMinimum(subtotal: subtotal, minOrderEgp: minOrderEgp);
 
   int get totalQuantity =>
       cartItems.fold(0, (sum, item) => sum + item.quantity);

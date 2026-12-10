@@ -1458,6 +1458,10 @@ class S {
     return Intl.message('Delivery Fee', name: 'delivery_fee', desc: '', args: []);
   }
 
+  String get free_delivery {
+    return Intl.message('Free', name: 'free_delivery', desc: '', args: []);
+  }
+
   /// `Delivery Time`
   String get delivery_time {
     return Intl.message('Delivery Time', name: 'delivery_time', desc: '', args: []);

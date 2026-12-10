@@ -354,6 +354,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "delete_address_confirmation": MessageLookupByLibrary.simpleMessage("هل تريد حذف هذا العنوان المحفوظ؟"),
     "delivery_address": MessageLookupByLibrary.simpleMessage("عنوان التوصيل"),
     "delivery_fee": MessageLookupByLibrary.simpleMessage("رسوم التوصيل"),
+    "free_delivery": MessageLookupByLibrary.simpleMessage("مجاني"),
     "delivery_time": MessageLookupByLibrary.simpleMessage("موعد التوصيل"),
     "edit": MessageLookupByLibrary.simpleMessage("تعديل"),
     "edit_address": MessageLookupByLibrary.simpleMessage("تعديل العنوان"),

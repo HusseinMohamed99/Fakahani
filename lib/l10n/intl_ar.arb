@@ -384,6 +384,8 @@
   "@delivery_address": {},
   "delivery_fee": "رسوم التوصيل",
   "@delivery_fee": {},
+  "free_delivery": "مجاني",
+  "@free_delivery": {},
   "delivery_time": "موعد التوصيل",
   "@delivery_time": {},
   "edit": "تعديل",
