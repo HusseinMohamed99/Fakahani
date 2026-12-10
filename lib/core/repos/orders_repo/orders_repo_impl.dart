@@ -38,7 +38,7 @@ class OrdersRepoImpl implements OrdersRepo {
         // the order never lands without its points (or the
         // points without the order). A redemption the balance
         // cannot cover fails the whole placement honestly.
-        await db.createOrderWithLoyalty(
+        await (db as TransactionalDatabaseServices).createOrderWithLoyalty(
           orderId: model.orderId,
           orderData: data,
           userId: orderEntity.userID,

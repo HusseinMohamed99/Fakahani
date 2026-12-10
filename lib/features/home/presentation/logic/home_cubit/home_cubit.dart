@@ -50,7 +50,7 @@ class HomeCubit extends Cubit<HomeState> {
       if (userId != null &&
           userId.isNotEmpty &&
           db is TransactionalDatabaseServices) {
-        await db.deleteUserDocumentTree(userId);
+        await (db as TransactionalDatabaseServices).deleteUserDocumentTree(userId);
       }
       await firebaseAuthServices.deleteUserAccount();
       await CachingHelper.removeData(SharedPrefKeys.userData);
