@@ -487,11 +487,6 @@ class _FakeDatabase implements DatabaseServices {
     Map<String, dynamic> reviewData,
   ) async {}
 
-  @override
-  Future<void> updateFavoriteStatus({
-    required String productId,
-    required bool isFavorite,
-  }) async {}
 }
 
 class _FakeAdminRepo implements AdminRepo {

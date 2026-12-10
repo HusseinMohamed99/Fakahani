@@ -30,7 +30,10 @@ class ProductEntity extends Equatable {
             ),
           )
           .toList(),
-      isFavorite: map['isFavorite'] == true,
+      // isFavorite is per-user state (users/{uid}/favorites),
+      // overlaid by the repo; a legacy global flag on the
+      // product document is never read.
+      isFavorite: false,
       harvestDate: parseOptionalDate(map['harvestDate']),
       originAr: parseOptionalString(
         map['originAr'] ?? map['governorateAr'],

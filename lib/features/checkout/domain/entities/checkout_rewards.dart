@@ -156,6 +156,21 @@ abstract final class LoyaltyRules {
 
   static double discountFor(int points) =>
       points <= 0 ? 0 : points * egpPerRedeemedPoint;
+
+  /// Balance after one order's earn/redeem, or null when the
+  /// redemption cannot be covered by [balance] (double-spend
+  /// guard) or any input is negative. This is the exact math
+  /// the Firestore transaction applies, kept pure so it is
+  /// unit-tested without Firebase.
+  static int? balanceAfter({
+    required int balance,
+    required int earned,
+    required int redeemed,
+  }) {
+    if (balance < 0 || earned < 0 || redeemed < 0) return null;
+    if (redeemed > balance) return null;
+    return balance - redeemed + earned;
+  }
 }
 
 /// The one discounted breakdown:

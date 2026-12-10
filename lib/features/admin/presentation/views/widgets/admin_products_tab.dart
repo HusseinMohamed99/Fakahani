@@ -1,6 +1,7 @@
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/entities/product_options.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/logic/search_normalization/search_normalization.dart';
 import 'package:fakahani/features/admin/domain/admin_validation.dart';
 import 'package:fakahani/features/admin/presentation/logic/admin_cubit.dart';
 import 'package:fakahani/features/admin/presentation/views/widgets/admin_form_widgets.dart';
@@ -25,15 +26,12 @@ class _AdminProductsTabState extends State<AdminProductsTab> {
   @override
   Widget build(BuildContext context) {
     final localization = context.localization;
-    final String query = _query.trim().toLowerCase();
     final List<ProductEntity> visible = widget.products
         .where(
-          (ProductEntity product) =>
-              query.isEmpty ||
-              product.name.toLowerCase().contains(query) ||
-              (product.nameAr ?? '').contains(query) ||
-              (product.nameEn ?? '').toLowerCase().contains(query) ||
-              product.code.toLowerCase().contains(query),
+          (ProductEntity product) => anySearchFieldMatches(
+            [product.name, product.nameAr, product.nameEn, product.code],
+            _query,
+          ),
         )
         .toList();
     return Column(

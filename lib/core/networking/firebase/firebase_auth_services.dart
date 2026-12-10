@@ -322,8 +322,17 @@ Future<User> signInWithGoogle({
     return (await _firebaseAuth.signInWithCredential(oauthCredential)).user!;
   }
 
+  /// The signed-in uid, or null when signed out.
+  String? get currentUserId => _firebaseAuth.currentUser?.uid;
+
   Future deleteUserAccount() async {
-    await _firebaseAuth.currentUser!.delete();
+    final user = _firebaseAuth.currentUser;
+    if (user == null) {
+      throw StateError('no-signed-in-user');
+    }
+    // May throw requires-recent-login; callers surface that
+    // honestly and ask the user to sign in again and retry.
+    await user.delete();
   }
 
   bool isLoggedIn() {
