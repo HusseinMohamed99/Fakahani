@@ -857,5 +857,21 @@
   "min_order_remaining_prefix": "أضف",
   "@min_order_remaining_prefix": {},
   "min_order_remaining_suffix": "للوصول إلى الحد الأدنى للطلب",
-  "@min_order_remaining_suffix": {}
+  "@min_order_remaining_suffix": {},
+  "admin_seed_categories": "إضافة التصنيفات الأساسية",
+  "@admin_seed_categories": {},
+  "admin_seed_done_prefix": "تمت إضافة",
+  "@admin_seed_done_prefix": {},
+  "admin_seed_done_suffix": "تصنيف",
+  "@admin_seed_done_suffix": {},
+  "admin_empty_guided": "ابدأ من هنا: أضف التصنيفات الأساسية، وبعدها أضف أول منتج بسعره وصورته الحقيقية.",
+  "@admin_empty_guided": {},
+  "catalog_empty_message": "بنجهّز المحل دلوقتي. ارجع قريب — لسه مفيش منتجات معروضة.",
+  "@catalog_empty_message": {},
+  "increase_quantity": "زيادة الكمية",
+  "@increase_quantity": {},
+  "decrease_quantity": "تقليل الكمية",
+  "@decrease_quantity": {},
+  "terms_of_use": "شروط الاستخدام",
+  "@terms_of_use": {}
 }

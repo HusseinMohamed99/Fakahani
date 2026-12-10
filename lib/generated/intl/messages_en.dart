@@ -601,5 +601,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "stock_left_suffix": MessageLookupByLibrary.simpleMessage("left"),
     "min_order_remaining_prefix": MessageLookupByLibrary.simpleMessage("Add"),
     "min_order_remaining_suffix": MessageLookupByLibrary.simpleMessage("more to reach the minimum order"),
+    "admin_seed_categories": MessageLookupByLibrary.simpleMessage("Seed categories"),
+    "admin_seed_done_prefix": MessageLookupByLibrary.simpleMessage("Seeded"),
+    "admin_seed_done_suffix": MessageLookupByLibrary.simpleMessage("categories"),
+    "admin_empty_guided": MessageLookupByLibrary.simpleMessage("Start here: seed the categories, then add your first product with its real price and photo."),
+    "catalog_empty_message": MessageLookupByLibrary.simpleMessage("The shop is being stocked. Check back soon — no products are listed yet."),
+    "increase_quantity": MessageLookupByLibrary.simpleMessage("Increase quantity"),
+    "decrease_quantity": MessageLookupByLibrary.simpleMessage("Decrease quantity"),
+    "terms_of_use": MessageLookupByLibrary.simpleMessage("Terms of Use"),
   };
 }

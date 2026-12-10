@@ -6,6 +6,7 @@ import 'package:fakahani/core/networking/errors/failures.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/features/admin/domain/admin_gate.dart';
 import 'package:fakahani/features/admin/domain/admin_repo.dart';
+import 'package:fakahani/features/admin/domain/seed_categories.dart';
 import 'package:fakahani/features/checkout/data/model/order_preview_model.dart';
 import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
@@ -313,6 +314,34 @@ class AdminRepoImpl implements AdminRepo {
         },
       );
       return right(null);
+    } catch (e) {
+      return left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, int>> seedCategories() async {
+    try {
+      final dynamic data = await databaseServices.getData(
+        path: FirebaseEndpoints.categories,
+        query: <String, dynamic>{},
+      );
+      final Set<String> existingIds = data is List
+          ? data
+                .whereType<Map<dynamic, dynamic>>()
+                .map((doc) => doc['id']?.toString() ?? '')
+                .where((id) => id.isNotEmpty)
+                .toSet()
+          : <String>{};
+      final missing = missingSeedCategories(existingIds);
+      for (final category in missing) {
+        await databaseServices.addData(
+          path: FirebaseEndpoints.categories,
+          documentID: category.id,
+          data: category.toJson(),
+        );
+      }
+      return right(missing.length);
     } catch (e) {
       return left(ServerFailure(e.toString()));
     }

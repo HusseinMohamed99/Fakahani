@@ -45,11 +45,9 @@ class FakahaniApp extends StatelessWidget {
               DeviceOrientation.portraitUp,
               DeviceOrientation.portraitDown,
             ]);
-            return MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: const TextScaler.linear(1.0)),
-              child: BlocBuilder<AppPreferencesCubit, AppPreferencesState>(
+            // No forced textScaler: the system font-size
+            // setting is respected (accessibility).
+            return BlocBuilder<AppPreferencesCubit, AppPreferencesState>(
                 builder: (context, preferences) {
                   return MaterialApp(
                     theme: ThemingManager.light(),
@@ -73,7 +71,6 @@ class FakahaniApp extends StatelessWidget {
                     initialRoute: getInitialRoute(),
                   );
                 },
-              ),
             );
           },
         ),

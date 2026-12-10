@@ -7,4 +7,5 @@ class FirebaseEndpoints {
   static const addOrders = 'orders';
   static const coupons = 'coupons';
   static const baskets = 'baskets';
+  static const categories = 'categories';
 }

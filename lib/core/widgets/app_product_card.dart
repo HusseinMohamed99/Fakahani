@@ -30,6 +30,10 @@ class AppProductCard extends StatelessWidget {
     this.onIncrement,
     this.onDecrement,
     this.onFavorite,
+    this.favoriteLabel,
+    this.addLabel,
+    this.incrementLabel,
+    this.decrementLabel,
   });
 
   final String name;
@@ -58,6 +62,12 @@ class AppProductCard extends StatelessWidget {
   final VoidCallback? onIncrement;
   final VoidCallback? onDecrement;
   final VoidCallback? onFavorite;
+
+  /// Accessibility labels (localized by the caller).
+  final String? favoriteLabel;
+  final String? addLabel;
+  final String? incrementLabel;
+  final String? decrementLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -113,6 +123,7 @@ class AppProductCard extends StatelessWidget {
                       end: 0,
                       child: IconButton(
                         onPressed: onFavorite,
+                        tooltip: favoriteLabel,
                         icon: Icon(
                           isFavorite
                               ? Icons.favorite
@@ -234,6 +245,9 @@ class AppProductCard extends StatelessWidget {
                       onAdd: onAdd,
                       onIncrement: onIncrement,
                       onDecrement: onDecrement,
+                      addLabel: addLabel,
+                      incrementLabel: incrementLabel,
+                      decrementLabel: decrementLabel,
                     ),
                 ],
               ),
@@ -251,12 +265,18 @@ class _AddOrCounter extends StatelessWidget {
     this.onAdd,
     this.onIncrement,
     this.onDecrement,
+    this.addLabel,
+    this.incrementLabel,
+    this.decrementLabel,
   });
 
   final int quantity;
   final VoidCallback? onAdd;
   final VoidCallback? onIncrement;
   final VoidCallback? onDecrement;
+  final String? addLabel;
+  final String? incrementLabel;
+  final String? decrementLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -270,12 +290,16 @@ class _AddOrCounter extends StatelessWidget {
               key: const ValueKey('add'),
               color: colors.primary,
               borderRadius: BorderRadius.circular(AppRadius.md),
-              child: InkWell(
+              child: Semantics(
+                button: true,
+                label: addLabel,
+                child: InkWell(
                 onTap: onAdd,
                 borderRadius: BorderRadius.circular(AppRadius.md),
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.xs),
                   child: Icon(Icons.add, color: colors.onPrimary, size: 22),
+                ),
                 ),
               ),
             )
@@ -292,6 +316,7 @@ class _AddOrCounter extends StatelessWidget {
                     icon: Icons.remove,
                     onTap: onDecrement,
                     color: colors.onPrimary,
+                    label: decrementLabel,
                   ),
                   Text(
                     '$quantity',
@@ -303,6 +328,7 @@ class _AddOrCounter extends StatelessWidget {
                     icon: Icons.add,
                     onTap: onIncrement,
                     color: colors.onPrimary,
+                    label: incrementLabel,
                   ),
                 ],
               ),
@@ -316,20 +342,26 @@ class _CounterButton extends StatelessWidget {
     required this.icon,
     required this.onTap,
     required this.color,
+    this.label,
   });
 
   final IconData icon;
   final VoidCallback? onTap;
   final Color color;
+  final String? label;
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    return Semantics(
+      button: true,
+      label: label,
+      child: InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppRadius.md),
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.xs),
-        child: Icon(icon, color: color, size: 20),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.xs),
+          child: Icon(icon, color: color, size: 20),
+        ),
       ),
     );
   }

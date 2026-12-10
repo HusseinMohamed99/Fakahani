@@ -857,5 +857,21 @@
   "min_order_remaining_prefix": "Add",
   "@min_order_remaining_prefix": {},
   "min_order_remaining_suffix": "more to reach the minimum order",
-  "@min_order_remaining_suffix": {}
+  "@min_order_remaining_suffix": {},
+  "admin_seed_categories": "Seed categories",
+  "@admin_seed_categories": {},
+  "admin_seed_done_prefix": "Seeded",
+  "@admin_seed_done_prefix": {},
+  "admin_seed_done_suffix": "categories",
+  "@admin_seed_done_suffix": {},
+  "admin_empty_guided": "Start here: seed the categories, then add your first product with its real price and photo.",
+  "@admin_empty_guided": {},
+  "catalog_empty_message": "The shop is being stocked. Check back soon — no products are listed yet.",
+  "@catalog_empty_message": {},
+  "increase_quantity": "Increase quantity",
+  "@increase_quantity": {},
+  "decrease_quantity": "Decrease quantity",
+  "@decrease_quantity": {},
+  "terms_of_use": "Terms of Use",
+  "@terms_of_use": {}
 }

@@ -74,6 +74,10 @@ class StorefrontProductCard extends StatelessWidget {
       onIncrement: onIncrement,
       onDecrement: onDecrement,
       onFavorite: onFavorite,
+      favoriteLabel: localization.favorites,
+      addLabel: localization.add_to_cart,
+      incrementLabel: localization.increase_quantity,
+      decrementLabel: localization.decrease_quantity,
     );
   }
 
