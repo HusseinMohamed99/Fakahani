@@ -20,6 +20,9 @@ android {
     ndkVersion = "27.0.12077973"
 
     compileOptions {
+        // Required by flutter_local_notifications (desugared
+        // java.time APIs on older Android versions).
+        coreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -66,6 +69,12 @@ flutter {
     source = "../.."
 }
 dependencies {
-    implementation 'com.facebook.android:facebook-login:latest.release'
-    implementation platform('com.google.firebase:firebase-bom:1.8.0')
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+    // Pinned: latest.release made builds non-reproducible.
+    // 19.0.1 is what latest.release resolved to when pinned.
+    implementation 'com.facebook.android:facebook-login:19.0.1'
+    // The ancient firebase-bom:1.8.0 platform was removed: no
+    // Firebase dependency is declared here (FlutterFire plugins
+    // bring their own versions), and the 2020 BOM could only
+    // downgrade transitive Firebase libraries.
 }
