@@ -302,3 +302,81 @@ ReorderResult mergeReorder({
 }
 
 double _round2(double value) => double.parse(value.toStringAsFixed(2));
+
+class BuyAgainResult {
+  const BuyAgainResult({
+    required this.cart,
+    required this.addedItems,
+    required this.addedQuantity,
+    required this.unavailableNames,
+    required this.cappedNames,
+  });
+
+  final CartEntity cart;
+  final int addedItems;
+  final int addedQuantity;
+
+  /// Lines not added because the product is gone, inactive
+  /// or out of stock — reported by name, never silently
+  /// dropped.
+  final List<String> unavailableNames;
+
+  /// Lines added with less than the ordered quantity
+  /// because live stock capped them.
+  final List<String> cappedNames;
+}
+
+/// Buy-again against the LIVE catalogue: quantities are
+/// stock-capped, unavailable products are skipped and
+/// reported, and lines carry the live product (current
+/// price/image), not the stale order snapshot.
+BuyAgainResult mergeBuyAgain({
+  required CartEntity current,
+  required List<OrderProductModel> orderProducts,
+  required List<ProductEntity> catalog,
+  required bool isArabic,
+}) {
+  final byCode = {for (final p in catalog) p.code: p};
+  final items = current.cartItems
+      .map((item) => item.copyWithQuantity(item.quantity))
+      .toList();
+  final cart = CartEntity(items);
+  var addedItems = 0;
+  var addedQuantity = 0;
+  final unavailable = <String>[];
+  final capped = <String>[];
+  for (final line in orderProducts) {
+    final name = line.nameFor(isArabic: isArabic);
+    final product = byCode[line.code];
+    if (line.code.trim().isEmpty ||
+        line.quantity <= 0 ||
+        product == null ||
+        !product.isActive ||
+        product.stock == 0) {
+      unavailable.add(name);
+      continue;
+    }
+    final added = cart.addCartItem(
+      CartItemEntity(
+        productEntity: product,
+        quantity: line.quantity,
+        ripeness: line.ripeness,
+        unit: line.unit,
+      ),
+    );
+    if (added <= 0) {
+      unavailable.add(name);
+      continue;
+    }
+    addedItems++;
+    addedQuantity += added;
+    if (added < line.quantity) capped.add(name);
+  }
+  return BuyAgainResult(
+    cart: cart,
+    addedItems: addedItems,
+    addedQuantity: addedQuantity,
+    unavailableNames: unavailable,
+    cappedNames: capped,
+  );
+}
