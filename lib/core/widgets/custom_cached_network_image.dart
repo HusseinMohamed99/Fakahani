@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:fakahani/features/review/data/review_photo.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
+import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -88,10 +89,11 @@ class CustomCachedNetworkImageWidget extends StatelessWidget {
       height: height,
       color: colors.surfaceVariant,
       alignment: Alignment.center,
-      child: Icon(
-        Icons.image_not_supported_outlined,
-        color: colors.primary,
+      // Identity leaf mark, never a broken-image symbol.
+      child: FakahaniIcon(
+        FakahaniIconKind.leaf,
         size: 36,
+        color: colors.primary,
       ),
     );
   }

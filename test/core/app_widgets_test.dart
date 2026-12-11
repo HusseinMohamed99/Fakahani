@@ -1,4 +1,5 @@
 import 'package:fakahani/core/theming/theming_manager.dart';
+import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:fakahani/core/widgets/app_button.dart';
 import 'package:fakahani/core/widgets/app_floating_bottom_nav.dart';
 import 'package:fakahani/core/widgets/app_product_card.dart';
@@ -106,7 +107,9 @@ void main() {
           ),
         ),
       );
-      expect(find.byIcon(Icons.image_not_supported_outlined), findsOneWidget);
+      // Identity leaf fallback, never a broken-image symbol.
+      expect(find.byIcon(Icons.image_not_supported_outlined), findsNothing);
+      expect(find.byType(FakahaniIcon), findsWidgets);
     });
   });
 

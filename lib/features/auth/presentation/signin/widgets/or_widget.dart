@@ -4,6 +4,7 @@ import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_divider.dart';
+import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class OrWidget extends StatelessWidget {
@@ -20,7 +21,7 @@ class OrWidget extends StatelessWidget {
           textAlign: TextAlign.center,
           style: TextStyleManager.semiBold16(
             context: context,
-            color: ColorManager.mediumGrey,
+            color: context.colors.onSurfaceVariant,
           ),
         ).hPadding(kPaddingDefaultHorizontal),
         const Expanded(child: CustomDivider()),

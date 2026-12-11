@@ -1,10 +1,12 @@
-import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
-import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
-import 'package:fakahani/core/theming/color_manager/color_manager.dart';
-import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/core/theming/app_colors.dart';
+import 'package:fakahani/core/theming/app_spacing.dart';
+import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+/// Shared text field (redesign): identity tokens, soft lavender
+/// fill, magenta focus ring, rounded-xl corners — same look on
+/// login, signup, checkout and profile. Validators/logic are the
+/// callers', unchanged.
 class CustomTextFormField extends StatelessWidget {
   const CustomTextFormField({
     super.key,
@@ -36,6 +38,14 @@ class CustomTextFormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+    OutlineInputBorder border(Color color, [double width = 1]) {
+      return OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        borderSide: BorderSide(color: color, width: width),
+      );
+    }
+
     return TextFormField(
       onChanged: onChanged,
       obscuringCharacter: '*',
@@ -53,39 +63,38 @@ class CustomTextFormField extends StatelessWidget {
             }
             return null;
           },
-      style: TextStyleManager.semiBold16(
-        context: context,
-        color: ColorManager.darkBlack,
-      ),
+      style: context.textStyles.bodyLarge.copyWith(fontWeight: FontWeight.w600),
       decoration: InputDecoration(
         filled: true,
-        fillColor: ColorManager.softWhite,
+        fillColor: colors.surfaceVariant.withValues(alpha: 0.55),
         hintText: hintText,
-        hintStyle: TextStyleManager.bold13(context: context),
-        contentPadding: EdgeInsets.symmetric(
-          horizontal: kPaddingContentHorizontal.w,
-          vertical: kPaddingContentVertical.h,
+        hintStyle: context.textStyles.bodyMedium.copyWith(
+          color: colors.onSurfaceVariant,
+        ),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.md + 2,
         ),
         suffixIcon: suffixIcon == null
             ? null
             : IconButton(onPressed: suffixIconOnTap, icon: suffixIcon!),
         prefixIcon: prefixIcon == null
             ? null
-            : IconButton(onPressed: () {}, icon: prefixIcon!),
-        border: buildOutlineBorder(),
-        enabledBorder: buildOutlineBorder(),
-        focusedBorder: buildOutlineBorder(),
-        disabledBorder: buildOutlineBorder(),
-        focusedErrorBorder: buildOutlineBorder(color: ColorManager.errorRed),
-        errorBorder: buildOutlineBorder(color: ColorManager.errorRed),
+            : Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  start: AppSpacing.md,
+                  end: AppSpacing.xs,
+                ),
+                child: prefixIcon,
+              ),
+        prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
+        border: border(colors.border),
+        enabledBorder: border(colors.border),
+        focusedBorder: border(colors.primary, 1.8),
+        disabledBorder: border(colors.border),
+        focusedErrorBorder: border(colors.error, 1.8),
+        errorBorder: border(colors.error),
       ),
-    );
-  }
-
-  OutlineInputBorder buildOutlineBorder({Color? color}) {
-    return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(kBorderRadiusRounded).r,
-      borderSide: BorderSide(width: 1.w, color: color ?? ColorManager.offWhite),
     );
   }
 }

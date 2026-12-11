@@ -48,8 +48,11 @@ class _OfferBannerCard extends StatelessWidget {
     final colors = context.colors;
     final localization = context.localization;
     final width = MediaQuery.sizeOf(context).width - 64;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Material(
-      color: colors.primary,
+      // Dark mode: deep plum panel so the yellow price/badge
+      // keep strong contrast (bright magenta washed them out).
+      color: isDark ? const Color(0xFF4A044E) : colors.primary,
       borderRadius: BorderRadius.circular(AppRadius.xxl),
       clipBehavior: Clip.antiAlias,
       child: InkWell(

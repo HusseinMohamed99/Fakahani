@@ -4,7 +4,7 @@ import 'package:fakahani/core/helpers/functions/get_user.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
-import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
+import 'package:fakahani/core/widgets/app_avatar.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -26,17 +26,10 @@ class AvatarImageWidget extends StatelessWidget {
             clipBehavior: Clip.none,
             alignment: Alignment.bottomCenter,
             children: [
-              Container(
-                width: 73.w,
-                height: 73.h,
-                decoration: const ShapeDecoration(
-                  color: ColorManager.primaryGreen,
-                  shape: OvalBorder(),
-                ),
-                child: CustomCachedNetworkImageWidget(
-                  imageURL: getUser().image,
-                  fit: BoxFit.cover,
-                ),
+              AppAvatar(
+                name: getUser().name,
+                imageUrl: getUser().image,
+                size: 73.w,
               ),
               Positioned(
                 right: 0,

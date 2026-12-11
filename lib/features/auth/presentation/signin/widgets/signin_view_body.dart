@@ -1,16 +1,16 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
-import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
-import 'package:fakahani/core/helpers/responsive/spacing.dart';
-import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/networking/errors/auth_error_messages.dart';
 import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/features/auth/presentation/logic/signin_cubit/signin_cubit.dart';
 import 'package:fakahani/features/auth/presentation/signin/widgets/or_widget.dart';
 import 'package:fakahani/features/auth/presentation/signin/widgets/signin_form_field.dart';
 import 'package:fakahani/features/auth/presentation/signin/widgets/social_account_widget.dart';
+import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/features/auth/presentation/signup/widgets/have_an_account.dart';
+import 'package:fakahani/features/auth/presentation/widgets/auth_hero_shell.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SigninViewBody extends StatelessWidget {
@@ -18,26 +18,31 @@ class SigninViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Form(
-      key: context.read<SigninCubit>().formKey,
-      autovalidateMode: context.read<SigninCubit>().autovalidateMode,
-      child: CustomScrollView(
-        slivers: [
-          const SliverToBoxAdapter(child: SigninFormField()),
-          SliverToBoxAdapter(
-            child: HaveAnAccountWidget(
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    return AuthHeroShell(
+      title: isArabic ? 'أهلًا بيك في فاكهاني' : 'Welcome back to Fakahani',
+      subtitle: isArabic
+          ? 'سجّل دخولك وكمل طلب فاكهتك الطازة'
+          : 'Sign in and keep ordering your fresh fruit',
+      onBack: SystemNavigator.pop,
+      child: Form(
+        key: context.read<SigninCubit>().formKey,
+        autovalidateMode: context.read<SigninCubit>().autovalidateMode,
+        child: Column(
+          children: [
+            const SigninFormField(),
+            Gaps.h16,
+            HaveAnAccountWidget(
               title1: '${context.localization.do_not_have_account} ',
               title2: context.localization.create_account,
               onTap: () {
                 context.pushNamed(Routes.registerView);
               },
             ),
-          ),
-          SliverToBoxAdapter(child: verticalSpacing(kPaddingLargeHorizontal)),
-          const SliverToBoxAdapter(child: OrWidget()),
-          SliverToBoxAdapter(child: verticalSpacing(kPaddingDefaultVertical)),
-          SliverToBoxAdapter(
-            child: SocialAccountWidget(
+            Gaps.h20,
+            const OrWidget(),
+            Gaps.h16,
+            SocialAccountWidget(
               signInWithGoogle: () {
                 signinWithGoogleMethod(context);
               },
@@ -48,9 +53,9 @@ class SigninViewBody extends StatelessWidget {
                 signinWithAppleMethod(context);
               },
             ),
-          ),
-        ],
-      ).hPadding(kPaddingDefaultHorizontal),
+          ],
+        ),
+      ),
     );
   }
 

@@ -1,11 +1,11 @@
-import 'package:fakahani/core/helpers/extensions/responsive_size_extension.dart';
-import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
-import 'package:fakahani/core/theming/color_manager/color_manager.dart';
-import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/core/theming/app_colors.dart';
+import 'package:fakahani/core/theming/app_spacing.dart';
+import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+/// Social sign-in button (redesign): surface card, identity
+/// border, provider glyph in a tinted disc, centered label.
 class CustomSocialButton extends StatelessWidget {
   const CustomSocialButton({
     super.key,
@@ -18,36 +18,41 @@ class CustomSocialButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: context.width,
-      height: kButtonHeightPrimary.h,
-      child: TextButton(
-        style: TextButton.styleFrom(
-          minimumSize: Size(context.width, kButtonHeightPrimary.h),
-          maximumSize: Size(context.width, kButtonHeightPrimary.h),
-          backgroundColor: ColorManager.softWhite,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(kBorderRadiusDefault).r,
-            side: BorderSide(color: ColorManager.lighterGrey, width: 1.w),
+    final colors = context.colors;
+    return Material(
+      color: colors.surface,
+      borderRadius: BorderRadius.circular(AppRadius.xl),
+      child: InkWell(
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        child: Container(
+          height: 54,
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          decoration: BoxDecoration(
+            border: Border.all(color: colors.border),
+            borderRadius: BorderRadius.circular(AppRadius.xl),
           ),
-        ),
-        onPressed: onPressed,
-        child: ListTile(
-          visualDensity: const VisualDensity(
-            vertical: VisualDensity.minimumDensity,
-          ),
-          leading: SvgPicture.asset(
-            icon,
-            width: kSizeSecondaryWidth.w,
-            height: kSizeSecondaryHeight.h,
-          ),
-          title: Text(
-            title,
-            textAlign: TextAlign.center,
-            style: TextStyleManager.semiBold16(
-              context: context,
-              color: ColorManager.darkBlack,
-            ),
+          child: Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: colors.primaryContainer,
+                  shape: BoxShape.circle,
+                ),
+                alignment: Alignment.center,
+                child: SvgPicture.asset(icon, width: 20, height: 20),
+              ),
+              Expanded(
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: context.textStyles.labelLarge.copyWith(fontSize: 15),
+                ),
+              ),
+              const SizedBox(width: 36),
+            ],
           ),
         ),
       ),

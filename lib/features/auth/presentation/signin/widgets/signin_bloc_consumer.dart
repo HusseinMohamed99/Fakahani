@@ -17,11 +17,13 @@ class SigninBlocConsumer extends StatelessWidget {
     return BlocConsumer<SigninCubit, SigninState>(
       listener: (context, state) {
         if (state is SigninSuccess) {
-          context.showSnackBar(context.localization.sign_in_successfully);
+          context.showSuccessSnackBar(
+            context.localization.sign_in_successfully,
+          );
           context.pushReplacementNamed(Routes.mainView);
         }
         if (state is SigninError) {
-          context.showSnackBar(state.error);
+          context.showErrorSnackBar(state.error);
         }
       },
       builder: (context, state) {
