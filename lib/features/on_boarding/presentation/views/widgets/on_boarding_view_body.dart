@@ -10,7 +10,9 @@ import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/features/on_boarding/presentation/views/widgets/on_boarding_page_view.dart';
+import 'package:fakahani/core/preferences/app_preferences_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class OnBoardingViewBody extends StatefulWidget {
   const OnBoardingViewBody({super.key});
@@ -40,36 +42,51 @@ class _OnBoardingViewBodyState extends State<OnBoardingViewBody> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Expanded(child: OnBoardingPageView(pageController: pageController)),
-        DotsIndicator(
-          dotsCount: 2,
-          decorator: DotsDecorator(
-            activeSize: const Size(11, 11),
-            activeColor: ColorManager.primaryGreen,
-            size: currentPage == 1 ? const Size(11, 11) : const Size(9, 9),
-            color: currentPage == 1
-                ? ColorManager.primaryGreen
-                : ColorManager.mediumGrey,
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    return SafeArea(
+      child: Column(
+        children: [
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton.icon(
+              onPressed: () => context.read<AppPreferencesCubit>().setLocale(
+                Locale(arabic ? 'en' : 'ar'),
+              ),
+              icon: const Icon(Icons.language),
+              label: Text(arabic ? 'English' : 'العربية'),
+            ),
           ),
-        ),
-        verticalSpacing(29),
-        Visibility(
-          visible: currentPage == 1 ? true : false,
-          maintainSize: true,
-          maintainAnimation: true,
-          maintainState: true,
-          child: CustomButton(
-            text: context.localization.start_now,
+          Expanded(child: OnBoardingPageView(pageController: pageController)),
+          DotsIndicator(
+            dotsCount: 2,
+            position: currentPage.toDouble(),
+            decorator: DotsDecorator(
+              activeSize: const Size(11, 11),
+              activeColor: ColorManager.primaryGreen,
+              size: const Size(9, 9),
+              color: ColorManager.mediumGrey,
+            ),
+          ),
+          verticalSpacing(20),
+          CustomButton(
+            text: currentPage == 0
+                ? context.localization.next
+                : context.localization.start_now,
             onPressed: () {
+              if (currentPage == 0) {
+                pageController.nextPage(
+                  duration: const Duration(milliseconds: 320),
+                  curve: Curves.easeOutCubic,
+                );
+                return;
+              }
               CachingHelper.setData(SharedPrefKeys.isOnBoarding, true);
               context.pushReplacementNamed(Routes.loginView);
             },
           ).hPadding(kPaddingDefaultHorizontal),
-        ),
-        verticalSpacing(kSizeDefaultHeight),
-      ],
+          verticalSpacing(kSizeDefaultHeight),
+        ],
+      ),
     );
   }
 }

@@ -27,57 +27,62 @@ class PageViewItem extends StatelessWidget {
   final bool isVisible;
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        SizedBox(
-          width: context.width,
-          height: context.height * 0.5,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: SvgPicture.asset(backgroundImage, fit: BoxFit.fill),
-              ),
-              Positioned(
-                bottom: 0,
-                left: 29.w,
-                right: 29.w,
-                child: SvgPicture.asset(image),
-              ),
-              Visibility(
-                visible: isVisible,
-                child: Positioned(
-                  top: context.height * 0.03,
-                  child: GestureDetector(
-                    onTap: () {
-                      CachingHelper.setData(SharedPrefKeys.isOnBoarding, true);
-                      context.pushReplacementNamed(Routes.loginView);
-                    },
-                    child:
-                        Text(
-                          context.localization.skip,
-                          style: TextStyleManager.regular13(
-                            context: context,
-                            color: ColorManager.mediumGrey,
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          SizedBox(
+            width: context.width,
+            height: context.height * 0.42,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: SvgPicture.asset(backgroundImage, fit: BoxFit.fill),
+                ),
+                Positioned(
+                  bottom: 0,
+                  left: 29.w,
+                  right: 29.w,
+                  child: SvgPicture.asset(image),
+                ),
+                Visibility(
+                  visible: isVisible,
+                  child: Positioned(
+                    top: context.height * 0.03,
+                    child: GestureDetector(
+                      onTap: () {
+                        CachingHelper.setData(
+                          SharedPrefKeys.isOnBoarding,
+                          true,
+                        );
+                        context.pushReplacementNamed(Routes.loginView);
+                      },
+                      child:
+                          Text(
+                            context.localization.skip,
+                            style: TextStyleManager.regular13(
+                              context: context,
+                              color: ColorManager.mediumGrey,
+                            ),
+                          ).allPadding(
+                            vPadding: kPaddingDefaultHorizontal,
+                            hPadding: kPaddingDefaultVertical,
                           ),
-                        ).allPadding(
-                          vPadding: kPaddingDefaultHorizontal,
-                          hPadding: kPaddingDefaultVertical,
-                        ),
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        verticalSpacing(64),
-        title,
-        verticalSpacing(kSizeDefaultHeight),
-        Text(
-          subTitle,
-          style: TextStyleManager.semiBold13(context: context),
-          textAlign: TextAlign.center,
-        ).hPadding(37),
-      ],
+          verticalSpacing(28),
+          title,
+          verticalSpacing(kSizeDefaultHeight),
+          Text(
+            subTitle,
+            style: TextStyleManager.semiBold13(context: context),
+            textAlign: TextAlign.center,
+          ).hPadding(37),
+        ],
+      ),
     );
   }
 }

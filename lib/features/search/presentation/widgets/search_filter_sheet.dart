@@ -5,6 +5,7 @@ import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/app_button.dart';
 import 'package:fakahani/core/widgets/app_section_header.dart';
+import 'package:fakahani/core/widgets/scrollable_choice_row.dart';
 import 'package:flutter/material.dart';
 
 /// Label for a sort order, shared by the sheet and the
@@ -70,9 +71,9 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
               Gaps.h16,
               Text(localization.sort_by, style: context.textStyles.titleMedium),
               Gaps.h8,
-              Wrap(
+              ScrollableChoiceRow(
                 spacing: AppSpacing.xs,
-                runSpacing: AppSpacing.xs,
+
                 children: [
                   for (final sort in ProductSort.values)
                     ChoiceChip(
@@ -119,7 +120,7 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
                 style: context.textStyles.titleMedium,
               ),
               Gaps.h8,
-              Wrap(
+              ScrollableChoiceRow(
                 spacing: AppSpacing.xs,
                 children: [
                   for (final rating in const [0.0, 3.0, 4.0, 4.5])

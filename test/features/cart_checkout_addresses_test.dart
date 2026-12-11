@@ -355,12 +355,48 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Today'), findsOneWidget);
-      expect(find.text('Tomorrow'), findsOneWidget);
+      expect(find.text('Today'), findsNWidgets(3));
+      expect(find.text('Tomorrow'), findsNWidgets(4));
       expect(find.text('9:00 – 12:00'), findsOneWidget); // tomorrow only
       await tester.tap(find.text('18:00 – 21:00').first);
       expect(selected?.id, 'today_18_21');
     });
+
+    for (final direction in TextDirection.values) {
+      testWidgets('slots scroll on one narrow row in $direction', (
+        tester,
+      ) async {
+        DeliverySlot? picked;
+        await tester.pumpWidget(
+          _host(
+            Center(
+              child: SizedBox(
+                width: 280,
+                child: Directionality(
+                  textDirection: direction,
+                  child: DeliverySlotSelector(
+                    selected: DeliverySlots.all.first,
+                    now: DateTime(2026, 12, 9, 8),
+                    onSelected: (slot) => picked = slot,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final chips = find.byType(ChoiceChip);
+        expect(chips, findsNWidgets(8));
+        final first = tester.getCenter(chips.first);
+        final last = tester.getCenter(chips.last);
+        expect(first.dy, last.dy);
+        expect(first.dx < last.dx, direction == TextDirection.ltr);
+        await tester.ensureVisible(chips.last);
+        await tester.pumpAndSettle();
+        await tester.tap(chips.last);
+        expect(picked, DeliverySlots.all.last);
+      });
+    }
 
     testWidgets('order summary shows items, cash and slot', (tester) async {
       final entity = OrderEntity(

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/networking/errors/failures.dart';
@@ -308,11 +310,41 @@ void main() {
       expect(remoteConfigDefaults[RemoteConfigKeys.maintenanceMode], isFalse);
     });
 
+    test('gate version matches pubspec without the build number', () {
+      final line = File(
+        'pubspec.yaml',
+      ).readAsLinesSync().singleWhere((line) => line.startsWith('version:'));
+      final version = line
+          .split(':')
+          .last
+          .split('#')
+          .first
+          .trim()
+          .replaceAll('"', '')
+          .replaceAll("'", '')
+          .split('+')
+          .first;
+      expect(appVersion, version);
+    });
+
+    test('2.0.1 clears the 2.0.0 minimum and latest version', () {
+      const config = AppRemoteConfig(
+        minSupportedVersion: '2.0.0',
+        latestVersion: '2.0.0',
+      );
+      expect(
+        appGateDecision(config: config, currentVersion: '2.0.1'),
+        AppGateDecision.none,
+      );
+      expect(appGateDecision(config: config), AppGateDecision.none);
+    });
+
     test('force update rules', () {
       // Flag on + newer latest -> force.
       expect(
         appGateDecision(
           config: const AppRemoteConfig(
+            minSupportedVersion: '1.0.3',
             latestVersion: '2.0.0',
             forceUpdate: true,
           ),
@@ -324,6 +356,7 @@ void main() {
       expect(
         appGateDecision(
           config: const AppRemoteConfig(
+            minSupportedVersion: '1.0.3',
             latestVersion: '1.0.3',
             forceUpdate: true,
           ),
@@ -342,7 +375,10 @@ void main() {
       // Newer latest without flag/minimum -> optional, no block.
       expect(
         appGateDecision(
-          config: const AppRemoteConfig(latestVersion: '2.0.0'),
+          config: const AppRemoteConfig(
+            minSupportedVersion: '1.0.3',
+            latestVersion: '2.0.0',
+          ),
           currentVersion: '1.0.3',
         ),
         AppGateDecision.none,

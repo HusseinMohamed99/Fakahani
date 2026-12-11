@@ -5,6 +5,7 @@ import 'package:fakahani/core/helpers/constants/keys.dart';
 import 'package:fakahani/core/helpers/functions/app_logs.dart';
 import 'package:fakahani/core/networking/cache/caching_helper.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
+import 'package:fakahani/core/networking/firebase/firebase_startup.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -18,7 +19,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   try {
-    await Firebase.initializeApp();
+    await ensureDefaultFirebaseApp();
     final title = message.notification?.title ?? message.data['title'];
     final body = message.notification?.body ?? message.data['body'];
     if (message.notification == null && title != null) {

@@ -2,6 +2,7 @@ import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/entities/product_options.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/logic/search_normalization/search_normalization.dart';
+import 'package:fakahani/core/widgets/product_labels.dart' show isArabicLocale;
 import 'package:fakahani/features/admin/domain/admin_validation.dart';
 import 'package:fakahani/features/admin/presentation/logic/admin_cubit.dart';
 import 'package:fakahani/features/admin/presentation/views/widgets/admin_form_widgets.dart';
@@ -63,7 +64,9 @@ class _AdminProductsTabState extends State<AdminProductsTab> {
                             : Icons.visibility_off,
                         color: Theme.of(context).colorScheme.primary,
                       ),
-                      title: Text(product.name),
+                      title: Text(
+                        product.nameFor(isArabic: isArabicLocale(context)),
+                      ),
                       subtitle: Text(
                         '${product.code} • ${adminNumText(product.price)} '
                         '${localization.egp}'
@@ -201,7 +204,7 @@ class _AdminProductsTabState extends State<AdminProductsTab> {
           context,
           title: context.localization.delete,
           message:
-              '${product.name}\n${context.localization.admin_delete_confirm}',
+              '${product.nameFor(isArabic: isArabicLocale(context))}\n${context.localization.admin_delete_confirm}',
         );
         if (confirmed) await cubit.deleteProduct(product);
     }

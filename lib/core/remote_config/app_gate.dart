@@ -4,11 +4,8 @@
 /// rule is unit-testable and the app never depends on the
 /// network to start.
 
-/// The running app version. There is no package-info
-/// dependency, so this named constant mirrors `version:`
-/// in pubspec.yaml (currently 1.0.3+3) and MUST be bumped
-/// together with it on every release.
-const String appVersion = '1.0.3';
+/// Keep this in sync with the version in pubspec.yaml, excluding the build number.
+const String appVersion = '2.0.1';
 
 /// Remote Config parameter names, exactly as they must be
 /// created in the Firebase console.

@@ -51,7 +51,7 @@ class CartItem extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        product.name,
+                        product.nameFor(isArabic: isArabicLocale(context)),
                         style: context.textStyles.titleMedium,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,

@@ -1,7 +1,9 @@
+import 'package:fakahani/core/entities/catalog_category.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/logic/product_extras/product_extras.dart';
-import 'package:fakahani/core/logic/product_filter/product_filter.dart';
+import 'package:fakahani/core/logic/product_filter/product_filter.dart'
+    show looksLikeOfflineError;
 import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
 import 'package:fakahani/core/logic/products_cubit/products_state.dart';
 import 'package:fakahani/core/routing/routes.dart';
@@ -12,13 +14,14 @@ import 'package:fakahani/core/widgets/app_section_header.dart';
 import 'package:fakahani/core/widgets/app_state_view.dart';
 import 'package:fakahani/core/widgets/product_grid_skeleton.dart';
 import 'package:fakahani/core/widgets/products_grid_view.dart';
+import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/category_chips_row.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/custom_home_app_bar.dart';
-import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/home_offers_banner.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/home_storefront_sections.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shimmer/shimmer.dart';
 
 /// Home storefront: greeting, search entry, featured offers
 /// banner, data-derived category chips, the best-selling
@@ -33,7 +36,7 @@ class HomeViewBody extends StatefulWidget {
 }
 
 class _HomeViewBodyState extends State<HomeViewBody> {
-  ProductCategory _category = ProductCategory.all;
+  String? _category;
 
   @override
   Widget build(BuildContext context) {
@@ -95,8 +98,30 @@ class _HomeViewBodyState extends State<HomeViewBody> {
       ];
     }
     if (state is! HomeProductsSuccess) {
-      return const [
-        SliverToBoxAdapter(child: _BannerSkeleton()),
+      return [
+        const SliverToBoxAdapter(child: _BannerSkeleton()),
+        SliverToBoxAdapter(
+          child: Shimmer.fromColors(
+            baseColor: context.colors.shimmerBase,
+            highlightColor: context.colors.shimmerHighlight,
+            child: Row(
+              children: List.generate(
+                3,
+                (_) => Expanded(
+                  child: Container(
+                    margin: const EdgeInsets.all(6),
+                    height: 38,
+                    decoration: BoxDecoration(
+                      color: context.colors.surface,
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+
         SliverToBoxAdapter(child: Gaps.h16),
         ProductGridSkeleton.sliver(),
         SliverToBoxAdapter(child: Gaps.h24),
@@ -118,13 +143,13 @@ class _HomeViewBodyState extends State<HomeViewBody> {
       ];
     }
 
-    final filtered = applyProductFilter(
-      products,
-      ProductFilterCriteria(category: _category),
-    );
+    final language = Localizations.localeOf(context).languageCode;
+    final selected = state.categories
+        .where((c) => c.id == _category)
+        .firstOrNull;
+    final filtered = productsInCategory(products, selected?.id);
     final showBestSelling =
-        _category == ProductCategory.all &&
-        state.bestSellingProducts.isNotEmpty;
+        selected == null && state.bestSellingProducts.isNotEmpty;
     // Phase 4 PR3 sections exist only when their data does:
     // harvest/offers hide when empty; the basket falls back
     // to a labeled composition from the real catalogue.
@@ -135,15 +160,41 @@ class _HomeViewBodyState extends State<HomeViewBody> {
       bestSelling: state.bestSellingProducts,
       products: products,
     );
-    final showExtras = _category == ProductCategory.all;
+    final showExtras = selected == null;
 
     return [
-      SliverToBoxAdapter(child: HomeOffersBanner(products: products)),
-      const SliverToBoxAdapter(child: Gaps.h16),
+      if (showExtras) ...[
+        SliverToBoxAdapter(child: HomeOffersBanner(products: products)),
+        const SliverToBoxAdapter(child: Gaps.h16),
+      ],
+      if (state.categoriesFailed || state.categories.isEmpty)
+        SliverToBoxAdapter(
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  state.categoriesFailed
+                      ? (language == 'ar'
+                            ? 'تعذّر تحميل الأقسام'
+                            : 'Could not load categories')
+                      : (language == 'ar'
+                            ? 'لا توجد أقسام حالياً'
+                            : 'No categories available'),
+                ),
+              ),
+              TextButton(
+                onPressed: () =>
+                    context.read<ProductsCubit>().getHomeProducts(),
+                child: Text(localization.retry),
+              ),
+            ],
+          ),
+        ),
       SliverToBoxAdapter(
         child: CategoryChipsRow(
-          counts: productCategoryCounts(products),
-          selected: _category,
+          products: products,
+          categories: state.categories,
+          selected: selected?.id,
           onSelected: (category) {
             setState(() => _category = category);
           },
@@ -200,9 +251,9 @@ class _HomeViewBodyState extends State<HomeViewBody> {
       ],
       SliverToBoxAdapter(
         child: AppSectionHeader(
-          title: _category == ProductCategory.all
+          title: selected == null
               ? localization.all_products
-              : productCategoryLabel(context, _category),
+              : selected.label(language),
         ),
       ),
       const SliverToBoxAdapter(child: Gaps.h12),

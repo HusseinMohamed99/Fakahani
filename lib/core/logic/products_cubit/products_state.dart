@@ -1,3 +1,4 @@
+import 'package:fakahani/core/entities/catalog_category.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 
@@ -21,6 +22,8 @@ final class HomeProductsSuccess extends ProductsState {
     required this.products,
     required this.bestSellingProducts,
     this.baskets = const [],
+    this.categories = const [],
+    this.categoriesFailed = false,
   });
   final List<ProductEntity> products;
   final List<ProductEntity> bestSellingProducts;
@@ -29,6 +32,8 @@ final class HomeProductsSuccess extends ProductsState {
   /// none or could not be read (fallback is composed in UI
   /// logic from the catalogue, never an error screen).
   final List<WeeklyBasket> baskets;
+  final List<CatalogCategory> categories;
+  final bool categoriesFailed;
 }
 
 final class ProductsError extends ProductsState {

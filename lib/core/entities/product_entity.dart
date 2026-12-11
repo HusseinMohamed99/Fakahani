@@ -51,6 +51,7 @@ class ProductEntity extends Equatable {
       isSeasonalOffer: map['isSeasonalOffer'] == true,
       nameAr: parseOptionalString(map['nameAr']),
       nameEn: parseOptionalString(map['nameEn']),
+      categoryId: parseOptionalString(map['categoryId']),
       stock: (map['stock'] as num?)?.toInt(),
       isActive: map['isActive'] != false,
     );
@@ -89,6 +90,7 @@ class ProductEntity extends Equatable {
     this.isSeasonalOffer = false,
     this.nameAr,
     this.nameEn,
+    this.categoryId,
     this.stock,
     this.isActive = true,
   });
@@ -142,6 +144,7 @@ class ProductEntity extends Equatable {
   /// shows), unknown stock, and active in the storefront.
   final String? nameAr;
   final String? nameEn;
+  final String? categoryId;
   final int? stock;
   final bool isActive;
 
@@ -225,6 +228,7 @@ class ProductEntity extends Equatable {
     isSeasonalOffer: isSeasonalOffer,
     nameAr: nameAr,
     nameEn: nameEn,
+    categoryId: categoryId,
     stock: stock,
     isActive: isActive,
   );
@@ -267,6 +271,7 @@ class ProductEntity extends Equatable {
     bool? isSeasonalOffer,
     String? nameAr,
     String? nameEn,
+    String? categoryId,
     int? stock,
     bool? isActive,
   }) {
@@ -304,6 +309,7 @@ class ProductEntity extends Equatable {
       isSeasonalOffer: isSeasonalOffer ?? this.isSeasonalOffer,
       nameAr: nameAr ?? this.nameAr,
       nameEn: nameEn ?? this.nameEn,
+      categoryId: categoryId ?? this.categoryId,
       stock: stock ?? this.stock,
       isActive: isActive ?? this.isActive,
     );

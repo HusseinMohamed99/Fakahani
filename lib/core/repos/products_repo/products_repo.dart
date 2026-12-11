@@ -1,3 +1,4 @@
+import 'package:fakahani/core/entities/catalog_category.dart';
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
@@ -5,6 +6,7 @@ import 'package:fakahani/core/networking/errors/failures.dart';
 import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 
 abstract class ProductsRepo {
+  Future<Either<Failure, List<CatalogCategory>>> getCategories();
   Future<Either<Failure, List<ProductEntity>>> getProducts();
   Future<Either<Failure, List<ProductEntity>>> getBestSellingProducts();
   Future<Either<Failure, void>> addReviewToProduct(

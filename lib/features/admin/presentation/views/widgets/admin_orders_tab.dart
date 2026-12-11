@@ -1,9 +1,11 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/widgets/product_labels.dart' show isArabicLocale;
 import 'package:fakahani/features/admin/presentation/logic/admin_cubit.dart';
 import 'package:fakahani/features/admin/presentation/views/widgets/admin_form_widgets.dart';
 import 'package:fakahani/features/checkout/data/model/order_product_model.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_status.dart';
+import 'package:fakahani/core/widgets/scrollable_choice_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -115,7 +117,7 @@ class _AdminOrdersTabState extends State<AdminOrdersTab> {
                 ),
                 for (final OrderProductModel item in order.orderProducts)
                   Text(
-                    '${item.name} x${item.quantity} — '
+                    '${item.nameFor(isArabic: isArabicLocale(context))} x${item.quantity} — '
                     '${adminNumText(item.price * item.quantity)} '
                     '${localization.egp}',
                   ),
@@ -142,7 +144,7 @@ class _AdminOrdersTabState extends State<AdminOrdersTab> {
                     style: Theme.of(dialogContext).textTheme.titleSmall,
                   ),
                   const SizedBox(height: 8),
-                  Wrap(
+                  ScrollableChoiceRow(
                     spacing: 8,
                     children: <Widget>[
                       for (final OrderStatus status in next)

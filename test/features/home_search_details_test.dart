@@ -1,3 +1,5 @@
+import 'package:fakahani/core/entities/catalog_category.dart';
+import 'package:fakahani/core/models/product_model.dart';
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
@@ -7,6 +9,8 @@ import 'package:fakahani/core/networking/errors/failures.dart';
 import 'package:fakahani/core/repos/products_repo/products_repo.dart';
 import 'package:fakahani/core/theming/theming_manager.dart';
 import 'package:fakahani/core/widgets/product_grid_skeleton.dart';
+import 'package:fakahani/core/widgets/storefront_product_card.dart';
+import 'package:fakahani/features/checkout/data/model/order_product_model.dart';
 import 'package:fakahani/core/widgets/products_grid_view.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
@@ -89,6 +93,9 @@ class _FakeCartRepo implements CartRepo {
 
 class _FakeProductsRepo implements ProductsRepo {
   _FakeProductsRepo(this.products);
+  @override
+  Future<Either<Failure, List<CatalogCategory>>> getCategories() async =>
+      const Right([]);
 
   final List<ProductEntity> products;
   final List<String> favoriteCalls = [];
@@ -162,31 +169,96 @@ Widget _host(Widget child, {List<BlocProvider> providers = const []}) {
 }
 
 void main() {
+  testWidgets('English storefront prefers the English product name', (
+    tester,
+  ) async {
+    final product = _product(
+      name: 'ليمون',
+    ).copyWith(nameAr: 'ليمون', nameEn: 'Lemon');
+    await tester.pumpWidget(
+      _host(
+        SizedBox(
+          width: 180,
+          height: 300,
+          child: StorefrontProductCard(product: product),
+        ),
+      ),
+    );
+    expect(find.text('Lemon'), findsOneWidget);
+    expect(find.text('ليمون'), findsNothing);
+  });
+
+  test('order snapshots preserve both names and support old orders', () {
+    final item = OrderProductModel.fromEntity(
+      cartItemEntity: CartItemEntity(
+        productEntity: _product(
+          name: 'fruit',
+        ).copyWith(nameAr: 'ليمون', nameEn: 'Lemon'),
+      ),
+    );
+    final stored = OrderProductModel.fromJson(item.toJson());
+    expect(stored.nameFor(isArabic: false), 'Lemon');
+    expect(stored.nameFor(isArabic: true), 'ليمون');
+    expect(
+      OrderProductModel.fromJson({'name': 'fruit'}).nameFor(isArabic: true),
+      'fruit',
+    );
+  });
   group('CategoryChipsRow', () {
     testWidgets('shows real counts and reports selection', (tester) async {
-      ProductCategory? selected;
+      String? selected;
       await tester.pumpWidget(
         _host(
           CategoryChipsRow(
-            counts: const {
-              ProductCategory.all: 4,
-              ProductCategory.featured: 2,
-              ProductCategory.organic: 0,
-              ProductCategory.topRated: 3,
-            },
-            selected: ProductCategory.all,
-            onSelected: (category) => selected = category,
+            products: [
+              _product().copyWith(categoryId: 'berries'),
+              _product(),
+            ],
+            categories: const [CatalogCategory('berries', 'توت', 'Berries', 1)],
+            selected: null,
+            onSelected: (id) => selected = id,
           ),
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('All · 4'), findsOneWidget);
-      expect(find.text('Featured · 2'), findsOneWidget);
-      // Zero-count categories are hidden.
-      expect(find.textContaining('Organic'), findsNothing);
-      await tester.tap(find.text('Featured · 2'));
-      expect(selected, ProductCategory.featured);
+      expect(find.text('All · 2'), findsOneWidget);
+      await tester.tap(find.text('Berries · 1'));
+      expect(selected, 'berries');
     });
+
+    test(
+      'active category documents sort and match products by id in both languages',
+      () {
+        final categories = CatalogCategory.parse([
+          {
+            'id': 'berries',
+            'nameAr': 'توت',
+            'nameEn': 'Berries',
+            'sortOrder': 2,
+          },
+          {'id': 'hidden', 'nameAr': 'مخفي', 'isActive': false},
+          {
+            'id': 'citrus',
+            'nameAr': 'موالح',
+            'nameEn': 'Citrus',
+            'sortOrder': 1,
+          },
+        ]);
+        expect(categories.map((c) => c.label('ar')), ['موالح', 'توت']);
+        expect(categories.first.label('en'), 'Citrus');
+        final products = [
+          for (var i = 0; i < 3; i++)
+            ProductModel.fromJson({
+              'categoryId': 'citrus',
+              'code': 'c$i',
+            }).toEntity().copyWith(isFavorite: true),
+          _product(),
+        ];
+        expect(productsInCategory(products, null), hasLength(4));
+        expect(productsInCategory(products, 'citrus'), hasLength(3));
+        expect(productsInCategory(products, 'berries'), isEmpty);
+      },
+    );
   });
 
   group('HomeOffersBanner', () {
@@ -324,10 +396,27 @@ void main() {
       );
       await tester.tap(find.text('open filters'));
       await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(find.text('Organic only'), 100);
+      final verticalSheet = find.descendant(
+        of: find.byType(SearchFilterSheet),
+        matching: find.byWidgetPredicate(
+          (widget) =>
+              widget is Scrollable &&
+              widget.axisDirection == AxisDirection.down,
+        ),
+      );
+      expect(verticalSheet, findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Organic only'),
+        100,
+        scrollable: verticalSheet,
+      );
       await tester.tap(find.text('Organic only'));
       await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(find.text('Apply Filters'), 100);
+      await tester.scrollUntilVisible(
+        find.text('Apply Filters'),
+        100,
+        scrollable: verticalSheet,
+      );
       await tester.tap(find.text('Apply Filters'));
       await tester.pumpAndSettle();
       expect(applied?.onlyOrganic, isTrue);

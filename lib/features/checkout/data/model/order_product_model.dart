@@ -7,6 +7,8 @@ class OrderProductModel {
   }) {
     return OrderProductModel(
       name: cartItemEntity.productEntity.name,
+      nameAr: cartItemEntity.productEntity.nameAr,
+      nameEn: cartItemEntity.productEntity.nameEn,
       code: cartItemEntity.productEntity.code,
       // imageURL is nullable (a product may have no image);
       // never crash order placement over a missing image.
@@ -23,6 +25,8 @@ class OrderProductModel {
   factory OrderProductModel.fromJson(Map<String, dynamic> json) {
     return OrderProductModel(
       name: json['name']?.toString() ?? '',
+      nameAr: parseOptionalString(json['nameAr']),
+      nameEn: parseOptionalString(json['nameEn']),
       code: json['code']?.toString() ?? '',
       imageUrl: json['imageUrl']?.toString() ?? '',
       price: (json['price'] as num?)?.toDouble() ?? 0,
@@ -34,6 +38,8 @@ class OrderProductModel {
 
   OrderProductModel({
     required this.name,
+    this.nameAr,
+    this.nameEn,
     required this.code,
     required this.imageUrl,
     required this.price,
@@ -43,6 +49,18 @@ class OrderProductModel {
   });
 
   final String name;
+  final String? nameAr;
+  final String? nameEn;
+
+  String nameFor({required bool isArabic}) =>
+      localizedOptional(
+        isArabic: isArabic,
+        arabic: nameAr,
+        english: nameEn,
+        shared: name,
+      ) ??
+      name;
+
   final String code;
   final String imageUrl;
   final double price;
@@ -56,6 +74,8 @@ class OrderProductModel {
   Map<String, dynamic> toJson() {
     return {
       'name': name,
+      if (nameAr != null) 'nameAr': nameAr,
+      if (nameEn != null) 'nameEn': nameEn,
       'code': code,
       'imageUrl': imageUrl,
       'price': price,

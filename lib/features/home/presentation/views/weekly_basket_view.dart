@@ -136,7 +136,7 @@ class _BasketDetails extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        line.product.name,
+                        line.product.nameFor(isArabic: isArabicLocale(context)),
                         style: context.textStyles.bodyLarge.copyWith(
                           fontWeight: FontWeight.w700,
                         ),

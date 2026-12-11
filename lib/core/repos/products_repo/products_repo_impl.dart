@@ -1,3 +1,4 @@
+import 'package:fakahani/core/entities/catalog_category.dart';
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
@@ -16,6 +17,19 @@ class ProductsRepoImpl extends ProductsRepo {
 
   final DatabaseServices databaseServices;
   final String? Function() _userIdProvider;
+
+  @override
+  Future<Either<Failure, List<CatalogCategory>>> getCategories() async {
+    try {
+      final docs = await databaseServices.getData(
+        path: FirebaseEndpoints.categories,
+        query: {},
+      );
+      return right(CatalogCategory.parse(docs as List));
+    } catch (error) {
+      return left(ServerFailure(error.toString()));
+    }
+  }
 
   /// Favorites are per-user documents under
   /// `users/{uid}/favorites/{productId}`. The historic global
