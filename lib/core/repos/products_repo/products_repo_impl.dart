@@ -11,10 +11,8 @@ import 'package:fakahani/core/repos/products_repo/products_repo.dart';
 import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 
 class ProductsRepoImpl extends ProductsRepo {
-  ProductsRepoImpl(
-    this.databaseServices, {
-    String? Function()? userIdProvider,
-  }) : _userIdProvider = userIdProvider ?? tryGetUserId;
+  ProductsRepoImpl(this.databaseServices, {String? Function()? userIdProvider})
+    : _userIdProvider = userIdProvider ?? tryGetUserId;
 
   final DatabaseServices databaseServices;
   final String? Function() _userIdProvider;
@@ -54,9 +52,8 @@ class ProductsRepoImpl extends ProductsRepo {
     final favoriteIds = await _favoriteIds();
     return products
         .map(
-          (product) => product.copyWith(
-            isFavorite: favoriteIds.contains(product.id),
-          ),
+          (product) =>
+              product.copyWith(isFavorite: favoriteIds.contains(product.id)),
         )
         .toList();
   }
@@ -93,8 +90,9 @@ class ProductsRepoImpl extends ProductsRepo {
                 query: {},
               )
               as List<Map<String, dynamic>>;
-      final List<ProductModel> products =
-          data.map(ProductModel.fromJson).toList();
+      final List<ProductModel> products = data
+          .map(ProductModel.fromJson)
+          .toList();
       final List<ProductEntity> productsEntity = products
           .map((e) => e.toEntity())
           .where((ProductEntity product) => product.isActive)
@@ -158,11 +156,7 @@ class ProductsRepoImpl extends ProductsRepo {
       if (data is! List) return right(const []);
       final baskets = data
           .whereType<Map<dynamic, dynamic>>()
-          .map(
-            (e) => WeeklyBasket.fromJson(
-              Map<String, dynamic>.from(e),
-            ),
-          )
+          .map((e) => WeeklyBasket.fromJson(Map<String, dynamic>.from(e)))
           .where((basket) => basket.items.isNotEmpty)
           .toList();
       return right(baskets);

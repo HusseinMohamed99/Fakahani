@@ -24,8 +24,9 @@ void main() {
       expect(taps, 1);
     });
 
-    testWidgets('loading disables the button and hides the label',
-        (tester) async {
+    testWidgets('loading disables the button and hides the label', (
+      tester,
+    ) async {
       var taps = 0;
       await tester.pumpWidget(
         _host(
@@ -44,8 +45,7 @@ void main() {
   });
 
   group('AppProductCard', () {
-    testWidgets('quantity 0 shows add; tapping it calls onAdd',
-        (tester) async {
+    testWidgets('quantity 0 shows add; tapping it calls onAdd', (tester) async {
       var added = 0;
       await tester.pumpWidget(
         _host(
@@ -94,8 +94,9 @@ void main() {
       expect(decremented, 1);
     });
 
-    testWidgets('missing image shows the fallback, never a broken box',
-        (tester) async {
+    testWidgets('missing image shows the fallback, never a broken box', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         _host(
           const SizedBox(
@@ -138,8 +139,7 @@ void main() {
   });
 
   group('AppStateView', () {
-    testWidgets('error state shows title, message and action',
-        (tester) async {
+    testWidgets('error state shows title, message and action', (tester) async {
       var retried = 0;
       await tester.pumpWidget(
         _host(

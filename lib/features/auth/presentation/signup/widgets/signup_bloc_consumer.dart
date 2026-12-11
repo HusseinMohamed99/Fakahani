@@ -9,9 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SignupBlocConsumer extends StatelessWidget {
-  const SignupBlocConsumer({
-    super.key,
-  });
+  const SignupBlocConsumer({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -156,7 +156,12 @@ class _CouponFormDialogState extends State<_CouponFormDialog> {
   @override
   void dispose() {
     for (final TextEditingController controller in <TextEditingController>[
-      _code, _percent, _fixed, _min, _cap, _expires,
+      _code,
+      _percent,
+      _fixed,
+      _min,
+      _cap,
+      _expires,
     ]) {
       controller.dispose();
     }
@@ -199,9 +204,7 @@ class _CouponFormDialogState extends State<_CouponFormDialog> {
   @override
   Widget build(BuildContext context) {
     final localization = context.localization;
-    const TextInputType number = TextInputType.numberWithOptions(
-      decimal: true,
-    );
+    const TextInputType number = TextInputType.numberWithOptions(decimal: true);
     return AlertDialog(
       title: Text(
         widget.existing == null
@@ -248,9 +251,7 @@ class _CouponFormDialogState extends State<_CouponFormDialog> {
               if (_error != null)
                 Text(
                   _error!,
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.error,
-                  ),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
             ],
           ),

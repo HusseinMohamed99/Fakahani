@@ -37,34 +37,33 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
         ],
       ),
       child: Row(
-        children:
-            bottomNavBarItems(context).asMap().entries.map((entry) {
-              final index = entry.key;
-              final entity = entry.value;
-              return Expanded(
-                flex: index == selectedIndex ? 3 : 2,
-                child: Semantics(
-                  button: true,
-                  selected: index == selectedIndex,
-                  label: entity.title,
-                  child: GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      selectedIndex = index;
-                      widget.onItemTapped(index);
-                    });
-                    if (index == 2) {
-                      context.read<CartCubit>().fetchCart();
-                    }
-                  },
-                  child: NavigationBarItem(
-                    isSelectedItem: selectedIndex == index,
-                    bottomNavigationBarEntity: entity,
-                  ),
-                  ),
+        children: bottomNavBarItems(context).asMap().entries.map((entry) {
+          final index = entry.key;
+          final entity = entry.value;
+          return Expanded(
+            flex: index == selectedIndex ? 3 : 2,
+            child: Semantics(
+              button: true,
+              selected: index == selectedIndex,
+              label: entity.title,
+              child: GestureDetector(
+                onTap: () {
+                  setState(() {
+                    selectedIndex = index;
+                    widget.onItemTapped(index);
+                  });
+                  if (index == 2) {
+                    context.read<CartCubit>().fetchCart();
+                  }
+                },
+                child: NavigationBarItem(
+                  isSelectedItem: selectedIndex == index,
+                  bottomNavigationBarEntity: entity,
                 ),
-              );
-            }).toList(),
+              ),
+            ),
+          );
+        }).toList(),
       ),
     );
   }

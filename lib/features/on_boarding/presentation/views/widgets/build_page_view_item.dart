@@ -3,7 +3,6 @@ import 'package:fakahani/features/on_boarding/presentation/views/widgets/page_vi
 import 'package:flutter/material.dart';
 
 class PageViewItemWidget extends StatelessWidget {
-
   const PageViewItemWidget({
     super.key,
     required this.titleParts,
@@ -34,21 +33,14 @@ class PageViewItemWidget extends StatelessWidget {
 }
 
 class TitlePart {
-
-  const TitlePart({
-    required this.text,
-    this.color,
-  });
+  const TitlePart({required this.text, this.color});
   final String text;
   final Color? color;
 
   TextSpan toTextSpan(BuildContext context) {
     return TextSpan(
       text: text,
-      style: TextStyleManager.bold23(
-        context: context,
-        color: color,
-      ),
+      style: TextStyleManager.bold23(context: context, color: color),
     );
   }
 }

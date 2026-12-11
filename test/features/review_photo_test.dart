@@ -15,14 +15,8 @@ void main() {
 
     test('rejects empty and oversized photos', () {
       expect(encodeReviewPhoto(Uint8List(0)), isNull);
-      expect(
-        encodeReviewPhoto(Uint8List(maxReviewPhotoBytes + 1)),
-        isNull,
-      );
-      expect(
-        encodeReviewPhoto(Uint8List(maxReviewPhotoBytes)),
-        isNotNull,
-      );
+      expect(encodeReviewPhoto(Uint8List(maxReviewPhotoBytes + 1)), isNull);
+      expect(encodeReviewPhoto(Uint8List(maxReviewPhotoBytes)), isNotNull);
     });
 
     test('network URLs and junk are not data URIs', () {

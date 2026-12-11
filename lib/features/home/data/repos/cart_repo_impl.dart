@@ -16,9 +16,7 @@ class CartRepoImpl extends CartRepo {
   }
 
   @override
-  Future<void> removeProductFromCart(
-    CartItemEntity cartItemEntity,
-  ) async {
+  Future<void> removeProductFromCart(CartItemEntity cartItemEntity) async {
     final CartEntity currentCart = await _getCartFromDatabase();
     currentCart.removeCartItem(cartItemEntity);
     await _saveCartToDatabase(currentCart);
@@ -65,18 +63,17 @@ class CartRepoImpl extends CartRepo {
   }
 
   Future<void> _saveCartToDatabase(CartEntity cartEntity) async {
-    final List<Map<String, dynamic>> cartData =
-        cartEntity.cartItems.map((cartItem) {
-          return {
-            'product': cartItem.productEntity.toModel().toJson(),
-            'quantity': cartItem.quantity,
-            'ripeness': cartItem.ripeness.storageValue,
-            if (cartItem.unit != null)
-              'unit': cartItem.unit!.storageValue,
-            if (cartItem.unitPrice != null)
-              'unitPrice': cartItem.unitPrice,
-          };
-        }).toList();
+    final List<Map<String, dynamic>> cartData = cartEntity.cartItems.map((
+      cartItem,
+    ) {
+      return {
+        'product': cartItem.productEntity.toModel().toJson(),
+        'quantity': cartItem.quantity,
+        'ripeness': cartItem.ripeness.storageValue,
+        if (cartItem.unit != null) 'unit': cartItem.unit!.storageValue,
+        if (cartItem.unitPrice != null) 'unitPrice': cartItem.unitPrice,
+      };
+    }).toList();
 
     try {
       final result = await databaseServices.getData(
@@ -103,11 +100,10 @@ class CartRepoImpl extends CartRepo {
   }
 
   @override
-  Future<void> updateCartItemQuantity(
-    CartItemEntity updatedItem,
-  ) async {
+  Future<void> updateCartItemQuantity(CartItemEntity updatedItem) async {
     final currentCart = await _getCartFromDatabase();
-    final line = currentCart.getLine(updatedItem) ??
+    final line =
+        currentCart.getLine(updatedItem) ??
         currentCart.getCartItem(updatedItem.productEntity);
     if (line != null) {
       line.quantity = updatedItem.quantity;

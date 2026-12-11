@@ -20,4 +20,3 @@ class ProductsDetailsView extends StatelessWidget {
     );
   }
 }
-

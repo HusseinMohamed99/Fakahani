@@ -49,11 +49,11 @@ class SavedAddress {
 
   /// One-line summary for list rows and the order summary.
   String get summary => [
-        address.trim(),
-        city.trim(),
-        if (floor.trim().isNotEmpty) floor.trim(),
-        if (floorDetails.trim().isNotEmpty) floorDetails.trim(),
-      ].where((part) => part.isNotEmpty).join(', ');
+    address.trim(),
+    city.trim(),
+    if (floor.trim().isNotEmpty) floor.trim(),
+    if (floorDetails.trim().isNotEmpty) floorDetails.trim(),
+  ].where((part) => part.isNotEmpty).join(', ');
 
   ShippingAddressEntity toShippingAddressEntity() {
     return ShippingAddressEntity(
@@ -89,15 +89,15 @@ class SavedAddress {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'phone': phone,
-        'address': address,
-        'city': city,
-        'email': email,
-        'floor': floor,
-        'floorDetails': floorDetails,
-      };
+    'id': id,
+    'name': name,
+    'phone': phone,
+    'address': address,
+    'city': city,
+    'email': email,
+    'floor': floor,
+    'floorDetails': floorDetails,
+  };
 
   @override
   bool operator ==(Object other) =>
@@ -112,14 +112,6 @@ class SavedAddress {
       other.floorDetails == floorDetails;
 
   @override
-  int get hashCode => Object.hash(
-        id,
-        name,
-        phone,
-        address,
-        city,
-        email,
-        floor,
-        floorDetails,
-      );
+  int get hashCode =>
+      Object.hash(id, name, phone, address, city, email, floor, floorDetails);
 }

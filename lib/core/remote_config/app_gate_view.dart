@@ -36,9 +36,7 @@ class AppGateView extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
                     Icon(
-                      maintenance
-                          ? Icons.construction
-                          : Icons.system_update,
+                      maintenance ? Icons.construction : Icons.system_update,
                       size: 64,
                       color: Theme.of(context).colorScheme.primary,
                     ),

@@ -68,10 +68,7 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
             children: [
               AppSectionHeader(title: localization.filters),
               Gaps.h16,
-              Text(
-                localization.sort_by,
-                style: context.textStyles.titleMedium,
-              ),
+              Text(localization.sort_by, style: context.textStyles.titleMedium),
               Gaps.h8,
               Wrap(
                 spacing: AppSpacing.xs,
@@ -199,8 +196,8 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
   ProductFilterCriteria _appliedCriteria() {
     final bounds = widget.bounds;
     if (bounds == null || bounds.max <= bounds.min) return _draft;
-    final fullRange = _priceRange.start <= bounds.min &&
-        _priceRange.end >= bounds.max;
+    final fullRange =
+        _priceRange.start <= bounds.min && _priceRange.end >= bounds.max;
     if (fullRange) return _draft.copyWith(clearPriceRange: true);
     return _draft.copyWith(
       minPrice: _priceRange.start,

@@ -34,8 +34,7 @@ class SavedAddressesView extends StatefulWidget {
 }
 
 class _SavedAddressesViewState extends State<SavedAddressesView> {
-  late final SavedAddressesStore _store =
-      widget.store ?? SavedAddressesStore();
+  late final SavedAddressesStore _store = widget.store ?? SavedAddressesStore();
   late List<SavedAddress> _addresses = _store.load();
   String? _selectedId;
 
@@ -62,10 +61,7 @@ class _SavedAddressesViewState extends State<SavedAddressesView> {
       selectedAddressId: _store.selectedId,
     );
     final merged = mergeCheckoutPrefs(local: local, remote: remote);
-    await _store.replaceAll(
-      merged.addresses,
-      merged.selectedAddressId,
-    );
+    await _store.replaceAll(merged.addresses, merged.selectedAddressId);
     if (remote.isEmpty && !local.isEmpty) {
       await sync.push(merged);
     }
@@ -175,18 +171,16 @@ class _SavedAddressesViewState extends State<SavedAddressesView> {
                           final isSelected = address.id == _selectedId;
                           return Material(
                             color: colors.surface,
-                            borderRadius:
-                                BorderRadius.circular(AppRadius.lg),
+                            borderRadius: BorderRadius.circular(AppRadius.lg),
                             child: InkWell(
                               onTap: () => _onTapAddress(address),
-                              borderRadius:
-                                  BorderRadius.circular(AppRadius.lg),
+                              borderRadius: BorderRadius.circular(AppRadius.lg),
                               child: Container(
-                                padding:
-                                    const EdgeInsets.all(AppSpacing.md),
+                                padding: const EdgeInsets.all(AppSpacing.md),
                                 decoration: BoxDecoration(
-                                  borderRadius:
-                                      BorderRadius.circular(AppRadius.lg),
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadius.lg,
+                                  ),
                                   border: Border.all(
                                     color: isSelected
                                         ? colors.primary
@@ -195,8 +189,7 @@ class _SavedAddressesViewState extends State<SavedAddressesView> {
                                   ),
                                 ),
                                 child: Row(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Icon(
                                       isSelected
@@ -212,43 +205,36 @@ class _SavedAddressesViewState extends State<SavedAddressesView> {
                                         children: [
                                           Text(
                                             address.name,
-                                            style: context
-                                                .textStyles.titleMedium,
+                                            style:
+                                                context.textStyles.titleMedium,
                                           ),
                                           Gaps.h4,
                                           Text(
                                             address.summary,
-                                            style: context
-                                                .textStyles.bodyMedium
+                                            style: context.textStyles.bodyMedium
                                                 .copyWith(
-                                              color:
-                                                  colors.onSurfaceVariant,
-                                            ),
+                                                  color:
+                                                      colors.onSurfaceVariant,
+                                                ),
                                           ),
                                           Text(
                                             address.phone,
-                                            style: context
-                                                .textStyles.bodyMedium
+                                            style: context.textStyles.bodyMedium
                                                 .copyWith(
-                                              color:
-                                                  colors.onSurfaceVariant,
-                                            ),
+                                                  color:
+                                                      colors.onSurfaceVariant,
+                                                ),
                                           ),
                                         ],
                                       ),
                                     ),
                                     IconButton(
-                                      icon: const Icon(
-                                        Icons.edit_outlined,
-                                      ),
+                                      icon: const Icon(Icons.edit_outlined),
                                       tooltip: localization.edit,
-                                      onPressed: () =>
-                                          _addOrEdit(address),
+                                      onPressed: () => _addOrEdit(address),
                                     ),
                                     IconButton(
-                                      icon: const Icon(
-                                        Icons.delete_outline,
-                                      ),
+                                      icon: const Icon(Icons.delete_outline),
                                       tooltip: localization.delete,
                                       onPressed: () => _delete(address),
                                     ),
@@ -292,13 +278,13 @@ class _SavedAddressFormViewState extends State<SavedAddressFormView> {
   final _formKey = GlobalKey<FormState>();
   late final _name = TextEditingController(text: widget.existing?.name);
   late final _phone = TextEditingController(text: widget.existing?.phone);
-  late final _address =
-      TextEditingController(text: widget.existing?.address);
+  late final _address = TextEditingController(text: widget.existing?.address);
   late final _city = TextEditingController(text: widget.existing?.city);
   late final _email = TextEditingController(text: widget.existing?.email);
   late final _floor = TextEditingController(text: widget.existing?.floor);
-  late final _floorDetails =
-      TextEditingController(text: widget.existing?.floorDetails);
+  late final _floorDetails = TextEditingController(
+    text: widget.existing?.floorDetails,
+  );
 
   @override
   void dispose() {
@@ -338,10 +324,9 @@ class _SavedAddressFormViewState extends State<SavedAddressFormView> {
   @override
   Widget build(BuildContext context) {
     final localization = context.localization;
-    String? required(String? value) =>
-        (value == null || value.trim().isEmpty)
-            ? localization.required_field
-            : null;
+    String? required(String? value) => (value == null || value.trim().isEmpty)
+        ? localization.required_field
+        : null;
     return Scaffold(
       appBar: customSecondaryAppBar(
         context,

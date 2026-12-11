@@ -25,14 +25,14 @@ class AdminView extends StatelessWidget {
               current.status == AdminStatus.ready),
       listener: (BuildContext context, AdminState state) {
         if (state.actionSucceeded) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(localization.admin_saved)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(localization.admin_saved)));
           context.read<AdminCubit>().clearFeedback();
         } else if (state.errorMessage != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(localization.admin_failed)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(localization.admin_failed)));
         }
       },
       builder: (BuildContext context, AdminState state) {
@@ -75,9 +75,8 @@ class AdminView extends StatelessWidget {
                 ),
               ),
             ),
-            AdminStatus.loading || AdminStatus.ready => _AdminTabs(
-              state: state,
-            ),
+            AdminStatus.loading ||
+            AdminStatus.ready => _AdminTabs(state: state),
           },
         );
       },

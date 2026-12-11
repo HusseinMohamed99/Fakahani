@@ -1,4 +1,3 @@
-
 import 'package:fakahani/core/entities/product_entity.dart';
 
 abstract class SearchRepo {

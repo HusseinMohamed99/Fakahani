@@ -54,10 +54,7 @@ class CartCubit extends Cubit<CartState> {
   /// the quantity added.
   Future<int> addBasket(ResolvedBasket basket) async {
     if (basket.isEmpty) return 0;
-    final result = mergeBasketIntoCart(
-      current: cartEntity,
-      basket: basket,
-    );
+    final result = mergeBasketIntoCart(current: cartEntity, basket: basket);
     cartEntity = result.cart;
     emit(CartUpdated(cartEntity));
     try {

@@ -25,8 +25,7 @@ class ReviewedOrdersStore {
     required String orderId,
     required String productCode,
   }) async {
-    final keys = read()
-      ..add(reviewMarkerKey(orderId, productCode));
+    final keys = read()..add(reviewMarkerKey(orderId, productCode));
     await CachingHelper.setData(
       SharedPrefKeys.reviewedOrderProducts,
       keys.toList(),

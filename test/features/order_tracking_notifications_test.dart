@@ -120,8 +120,7 @@ class _FakeDatabase implements DatabaseServices {
   Future<bool> checkIfDocumentExists({
     required String path,
     required String documentID,
-  }) async =>
-      false;
+  }) async => false;
 
   @override
   Future<void> deleteData({
@@ -141,7 +140,6 @@ class _FakeDatabase implements DatabaseServices {
     String productId,
     Map<String, dynamic> reviewData,
   ) async {}
-
 }
 
 class _FakeOrdersRepo implements OrdersRepo {
@@ -274,19 +272,21 @@ void main() {
 
   group('orders repo cancel/edit guards', () {
     Map<String, dynamic> doc(String status, {String uId = 'user-1'}) => {
-          'orderId': 'order-1',
-          'uId': uId,
-          'status': status,
-          'totalPrice': 260,
-          'date': '2026-12-09T10:00:00.000',
-          'orderProducts': <dynamic>[],
-        };
+      'orderId': 'order-1',
+      'uId': uId,
+      'status': status,
+      'totalPrice': 260,
+      'date': '2026-12-09T10:00:00.000',
+      'orderProducts': <dynamic>[],
+    };
 
     test('cancel writes cancelled status before preparing', () async {
       final db = _FakeDatabase([doc('pending')]);
       final repo = OrdersRepoImpl(db);
-      final result =
-          await repo.cancelOrder(orderId: 'order-1', userId: 'user-1');
+      final result = await repo.cancelOrder(
+        orderId: 'order-1',
+        userId: 'user-1',
+      );
       expect(result.isRight(), isTrue);
       expect(db.orders.single['status'], 'cancelled');
       expect(db.orders.single['statusUpdatedAt'], isNotNull);
@@ -295,8 +295,10 @@ void main() {
     test('cancel is refused once preparing, without writing', () async {
       final db = _FakeDatabase([doc('preparing')]);
       final repo = OrdersRepoImpl(db);
-      final result =
-          await repo.cancelOrder(orderId: 'order-1', userId: 'user-1');
+      final result = await repo.cancelOrder(
+        orderId: 'order-1',
+        userId: 'user-1',
+      );
       expect(result.isLeft(), isTrue);
       expect(db.updates, isEmpty);
       expect(db.orders.single['status'], 'preparing');
@@ -305,8 +307,10 @@ void main() {
     test('cancel is refused for another user\'s order', () async {
       final db = _FakeDatabase([doc('pending', uId: 'someone-else')]);
       final repo = OrdersRepoImpl(db);
-      final result =
-          await repo.cancelOrder(orderId: 'order-1', userId: 'user-1');
+      final result = await repo.cancelOrder(
+        orderId: 'order-1',
+        userId: 'user-1',
+      );
       expect(result.isLeft(), isTrue);
       expect(db.updates, isEmpty);
     });
@@ -357,10 +361,9 @@ void main() {
           statusUpdatedAt: DateTime(2026, 12, 9, 12),
         ),
       ];
-      final items = NotificationDerivation.fromOrders(
-        orders,
-        {'order_a_received'},
-      );
+      final items = NotificationDerivation.fromOrders(orders, {
+        'order_a_received',
+      });
       expect(items.length, 2);
       expect(items.first.orderId, 'b');
       expect(items.first.isRead, isFalse);
@@ -408,16 +411,17 @@ void main() {
   });
 
   group('timeline widget', () {
-    testWidgets('shows all four steps with current highlighted',
-        (tester) async {
+    testWidgets('shows all four steps with current highlighted', (
+      tester,
+    ) async {
       await tester.pumpWidget(
-        _host(
-          const OrderStatusTimeline(status: OrderStatus.preparing),
-        ),
+        _host(const OrderStatusTimeline(status: OrderStatus.preparing)),
       );
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('order-status-timeline')),
-          findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('order-status-timeline')),
+        findsOneWidget,
+      );
       expect(find.text('Received'), findsOneWidget);
       expect(find.text('Preparing'), findsOneWidget);
       expect(find.text('On the way'), findsOneWidget);
@@ -426,9 +430,7 @@ void main() {
 
     testWidgets('cancelled shows a banner, not steps', (tester) async {
       await tester.pumpWidget(
-        _host(
-          const OrderStatusTimeline(status: OrderStatus.cancelled),
-        ),
+        _host(const OrderStatusTimeline(status: OrderStatus.cancelled)),
       );
       await tester.pumpAndSettle();
       expect(

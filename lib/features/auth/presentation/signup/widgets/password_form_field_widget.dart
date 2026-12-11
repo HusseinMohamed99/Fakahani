@@ -39,7 +39,7 @@ class RegisterPasswordFormField extends StatelessWidget {
         size: kIconSizeDefault.sp,
       ),
       onChanged: (value) {
-         onTextChanged(controller: passwordController, value: value);
+        onTextChanged(controller: passwordController, value: value);
       },
     );
   }

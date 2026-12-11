@@ -94,14 +94,13 @@ class AdminCubit extends Cubit<AdminState> {
 
   Future<void> refresh() async {
     emit(state.copyWith(status: AdminStatus.loading, clearError: true));
-    final Either<Failure, List<ProductEntity>> products =
-        await adminRepo.getProducts();
-    final Either<Failure, List<OrderPreviewEntity>> orders =
-        await adminRepo.getAllOrders();
-    final Either<Failure, List<Coupon>> coupons =
-        await adminRepo.getCoupons();
-    final Either<Failure, List<WeeklyBasket>> baskets =
-        await adminRepo.getBaskets();
+    final Either<Failure, List<ProductEntity>> products = await adminRepo
+        .getProducts();
+    final Either<Failure, List<OrderPreviewEntity>> orders = await adminRepo
+        .getAllOrders();
+    final Either<Failure, List<Coupon>> coupons = await adminRepo.getCoupons();
+    final Either<Failure, List<WeeklyBasket>> baskets = await adminRepo
+        .getBaskets();
     if (isClosed) return;
     final List<String> errors = <String>[
       ...products.fold(
@@ -144,9 +143,7 @@ class AdminCubit extends Cubit<AdminState> {
     if (isClosed) return;
     await result.fold(
       (Failure failure) async {
-        emit(
-          state.copyWith(busy: false, errorMessage: failure.message),
-        );
+        emit(state.copyWith(busy: false, errorMessage: failure.message));
       },
       (_) async {
         emit(state.copyWith(busy: false, actionSucceeded: true));
@@ -168,8 +165,7 @@ class AdminCubit extends Cubit<AdminState> {
 
   Future<void> saveCoupon(Coupon coupon) => _run(adminRepo.saveCoupon(coupon));
 
-  Future<void> deleteCoupon(String code) =>
-      _run(adminRepo.deleteCoupon(code));
+  Future<void> deleteCoupon(String code) => _run(adminRepo.deleteCoupon(code));
 
   Future<void> saveBasket(WeeklyBasket basket) =>
       _run(adminRepo.saveBasket(basket));
@@ -180,20 +176,12 @@ class AdminCubit extends Cubit<AdminState> {
   /// were newly added, or null on failure (error surfaced in
   /// state like every other admin action).
   Future<int?> seedCategories() async {
-    emit(
-      state.copyWith(
-        busy: true,
-        clearError: true,
-        actionSucceeded: false,
-      ),
-    );
+    emit(state.copyWith(busy: true, clearError: true, actionSucceeded: false));
     final result = await adminRepo.seedCategories();
     if (isClosed) return null;
     return result.fold(
       (failure) {
-        emit(
-          state.copyWith(busy: false, errorMessage: failure.message),
-        );
+        emit(state.copyWith(busy: false, errorMessage: failure.message));
         return null;
       },
       (added) {

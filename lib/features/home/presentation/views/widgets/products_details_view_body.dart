@@ -34,8 +34,7 @@ class ProductsDetailsViewBody extends StatefulWidget {
       _ProductsDetailsViewBodyState();
 }
 
-class _ProductsDetailsViewBodyState
-    extends State<ProductsDetailsViewBody> {
+class _ProductsDetailsViewBodyState extends State<ProductsDetailsViewBody> {
   int _quantity = 1;
   late bool _isFavorite;
   RipenessChoice _ripeness = RipenessChoice.readyToEat;
@@ -45,8 +44,7 @@ class _ProductsDetailsViewBodyState
 
   /// Known stock 0 = out of stock; unknown stock is
   /// unlimited (historic 99 cap for the stepper only).
-  bool get _isOutOfStock =>
-      product.stock != null && product.stock! <= 0;
+  bool get _isOutOfStock => product.stock != null && product.stock! <= 0;
 
   int get _maxQuantity {
     final stock = product.stock;
@@ -74,18 +72,16 @@ class _ProductsDetailsViewBodyState
       listener: (context, state) {
         if (state is ProductsError) {
           setState(() => _isFavorite = !_isFavorite);
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(localization.general_error)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(localization.general_error)));
         }
       },
       child: BlocListener<CartCubit, CartState>(
         listener: (context, state) {
           if (state is CartUpdated) {
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(localization.product_added_successfully),
-              ),
+              SnackBar(content: Text(localization.product_added_successfully)),
             );
           }
         },
@@ -97,16 +93,12 @@ class _ProductsDetailsViewBodyState
                 children: [
                   _hero(context),
                   Gaps.h16,
-                  Text(
-                    product.name,
-                    style: context.textStyles.headlineMedium,
-                  ),
+                  Text(product.name, style: context.textStyles.headlineMedium),
                   Gaps.h8,
                   _ratingRow(context),
                   Gaps.h12,
                   _priceRow(context),
-                  if (harvestOriginLabel(context, product) !=
-                      null) ...[
+                  if (harvestOriginLabel(context, product) != null) ...[
                     Gaps.h8,
                     Row(
                       children: [
@@ -119,8 +111,7 @@ class _ProductsDetailsViewBodyState
                         Expanded(
                           child: Text(
                             harvestOriginLabel(context, product)!,
-                            style: context.textStyles.bodyMedium
-                                .copyWith(
+                            style: context.textStyles.bodyMedium.copyWith(
                               color: colors.primary,
                               fontWeight: FontWeight.w700,
                             ),
@@ -129,8 +120,7 @@ class _ProductsDetailsViewBodyState
                       ],
                     ),
                   ],
-                  if (offerCountdownLabel(context, product) !=
-                      null) ...[
+                  if (offerCountdownLabel(context, product) != null) ...[
                     Gaps.h8,
                     Row(
                       children: [
@@ -142,8 +132,7 @@ class _ProductsDetailsViewBodyState
                         Gaps.w4,
                         Text(
                           offerCountdownLabel(context, product)!,
-                          style: context.textStyles.bodyMedium
-                              .copyWith(
+                          style: context.textStyles.bodyMedium.copyWith(
                             color: colors.primary,
                             fontWeight: FontWeight.w700,
                           ),
@@ -180,18 +169,16 @@ class _ProductsDetailsViewBodyState
     );
   }
 
-  ProductUnit get _selectedUnit =>
-      _unit ?? product.defaultUnit;
+  ProductUnit get _selectedUnit => _unit ?? product.defaultUnit;
 
-  double get _selectedUnitPrice =>
-      priceForUnit(product, _selectedUnit);
+  double get _selectedUnitPrice => priceForUnit(product, _selectedUnit);
 
   Widget _priceRow(BuildContext context) {
     final localization = context.localization;
     final colors = context.colors;
     final options = unitPriceOptions(product);
-    final offerLive = hasActiveOffer(product) &&
-        effectivePrice(product) < product.price;
+    final offerLive =
+        hasActiveOffer(product) && effectivePrice(product) < product.price;
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: AppSpacing.sm,
@@ -218,14 +205,13 @@ class _ProductsDetailsViewBodyState
           options.length > 1
               ? perUnitLabel(context, _selectedUnit)
               : '/ ${localization.kilo} · '
-                  '${product.uintAmount} ${localization.grams}',
+                    '${product.uintAmount} ${localization.grams}',
           style: context.textStyles.bodyMedium.copyWith(
             color: colors.onSurfaceVariant,
           ),
         ),
         if (options.length == 1 &&
-            (product.pricePerKg != null ||
-                product.pricePerPiece != null))
+            (product.pricePerKg != null || product.pricePerPiece != null))
           Text(
             perUnitLabel(context, options.first.unit),
             style: context.textStyles.bodyMedium.copyWith(
@@ -245,10 +231,7 @@ class _ProductsDetailsViewBodyState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (options.length > 1) ...[
-          Text(
-            localization.unit_choice,
-            style: context.textStyles.titleMedium,
-          ),
+          Text(localization.unit_choice, style: context.textStyles.titleMedium),
           Gaps.h8,
           Wrap(
             spacing: AppSpacing.sm,
@@ -262,8 +245,7 @@ class _ProductsDetailsViewBodyState
                     '${localization.egp}',
                   ),
                   selected: _selectedUnit == option.unit,
-                  onSelected: (_) =>
-                      setState(() => _unit = option.unit),
+                  onSelected: (_) => setState(() => _unit = option.unit),
                 ),
             ],
           ),
@@ -282,8 +264,7 @@ class _ProductsDetailsViewBodyState
                 key: ValueKey('ripeness-${choice.name}'),
                 label: Text(ripenessLabel(context, choice)),
                 selected: _ripeness == choice,
-                onSelected: (_) =>
-                    setState(() => _ripeness = choice),
+                onSelected: (_) => setState(() => _ripeness = choice),
               ),
           ],
         ),
@@ -312,10 +293,7 @@ class _ProductsDetailsViewBodyState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    style: context.textStyles.labelLarge,
-                  ),
+                  Text(title, style: context.textStyles.labelLarge),
                   Gaps.h4,
                   Text(
                     body,
@@ -369,10 +347,8 @@ class _ProductsDetailsViewBodyState
           child: Wrap(
             spacing: AppSpacing.xs,
             children: [
-              if (product.isFeaturedItem)
-                _Badge(label: localization.featured),
-              if (product.isOrganic)
-                _Badge(label: localization.organic),
+              if (product.isFeaturedItem) _Badge(label: localization.featured),
+              if (product.isOrganic) _Badge(label: localization.organic),
             ],
           ),
         ),
@@ -437,9 +413,7 @@ class _ProductsDetailsViewBodyState
       ),
       (
         Icons.eco_outlined,
-        product.isOrganic
-            ? localization.organic
-                        : localization.not_organic,
+        product.isOrganic ? localization.organic : localization.not_organic,
         localization.organic,
       ),
     ];
@@ -471,10 +445,7 @@ class _ProductsDetailsViewBodyState
           title: localization.review,
           actionLabel: localization.see_all_reviews,
           onAction: () {
-            context.pushNamed(
-              Routes.reviewView,
-              arguments: product,
-            );
+            context.pushNamed(Routes.reviewView, arguments: product);
           },
         ),
         Gaps.h12,
@@ -511,8 +482,7 @@ class _ProductsDetailsViewBodyState
               total: summary.count,
             ),
           Gaps.h16,
-          for (final review in reviews.take(3))
-            _ReviewTile(review: review),
+          for (final review in reviews.take(3)) _ReviewTile(review: review),
         ] else ...[
           Gaps.h12,
           Text(
@@ -527,10 +497,7 @@ class _ProductsDetailsViewBodyState
           label: localization.write_review,
           icon: Icons.rate_review_outlined,
           onPressed: () {
-            context.pushNamed(
-              Routes.reviewView,
-              arguments: product,
-            );
+            context.pushNamed(Routes.reviewView, arguments: product);
           },
         ),
       ],
@@ -571,20 +538,20 @@ class _ProductsDetailsViewBodyState
                 label: _isOutOfStock
                     ? localization.out_of_stock
                     : '${localization.add_to_cart} · '
-                        '${formatPriceValue(total)} '
-                        '${localization.egp}',
+                          '${formatPriceValue(total)} '
+                          '${localization.egp}',
                 icon: Icons.shopping_cart_outlined,
                 onPressed: _isOutOfStock
                     ? null
                     : () {
-                  context.read<CartCubit>().addProductWithQuantity(
-                        product,
-                        _quantity,
-                        ripeness: _ripeness,
-                        unit: _selectedUnit,
-                        unitPrice: _selectedUnitPrice,
-                      );
-                },
+                        context.read<CartCubit>().addProductWithQuantity(
+                          product,
+                          _quantity,
+                          ripeness: _ripeness,
+                          unit: _selectedUnit,
+                          unitPrice: _selectedUnitPrice,
+                        );
+                      },
               ),
             ),
           ],
@@ -636,9 +603,7 @@ class _Stars extends StatelessWidget {
           Icon(
             rating >= i
                 ? Icons.star
-                : (rating >= i - 0.5
-                    ? Icons.star_half
-                    : Icons.star_border),
+                : (rating >= i - 0.5 ? Icons.star_half : Icons.star_border),
             size: 18,
             color: context.colors.accent,
           ),
@@ -858,10 +823,7 @@ class _QuantityCounter extends StatelessWidget {
             color: colors.primary,
             tooltip: context.localization.decrease_quantity,
           ),
-          Text(
-            '$quantity',
-            style: context.textStyles.titleMedium,
-          ),
+          Text('$quantity', style: context.textStyles.titleMedium),
           IconButton(
             onPressed: onIncrement,
             icon: const Icon(Icons.add),

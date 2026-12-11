@@ -88,8 +88,7 @@ class _NavPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final foreground =
-        isSelected ? colors.primary : colors.onSurfaceVariant;
+    final foreground = isSelected ? colors.primary : colors.onSurfaceVariant;
     return Material(
       color: isSelected ? colors.primaryContainer : Colors.transparent,
       borderRadius: BorderRadius.circular(AppRadius.pill),

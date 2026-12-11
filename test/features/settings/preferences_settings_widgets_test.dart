@@ -60,8 +60,9 @@ AppPreferencesCubit _cubit(Map<String, String> stored) {
 
 void main() {
   group('LanguageSettingsTile', () {
-    testWidgets('switches Arabic to English, RTL to LTR, and persists',
-        (tester) async {
+    testWidgets('switches Arabic to English, RTL to LTR, and persists', (
+      tester,
+    ) async {
       final stored = <String, String>{};
       final cubit = _cubit(stored);
       addTearDown(cubit.close);
@@ -94,8 +95,9 @@ void main() {
   });
 
   group('ThemeSettingsTile', () {
-    testWidgets('switches light to dark to system and persists',
-        (tester) async {
+    testWidgets('switches light to dark to system and persists', (
+      tester,
+    ) async {
       final stored = <String, String>{};
       final cubit = _cubit(stored);
       addTearDown(cubit.close);
@@ -124,8 +126,7 @@ void main() {
   });
 
   group('DeleteAccountTile', () {
-    testWidgets('cancel does not delete, confirm deletes once',
-        (tester) async {
+    testWidgets('cancel does not delete, confirm deletes once', (tester) async {
       var deletions = 0;
       final cubit = _cubit(<String, String>{});
       addTearDown(cubit.close);

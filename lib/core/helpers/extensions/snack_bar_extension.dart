@@ -5,15 +5,12 @@ import 'package:flutter/material.dart';
 extension SnackBarExtension on BuildContext {
   void showSnackBar(String message) {
     ScaffoldMessenger.of(this).showSnackBar(
-     SnackBar(
-      behavior: SnackBarBehavior.floating,
-      duration: const Duration(seconds: 1),
-      backgroundColor: ColorManager.darkGrey,
-      content: Text(
-        message,
-        style: TextStyleManager.bold13(context: this),
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 1),
+        backgroundColor: ColorManager.darkGrey,
+        content: Text(message, style: TextStyleManager.bold13(context: this)),
       ),
-    ),
     );
   }
 }
@@ -24,12 +21,9 @@ void onTap(BuildContext context) {
 
   // Instead Of
   ScaffoldMessenger.of(context).showSnackBar(
-     SnackBar(
+    SnackBar(
       backgroundColor: ColorManager.darkGrey,
-      content: Text(
-        'Tapped',
-        style: TextStyleManager.bold13(context: context),
-      ),
+      content: Text('Tapped', style: TextStyleManager.bold13(context: context)),
     ),
   );
 }

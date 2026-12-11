@@ -5,10 +5,7 @@ import 'package:fakahani/core/widgets/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
 
 class RegisterEmailFormField extends StatelessWidget {
-  const RegisterEmailFormField({
-    super.key,
-    required this.emailController,
-  });
+  const RegisterEmailFormField({super.key, required this.emailController});
   final TextEditingController emailController;
   @override
   Widget build(BuildContext context) {

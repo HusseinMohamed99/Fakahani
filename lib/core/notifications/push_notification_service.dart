@@ -43,8 +43,8 @@ class PushNotificationService {
   PushNotificationService({
     DatabaseServices? databaseServices,
     String? Function()? userIdProvider,
-  })  : _databaseServices = databaseServices,
-        _userIdProvider = userIdProvider;
+  }) : _databaseServices = databaseServices,
+       _userIdProvider = userIdProvider;
 
   final DatabaseServices? _databaseServices;
   final String? Function()? _userIdProvider;
@@ -91,10 +91,12 @@ class PushNotificationService {
     try {
       await _initLocalNotifications();
       if (!_firebaseReady) return;
-      _foregroundSubscription =
-          FirebaseMessaging.onMessage.listen(_onForegroundMessage);
-      _tokenSubscription =
-          FirebaseMessaging.instance.onTokenRefresh.listen((token) {
+      _foregroundSubscription = FirebaseMessaging.onMessage.listen(
+        _onForegroundMessage,
+      );
+      _tokenSubscription = FirebaseMessaging.instance.onTokenRefresh.listen((
+        token,
+      ) {
         unawaited(_storeToken(token));
       });
       if (isEnabled) {
@@ -116,17 +118,17 @@ class PushNotificationService {
       await _initLocalNotifications();
       var granted = false;
       if (_firebaseReady) {
-        final settings =
-            await FirebaseMessaging.instance.requestPermission();
+        final settings = await FirebaseMessaging.instance.requestPermission();
         granted =
             settings.authorizationStatus == AuthorizationStatus.authorized ||
-                settings.authorizationStatus == AuthorizationStatus.provisional;
+            settings.authorizationStatus == AuthorizationStatus.provisional;
       }
-      final androidPlugin =
-          _localNotifications.resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin>();
-      final androidGranted =
-          await androidPlugin?.requestNotificationsPermission();
+      final androidPlugin = _localNotifications
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
+      final androidGranted = await androidPlugin
+          ?.requestNotificationsPermission();
       granted = granted || (androidGranted ?? false);
       if (granted && _firebaseReady) {
         final token = await FirebaseMessaging.instance.getToken();
@@ -196,22 +198,21 @@ class PushNotificationService {
   }
 
   static Future<void> _initLocalNotifications() async {
-    const androidSettings =
-        AndroidInitializationSettings('@mipmap/ic_launcher');
+    const androidSettings = AndroidInitializationSettings(
+      '@mipmap/ic_launcher',
+    );
     const iosSettings = DarwinInitializationSettings(
       requestAlertPermission: false,
       requestBadgePermission: false,
       requestSoundPermission: false,
     );
     await _localNotifications.initialize(
-      const InitializationSettings(
-        android: androidSettings,
-        iOS: iosSettings,
-      ),
+      const InitializationSettings(android: androidSettings, iOS: iosSettings),
     );
-    final androidPlugin =
-        _localNotifications.resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>();
+    final androidPlugin = _localNotifications
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     await androidPlugin?.createNotificationChannel(
       const AndroidNotificationChannel(
         channelId,

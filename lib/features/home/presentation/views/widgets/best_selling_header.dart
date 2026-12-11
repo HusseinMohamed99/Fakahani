@@ -15,9 +15,9 @@ class BestSellingHeader extends StatelessWidget {
         Text(
           context.localization.best_selling,
           textAlign: TextAlign.right,
-          style: TextStyleManager.bold16(context: context).copyWith(
-            color: ColorManager.darkBlack,
-          ),
+          style: TextStyleManager.bold16(
+            context: context,
+          ).copyWith(color: ColorManager.darkBlack),
         ),
         const Spacer(),
         GestureDetector(
@@ -27,9 +27,9 @@ class BestSellingHeader extends StatelessWidget {
           child: Text(
             context.localization.more,
             textAlign: TextAlign.center,
-            style: TextStyleManager.regular13(context: context).copyWith(
-              color: ColorManager.mediumGrey,
-            ),
+            style: TextStyleManager.regular13(
+              context: context,
+            ).copyWith(color: ColorManager.mediumGrey),
           ),
         ),
       ],

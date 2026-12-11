@@ -26,9 +26,7 @@ class SignupCubit extends Cubit<SignupState> {
     );
     result.fold(
       (failure) => emit(SignupError(error: failure.message)),
-      (userEntity) => emit(
-        SignupSuccess(userEntity: userEntity),
-      ),
+      (userEntity) => emit(SignupSuccess(userEntity: userEntity)),
     );
   }
 }

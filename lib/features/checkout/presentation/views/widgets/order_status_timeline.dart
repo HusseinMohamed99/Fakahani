@@ -20,12 +20,12 @@ extension OrderStatusLabel on OrderStatus {
   }
 
   IconData get icon => switch (this) {
-        OrderStatus.received => Icons.receipt_long_outlined,
-        OrderStatus.preparing => Icons.shopping_basket_outlined,
-        OrderStatus.onTheWay => Icons.delivery_dining_outlined,
-        OrderStatus.delivered => Icons.check_circle_outline,
-        OrderStatus.cancelled => Icons.cancel_outlined,
-      };
+    OrderStatus.received => Icons.receipt_long_outlined,
+    OrderStatus.preparing => Icons.shopping_basket_outlined,
+    OrderStatus.onTheWay => Icons.delivery_dining_outlined,
+    OrderStatus.delivered => Icons.check_circle_outline,
+    OrderStatus.cancelled => Icons.cancel_outlined,
+  };
 }
 
 /// Vertical received → preparing → on the way → delivered
@@ -111,8 +111,8 @@ class _TimelineStep extends StatelessWidget {
                   color: isCurrent
                       ? colors.primary
                       : reached
-                          ? colors.primaryContainer
-                          : colors.surfaceVariant,
+                      ? colors.primaryContainer
+                      : colors.surfaceVariant,
                   shape: BoxShape.circle,
                   border: Border.all(color: dotColor),
                 ),
@@ -122,8 +122,8 @@ class _TimelineStep extends StatelessWidget {
                   color: isCurrent
                       ? colors.onPrimary
                       : reached
-                          ? colors.primary
-                          : colors.onSurfaceVariant,
+                      ? colors.primary
+                      : colors.onSurfaceVariant,
                 ),
               ),
               if (!isLast)
@@ -145,11 +145,8 @@ class _TimelineStep extends StatelessWidget {
               child: Text(
                 status.label(context),
                 style: context.textStyles.bodyLarge.copyWith(
-                  fontWeight:
-                      isCurrent ? FontWeight.w800 : FontWeight.w400,
-                  color: reached
-                      ? colors.onSurface
-                      : colors.onSurfaceVariant,
+                  fontWeight: isCurrent ? FontWeight.w800 : FontWeight.w400,
+                  color: reached ? colors.onSurface : colors.onSurfaceVariant,
                 ),
               ),
             ),
@@ -180,8 +177,8 @@ class OrderStatusChip extends StatelessWidget {
         color: isCancelled
             ? colors.surfaceVariant
             : isDelivered
-                ? colors.accent
-                : colors.primaryContainer,
+            ? colors.accent
+            : colors.primaryContainer,
         borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Text(
@@ -191,8 +188,8 @@ class OrderStatusChip extends StatelessWidget {
           color: isCancelled
               ? colors.error
               : isDelivered
-                  ? colors.onAccent
-                  : colors.onPrimaryContainer,
+              ? colors.onAccent
+              : colors.onPrimaryContainer,
         ),
       ),
     );

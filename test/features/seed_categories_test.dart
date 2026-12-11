@@ -49,20 +49,13 @@ void main() {
     });
 
     test('missing computation is idempotent', () {
-      expect(missingSeedCategories(const {}).length,
-          seedCategories.length);
+      expect(missingSeedCategories(const {}).length, seedCategories.length);
       final all = seedCategories.map((c) => c.id).toSet();
       expect(missingSeedCategories(all), isEmpty);
-      expect(
-        missingSeedCategories({...all, 'unknown-custom'}),
-        isEmpty,
-      );
+      expect(missingSeedCategories({...all, 'unknown-custom'}), isEmpty);
       final partial = missingSeedCategories({seedCategories.first.id});
       expect(partial.length, seedCategories.length - 1);
-      expect(
-        partial.any((c) => c.id == seedCategories.first.id),
-        isFalse,
-      );
+      expect(partial.any((c) => c.id == seedCategories.first.id), isFalse);
     });
   });
 
@@ -92,10 +85,7 @@ void main() {
         };
       final repo = AdminRepoImpl(db);
       final result = await repo.seedCategories();
-      expect(
-        result.getOrElse(() => -1),
-        seedCategories.length - 1,
-      );
+      expect(result.getOrElse(() => -1), seedCategories.length - 1);
       expect(db.docs['categories/custom']!['nameEn'], 'Custom');
       // The owner's edited citrus is not overwritten.
       expect(db.docs['categories/citrus']!['nameEn'], 'Citrus edited');

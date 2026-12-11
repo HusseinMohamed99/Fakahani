@@ -167,7 +167,7 @@ class FirebaseAuthServices {
     }
   }
 
-Future<User> signInWithGoogle({
+  Future<User> signInWithGoogle({
     required AuthErrorMessages authErrorMessages,
   }) async {
     // حارس ضد الضغط المزدوج

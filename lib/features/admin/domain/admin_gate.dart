@@ -40,8 +40,7 @@ bool isAdminUser({
     return true;
   }
   final String normalizedEmail = (email ?? '').trim().toLowerCase();
-  if (normalizedEmail.isNotEmpty &&
-      allowlistEmails.contains(normalizedEmail)) {
+  if (normalizedEmail.isNotEmpty && allowlistEmails.contains(normalizedEmail)) {
     return true;
   }
   if (documentReadable) return documentIsAdmin == true;

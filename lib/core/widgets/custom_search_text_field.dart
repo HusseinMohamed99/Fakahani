@@ -14,11 +14,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 class CustomSearchTextField extends StatelessWidget {
   const CustomSearchTextField({
     super.key,
-    this.readOnly=true,
+    this.readOnly = true,
     this.onTap,
     this.controller,
     this.onSubmitted,
-    this.isSearcView=true,
+    this.isSearcView = true,
     this.widget,
   });
   final bool? readOnly;
@@ -48,10 +48,9 @@ class CustomSearchTextField extends StatelessWidget {
           context: context,
         ).copyWith(color: ColorManager.mediumGrey),
         prefixIcon: CustomIconImage(image: const $AssetsImagesGen().searchIcon),
-        suffixIcon:
-            isSearcView == true
-                ? CustomIconImage(image: const $AssetsImagesGen().filterIcon)
-                : widget,
+        suffixIcon: isSearcView == true
+            ? CustomIconImage(image: const $AssetsImagesGen().filterIcon)
+            : widget,
         border: buildOutlineBorder(),
         enabledBorder: buildOutlineBorder(),
         focusedBorder: buildOutlineBorder(),

@@ -12,8 +12,7 @@ class ForgetPasswordCubit extends Cubit<ForgetPasswordState> {
   final formKey = GlobalKey<FormState>();
   AutovalidateMode autovalidateMode = AutovalidateMode.disabled;
 
-  Future<void> sendResetPasswordEmail(
-  ) async {
+  Future<void> sendResetPasswordEmail() async {
     if (!formKey.currentState!.validate()) {
       autovalidateMode = AutovalidateMode.always;
       emit(ForgetPasswordValidationFailed());
@@ -22,9 +21,7 @@ class ForgetPasswordCubit extends Cubit<ForgetPasswordState> {
 
     emit(ForgetPasswordLoading());
 
-    final result = await authRepo.forgetPassword(
-      emailController.text,
-    );
+    final result = await authRepo.forgetPassword(emailController.text);
     print(emailController.text);
 
     result.fold(

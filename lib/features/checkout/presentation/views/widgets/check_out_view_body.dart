@@ -27,8 +27,9 @@ class CheckOutViewBody extends StatefulWidget {
 
 class _CheckOutViewBodyState extends State<CheckOutViewBody> {
   late final PageController pageController;
-  final ValueNotifier<AutovalidateMode> valueNotifier =
-      ValueNotifier(AutovalidateMode.disabled);
+  final ValueNotifier<AutovalidateMode> valueNotifier = ValueNotifier(
+    AutovalidateMode.disabled,
+  );
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   int currentStepPage = 0;
 
@@ -86,9 +87,7 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
       recipientName: order.giftRecipientName,
     );
     if (gift == GiftStatus.recipientRequired) {
-      context.showSnackBar(
-        context.localization.gift_recipient_required,
-      );
+      context.showSnackBar(context.localization.gift_recipient_required);
       return;
     }
     // Known-stock guard: never place an order for more than
@@ -101,8 +100,7 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
     // Minimum order only when Remote Config sets one (> 0);
     // the breakdown already showed the remaining amount.
     final minOrder = RemoteConfigService.config.value.minOrderEgp;
-    final remaining =
-        order.cartEntity.remainingForMinimumOrder(minOrder);
+    final remaining = order.cartEntity.remainingForMinimumOrder(minOrder);
     if (minOrder > 0 && remaining > 0) {
       context.showSnackBar(
         '${context.localization.min_order_remaining_prefix} '

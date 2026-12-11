@@ -13,21 +13,20 @@ abstract final class ProductGridLayout {
 
   static const SliverGridDelegate delegate =
       SliverGridDelegateWithMaxCrossAxisExtent(
-    maxCrossAxisExtent: 210,
-    mainAxisExtent: mainAxisExtent,
-    crossAxisSpacing: spacing,
-    mainAxisSpacing: spacing,
-  );
+        maxCrossAxisExtent: 210,
+        mainAxisExtent: mainAxisExtent,
+        crossAxisSpacing: spacing,
+        mainAxisSpacing: spacing,
+      );
 }
 
 /// Shimmer placeholder cards shown while products load, in
 /// sliver form for scroll views and box form for plain grids.
 class ProductGridSkeleton extends StatelessWidget {
-  const ProductGridSkeleton({super.key, this.itemCount = 6})
-      : asSliver = false;
+  const ProductGridSkeleton({super.key, this.itemCount = 6}) : asSliver = false;
 
   const ProductGridSkeleton.sliver({super.key, this.itemCount = 6})
-      : asSliver = true;
+    : asSliver = true;
 
   final int itemCount;
   final bool asSliver;

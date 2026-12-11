@@ -18,12 +18,12 @@ enum OrderStatus {
   /// Position on the tracking timeline, or -1 for [cancelled]
   /// (which is shown as a terminal banner, not a timeline step).
   int get stepIndex => switch (this) {
-        OrderStatus.received => 0,
-        OrderStatus.preparing => 1,
-        OrderStatus.onTheWay => 2,
-        OrderStatus.delivered => 3,
-        OrderStatus.cancelled => -1,
-      };
+    OrderStatus.received => 0,
+    OrderStatus.preparing => 1,
+    OrderStatus.onTheWay => 2,
+    OrderStatus.delivered => 3,
+    OrderStatus.cancelled => -1,
+  };
 
   bool get isTerminal =>
       this == OrderStatus.delivered || this == OrderStatus.cancelled;
@@ -38,12 +38,12 @@ enum OrderStatus {
   /// Legal forward transitions. Cancellation is only reachable
   /// from [received]; terminal states go nowhere.
   bool canTransitionTo(OrderStatus next) => switch (this) {
-        OrderStatus.received =>
-          next == OrderStatus.preparing || next == OrderStatus.cancelled,
-        OrderStatus.preparing => next == OrderStatus.onTheWay,
-        OrderStatus.onTheWay => next == OrderStatus.delivered,
-        OrderStatus.delivered || OrderStatus.cancelled => false,
-      };
+    OrderStatus.received =>
+      next == OrderStatus.preparing || next == OrderStatus.cancelled,
+    OrderStatus.preparing => next == OrderStatus.onTheWay,
+    OrderStatus.onTheWay => next == OrderStatus.delivered,
+    OrderStatus.delivered || OrderStatus.cancelled => false,
+  };
 
   /// The steps shown on the tracking timeline, in order.
   static const List<OrderStatus> timelineSteps = [
@@ -58,19 +58,24 @@ enum OrderStatus {
   /// values already in Firestore (`pending`, `shipped`, ...)
   /// map onto the lifecycle. Unknown/empty reads as [received].
   static OrderStatus parse(String? raw) {
-    final normalized =
-        (raw ?? '').toLowerCase().replaceAll(RegExp(r'[\s_\-]'), '');
+    final normalized = (raw ?? '').toLowerCase().replaceAll(
+      RegExp(r'[\s_\-]'),
+      '',
+    );
     return switch (normalized) {
-      'preparing' || 'inpreparation' || 'inprogress' || 'processing' =>
-        OrderStatus.preparing,
+      'preparing' ||
+      'inpreparation' ||
+      'inprogress' ||
+      'processing' => OrderStatus.preparing,
       'ontheway' ||
       'outfordelivery' ||
       'shipped' ||
       'shipping' ||
-      'delivering' =>
-        OrderStatus.onTheWay,
-      'delivered' || 'completed' || 'complete' || 'done' =>
-        OrderStatus.delivered,
+      'delivering' => OrderStatus.onTheWay,
+      'delivered' ||
+      'completed' ||
+      'complete' ||
+      'done' => OrderStatus.delivered,
       'cancelled' || 'canceled' || 'cancel' => OrderStatus.cancelled,
       // 'pending', 'new', 'received', 'accepted', 'confirmed'
       // and anything unrecognized.

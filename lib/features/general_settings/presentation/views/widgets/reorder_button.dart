@@ -14,11 +14,7 @@ import 'package:flutter/material.dart';
 /// the current cart (quantities add up), reports any skipped
 /// lines, then offers going to the cart.
 class ReorderButton extends StatefulWidget {
-  const ReorderButton({
-    super.key,
-    required this.order,
-    this.compact = false,
-  });
+  const ReorderButton({super.key, required this.order, this.compact = false});
 
   final OrderPreviewEntity order;
 
@@ -71,7 +67,7 @@ class _ReorderButtonState extends State<ReorderButton> {
       if (!mounted) return;
       final skipped = result.skippedItems > 0
           ? ' ${localization.reorder_skipped}: '
-              '${result.skippedItems}'
+                '${result.skippedItems}'
           : '';
       context.showSnackBar(
         '${localization.reorder_added}: '
@@ -87,8 +83,7 @@ class _ReorderButtonState extends State<ReorderButton> {
           ),
           actions: [
             TextButton(
-              onPressed: () =>
-                  Navigator.of(dialogContext).pop(false),
+              onPressed: () => Navigator.of(dialogContext).pop(false),
               child: Text(localization.stay_here),
             ),
             TextButton(

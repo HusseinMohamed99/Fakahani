@@ -18,9 +18,7 @@ class CheckoutPrefs {
   final String? deliverySlotId;
 
   bool get isEmpty =>
-      addresses.isEmpty &&
-      selectedAddressId == null &&
-      deliverySlotId == null;
+      addresses.isEmpty && selectedAddressId == null && deliverySlotId == null;
 
   SavedAddress? get selectedAddress {
     for (final address in addresses) {
@@ -39,8 +37,9 @@ CheckoutPrefs mergeCheckoutPrefs({
   required CheckoutPrefs local,
   required CheckoutPrefs remote,
 }) {
-  final addresses =
-      remote.addresses.isNotEmpty ? remote.addresses : local.addresses;
+  final addresses = remote.addresses.isNotEmpty
+      ? remote.addresses
+      : local.addresses;
   String? selectedId = remote.addresses.isNotEmpty
       ? remote.selectedAddressId
       : local.selectedAddressId;
@@ -60,7 +59,7 @@ CheckoutPrefs mergeCheckoutPrefs({
 /// leaves the local copy in charge, never an error state.
 class CheckoutSyncStore {
   CheckoutSyncStore(this._db, {String? Function()? userIdProvider})
-      : _userIdProvider = userIdProvider ?? tryGetUserId;
+    : _userIdProvider = userIdProvider ?? tryGetUserId;
 
   final DatabaseServices _db;
   final String? Function() _userIdProvider;
@@ -80,11 +79,7 @@ class CheckoutSyncStore {
       final addresses = rawAddresses is List
           ? rawAddresses
                 .whereType<Map<dynamic, dynamic>>()
-                .map(
-                  (e) => SavedAddress.fromJson(
-                    Map<String, dynamic>.from(e),
-                  ),
-                )
+                .map((e) => SavedAddress.fromJson(Map<String, dynamic>.from(e)))
                 .where((address) => address.id.isNotEmpty)
                 .toList()
           : const <SavedAddress>[];
@@ -110,26 +105,15 @@ class CheckoutSyncStore {
       'checkoutPrefsUpdatedAt': DateTime.now().toIso8601String(),
     };
     try {
-      await _db.updateData(
-        path: 'users',
-        documentID: userId,
-        data: data,
-      );
+      await _db.updateData(path: 'users', documentID: userId, data: data);
     } catch (_) {
       // User document may not exist yet (fresh social sign-in
       // race): create it with only the prefs fields. An
       // existing document is never overwritten wholesale.
       try {
-        final existing = await _db.getData(
-          path: 'users',
-          documentID: userId,
-        );
+        final existing = await _db.getData(path: 'users', documentID: userId);
         if (existing == null) {
-          await _db.addData(
-            path: 'users',
-            documentID: userId,
-            data: data,
-          );
+          await _db.addData(path: 'users', documentID: userId, data: data);
         }
       } catch (_) {
         // Local copy remains the fallback.

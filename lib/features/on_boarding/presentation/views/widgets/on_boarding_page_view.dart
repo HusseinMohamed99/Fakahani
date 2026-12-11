@@ -5,10 +5,7 @@ import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 
 class OnBoardingPageView extends StatelessWidget {
-  const OnBoardingPageView({
-    super.key,
-    required this.pageController,
-  });
+  const OnBoardingPageView({super.key, required this.pageController});
   final PageController pageController;
 
   @override
@@ -20,11 +17,13 @@ class OnBoardingPageView extends StatelessWidget {
           titleParts: [
             TitlePart(text: '${context.localization.welcome_to} '),
             TitlePart(
-                text: context.localization.fak,
-                color: ColorManager.primaryGreen),
+              text: context.localization.fak,
+              color: ColorManager.primaryGreen,
+            ),
             TitlePart(
-                text: context.localization.hani,
-                color: ColorManager.vibrantOrange),
+              text: context.localization.hani,
+              color: ColorManager.vibrantOrange,
+            ),
           ],
           subTitle: context.localization.page_view_subTitle1,
           image: const $AssetsImagesGen().pageView1Image,
@@ -40,7 +39,7 @@ class OnBoardingPageView extends StatelessWidget {
           image: const $AssetsImagesGen().pageView2Image,
           backgroundImage: const $AssetsImagesGen().pageView2BackgroundImage,
           isVisible: false,
-        )
+        ),
       ],
     );
   }

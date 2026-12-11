@@ -77,9 +77,7 @@ void main() {
           {'productCode': 'ghost', 'quantity': 1},
         ],
       });
-      final resolved = resolveBasket(basket, [
-        _product('mango', 50),
-      ]);
+      final resolved = resolveBasket(basket, [_product('mango', 50)]);
       expect(resolved.lines.length, 1);
       expect(resolved.missingCodes, ['ghost']);
       expect(resolved.itemsTotal, 100);
@@ -101,10 +99,7 @@ void main() {
         maxItems: 3,
       )!;
       expect(basket.isFallback, isTrue);
-      expect(
-        basket.items.map((i) => i.productCode),
-        ['a', 'b', 'c'],
-      );
+      expect(basket.items.map((i) => i.productCode), ['a', 'b', 'c']);
       final resolved = resolveBasket(basket, [...best, ...all]);
       // Sum of real prices only.
       expect(resolved.itemsTotal, 10 + 20 + 30);
@@ -142,16 +137,11 @@ void main() {
       final resolved = resolveBasket(
         const WeeklyBasket(
           id: 'b',
-          items: [
-            BasketItemSpec(productCode: 'mango', quantity: 2),
-          ],
+          items: [BasketItemSpec(productCode: 'mango', quantity: 2)],
         ),
         [mango],
       );
-      final result = mergeBasketIntoCart(
-        current: current,
-        basket: resolved,
-      );
+      final result = mergeBasketIntoCart(current: current, basket: resolved);
       expect(result.addedQuantity, 2);
       expect(result.cart.cartItems.length, 2);
       expect(result.cart.getQuantity(mango), 4);
@@ -163,29 +153,25 @@ void main() {
   group('harvest of today', () {
     final now = DateTime(2026, 12, 9, 18);
     test('today/yesterday by calendar day, older/future out', () {
-      expect(harvestAge(DateTime(2026, 12, 9, 1), now),
-          HarvestAge.today);
-      expect(harvestAge(DateTime(2026, 12, 8, 23), now),
-          HarvestAge.yesterday);
+      expect(harvestAge(DateTime(2026, 12, 9, 1), now), HarvestAge.today);
+      expect(harvestAge(DateTime(2026, 12, 8, 23), now), HarvestAge.yesterday);
       expect(harvestAge(DateTime(2026, 12, 7), now), isNull);
       expect(harvestAge(DateTime(2026, 12, 10), now), isNull);
       expect(harvestAge(null, now), isNull);
     });
 
-    test('section list is freshest first and hides when empty',
-        () {
+    test('section list is freshest first and hides when empty', () {
       final products = [
         _product('old', 10, harvestDate: DateTime(2026, 12, 1)),
         _product('yday', 10, harvestDate: DateTime(2026, 12, 8)),
         _product('today', 10, harvestDate: DateTime(2026, 12, 9)),
         _product('none', 10),
       ];
-      expect(
-        harvestProducts(products, now: now).map((p) => p.code),
-        ['today', 'yday'],
-      );
-      expect(harvestProducts([_product('x', 1)], now: now),
-          isEmpty);
+      expect(harvestProducts(products, now: now).map((p) => p.code), [
+        'today',
+        'yday',
+      ]);
+      expect(harvestProducts([_product('x', 1)], now: now), isEmpty);
     });
 
     test('model parsing accepts ISO, epoch, seconds map, '
@@ -218,28 +204,45 @@ void main() {
     test('only live stored offers, soonest ending first', () {
       final products = [
         _product('featured-only', 100, featured: true),
-        _product('expired', 100,
-            offerPrice: 80,
-            offerEndsAt: DateTime(2026, 12, 8)),
-        _product('later', 100,
-            offerPrice: 90,
-            offerEndsAt: DateTime(2026, 12, 20)),
-        _product('soon', 100,
-            isSeasonalOffer: true,
-            offerEndsAt: DateTime(2026, 12, 11)),
+        _product(
+          'expired',
+          100,
+          offerPrice: 80,
+          offerEndsAt: DateTime(2026, 12, 8),
+        ),
+        _product(
+          'later',
+          100,
+          offerPrice: 90,
+          offerEndsAt: DateTime(2026, 12, 20),
+        ),
+        _product(
+          'soon',
+          100,
+          isSeasonalOffer: true,
+          offerEndsAt: DateTime(2026, 12, 11),
+        ),
         _product('fake', 100, offerPrice: 120),
       ];
-      expect(
-        seasonalOffers(products, now: now).map((p) => p.code),
-        ['soon', 'later'],
-      );
+      expect(seasonalOffers(products, now: now).map((p) => p.code), [
+        'soon',
+        'later',
+      ]);
     });
 
     test('effective price uses live offer price only', () {
-      final live = _product('a', 100,
-          offerPrice: 75, offerEndsAt: DateTime(2026, 12, 20));
-      final expired = _product('b', 100,
-          offerPrice: 75, offerEndsAt: DateTime(2026, 12, 1));
+      final live = _product(
+        'a',
+        100,
+        offerPrice: 75,
+        offerEndsAt: DateTime(2026, 12, 20),
+      );
+      final expired = _product(
+        'b',
+        100,
+        offerPrice: 75,
+        offerEndsAt: DateTime(2026, 12, 1),
+      );
       expect(effectivePrice(live, now: now), 75);
       expect(effectivePrice(expired, now: now), 100);
       expect(effectivePrice(_product('c', 60), now: now), 60);
@@ -254,26 +257,25 @@ void main() {
       expect(parts.hours, 3);
       expect(parts.minutes, 30);
       expect(offerCountdownParts(null, now: now), isNull);
-      expect(
-        offerCountdownParts(DateTime(2026, 12, 9, 12), now: now),
-        isNull,
-      );
+      expect(offerCountdownParts(DateTime(2026, 12, 9, 12), now: now), isNull);
     });
   });
 
   group('unit pricing', () {
     test('both prices give a choice; one gives one option; '
         'none keeps historic per-kg price', () {
-      final both = _product('a', 100,
-          pricePerKg: 100, pricePerPiece: 15);
+      final both = _product('a', 100, pricePerKg: 100, pricePerPiece: 15);
       expect(unitPriceOptions(both).length, 2);
       expect(priceForUnit(both, ProductUnit.piece), 15);
       expect(priceForUnit(both, ProductUnit.kg), 100);
 
-      final pieceOnly = _product('b', 20,
-          unit: ProductUnit.piece, pricePerPiece: 20);
-      expect(unitPriceOptions(pieceOnly).single.unit,
-          ProductUnit.piece);
+      final pieceOnly = _product(
+        'b',
+        20,
+        unit: ProductUnit.piece,
+        pricePerPiece: 20,
+      );
+      expect(unitPriceOptions(pieceOnly).single.unit, ProductUnit.piece);
 
       final plain = _product('c', 60);
       final option = unitPriceOptions(plain).single;
@@ -306,29 +308,26 @@ void main() {
   group('ripeness + cart lines', () {
     test('default ready; variants are separate lines; '
         'totals use chosen unit price', () {
-      final mango = _product('mango', 100,
-          pricePerKg: 100, pricePerPiece: 15);
+      final mango = _product('mango', 100, pricePerKg: 100, pricePerPiece: 15);
       final cart = CartEntity([]);
       cart.addCartItem(CartItemEntity(productEntity: mango));
-      cart.addCartItem(CartItemEntity(
-        productEntity: mango,
-        quantity: 2,
-        ripeness: RipenessChoice.ripenAtHome,
-        unit: ProductUnit.piece,
-        unitPrice: 15,
-      ));
+      cart.addCartItem(
+        CartItemEntity(
+          productEntity: mango,
+          quantity: 2,
+          ripeness: RipenessChoice.ripenAtHome,
+          unit: ProductUnit.piece,
+          unitPrice: 15,
+        ),
+      );
       cart.addCartItem(CartItemEntity(productEntity: mango));
       expect(cart.cartItems.length, 2);
       expect(cart.getQuantity(mango), 4);
       expect(cart.subtotal, 100 * 2 + 15 * 2);
-      expect(
-        cart.getCartItem(mango)!.ripeness,
-        RipenessChoice.readyToEat,
-      );
+      expect(cart.getCartItem(mango)!.ripeness, RipenessChoice.readyToEat);
     });
 
-    test('order snapshot carries ripeness, unit, charged price',
-        () {
+    test('order snapshot carries ripeness, unit, charged price', () {
       final item = CartItemEntity(
         productEntity: _product('mango', 100),
         quantity: 3,
@@ -336,15 +335,11 @@ void main() {
         unit: ProductUnit.piece,
         unitPrice: 15,
       );
-      final snapshot = OrderProductModel.fromEntity(
-        cartItemEntity: item,
-      );
+      final snapshot = OrderProductModel.fromEntity(cartItemEntity: item);
       expect(snapshot.price, 15);
       expect(snapshot.ripeness, RipenessChoice.ripenAtHome);
       expect(snapshot.unit, ProductUnit.piece);
-      final roundTrip = OrderProductModel.fromJson(
-        snapshot.toJson(),
-      );
+      final roundTrip = OrderProductModel.fromJson(snapshot.toJson());
       expect(roundTrip.ripeness, RipenessChoice.ripenAtHome);
       expect(roundTrip.unit, ProductUnit.piece);
       // Legacy snapshot without the fields reads as ready.
@@ -381,8 +376,7 @@ void main() {
   });
 
   group('post-delivery reviews', () {
-    test('eligibility: delivered only, once per order+product',
-        () {
+    test('eligibility: delivered only, once per order+product', () {
       final reviewed = {reviewMarkerKey('o1', 'mango')};
       expect(
         canReviewOrderProduct(
@@ -411,14 +405,10 @@ void main() {
         ),
         isFalse,
       );
-      expect(
-        distinctReviewableCodes(['a', 'a', '', 'b']),
-        ['a', 'b'],
-      );
+      expect(distinctReviewableCodes(['a', 'a', '', 'b']), ['a', 'b']);
     });
 
-    test('review photoUrl/orderId round-trip, absent stays null',
-        () {
+    test('review photoUrl/orderId round-trip, absent stays null', () {
       final review = ReviewEntity.fromMap({
         'id': 'u_o_a',
         'name': 'H',

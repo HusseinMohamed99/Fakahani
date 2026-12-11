@@ -112,8 +112,7 @@ class _HomeViewBodyState extends State<HomeViewBody> {
             title: localization.no_products_yet,
             message: localization.catalog_empty_message,
             actionLabel: localization.retry,
-            onAction: () =>
-                context.read<ProductsCubit>().getHomeProducts(),
+            onAction: () => context.read<ProductsCubit>().getHomeProducts(),
           ),
         ),
       ];
@@ -123,7 +122,8 @@ class _HomeViewBodyState extends State<HomeViewBody> {
       products,
       ProductFilterCriteria(category: _category),
     );
-    final showBestSelling = _category == ProductCategory.all &&
+    final showBestSelling =
+        _category == ProductCategory.all &&
         state.bestSellingProducts.isNotEmpty;
     // Phase 4 PR3 sections exist only when their data does:
     // harvest/offers hide when empty; the basket falls back
@@ -152,28 +152,19 @@ class _HomeViewBodyState extends State<HomeViewBody> {
       const SliverToBoxAdapter(child: Gaps.h16),
       if (showExtras && harvest.isNotEmpty) ...[
         SliverToBoxAdapter(
-          child: AppSectionHeader(
-            title: localization.harvest_of_today,
-          ),
+          child: AppSectionHeader(title: localization.harvest_of_today),
         ),
         const SliverToBoxAdapter(child: Gaps.h12),
-        SliverToBoxAdapter(
-          child: HomeProductRow(products: harvest),
-        ),
+        SliverToBoxAdapter(child: HomeProductRow(products: harvest)),
         const SliverToBoxAdapter(child: Gaps.h24),
       ],
       if (showExtras && offers.isNotEmpty) ...[
         SliverToBoxAdapter(
-          child: AppSectionHeader(
-            title: localization.seasonal_offers,
-          ),
+          child: AppSectionHeader(title: localization.seasonal_offers),
         ),
         const SliverToBoxAdapter(child: Gaps.h12),
         SliverToBoxAdapter(
-          child: HomeProductRow(
-            products: offers,
-            offersCountdown: true,
-          ),
+          child: HomeProductRow(products: offers, offersCountdown: true),
         ),
         const SliverToBoxAdapter(child: Gaps.h24),
       ],
@@ -188,9 +179,7 @@ class _HomeViewBodyState extends State<HomeViewBody> {
           ),
         ),
         const SliverToBoxAdapter(child: Gaps.h12),
-        SliverToBoxAdapter(
-          child: WeeklyBasketCard(basket: baskets.first),
-        ),
+        SliverToBoxAdapter(child: WeeklyBasketCard(basket: baskets.first)),
         const SliverToBoxAdapter(child: Gaps.h24),
       ],
       if (showBestSelling) ...[
@@ -205,9 +194,7 @@ class _HomeViewBodyState extends State<HomeViewBody> {
         ),
         const SliverToBoxAdapter(child: Gaps.h12),
         SliverToBoxAdapter(
-          child: HomeProductRow(
-            products: state.bestSellingProducts,
-          ),
+          child: HomeProductRow(products: state.bestSellingProducts),
         ),
         const SliverToBoxAdapter(child: Gaps.h24),
       ],

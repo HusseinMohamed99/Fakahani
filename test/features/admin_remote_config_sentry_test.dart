@@ -22,17 +22,11 @@ void main() {
       expect(isAdminUser(documentIsAdmin: false), isFalse);
       expect(isAdminUser(documentIsAdmin: null), isFalse);
       // A readable document saying false beats a stale cache.
-      expect(
-        isAdminUser(documentIsAdmin: false, cachedIsAdmin: true),
-        isFalse,
-      );
+      expect(isAdminUser(documentIsAdmin: false, cachedIsAdmin: true), isFalse);
     });
 
     test('cached flag only when document unreadable', () {
-      expect(
-        isAdminUser(documentReadable: false, cachedIsAdmin: true),
-        isTrue,
-      );
+      expect(isAdminUser(documentReadable: false, cachedIsAdmin: true), isTrue);
       expect(
         isAdminUser(documentReadable: false, cachedIsAdmin: false),
         isFalse,
@@ -175,15 +169,11 @@ void main() {
         contains(AdminFormError.couponDiscountRequired),
       );
       expect(
-        validateCouponForm(
-          const CouponFormInput(code: 'X', percentOff: 150),
-        ),
+        validateCouponForm(const CouponFormInput(code: 'X', percentOff: 150)),
         contains(AdminFormError.couponPercentInvalid),
       );
       expect(
-        validateCouponForm(
-          const CouponFormInput(code: '', percentOff: 10),
-        ),
+        validateCouponForm(const CouponFormInput(code: '', percentOff: 10)),
         contains(AdminFormError.codeRequired),
       );
     });
@@ -285,9 +275,7 @@ void main() {
 
     test('admin check reads the user document flag', () async {
       final AdminRepoImpl repo = AdminRepoImpl(
-        _FakeDatabase(
-          userDoc: <String, dynamic>{'isAdmin': true},
-        ),
+        _FakeDatabase(userDoc: <String, dynamic>{'isAdmin': true}),
       );
       expect(await repo.checkIsAdmin(userId: 'u1'), isTrue);
       final AdminRepoImpl denied = AdminRepoImpl(
@@ -317,10 +305,7 @@ void main() {
         AppGateDecision.none,
       );
       expect(remoteConfigDefaults[RemoteConfigKeys.forceUpdate], isFalse);
-      expect(
-        remoteConfigDefaults[RemoteConfigKeys.maintenanceMode],
-        isFalse,
-      );
+      expect(remoteConfigDefaults[RemoteConfigKeys.maintenanceMode], isFalse);
     });
 
     test('force update rules', () {
@@ -380,22 +365,22 @@ void main() {
     });
 
     test('RC defaults parsing is tolerant', () {
-      final AppRemoteConfig parsed = AppRemoteConfig.fromValues(
-        <String, Object?>{
-          'latest_version': '2.0.0',
-          'min_supported_version': '',
-          'force_update': 'true',
-          'maintenance_mode': 0,
-          'maintenance_message_ar': 'قريبًا',
-        },
-      );
+      final AppRemoteConfig parsed =
+          AppRemoteConfig.fromValues(<String, Object?>{
+            'latest_version': '2.0.0',
+            'min_supported_version': '',
+            'force_update': 'true',
+            'maintenance_mode': 0,
+            'maintenance_message_ar': 'قريبًا',
+          });
       expect(parsed.latestVersion, '2.0.0');
       expect(parsed.minSupportedVersion, appVersion);
       expect(parsed.forceUpdate, isTrue);
       expect(parsed.maintenanceMode, isFalse);
       expect(parsed.maintenanceMessageAr, 'قريبًا');
-      final AppRemoteConfig empty =
-          AppRemoteConfig.fromValues(const <String, Object?>{});
+      final AppRemoteConfig empty = AppRemoteConfig.fromValues(
+        const <String, Object?>{},
+      );
       expect(empty.latestVersion, appVersion);
       expect(appGateDecision(config: empty), AppGateDecision.none);
     });
@@ -439,9 +424,7 @@ class _FakeDatabase implements DatabaseServices {
     if (documentID != null) return userDoc;
     if (query != null && query['field'] == 'orderId') {
       return orders
-          .where(
-            (Map<String, dynamic> o) => o['orderId'] == query['isEqualTo'],
-          )
+          .where((Map<String, dynamic> o) => o['orderId'] == query['isEqualTo'])
           .toList();
     }
     return <Map<String, dynamic>>[];
@@ -496,7 +479,6 @@ class _FakeDatabase implements DatabaseServices {
     String productId,
     Map<String, dynamic> reviewData,
   ) async {}
-
 }
 
 class _FakeAdminRepo implements AdminRepo {
@@ -550,9 +532,8 @@ class _FakeAdminRepo implements AdminRepo {
   }) async => right(null);
 
   @override
-  Future<Either<Failure, void>> deleteProduct(
-    ProductEntity product,
-  ) async => right(null);
+  Future<Either<Failure, void>> deleteProduct(ProductEntity product) async =>
+      right(null);
 
   @override
   Future<Either<Failure, void>> updateOrderStatus({
@@ -561,20 +542,17 @@ class _FakeAdminRepo implements AdminRepo {
   }) async => right(null);
 
   @override
-  Future<Either<Failure, void>> saveCoupon(Coupon coupon) async =>
-      right(null);
+  Future<Either<Failure, void>> saveCoupon(Coupon coupon) async => right(null);
 
   @override
-  Future<Either<Failure, void>> deleteCoupon(String code) async =>
-      right(null);
+  Future<Either<Failure, void>> deleteCoupon(String code) async => right(null);
 
   @override
   Future<Either<Failure, void>> saveBasket(WeeklyBasket basket) async =>
       right(null);
 
   @override
-  Future<Either<Failure, void>> deleteBasket(String id) async =>
-      right(null);
+  Future<Either<Failure, void>> deleteBasket(String id) async => right(null);
 
   @override
   Future<Either<Failure, int>> seedCategories() async => right(0);

@@ -28,8 +28,8 @@ class AboutUsContentWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-width: context.width,
-padding: EdgeInsets.symmetric(horizontal: kPaddingDefaultHorizontal.w),
+      width: context.width,
+      padding: EdgeInsets.symmetric(horizontal: kPaddingDefaultHorizontal.w),
       child: Column(
         spacing: kSpacingSmall.h,
         children: const [

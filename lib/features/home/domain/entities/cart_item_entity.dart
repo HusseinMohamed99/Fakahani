@@ -29,8 +29,7 @@ class CartItemEntity extends Equatable {
 
   ProductUnit get effectiveUnit => unit ?? productEntity.defaultUnit;
 
-  double get effectiveUnitPrice =>
-      unitPrice ?? effectivePrice(productEntity);
+  double get effectiveUnitPrice => unitPrice ?? effectivePrice(productEntity);
 
   /// Identity of a cart line: same product with a different
   /// ripeness or unit is a separate line.
@@ -51,8 +50,7 @@ class CartItemEntity extends Equatable {
   bool get isOutOfStock => stockCap == 0;
 
   /// Whether one more unit fits in known stock.
-  bool get canIncrease =>
-      stockCap == null || quantity < stockCap!;
+  bool get canIncrease => stockCap == null || quantity < stockCap!;
 
   void increaseQuantity() {
     if (canIncrease) quantity++;

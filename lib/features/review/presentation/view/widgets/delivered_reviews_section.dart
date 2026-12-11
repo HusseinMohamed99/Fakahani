@@ -40,8 +40,7 @@ class DeliveredReviewsSection extends StatefulWidget {
       _DeliveredReviewsSectionState();
 }
 
-class _DeliveredReviewsSectionState
-    extends State<DeliveredReviewsSection> {
+class _DeliveredReviewsSectionState extends State<DeliveredReviewsSection> {
   final ReviewedOrdersStore _store = const ReviewedOrdersStore();
   late Set<String> _reviewedKeys;
   List<ProductEntity>? _catalogue;
@@ -62,8 +61,7 @@ class _DeliveredReviewsSectionState
       );
       _catalogue = catalogue;
     }
-    final List<ProductEntity> products =
-        catalogue ?? const <ProductEntity>[];
+    final List<ProductEntity> products = catalogue ?? const <ProductEntity>[];
     for (final product in products) {
       if (product.code == code) return product;
     }
@@ -130,8 +128,7 @@ class _DeliveredReviewsSectionState
     );
     if (codes.isEmpty) return const SizedBox.shrink();
     final itemsByCode = <String, OrderProductModel>{
-      for (final item in widget.order.orderProducts)
-        item.code: item,
+      for (final item in widget.order.orderProducts) item.code: item,
     };
     return Container(
       width: double.infinity,
@@ -189,15 +186,11 @@ class _ProductReviewForm extends StatefulWidget {
 
   final OrderProductModel item;
   final bool alreadyReviewed;
-  final Future<bool> Function(
-    double rating,
-    String text,
-    String? photoUrl,
-  ) onSubmit;
+  final Future<bool> Function(double rating, String text, String? photoUrl)
+  onSubmit;
 
   @override
-  State<_ProductReviewForm> createState() =>
-      _ProductReviewFormState();
+  State<_ProductReviewForm> createState() => _ProductReviewFormState();
 }
 
 class _ProductReviewFormState extends State<_ProductReviewForm> {
@@ -251,14 +244,12 @@ class _ProductReviewFormState extends State<_ProductReviewForm> {
             ListTile(
               leading: const Icon(Icons.photo_library_outlined),
               title: Text(localization.review_photo_gallery),
-              onTap: () =>
-                  Navigator.pop(sheetContext, ImageSource.gallery),
+              onTap: () => Navigator.pop(sheetContext, ImageSource.gallery),
             ),
             ListTile(
               leading: const Icon(Icons.photo_camera_outlined),
               title: Text(localization.review_photo_camera),
-              onTap: () =>
-                  Navigator.pop(sheetContext, ImageSource.camera),
+              onTap: () => Navigator.pop(sheetContext, ImageSource.camera),
             ),
           ],
         ),
@@ -309,11 +300,7 @@ class _ProductReviewFormState extends State<_ProductReviewForm> {
         if (widget.alreadyReviewed)
           Row(
             children: [
-              Icon(
-                Icons.check_circle_outline,
-                size: 18,
-                color: colors.primary,
-              ),
+              Icon(Icons.check_circle_outline, size: 18, color: colors.primary),
               Gaps.w4,
               Text(
                 localization.review_already_submitted,
@@ -329,15 +316,10 @@ class _ProductReviewFormState extends State<_ProductReviewForm> {
             children: [
               for (var star = 1; star <= 5; star++)
                 IconButton(
-                  key: ValueKey(
-                    'review-star-${widget.item.code}-$star',
-                  ),
-                  onPressed: () =>
-                      setState(() => _rating = star.toDouble()),
+                  key: ValueKey('review-star-${widget.item.code}-$star'),
+                  onPressed: () => setState(() => _rating = star.toDouble()),
                   icon: Icon(
-                    _rating >= star
-                        ? Icons.star
-                        : Icons.star_border,
+                    _rating >= star ? Icons.star : Icons.star_border,
                     color: colors.accent,
                     size: 30,
                   ),
@@ -371,16 +353,14 @@ class _ProductReviewFormState extends State<_ProductReviewForm> {
                   top: 8,
                   end: 8,
                   child: IconButton.filled(
-                    key: ValueKey(
-                      'remove-review-photo-${widget.item.code}',
-                    ),
+                    key: ValueKey('remove-review-photo-${widget.item.code}'),
                     tooltip: localization.review_remove_photo,
                     onPressed: _submitting
                         ? null
                         : () => setState(() {
-                              _photoBytes = null;
-                              _photoDataUri = null;
-                            }),
+                            _photoBytes = null;
+                            _photoDataUri = null;
+                          }),
                     icon: const Icon(Icons.close),
                   ),
                 ),

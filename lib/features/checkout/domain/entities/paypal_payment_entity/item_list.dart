@@ -2,7 +2,6 @@ import 'package:fakahani/features/checkout/domain/entities/paypal_payment_entity
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 
 class ItemList {
-
   ItemList({this.items});
 
   factory ItemList.fromEntity({required List<CartItemEntity> items}) {

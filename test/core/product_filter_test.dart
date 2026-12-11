@@ -48,27 +48,21 @@ void main() {
       expect(
         applyProductFilter(
           products,
-          const ProductFilterCriteria(
-            category: ProductCategory.featured,
-          ),
+          const ProductFilterCriteria(category: ProductCategory.featured),
         ).map((p) => p.name),
         ['Mango', 'Avocado'],
       );
       expect(
         applyProductFilter(
           products,
-          const ProductFilterCriteria(
-            category: ProductCategory.organic,
-          ),
+          const ProductFilterCriteria(category: ProductCategory.organic),
         ).map((p) => p.name),
         ['Apple', 'Avocado'],
       );
       expect(
         applyProductFilter(
           products,
-          const ProductFilterCriteria(
-            category: ProductCategory.topRated,
-          ),
+          const ProductFilterCriteria(category: ProductCategory.topRated),
         ).map((p) => p.name),
         ['Mango', 'Apple', 'Avocado'],
       );
@@ -96,27 +90,46 @@ void main() {
         ).map((p) => p.name).toList();
       }
 
-      expect(names(ProductSort.priceAsc),
-          ['Banana', 'Apple', 'Mango', 'Avocado']);
-      expect(names(ProductSort.priceDesc),
-          ['Avocado', 'Mango', 'Apple', 'Banana']);
-      expect(names(ProductSort.rating),
-          ['Avocado', 'Mango', 'Apple', 'Banana']);
-      expect(names(ProductSort.nameAsc),
-          ['Apple', 'Avocado', 'Banana', 'Mango']);
-      expect(names(ProductSort.relevance),
-          ['Mango', 'Apple', 'Banana', 'Avocado']);
+      expect(names(ProductSort.priceAsc), [
+        'Banana',
+        'Apple',
+        'Mango',
+        'Avocado',
+      ]);
+      expect(names(ProductSort.priceDesc), [
+        'Avocado',
+        'Mango',
+        'Apple',
+        'Banana',
+      ]);
+      expect(names(ProductSort.rating), [
+        'Avocado',
+        'Mango',
+        'Apple',
+        'Banana',
+      ]);
+      expect(names(ProductSort.nameAsc), [
+        'Apple',
+        'Avocado',
+        'Banana',
+        'Mango',
+      ]);
+      expect(names(ProductSort.relevance), [
+        'Mango',
+        'Apple',
+        'Banana',
+        'Avocado',
+      ]);
       expect(products.first.name, 'Mango');
     });
 
     test('empty input and no matches stay empty', () {
-      expect(applyProductFilter(const [], const ProductFilterCriteria()),
-          isEmpty);
       expect(
-        applyProductFilter(
-          products,
-          const ProductFilterCriteria(query: 'zzz'),
-        ),
+        applyProductFilter(const [], const ProductFilterCriteria()),
+        isEmpty,
+      );
+      expect(
+        applyProductFilter(products, const ProductFilterCriteria(query: 'zzz')),
         isEmpty,
       );
     });
@@ -129,17 +142,14 @@ void main() {
       expect(counts[ProductCategory.featured], 2);
       expect(counts[ProductCategory.organic], 2);
       expect(counts[ProductCategory.topRated], 3);
-      expect(
-        productCategoryCounts(const [])[ProductCategory.featured],
-        0,
-      );
+      expect(productCategoryCounts(const [])[ProductCategory.featured], 0);
     });
 
     test('featured products are best rated first', () {
-      expect(
-        featuredProducts(products).map((p) => p.name),
-        ['Avocado', 'Mango'],
-      );
+      expect(featuredProducts(products).map((p) => p.name), [
+        'Avocado',
+        'Mango',
+      ]);
     });
 
     test('price bounds use real prices', () {
@@ -192,8 +202,7 @@ void main() {
       expect(formatPriceValue(55.0), '55');
       expect(formatPriceValue(55.5), '55.5');
       expect(looksLikeOfflineError('SocketException: failed'), isTrue);
-      expect(looksLikeOfflineError('[cloud_firestore/unavailable]'),
-          isTrue);
+      expect(looksLikeOfflineError('[cloud_firestore/unavailable]'), isTrue);
       expect(looksLikeOfflineError('permission-denied'), isFalse);
     });
   });
@@ -202,10 +211,7 @@ void main() {
     test('copyWith clears the price range only on request', () {
       const criteria = ProductFilterCriteria(minPrice: 10, maxPrice: 90);
       expect(criteria.copyWith(minRating: 4).minPrice, 10);
-      expect(
-        criteria.copyWith(clearPriceRange: true).minPrice,
-        isNull,
-      );
+      expect(criteria.copyWith(clearPriceRange: true).minPrice, isNull);
       expect(criteria.hasActiveFilters, isTrue);
       expect(const ProductFilterCriteria().hasActiveFilters, isFalse);
       expect(criteria.clearedFilters().hasActiveFilters, isFalse);

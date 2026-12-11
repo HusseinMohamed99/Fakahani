@@ -32,7 +32,7 @@ class CustomTextFormField extends StatelessWidget {
   final String? Function(String?)? validator;
   final Function()? suffixIconOnTap;
   final void Function(String)? onChanged;
- final void Function(String)? onFieldSubmitted;
+  final void Function(String)? onFieldSubmitted;
 
   @override
   Widget build(BuildContext context) {
@@ -66,14 +66,12 @@ class CustomTextFormField extends StatelessWidget {
           horizontal: kPaddingContentHorizontal.w,
           vertical: kPaddingContentVertical.h,
         ),
-        suffixIcon:
-            suffixIcon == null
-                ? null
-                : IconButton(onPressed: suffixIconOnTap, icon: suffixIcon!),
-        prefixIcon:
-            prefixIcon == null
-                ? null
-                : IconButton(onPressed: () {}, icon: prefixIcon!),
+        suffixIcon: suffixIcon == null
+            ? null
+            : IconButton(onPressed: suffixIconOnTap, icon: suffixIcon!),
+        prefixIcon: prefixIcon == null
+            ? null
+            : IconButton(onPressed: () {}, icon: prefixIcon!),
         border: buildOutlineBorder(),
         enabledBorder: buildOutlineBorder(),
         focusedBorder: buildOutlineBorder(),

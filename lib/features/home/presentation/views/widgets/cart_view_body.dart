@@ -103,9 +103,7 @@ class CartViewBody extends StatelessWidget {
     }
     return CustomScrollView(
       slivers: [
-        SliverToBoxAdapter(
-          child: CartHeader(itemCount: cart.totalQuantity),
-        ),
+        SliverToBoxAdapter(child: CartHeader(itemCount: cart.totalQuantity)),
         const SliverToBoxAdapter(child: Gaps.h16),
         CartListView(cartItems: cart.cartItems),
         const SliverToBoxAdapter(child: Gaps.h16),

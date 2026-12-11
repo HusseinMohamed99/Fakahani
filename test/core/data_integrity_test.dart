@@ -29,20 +29,20 @@ ProductEntity _product(String id, {String? nameAr, String? nameEn}) {
 }
 
 Map<String, dynamic> _productDoc(String id) => {
-      'name': id,
-      'id': id,
-      'code': id,
-      'description': '',
-      'price': 50,
-      'isFeaturedItem': false,
-      'expiryMonth': 0,
-      'numberOfCalories': 0,
-      'uintAmount': 1,
-      'reviews': <dynamic>[],
-      // Legacy global flag: must be ignored everywhere.
-      'isFavorite': true,
-      'isActive': true,
-    };
+  'name': id,
+  'id': id,
+  'code': id,
+  'description': '',
+  'price': 50,
+  'isFeaturedItem': false,
+  'expiryMonth': 0,
+  'numberOfCalories': 0,
+  'uintAmount': 1,
+  'reviews': <dynamic>[],
+  // Legacy global flag: must be ignored everywhere.
+  'isFavorite': true,
+  'isActive': true,
+};
 
 /// In-memory DatabaseServices keyed by full document path,
 /// including nested user subcollections.
@@ -173,10 +173,7 @@ void main() {
         LoyaltyRules.balanceAfter(balance: 100, earned: 5, redeemed: 50),
         55,
       );
-      expect(
-        LoyaltyRules.balanceAfter(balance: 0, earned: 3, redeemed: 0),
-        3,
-      );
+      expect(LoyaltyRules.balanceAfter(balance: 0, earned: 3, redeemed: 0), 3);
     });
 
     test('double-spend is rejected', () {
@@ -192,8 +189,7 @@ void main() {
   });
 
   group('per-user favorites', () {
-    test('legacy global flag never surfaces; own favorites do',
-        () async {
+    test('legacy global flag never surfaces; own favorites do', () async {
       final db = _FakeDb()
         ..docs['products/p1'] = _productDoc('p1')
         ..docs['products/p2'] = _productDoc('p2')
@@ -201,19 +197,10 @@ void main() {
       final repo = ProductsRepoImpl(db, userIdProvider: () => 'u1');
       final result = await repo.getProducts();
       final products = result.getOrElse(() => []);
-      expect(
-        products.firstWhere((p) => p.id == 'p1').isFavorite,
-        isFalse,
-      );
-      expect(
-        products.firstWhere((p) => p.id == 'p2').isFavorite,
-        isTrue,
-      );
+      expect(products.firstWhere((p) => p.id == 'p1').isFavorite, isFalse);
+      expect(products.firstWhere((p) => p.id == 'p2').isFavorite, isTrue);
       final wishlist = await repo.getWishlist();
-      expect(
-        wishlist.getOrElse(() => []).map((p) => p.id),
-        ['p2'],
-      );
+      expect(wishlist.getOrElse(() => []).map((p) => p.id), ['p2']);
     });
 
     test('toggle writes only the user subcollection', () async {
@@ -236,8 +223,7 @@ void main() {
         repo.updateFavoriteStatus(productId: 'p1', isFavorite: true),
         throwsStateError,
       );
-      final products =
-          (await repo.getProducts()).getOrElse(() => []);
+      final products = (await repo.getProducts()).getOrElse(() => []);
       expect(products.single.isFavorite, isFalse);
     });
   });
@@ -245,9 +231,7 @@ void main() {
   group('order placement uses the transaction seam', () {
     OrderEntity order({int redeem = 0}) {
       final entity = OrderEntity(
-        CartEntity([
-          CartItemEntity(productEntity: _product('mango')),
-        ]),
+        CartEntity([CartItemEntity(productEntity: _product('mango'))]),
         userID: 'u1',
         shippingAddressEntity: ShippingAddressEntity(),
       );
@@ -261,25 +245,19 @@ void main() {
       final result = await repo.addOrder(orderEntity: order(redeem: 50));
       expect(result.isRight(), isTrue);
       expect(db.transactionCalls, 1);
-      final stored = db.docs.values.firstWhere(
-        (doc) => doc['userId'] == 'u1',
-      );
+      final stored = db.docs.values.firstWhere((doc) => doc['userId'] == 'u1');
       expect(stored['uId'], 'u1');
       // 100 - 50 redeemed + earned on the discounted subtotal.
       expect(db.balance, lessThan(100));
       expect(db.balance, greaterThanOrEqualTo(50));
     });
 
-    test('uncoverable redemption fails placement, no order doc',
-        () async {
+    test('uncoverable redemption fails placement, no order doc', () async {
       final db = _FakeDb()..balance = 10;
       final repo = OrdersRepoImpl(db);
       final result = await repo.addOrder(orderEntity: order(redeem: 50));
       expect(result.isLeft(), isTrue);
-      expect(
-        db.docs.keys.where((key) => key.startsWith('orders/')),
-        isEmpty,
-      );
+      expect(db.docs.keys.where((key) => key.startsWith('orders/')), isEmpty);
       expect(db.balance, 10);
     });
   });

@@ -25,7 +25,7 @@ class FruitItem extends StatelessWidget {
     required this.addFavoriteFunction,
   });
   final ProductEntity productEntity;
-  final int index ;
+  final int index;
   final VoidCallback? addCartFunction;
   final VoidCallback addFavoriteFunction;
   @override
@@ -84,7 +84,7 @@ class FruitItem extends StatelessWidget {
                     ),
                     trailing: CustomActionButton(
                       icon: Icons.add,
-                      onPressed: addCartFunction??(){},
+                      onPressed: addCartFunction ?? () {},
                     ),
                   ),
                 ],
@@ -94,9 +94,9 @@ class FruitItem extends StatelessWidget {
               top: 0,
               right: 0,
               child: IconButton(
-                onPressed:addFavoriteFunction,
+                onPressed: addFavoriteFunction,
                 icon: SvgPicture.asset(
-                 productEntity.isFavorite
+                  productEntity.isFavorite
                       ? Assets.images.heartFill
                       : Assets.images.heartIcon,
                   width: kSizeMediumWidth.w,

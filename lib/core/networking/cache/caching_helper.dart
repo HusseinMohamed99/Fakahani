@@ -101,7 +101,8 @@ class CachingHelper {
   /// Gets a list of String values from SharedPreferences with the given [key].
   static Future<List<String>> getListString(String key) async {
     AppLogs.debugLog(
-        'SharedPrefHelper: Getting List<String> value with key: $key');
+      'SharedPrefHelper: Getting List<String> value with key: $key',
+    );
     final prefs = _preferences;
     return prefs.getStringList(key) ?? [];
   }

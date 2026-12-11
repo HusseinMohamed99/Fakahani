@@ -21,7 +21,7 @@ class ProductInfoCard extends StatelessWidget {
           _buildExpiryCard(context),
           _buildOrganicCard(context),
         ]),
-        verticalSpacing( kSpacingDefault.h),
+        verticalSpacing(kSpacingDefault.h),
         _buildRow(context, [
           _buildCaloriesCard(context),
           _buildRatingCard(context),
@@ -32,19 +32,18 @@ class ProductInfoCard extends StatelessWidget {
 
   Widget _buildRow(BuildContext context, List<Widget> children) {
     return Row(
-      children:
-          children
-              .map(
-                (child) => Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: kSpacingDefault.w / 2,
-                    ),
-                    child: child,
-                  ),
+      children: children
+          .map(
+            (child) => Expanded(
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: kSpacingDefault.w / 2,
                 ),
-              )
-              .toList(),
+                child: child,
+              ),
+            ),
+          )
+          .toList(),
     );
   }
 

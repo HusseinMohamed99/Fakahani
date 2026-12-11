@@ -55,8 +55,7 @@ class PersonalProfileView extends StatelessWidget {
                 return offline
                     ? AppStateView.offline(
                         title: localization.something_went_wrong,
-                        message:
-                            localization.network_request_failed_message,
+                        message: localization.network_request_failed_message,
                       )
                     : AppStateView.error(
                         title: localization.something_went_wrong,

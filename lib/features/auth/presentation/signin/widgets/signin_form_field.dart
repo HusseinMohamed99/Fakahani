@@ -46,9 +46,7 @@ class _SigninFormFieldState extends State<SigninFormField> {
       crossAxisAlignment: CrossAxisAlignment.end,
       spacing: kPaddingDefaultVertical,
       children: [
-        EmailFormField(
-          emailController: signinCubit.emailController,
-        ),
+        EmailFormField(emailController: signinCubit.emailController),
         PasswordFormField(
           isPassword: isPassword,
           suffixIconOnTap: () {

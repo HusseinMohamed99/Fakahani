@@ -8,7 +8,10 @@ class SearchProductModel extends SearchProductEntity {
     required super.price,
   });
 
-  factory SearchProductModel.fromFirestore(Map<String, dynamic> data, String docId) {
+  factory SearchProductModel.fromFirestore(
+    Map<String, dynamic> data,
+    String docId,
+  ) {
     return SearchProductModel(
       id: docId,
       name: data['name'] ?? '',

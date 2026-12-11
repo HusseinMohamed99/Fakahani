@@ -48,36 +48,34 @@ class FakahaniApp extends StatelessWidget {
             // No forced textScaler: the system font-size
             // setting is respected (accessibility).
             return BlocBuilder<AppPreferencesCubit, AppPreferencesState>(
-                builder: (context, preferences) {
-                  return MaterialApp(
-                    theme: ThemingManager.light(),
-                    darkTheme: ThemingManager.dark(),
-                    themeMode: preferences.themeMode,
-                    locale: preferences.locale,
-                    debugShowCheckedModeBanner: false,
-                    localizationsDelegates: const [
-                      S.delegate,
-                      GlobalMaterialLocalizations.delegate,
-                      GlobalWidgetsLocalizations.delegate,
-                      GlobalCupertinoLocalizations.delegate,
-                    ],
-                    supportedLocales: S.delegate.supportedLocales,
-                    onGenerateRoute: appRouter.generateRoute,
-                    // Remote Config force-update / maintenance
-                    // gate; defaults never block the app.
-                    builder: (context, child) =>
-                        AppGateView(child: child ?? const SizedBox.shrink()),
-                    title: 'Fakahani',
-                    initialRoute: getInitialRoute(),
-                  );
-                },
+              builder: (context, preferences) {
+                return MaterialApp(
+                  theme: ThemingManager.light(),
+                  darkTheme: ThemingManager.dark(),
+                  themeMode: preferences.themeMode,
+                  locale: preferences.locale,
+                  debugShowCheckedModeBanner: false,
+                  localizationsDelegates: const [
+                    S.delegate,
+                    GlobalMaterialLocalizations.delegate,
+                    GlobalWidgetsLocalizations.delegate,
+                    GlobalCupertinoLocalizations.delegate,
+                  ],
+                  supportedLocales: S.delegate.supportedLocales,
+                  onGenerateRoute: appRouter.generateRoute,
+                  // Remote Config force-update / maintenance
+                  // gate; defaults never block the app.
+                  builder: (context, child) =>
+                      AppGateView(child: child ?? const SizedBox.shrink()),
+                  title: 'Fakahani',
+                  initialRoute: getInitialRoute(),
+                );
+              },
             );
           },
         ),
-        tabletLayout: (context) =>
-            const Center(child: Text('Tablet Layout')),
-        desktopLayout: (context) =>
-            const Center(child: Text('Desktop Layout')),
+        tabletLayout: (context) => const Center(child: Text('Tablet Layout')),
+        desktopLayout: (context) => const Center(child: Text('Desktop Layout')),
       ),
     );
   }

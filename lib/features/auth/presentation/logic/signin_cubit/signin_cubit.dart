@@ -28,13 +28,9 @@ class SigninCubit extends Cubit<SigninState> {
     );
   }
 
-  Future<void> signInWithGoogle(
-    AuthErrorMessages authErrorMessages,
-  ) async {
+  Future<void> signInWithGoogle(AuthErrorMessages authErrorMessages) async {
     emit(SigninLoading());
-    final result = await authRepo.signInWithGoogle(
-      authErrorMessages,
-    );
+    final result = await authRepo.signInWithGoogle(authErrorMessages);
     result.fold(
       (failure) => emit(SigninError(error: failure.message)),
       (userEntity) => emit(SigninSuccess(userEntity: userEntity)),

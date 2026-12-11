@@ -62,9 +62,7 @@ class _FakeCartRepo implements CartRepo {
   @override
   Future<void> addCartItem(CartItemEntity cartItemEntity) async {
     calls.add('add:${cartItemEntity.productEntity.id}');
-    cart.addCartItem(
-      cartItemEntity.copyWithQuantity(cartItemEntity.quantity),
-    );
+    cart.addCartItem(cartItemEntity.copyWithQuantity(cartItemEntity.quantity));
   }
 
   @override

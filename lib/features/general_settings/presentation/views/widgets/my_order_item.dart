@@ -40,10 +40,7 @@ class MyOrderItem extends StatelessWidget {
         key: ValueKey('order-item-${order.orderId}'),
         borderRadius: BorderRadius.circular(AppRadius.lg),
         onTap: () {
-          context.pushNamed(
-            Routes.orderDetailsView,
-            arguments: order,
-          );
+          context.pushNamed(Routes.orderDetailsView, arguments: order);
         },
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.md),
@@ -57,10 +54,7 @@ class MyOrderItem extends StatelessWidget {
                   color: colors.primaryContainer,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  order.orderStatus.icon,
-                  color: colors.primary,
-                ),
+                child: Icon(order.orderStatus.icon, color: colors.primary),
               ),
               Gaps.w12,
               Expanded(
@@ -107,10 +101,7 @@ class MyOrderItem extends StatelessWidget {
                     ),
                     Align(
                       alignment: AlignmentDirectional.centerEnd,
-                      child: ReorderButton(
-                        order: order,
-                        compact: true,
-                      ),
+                      child: ReorderButton(order: order, compact: true),
                     ),
                   ],
                 ),

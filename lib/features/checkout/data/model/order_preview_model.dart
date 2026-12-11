@@ -29,14 +29,12 @@ class OrderPreviewModel extends OrderPreviewEntity {
       orderId: json['orderId']?.toString() ?? '',
       totalPrice: (json['totalPrice'] as num?)?.toDouble() ?? 0.0,
       status: json['status']?.toString() ?? '',
-      date: DateTime.tryParse(json['date']?.toString() ?? '') ??
-          DateTime.now(),
-      orderProducts: (json['orderProducts'] as List?)
+      date: DateTime.tryParse(json['date']?.toString() ?? '') ?? DateTime.now(),
+      orderProducts:
+          (json['orderProducts'] as List?)
               ?.whereType<Map<dynamic, dynamic>>()
               .map(
-                (e) => OrderProductModel.fromJson(
-                  Map<String, dynamic>.from(e),
-                ),
+                (e) => OrderProductModel.fromJson(Map<String, dynamic>.from(e)),
               )
               .toList() ??
           [],
@@ -48,11 +46,11 @@ class OrderPreviewModel extends OrderPreviewEntity {
       deliverySlotId: json['deliverySlot']?.toString(),
       addressNote: json['addressNote']?.toString(),
       paymentMethod: json['paymentMethod']?.toString(),
-      statusUpdatedAt:
-          DateTime.tryParse(json['statusUpdatedAt']?.toString() ?? ''),
+      statusUpdatedAt: DateTime.tryParse(
+        json['statusUpdatedAt']?.toString() ?? '',
+      ),
       couponCode: json['couponCode']?.toString(),
-      couponDiscount:
-          (json['couponDiscount'] as num?)?.toDouble() ?? 0,
+      couponDiscount: (json['couponDiscount'] as num?)?.toDouble() ?? 0,
       pointsRedeemed: (json['pointsRedeemed'] as num?)?.toInt() ?? 0,
       pointsEarned: (json['pointsEarned'] as num?)?.toInt() ?? 0,
       isGift: json['isGift'] == true,
@@ -78,8 +76,7 @@ class OrderPreviewModel extends OrderPreviewEntity {
       'pointsRedeemed': pointsRedeemed,
       'pointsEarned': pointsEarned,
       'isGift': isGift,
-      if (giftRecipientName != null)
-        'giftRecipientName': giftRecipientName,
+      if (giftRecipientName != null) 'giftRecipientName': giftRecipientName,
       if (giftMessage != null) 'giftMessage': giftMessage,
     };
   }

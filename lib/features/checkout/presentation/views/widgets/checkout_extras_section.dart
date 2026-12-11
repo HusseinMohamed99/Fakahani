@@ -24,8 +24,7 @@ class CheckoutExtrasSection extends StatefulWidget {
   final VoidCallback onChanged;
 
   @override
-  State<CheckoutExtrasSection> createState() =>
-      _CheckoutExtrasSectionState();
+  State<CheckoutExtrasSection> createState() => _CheckoutExtrasSectionState();
 }
 
 class _CheckoutExtrasSectionState extends State<CheckoutExtrasSection> {
@@ -54,17 +53,14 @@ class _CheckoutExtrasSectionState extends State<CheckoutExtrasSection> {
   }
 
   Future<void> _loadBalance() async {
-    final balance = await getIt<OrdersRepo>().getLoyaltyBalance(
-      _order.userID,
-    );
+    final balance = await getIt<OrdersRepo>().getLoyaltyBalance(_order.userID);
     if (mounted) setState(() => _balance = balance);
   }
 
   int get _redeemable => LoyaltyRules.redeemablePoints(
-        balance: _balance ?? 0,
-        subtotalAfterCoupon:
-            _order.subtotal - _order.couponDiscount,
-      );
+    balance: _balance ?? 0,
+    subtotalAfterCoupon: _order.subtotal - _order.couponDiscount,
+  );
 
   void _syncRedeem() {
     _order.pointsRedeemed = _redeem ? _redeemable : 0;
@@ -84,15 +80,15 @@ class _CheckoutExtrasSectionState extends State<CheckoutExtrasSection> {
     });
     final coupon = await getIt<OrdersRepo>().getCoupon(code);
     if (!mounted) return;
-    final result = coupon?.validate(subtotal: _order.subtotal) ??
+    final result =
+        coupon?.validate(subtotal: _order.subtotal) ??
         const CouponResult(CouponStatus.notFound);
     setState(() => _applying = false);
     if (!result.isValid) {
       setState(() {
         _couponError = switch (result.status) {
           CouponStatus.expired => localization.coupon_expired,
-          CouponStatus.belowMinimum =>
-            localization.coupon_below_minimum,
+          CouponStatus.belowMinimum => localization.coupon_below_minimum,
           CouponStatus.inactive => localization.coupon_inactive,
           _ => localization.coupon_invalid,
         };
@@ -146,9 +142,7 @@ class _CheckoutExtrasSectionState extends State<CheckoutExtrasSection> {
                         controller: _couponController,
                         labelText: localization.coupon_code,
                         hintText: localization.coupon_code_hint,
-                        prefixIcon: const Icon(
-                          Icons.local_offer_outlined,
-                        ),
+                        prefixIcon: const Icon(Icons.local_offer_outlined),
                         textInputAction: TextInputAction.done,
                         onFieldSubmitted: (_) {
                           unawaited(_applyCoupon());
@@ -163,9 +157,7 @@ class _CheckoutExtrasSectionState extends State<CheckoutExtrasSection> {
                           ? const SizedBox(
                               width: 18,
                               height: 18,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                              ),
+                              child: CircularProgressIndicator(strokeWidth: 2),
                             )
                           : Text(localization.apply_coupon),
                     ),
@@ -183,11 +175,7 @@ class _CheckoutExtrasSectionState extends State<CheckoutExtrasSection> {
               ] else
                 Row(
                   children: [
-                    Icon(
-                      Icons.local_offer,
-                      color: colors.success,
-                      size: 20,
-                    ),
+                    Icon(Icons.local_offer, color: colors.success, size: 20),
                     Gaps.w8,
                     Expanded(
                       child: Text(
@@ -239,8 +227,8 @@ class _CheckoutExtrasSectionState extends State<CheckoutExtrasSection> {
                   subtitle: Text(
                     _redeemable > 0
                         ? '${localization.loyalty_redeem_hint} '
-                            '$_redeemable '
-                            '${localization.points_unit}'
+                              '$_redeemable '
+                              '${localization.points_unit}'
                         : localization.loyalty_below_minimum,
                   ),
                 ),

@@ -2,7 +2,6 @@ import 'package:fakahani/core/helpers/functions/get_currency.dart';
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 
 class ItemEntity {
-
   ItemEntity({this.name, this.quantity, this.price, this.currency});
 
   factory ItemEntity.fromEntity(CartItemEntity itemEntity) {
@@ -19,9 +18,9 @@ class ItemEntity {
   String? currency;
 
   Map<String, dynamic> toJson() => {
-        'name': name,
-        'quantity': quantity,
-        'price': price,
-        'currency': currency,
-      };
+    'name': name,
+    'quantity': quantity,
+    'price': price,
+    'currency': currency,
+  };
 }

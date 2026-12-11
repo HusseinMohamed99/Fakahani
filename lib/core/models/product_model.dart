@@ -99,8 +99,7 @@ class ProductModel {
       isFeaturedItem: json['isFeaturedItem'] == true,
       imageURL: json['imageURL']?.toString(),
       expiryMonth: (json['expiryMonth'] as num?)?.toInt() ?? 0,
-      numberOfCalories:
-          (json['numberOfCalories'] as num?)?.toInt() ?? 0,
+      numberOfCalories: (json['numberOfCalories'] as num?)?.toInt() ?? 0,
       uintAmount: (json['uintAmount'] as num?)?.toInt() ?? 1,
       isOrganic: json['isOrganic'] == true,
       avgRating: (json['avgRating'] as num?) ?? 0,
@@ -108,24 +107,14 @@ class ProductModel {
       sellingCount: (json['sellingCount'] as num?) ?? 0,
       reviews: (json['reviews'] as List<dynamic>? ?? [])
           .whereType<Map<dynamic, dynamic>>()
-          .map(
-            (e) => ReviewModel.fromJson(
-              Map<String, dynamic>.from(e),
-            ),
-          )
+          .map((e) => ReviewModel.fromJson(Map<String, dynamic>.from(e)))
           .toList(),
       // Per-user only; see ProductEntity.fromMap.
       isFavorite: false,
       harvestDate: parseOptionalDate(json['harvestDate']),
-      originAr: parseOptionalString(
-        json['originAr'] ?? json['governorateAr'],
-      ),
-      originEn: parseOptionalString(
-        json['originEn'] ?? json['governorateEn'],
-      ),
-      origin: parseOptionalString(
-        json['origin'] ?? json['governorate'],
-      ),
+      originAr: parseOptionalString(json['originAr'] ?? json['governorateAr']),
+      originEn: parseOptionalString(json['originEn'] ?? json['governorateEn']),
+      origin: parseOptionalString(json['origin'] ?? json['governorate']),
       ripenessTipAr: parseOptionalString(json['ripenessTipAr']),
       ripenessTipEn: parseOptionalString(json['ripenessTipEn']),
       ripenessTip: parseOptionalString(json['ripenessTip']),
@@ -133,9 +122,11 @@ class ProductModel {
       storageTipEn: parseOptionalString(json['storageTipEn']),
       storageTip: parseOptionalString(json['storageTip']),
       unit: unit,
-      pricePerKg: parseOptionalNum(json['pricePerKg']) ??
+      pricePerKg:
+          parseOptionalNum(json['pricePerKg']) ??
           (unit == ProductUnit.piece ? null : unitPrice),
-      pricePerPiece: parseOptionalNum(json['pricePerPiece']) ??
+      pricePerPiece:
+          parseOptionalNum(json['pricePerPiece']) ??
           (unit == ProductUnit.piece ? unitPrice : null),
       offerPrice: parseOptionalNum(json['offerPrice']),
       offerEndsAt: parseOptionalDate(json['offerEndsAt']),
@@ -246,8 +237,7 @@ class ProductModel {
       'ratingCount': ratingCount,
       'sellingCount': sellingCount,
       'reviews': reviews.map((e) => e.toJson()).toList(),
-      if (harvestDate != null)
-        'harvestDate': harvestDate!.toIso8601String(),
+      if (harvestDate != null) 'harvestDate': harvestDate!.toIso8601String(),
       if (originAr != null) 'originAr': originAr,
       if (originEn != null) 'originEn': originEn,
       if (origin != null) 'origin': origin,
@@ -261,8 +251,7 @@ class ProductModel {
       if (pricePerKg != null) 'pricePerKg': pricePerKg,
       if (pricePerPiece != null) 'pricePerPiece': pricePerPiece,
       if (offerPrice != null) 'offerPrice': offerPrice,
-      if (offerEndsAt != null)
-        'offerEndsAt': offerEndsAt!.toIso8601String(),
+      if (offerEndsAt != null) 'offerEndsAt': offerEndsAt!.toIso8601String(),
       if (isSeasonalOffer) 'isSeasonalOffer': true,
       if (nameAr != null) 'nameAr': nameAr,
       if (nameEn != null) 'nameEn': nameEn,

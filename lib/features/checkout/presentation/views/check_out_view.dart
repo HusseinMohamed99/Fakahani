@@ -39,8 +39,7 @@ class _CheckOutViewState extends State<CheckOutView> {
       widget.cartEntity,
       payWithCash: true,
       shippingAddressEntity:
-          savedAddress?.toShippingAddressEntity() ??
-              ShippingAddressEntity(),
+          savedAddress?.toShippingAddressEntity() ?? ShippingAddressEntity(),
       deliverySlot: DeliverySlotStore().restore(),
     );
     _pullSyncedPrefs();
@@ -65,18 +64,13 @@ class _CheckOutViewState extends State<CheckOutView> {
       ),
       remote: remote,
     );
-    await addressesStore.replaceAll(
-      merged.addresses,
-      merged.selectedAddressId,
-    );
+    await addressesStore.replaceAll(merged.addresses, merged.selectedAddressId);
     await slotStore.saveId(merged.deliverySlotId);
     if (!mounted) return;
     setState(() {
       final selected = merged.selectedAddress;
-      if (selected != null &&
-          !orderEntity.shippingAddressEntity.isComplete) {
-        orderEntity.shippingAddressEntity =
-            selected.toShippingAddressEntity();
+      if (selected != null && !orderEntity.shippingAddressEntity.isComplete) {
+        orderEntity.shippingAddressEntity = selected.toShippingAddressEntity();
       }
       final slot = DeliverySlots.fromId(merged.deliverySlotId);
       if (slot != null && slot.isAvailableAt(DateTime.now())) {

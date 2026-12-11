@@ -28,11 +28,7 @@ ProductEntity _product(String code, num price) {
 
 OrderEntity _order(double subtotal) {
   return OrderEntity(
-    CartEntity([
-      CartItemEntity(
-        productEntity: _product('mango', subtotal),
-      ),
-    ]),
+    CartEntity([CartItemEntity(productEntity: _product('mango', subtotal))]),
     userID: 'user-1',
     shippingAddressEntity: ShippingAddressEntity(),
   );
@@ -81,10 +77,7 @@ class _FakeDb implements DatabaseServices {
     if (failUserUpdate && path == 'users') {
       throw Exception('points update failed');
     }
-    docs['$path/$documentID'] = {
-      ...?docs['$path/$documentID'],
-      ...data,
-    };
+    docs['$path/$documentID'] = {...?docs['$path/$documentID'], ...data};
   }
 
   @override
@@ -95,11 +88,7 @@ class _FakeDb implements DatabaseServices {
 void main() {
   group('coupon validation', () {
     test('percent coupon with cap', () {
-      const coupon = Coupon(
-        code: 'SAVE10',
-        percentOff: 10,
-        maxDiscount: 30,
-      );
+      const coupon = Coupon(code: 'SAVE10', percentOff: 10, maxDiscount: 30);
       final result = coupon.validate(subtotal: 500);
       expect(result.isValid, isTrue);
       expect(result.discount, 30);
@@ -112,35 +101,19 @@ void main() {
     });
 
     test('inactive, expired and below-minimum are rejected', () {
-      const inactive = Coupon(
-        code: 'OFF',
-        percentOff: 10,
-        active: false,
-      );
-      expect(
-        inactive.validate(subtotal: 500).status,
-        CouponStatus.inactive,
-      );
+      const inactive = Coupon(code: 'OFF', percentOff: 10, active: false);
+      expect(inactive.validate(subtotal: 500).status, CouponStatus.inactive);
       final expired = Coupon(
         code: 'OLD',
         percentOff: 10,
         expiresAt: DateTime(2026, 1, 1),
       );
       expect(
-        expired
-            .validate(subtotal: 500, now: DateTime(2026, 6, 1))
-            .status,
+        expired.validate(subtotal: 500, now: DateTime(2026, 6, 1)).status,
         CouponStatus.expired,
       );
-      const minimum = Coupon(
-        code: 'BIG',
-        fixedOff: 50,
-        minSubtotal: 300,
-      );
-      expect(
-        minimum.validate(subtotal: 200).status,
-        CouponStatus.belowMinimum,
-      );
+      const minimum = Coupon(code: 'BIG', fixedOff: 50, minSubtotal: 300);
+      expect(minimum.validate(subtotal: 200).status, CouponStatus.belowMinimum);
       expect(minimum.validate(subtotal: 300).isValid, isTrue);
     });
 
@@ -152,17 +125,13 @@ void main() {
       );
     });
 
-    test('fromJson parses Firestore shape, absent active = true',
-        () {
-      final coupon = Coupon.fromJson(
-        {
-          'percentOff': 15,
-          'minSubtotal': 100,
-          'maxDiscount': 60,
-          'expiresAt': '2027-01-01T00:00:00.000',
-        },
-        documentId: ' save15 ',
-      );
+    test('fromJson parses Firestore shape, absent active = true', () {
+      final coupon = Coupon.fromJson({
+        'percentOff': 15,
+        'minSubtotal': 100,
+        'maxDiscount': 60,
+        'expiresAt': '2027-01-01T00:00:00.000',
+      }, documentId: ' save15 ');
       expect(coupon.code, 'SAVE15');
       expect(coupon.active, isTrue);
       expect(coupon.validate(subtotal: 200).discount, 30);
@@ -180,34 +149,22 @@ void main() {
     test('redeem capped by balance, 20% share and minimum', () {
       // 20% of 500 = 100, balance higher.
       expect(
-        LoyaltyRules.redeemablePoints(
-          balance: 300,
-          subtotalAfterCoupon: 500,
-        ),
+        LoyaltyRules.redeemablePoints(balance: 300, subtotalAfterCoupon: 500),
         100,
       );
       // Balance is the cap.
       expect(
-        LoyaltyRules.redeemablePoints(
-          balance: 60,
-          subtotalAfterCoupon: 500,
-        ),
+        LoyaltyRules.redeemablePoints(balance: 60, subtotalAfterCoupon: 500),
         60,
       );
       // Below the 50-point minimum: nothing.
       expect(
-        LoyaltyRules.redeemablePoints(
-          balance: 40,
-          subtotalAfterCoupon: 500,
-        ),
+        LoyaltyRules.redeemablePoints(balance: 40, subtotalAfterCoupon: 500),
         0,
       );
       // Share cap below minimum: nothing.
       expect(
-        LoyaltyRules.redeemablePoints(
-          balance: 500,
-          subtotalAfterCoupon: 200,
-        ),
+        LoyaltyRules.redeemablePoints(balance: 500, subtotalAfterCoupon: 200),
         0,
       );
       expect(LoyaltyRules.discountFor(75), 75);
@@ -242,16 +199,12 @@ void main() {
       expect(breakdown.deliveryFee, 0);
     });
 
-    test('order entity totals and points follow the breakdown',
-        () {
+    test('order entity totals and points follow the breakdown', () {
       final order = _order(500)
         ..couponCode = 'SAVE10'
         ..couponDiscount = 50
         ..pointsRedeemed = 90;
-      expect(
-        order.calculateTotalPriceAfterDiscountAndShipping(),
-        420,
-      );
+      expect(order.calculateTotalPriceAfterDiscountAndShipping(), 420);
       // Earn on 500 - 50 - 90 = 360 -> 36 points.
       expect(order.pointsEarned, 36);
     });
@@ -259,10 +212,7 @@ void main() {
 
   group('gift validation', () {
     test('recipient required only for gift orders', () {
-      expect(
-        validateGift(isGift: false),
-        GiftStatus.valid,
-      );
+      expect(validateGift(isGift: false), GiftStatus.valid);
       expect(
         validateGift(isGift: true, recipientName: '  '),
         GiftStatus.recipientRequired,
@@ -275,13 +225,9 @@ void main() {
   });
 
   group('reorder merge', () {
-    test('quantities merge by code, new lines added, bad skipped',
-        () {
+    test('quantities merge by code, new lines added, bad skipped', () {
       final current = CartEntity([
-        CartItemEntity(
-          productEntity: _product('mango', 80),
-          quantity: 1,
-        ),
+        CartItemEntity(productEntity: _product('mango', 80), quantity: 1),
       ]);
       final result = mergeReorder(
         current: current,
@@ -430,15 +376,12 @@ void main() {
       expect(db.added.single['pointsEarned'], 36);
     });
 
-    test('order still succeeds when the points update fails',
-        () async {
+    test('order still succeeds when the points update fails', () async {
       final db = _FakeDb({
         'users/user-1': {'name': 'H', 'loyaltyPoints': 200},
       })..failUserUpdate = true;
       final repo = OrdersRepoImpl(db);
-      final result = await repo.addOrder(
-        orderEntity: _order(500),
-      );
+      final result = await repo.addOrder(orderEntity: _order(500));
       expect(result.isRight(), isTrue);
       expect(db.added.length, 1);
     });

@@ -64,18 +64,18 @@ class SigninViewBody extends StatelessWidget {
 
   void signinWithGoogleMethod(BuildContext context) {
     context.read<SigninCubit>().signInWithGoogle(
-          AuthErrorMessages(
-            internetConnectionMessage:
-                context.localization.network_request_failed_message,
-            invalidCredentialMessage:
-                context.localization.invalid_credential_message,
-            cancelByUserMessage: context.localization.cancel_by_user_message,
-            generalErrorMessage: context.localization.general_error,
-            accountExistsMessage: context.localization.account_exists_message,
-            userDisabledMessage: context.localization.user_disabled_message,
-            operationNotAllowedMessage:
-                context.localization.operation_not_allowed_message,
-          ),
-        );
+      AuthErrorMessages(
+        internetConnectionMessage:
+            context.localization.network_request_failed_message,
+        invalidCredentialMessage:
+            context.localization.invalid_credential_message,
+        cancelByUserMessage: context.localization.cancel_by_user_message,
+        generalErrorMessage: context.localization.general_error,
+        accountExistsMessage: context.localization.account_exists_message,
+        userDisabledMessage: context.localization.user_disabled_message,
+        operationNotAllowedMessage:
+            context.localization.operation_not_allowed_message,
+      ),
+    );
   }
 }

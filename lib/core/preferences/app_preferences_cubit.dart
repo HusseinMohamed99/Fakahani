@@ -15,18 +15,18 @@ typedef PreferenceWriter = Future<bool> Function(String key, String value);
 /// falls back to light mode / Arabic, the app's current defaults.
 class AppPreferencesCubit extends Cubit<AppPreferencesState> {
   AppPreferencesCubit({PreferenceReader? reader, PreferenceWriter? writer})
-      : _reader = reader ?? CachingHelper.getString,
-        _writer = writer ?? CachingHelper.setData,
-        super(
-          AppPreferencesState(
-            themeMode: _parseThemeMode(
-              (reader ?? CachingHelper.getString)(SharedPrefKeys.themeMode),
-            ),
-            locale: _parseLocale(
-              (reader ?? CachingHelper.getString)(SharedPrefKeys.language),
-            ),
+    : _reader = reader ?? CachingHelper.getString,
+      _writer = writer ?? CachingHelper.setData,
+      super(
+        AppPreferencesState(
+          themeMode: _parseThemeMode(
+            (reader ?? CachingHelper.getString)(SharedPrefKeys.themeMode),
           ),
-        );
+          locale: _parseLocale(
+            (reader ?? CachingHelper.getString)(SharedPrefKeys.language),
+          ),
+        ),
+      );
 
   final PreferenceReader _reader;
   final PreferenceWriter _writer;
@@ -52,8 +52,7 @@ class AppPreferencesCubit extends Cubit<AppPreferencesState> {
     if (locale.languageCode == state.locale.languageCode) return;
     final previous = state;
     emit(state.copyWith(locale: Locale(locale.languageCode)));
-    final saved =
-        await _write(SharedPrefKeys.language, locale.languageCode);
+    final saved = await _write(SharedPrefKeys.language, locale.languageCode);
     if (!saved && !isClosed) emit(previous);
   }
 
@@ -80,7 +79,7 @@ class AppPreferencesCubit extends Cubit<AppPreferencesState> {
 
   /// Exposed for tests/diagnostics: the raw stored values.
   Map<String, String> get storedValues => {
-        SharedPrefKeys.themeMode: _reader(SharedPrefKeys.themeMode),
-        SharedPrefKeys.language: _reader(SharedPrefKeys.language),
-      };
+    SharedPrefKeys.themeMode: _reader(SharedPrefKeys.themeMode),
+    SharedPrefKeys.language: _reader(SharedPrefKeys.language),
+  };
 }

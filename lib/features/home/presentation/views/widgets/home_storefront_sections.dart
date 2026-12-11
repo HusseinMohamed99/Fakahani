@@ -63,23 +63,19 @@ class HomeProductRow extends StatelessWidget {
                   },
                   onAdd: () => cartCubit.addProduct(product),
                   onIncrement: () {
-                    final item =
-                        cartCubit.cartEntity.getCartItem(product);
+                    final item = cartCubit.cartEntity.getCartItem(product);
                     if (item != null) {
                       cartCubit.increaseQuantity(item);
                     }
                   },
                   onDecrement: () {
-                    final item =
-                        cartCubit.cartEntity.getCartItem(product);
+                    final item = cartCubit.cartEntity.getCartItem(product);
                     if (item != null) {
                       cartCubit.decreaseQuantity(item);
                     }
                   },
                   onFavorite: () {
-                    context
-                        .read<ProductsCubit>()
-                        .toggleFavorite(product);
+                    context.read<ProductsCubit>().toggleFavorite(product);
                   },
                 ),
               );
@@ -104,9 +100,8 @@ class WeeklyBasketCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final localization = context.localization;
     final colors = context.colors;
-    final name = basket.basket.nameFor(
-          isArabic: isArabicLocale(context),
-        ) ??
+    final name =
+        basket.basket.nameFor(isArabic: isArabicLocale(context)) ??
         localization.weekly_basket;
     final storedPrice = basket.basket.price;
     return Material(
@@ -130,8 +125,7 @@ class WeeklyBasketCard extends StatelessWidget {
                     padding: const EdgeInsets.all(AppSpacing.xs),
                     decoration: BoxDecoration(
                       color: colors.primaryContainer,
-                      borderRadius:
-                          BorderRadius.circular(AppRadius.md),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                     ),
                     child: Icon(
                       Icons.shopping_basket_outlined,
@@ -151,8 +145,7 @@ class WeeklyBasketCard extends StatelessWidget {
                         ),
                         Text(
                           localization.weekly_basket_subtitle,
-                          style: context.textStyles.bodySmall
-                              .copyWith(
+                          style: context.textStyles.bodySmall.copyWith(
                             color: colors.onSurfaceVariant,
                           ),
                           maxLines: 2,
@@ -173,8 +166,7 @@ class WeeklyBasketCard extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final line = basket.lines[index];
                     return ClipRRect(
-                      borderRadius:
-                          BorderRadius.circular(AppRadius.md),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       child: SizedBox(
                         width: 56,
                         height: 56,
@@ -204,14 +196,12 @@ class WeeklyBasketCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         if (storedPrice != null &&
-                            (storedPrice - basket.itemsTotal).abs() >
-                                0.01)
+                            (storedPrice - basket.itemsTotal).abs() > 0.01)
                           Text(
                             '${localization.basket_stored_price}: '
                             '${formatPriceValue(storedPrice)} '
                             '${localization.egp}',
-                            style: context.textStyles.bodySmall
-                                .copyWith(
+                            style: context.textStyles.bodySmall.copyWith(
                               color: colors.onSurfaceVariant,
                             ),
                           ),
@@ -228,13 +218,11 @@ class WeeklyBasketCard extends StatelessWidget {
                   FilledButton.icon(
                     key: const ValueKey('add-basket-to-cart'),
                     onPressed: () async {
-                      final added = await context
-                          .read<CartCubit>()
-                          .addBasket(basket);
-                      if (!context.mounted || added == 0) return;
-                      context.showSnackBar(
-                        localization.basket_added,
+                      final added = await context.read<CartCubit>().addBasket(
+                        basket,
                       );
+                      if (!context.mounted || added == 0) return;
+                      context.showSnackBar(localization.basket_added);
                     },
                     icon: const Icon(
                       Icons.add_shopping_cart_outlined,

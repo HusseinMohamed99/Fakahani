@@ -7,8 +7,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomCheckBox extends StatelessWidget {
-  const CustomCheckBox(
-      {super.key, required this.isChecked, required this.onChecked});
+  const CustomCheckBox({
+    super.key,
+    required this.isChecked,
+    required this.onChecked,
+  });
   final bool isChecked;
   final ValueChanged<bool> onChecked;
   @override
@@ -33,11 +36,10 @@ class CustomCheckBox extends StatelessWidget {
           ),
         ),
         child: isChecked
-            ? SvgPicture.asset(
-                const $AssetsImagesGen().checkIcon,
-              ).allPadding(
+            ? SvgPicture.asset(const $AssetsImagesGen().checkIcon).allPadding(
                 vPadding: kPaddingSmallerVertical,
-                hPadding: kPaddingSmallerHorizontal)
+                hPadding: kPaddingSmallerHorizontal,
+              )
             : null,
       ),
     );

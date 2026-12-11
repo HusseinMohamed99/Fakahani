@@ -4,7 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class NotificationsNumberAndReading extends StatelessWidget {
-  const NotificationsNumberAndReading({super.key, required this.title, required this.messageNumber});
+  const NotificationsNumberAndReading({
+    super.key,
+    required this.title,
+    required this.messageNumber,
+  });
   final String title, messageNumber;
   @override
   Widget build(BuildContext context) {
@@ -32,7 +36,7 @@ class NotificationsNumberAndReading extends StatelessWidget {
               ),
               child: FittedBox(
                 child: Text(
-                 messageNumber,
+                  messageNumber,
                   textAlign: TextAlign.right,
                   style: TextStyleManager.bold13(
                     context: context,

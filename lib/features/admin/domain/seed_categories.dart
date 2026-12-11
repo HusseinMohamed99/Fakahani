@@ -20,27 +20,17 @@ class SeedCategory {
   final int sortOrder;
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'nameAr': nameAr,
-        'nameEn': nameEn,
-        'sortOrder': sortOrder,
-        'isActive': true,
-      };
+    'id': id,
+    'nameAr': nameAr,
+    'nameEn': nameEn,
+    'sortOrder': sortOrder,
+    'isActive': true,
+  };
 }
 
 const List<SeedCategory> seedCategories = [
-  SeedCategory(
-    id: 'citrus',
-    nameAr: 'موالح',
-    nameEn: 'Citrus',
-    sortOrder: 1,
-  ),
-  SeedCategory(
-    id: 'berries',
-    nameAr: 'توت',
-    nameEn: 'Berries',
-    sortOrder: 2,
-  ),
+  SeedCategory(id: 'citrus', nameAr: 'موالح', nameEn: 'Citrus', sortOrder: 1),
+  SeedCategory(id: 'berries', nameAr: 'توت', nameEn: 'Berries', sortOrder: 2),
   SeedCategory(
     id: 'stone-fruit',
     nameAr: 'فواكه ذات نواة',
@@ -59,12 +49,7 @@ const List<SeedCategory> seedCategories = [
     nameEn: 'Melons',
     sortOrder: 5,
   ),
-  SeedCategory(
-    id: 'grapes',
-    nameAr: 'عنب',
-    nameEn: 'Grapes',
-    sortOrder: 6,
-  ),
+  SeedCategory(id: 'grapes', nameAr: 'عنب', nameEn: 'Grapes', sortOrder: 6),
   SeedCategory(
     id: 'apples-pears',
     nameAr: 'تفاح وكمثرى',

@@ -8,11 +8,9 @@ class SharedPrefKeys {
   static const String selectedAddressId = 'selectedAddressId';
   static const String deliverySlotId = 'deliverySlotId';
   static const String readNotificationIds = 'readNotificationIds';
-  static const String pushNotificationsEnabled =
-      'pushNotificationsEnabled';
+  static const String pushNotificationsEnabled = 'pushNotificationsEnabled';
   static const String pushPromptDismissed = 'pushPromptDismissed';
-  static const String reviewedOrderProducts =
-      'reviewedOrderProducts';
+  static const String reviewedOrderProducts = 'reviewedOrderProducts';
 }
 
 bool isLoggedInUser = false;

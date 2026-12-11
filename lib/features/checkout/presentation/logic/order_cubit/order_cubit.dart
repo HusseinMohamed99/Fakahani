@@ -37,14 +37,16 @@ class OrderCubit extends Cubit<OrderState> {
   void watchUserOrders(String userId) {
     emit(OrdersLoading());
     _ordersSubscription?.cancel();
-    _ordersSubscription = ordersRepo.watchUserOrders(userId).listen(
-      (orders) {
-        if (!isClosed) emit(OrdersLoaded(orders));
-      },
-      onError: (Object error) {
-        if (!isClosed) emit(OrdersError(error.toString()));
-      },
-    );
+    _ordersSubscription = ordersRepo
+        .watchUserOrders(userId)
+        .listen(
+          (orders) {
+            if (!isClosed) emit(OrdersLoaded(orders));
+          },
+          onError: (Object error) {
+            if (!isClosed) emit(OrdersError(error.toString()));
+          },
+        );
   }
 
   Future<void> trackOrder(String orderId) async {
@@ -63,8 +65,10 @@ class OrderCubit extends Cubit<OrderState> {
     required String orderId,
     required String userId,
   }) async {
-    final result =
-        await ordersRepo.cancelOrder(orderId: orderId, userId: userId);
+    final result = await ordersRepo.cancelOrder(
+      orderId: orderId,
+      userId: userId,
+    );
     return result.isRight();
   }
 

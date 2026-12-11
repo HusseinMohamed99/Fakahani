@@ -7,18 +7,14 @@ import 'package:fakahani/core/widgets/custom_divider.dart';
 import 'package:flutter/material.dart';
 
 class OrWidget extends StatelessWidget {
-  const OrWidget({
-    super.key,
-  });
+  const OrWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Expanded(
-          child: CustomDivider(),
-        ),
+        const Expanded(child: CustomDivider()),
         Text(
           context.localization.or,
           textAlign: TextAlign.center,
@@ -27,9 +23,7 @@ class OrWidget extends StatelessWidget {
             color: ColorManager.mediumGrey,
           ),
         ).hPadding(kPaddingDefaultHorizontal),
-        const Expanded(
-          child: CustomDivider(),
-        ),
+        const Expanded(child: CustomDivider()),
       ],
     );
   }

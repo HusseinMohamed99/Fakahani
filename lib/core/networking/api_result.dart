@@ -23,14 +23,14 @@ sealed class ApiResult<T> {
   bool get isFailure => this is ApiFailure<T>;
 
   T? get dataOrNull => switch (this) {
-        ApiSuccess<T>(:final data) => data,
-        ApiFailure<T>() => null,
-      };
+    ApiSuccess<T>(:final data) => data,
+    ApiFailure<T>() => null,
+  };
 
   AppError? get errorOrNull => switch (this) {
-        ApiSuccess<T>() => null,
-        ApiFailure<T>(:final error) => error,
-      };
+    ApiSuccess<T>() => null,
+    ApiFailure<T>(:final error) => error,
+  };
 
   R when<R>({
     required R Function(T data) success,

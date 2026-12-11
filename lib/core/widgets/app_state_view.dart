@@ -46,8 +46,9 @@ class AppStateView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final iconColor =
-        kind == AppStateKind.error ? colors.error : colors.primary;
+    final iconColor = kind == AppStateKind.error
+        ? colors.error
+        : colors.primary;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.xl),

@@ -7,10 +7,7 @@ import 'package:flutter/material.dart';
 
 /// Label for a data-derived category, shared by the chips
 /// row and the home section header.
-String productCategoryLabel(
-  BuildContext context,
-  ProductCategory category,
-) {
+String productCategoryLabel(BuildContext context, ProductCategory category) {
   final localization = context.localization;
   return switch (category) {
     ProductCategory.all => localization.all,
@@ -38,8 +35,7 @@ class CategoryChipsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final categories = ProductCategory.values.where((category) {
-      return category == ProductCategory.all ||
-          (counts[category] ?? 0) > 0;
+      return category == ProductCategory.all || (counts[category] ?? 0) > 0;
     }).toList();
     return SizedBox(
       height: 44,

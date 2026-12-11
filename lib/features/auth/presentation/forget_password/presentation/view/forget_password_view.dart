@@ -27,91 +27,91 @@ class ForgetPasswordView extends StatelessWidget {
         context,
         title: context.localization.forgot_password,
       ),
-      body: BlocConsumer<ForgetPasswordCubit, ForgetPasswordState>(
-        listener: (context, state) {
-          if (state is ForgetPasswordSuccess) {
-            context.showSnackBar('تم ارسال رمز التحقق');
+      body:
+          BlocConsumer<ForgetPasswordCubit, ForgetPasswordState>(
+            listener: (context, state) {
+              if (state is ForgetPasswordSuccess) {
+                context.showSnackBar('تم ارسال رمز التحقق');
 
-            Future.delayed(const Duration(seconds: 3), () {
-              context.pushReplacementNamed(Routes.loginView);
-            });
-          } else if (state is ForgetPasswordError) {
-            context.showSnackBar(state.error);
-          }
-        },
-        builder: (context, state) {
-          return Column(
-            children: [
-              Text(
-                'لا تقلق ، ما عليك سوى كتابة رقم هاتفك وسنرسل رمز التحقق.',
-                style: TextStyleManager.semiBold16(
-                  context: context,
-                  color: ColorManager.mediumGrey,
-                ),
-              ),
-              verticalSpacing(kSpacingXXLarge),
-              Form(
-                key: context.read<ForgetPasswordCubit>().formKey,
-                autovalidateMode:
-                    context.read<ForgetPasswordCubit>().autovalidateMode,
-                child: Expanded(
-                  child: CustomScrollView(
-                    slivers: [
-                      SliverToBoxAdapter(
-                        child: Column(
-                          children: [
-                            CustomTextFormField(
-                              controller:
-                                  context
+                Future.delayed(const Duration(seconds: 3), () {
+                  context.pushReplacementNamed(Routes.loginView);
+                });
+              } else if (state is ForgetPasswordError) {
+                context.showSnackBar(state.error);
+              }
+            },
+            builder: (context, state) {
+              return Column(
+                children: [
+                  Text(
+                    'لا تقلق ، ما عليك سوى كتابة رقم هاتفك وسنرسل رمز التحقق.',
+                    style: TextStyleManager.semiBold16(
+                      context: context,
+                      color: ColorManager.mediumGrey,
+                    ),
+                  ),
+                  verticalSpacing(kSpacingXXLarge),
+                  Form(
+                    key: context.read<ForgetPasswordCubit>().formKey,
+                    autovalidateMode: context
+                        .read<ForgetPasswordCubit>()
+                        .autovalidateMode,
+                    child: Expanded(
+                      child: CustomScrollView(
+                        slivers: [
+                          SliverToBoxAdapter(
+                            child: Column(
+                              children: [
+                                CustomTextFormField(
+                                  controller: context
                                       .read<ForgetPasswordCubit>()
                                       .emailController,
-                              onSaved:
-                                  (value) =>
+                                  onSaved: (value) =>
                                       context
-                                          .read<ForgetPasswordCubit>()
-                                          .emailController
-                                          .text = value!,
-                              validator: (value) {
-                                return ValidationManager.emailValidator(
-                                  context,
-                                  value!,
-                                );
-                              },
-                              textInputType: TextInputType.emailAddress,
-                              hintText: context.localization.email,
-                              onChanged: (value) {
-                                onTextChanged(
-                                  controller:
-                                      context
+                                              .read<ForgetPasswordCubit>()
+                                              .emailController
+                                              .text =
+                                          value!,
+                                  validator: (value) {
+                                    return ValidationManager.emailValidator(
+                                      context,
+                                      value!,
+                                    );
+                                  },
+                                  textInputType: TextInputType.emailAddress,
+                                  hintText: context.localization.email,
+                                  onChanged: (value) {
+                                    onTextChanged(
+                                      controller: context
                                           .read<ForgetPasswordCubit>()
                                           .emailController,
-                                  value: value,
-                                );
-                              },
+                                      value: value,
+                                    );
+                                  },
+                                ),
+                                verticalSpacing(kSpacingXXLarge * 2),
+                                CustomButton(
+                                  text: context.localization.forgot_password,
+                                  onPressed: () {
+                                    context
+                                        .read<ForgetPasswordCubit>()
+                                        .sendResetPasswordEmail();
+                                  },
+                                ),
+                              ],
                             ),
-                            verticalSpacing(kSpacingXXLarge * 2),
-                            CustomButton(
-                              text: context.localization.forgot_password,
-                              onPressed: () {
-                                context
-                                    .read<ForgetPasswordCubit>()
-                                    .sendResetPasswordEmail();
-                              },
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
-                ),
-              ),
-            ],
-          );
-        },
-      ).allPadding(
-        vPadding: kPaddingDefaultHorizontal,
-        hPadding: kPaddingDefaultHorizontal,
-      ),
+                ],
+              );
+            },
+          ).allPadding(
+            vPadding: kPaddingDefaultHorizontal,
+            hPadding: kPaddingDefaultHorizontal,
+          ),
     );
   }
 }
