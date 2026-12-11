@@ -20,14 +20,32 @@ WHITE = (255, 255, 255, 255)
 
 
 def render(size: int) -> Image.Image:
-    img = Image.new("RGBA", (size, size), MAGENTA)
-    draw = ImageDraw.Draw(img)
-    font = ImageFont.truetype(str(FONT), int(size * 0.62))
-    draw.text((size / 2, size * 0.56), "ف", font=font, fill=WHITE, anchor="mm")
-    r = size * 0.055
-    cx, cy = size / 2, size * 0.27
-    draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=YELLOW)
-    return img
+    # Separate the Cairo dot from the bowl before recolouring it.
+    mask = Image.new("L", (1600, 1600))
+    ImageDraw.Draw(mask).text((800, 800), "ف", font=ImageFont.truetype(str(FONT), 1200),
+                              fill=255, anchor="mm")
+    mask = mask.crop(mask.getbbox())
+    split = next(y for y in range(mask.height)
+                 if not mask.crop((0, y, mask.width, y + 1)).getbbox())
+    dot = mask.crop((0, 0, mask.width, split)).getbbox()
+    bowl = mask.crop((0, split, mask.width, mask.height))
+    bowl = bowl.crop(bowl.getbbox())
+    image = Image.new("RGBA", (1024, 1024), MAGENTA)
+    width = 700
+    height = round(width * bowl.height / bowl.width)
+    top = (1024 - height + 192) // 2
+    image.paste(WHITE, (162, top, 862, top + height), bowl.resize((width, height)))
+    x = 162 + round(width * (dot[0] + dot[2]) / (2 * mask.width))
+    ImageDraw.Draw(image).ellipse((x-72, top-192, x+72, top-48), fill=YELLOW)
+    return image.resize((size, size), Image.Resampling.LANCZOS)
+
+
+def splash(size: int) -> Image.Image:
+    mark = render(1024)
+    mask = Image.new("L", mark.size)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, 1023, 1023), 260, fill=255)
+    mark.putalpha(mask)
+    return mark.resize((size, size), Image.Resampling.LANCZOS)
 
 
 ANDROID = {
@@ -57,8 +75,21 @@ def main() -> None:
         out = ROOT / "android/app/src/main/res" / folder / "ic_launcher.png"
         out.parent.mkdir(parents=True, exist_ok=True)
         render(size).save(out)
+        for night in ("", "night-"):
+            directory = out.parent.parent / folder.replace("mipmap-", "drawable-" + night)
+            splash(size * 3).save(directory / "splash.png")
+            canvas = Image.new("RGBA", (size * 6, size * 6))
+            canvas.paste(splash(size * 3), (size * 3 // 2,) * 2)
+            canvas.save(directory / "android12splash.png")
         print(out.relative_to(ROOT), size)
     ios_dir = ROOT / "ios/Runner/Assets.xcassets/AppIcon.appiconset"
+    for scale in (1, 2, 3):
+        suffix = "" if scale == 1 else f"@{scale}x"
+        for theme in ("", "Dark"):
+            splash(144 * scale).save(ios_dir.parent / "LaunchImage.imageset" /
+                                     f"LaunchImage{theme}{suffix}.png")
+    splash(576).save(ROOT / "assets/images/splash.png")
+    canvas.save(ROOT / "assets/images/splash_android12.png")
     for name, size in IOS.items():
         render(size).convert("RGB").save(ios_dir / name)
         print((ios_dir / name).relative_to(ROOT), size)

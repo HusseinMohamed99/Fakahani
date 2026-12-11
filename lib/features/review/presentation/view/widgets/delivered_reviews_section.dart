@@ -12,6 +12,7 @@ import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/app_button.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
+import 'package:fakahani/core/widgets/product_labels.dart' show isArabicLocale;
 import 'package:fakahani/features/checkout/data/model/order_product_model.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 import 'package:fakahani/features/review/data/reviewed_orders_store.dart';
@@ -286,7 +287,7 @@ class _ProductReviewFormState extends State<_ProductReviewForm> {
             Gaps.w12,
             Expanded(
               child: Text(
-                widget.item.name,
+                widget.item.nameFor(isArabic: isArabicLocale(context)),
                 style: context.textStyles.bodyLarge.copyWith(
                   fontWeight: FontWeight.w700,
                 ),

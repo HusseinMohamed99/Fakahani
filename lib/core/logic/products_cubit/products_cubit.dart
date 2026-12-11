@@ -43,6 +43,7 @@ class ProductsCubit extends Cubit<ProductsState> {
     }, (products) => products);
     if (products == null) return;
 
+    final categoryResult = await productsRepo.getCategories();
     final bestSellingResult = await productsRepo.getBestSellingProducts();
     final bestSelling = bestSellingResult.fold(
       (failure) => <ProductEntity>[],
@@ -60,6 +61,8 @@ class ProductsCubit extends Cubit<ProductsState> {
         products: products,
         bestSellingProducts: bestSelling,
         baskets: baskets,
+        categories: categoryResult.getOrElse(() => const []),
+        categoriesFailed: categoryResult.isLeft(),
       ),
     );
   }
@@ -119,6 +122,8 @@ class ProductsCubit extends Cubit<ProductsState> {
           products: swap(current.products),
           bestSellingProducts: swap(current.bestSellingProducts),
           baskets: current.baskets,
+          categories: current.categories,
+          categoriesFailed: current.categoriesFailed,
         ),
       );
     }

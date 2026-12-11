@@ -17,6 +17,7 @@ import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
 import 'package:fakahani/core/widgets/product_labels.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_state.dart';
+import 'package:fakahani/core/widgets/scrollable_choice_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -93,7 +94,10 @@ class _ProductsDetailsViewBodyState extends State<ProductsDetailsViewBody> {
                 children: [
                   _hero(context),
                   Gaps.h16,
-                  Text(product.name, style: context.textStyles.headlineMedium),
+                  Text(
+                    product.nameFor(isArabic: isArabicLocale(context)),
+                    style: context.textStyles.headlineMedium,
+                  ),
                   Gaps.h8,
                   _ratingRow(context),
                   Gaps.h12,
@@ -233,7 +237,7 @@ class _ProductsDetailsViewBodyState extends State<ProductsDetailsViewBody> {
         if (options.length > 1) ...[
           Text(localization.unit_choice, style: context.textStyles.titleMedium),
           Gaps.h8,
-          Wrap(
+          ScrollableChoiceRow(
             spacing: AppSpacing.sm,
             children: [
               for (final option in options)
@@ -256,7 +260,7 @@ class _ProductsDetailsViewBodyState extends State<ProductsDetailsViewBody> {
           style: context.textStyles.titleMedium,
         ),
         Gaps.h8,
-        Wrap(
+        ScrollableChoiceRow(
           spacing: AppSpacing.sm,
           children: [
             for (final choice in RipenessChoice.values)

@@ -50,19 +50,19 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyD7ap6wSV__8BYaRWHZGDaNPUygHkR-hgY',
-    appId: '1:993626480061:android:a73e2f88dc6701ee0d06d4',
-    messagingSenderId: '993626480061',
-    projectId: 'fakahani-73130',
-    storageBucket: 'fakahani-73130.firebasestorage.app',
+    apiKey: 'AIzaSyCoMTMwIDe-dv8-VSB8Z66NDyOCtIfm0bc',
+    appId: '1:990510477669:android:d934402e9b58a6cd96318c',
+    messagingSenderId: '990510477669',
+    projectId: 'fakahani-63f3a',
+    storageBucket: 'fakahani-63f3a.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyA0fZHsfh5lgE8LtgVJe04b2w93zUgA9sg',
-    appId: '1:993626480061:ios:b145558a5c0031010d06d4',
-    messagingSenderId: '993626480061',
-    projectId: 'fakahani-73130',
-    storageBucket: 'fakahani-73130.firebasestorage.app',
-    iosBundleId: 'com.Dev.fakahani',
+    apiKey: 'AIzaSyAmn6WaOT9NcFGyDdKTxp2mf0xKiZ-2kZs',
+    appId: '1:990510477669:ios:df23a514cdeab2d496318c',
+    messagingSenderId: '990510477669',
+    projectId: 'fakahani-63f3a',
+    storageBucket: 'fakahani-63f3a.firebasestorage.app',
+    iosBundleId: 'com.hsmsoftware.fakahani',
   );
 }

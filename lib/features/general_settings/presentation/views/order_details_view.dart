@@ -145,7 +145,9 @@ class _OrderDetailsBody extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              product.name,
+                              product.nameFor(
+                                isArabic: isArabicLocale(context),
+                              ),
                               style: context.textStyles.bodyLarge.copyWith(
                                 fontWeight: FontWeight.w700,
                               ),

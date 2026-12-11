@@ -4,6 +4,7 @@ import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/core/widgets/product_labels.dart' show isArabicLocale;
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/cart_item_action_button.dart';
@@ -33,7 +34,7 @@ class ProductInfoCardDiscription extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              productEntity.name,
+              productEntity.nameFor(isArabic: isArabicLocale(context)),
               textAlign: TextAlign.right,
               style: TextStyleManager.bold16(
                 context: context,

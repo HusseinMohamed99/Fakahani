@@ -7,6 +7,7 @@ import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
+import 'package:fakahani/core/widgets/product_labels.dart' show isArabicLocale;
 import 'package:flutter/material.dart';
 
 /// Offers banner built from featured products only: real
@@ -88,7 +89,7 @@ class _OfferBannerCard extends StatelessWidget {
                       ),
                       Gaps.h8,
                       Text(
-                        product.name,
+                        product.nameFor(isArabic: isArabicLocale(context)),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: context.textStyles.titleLarge.copyWith(

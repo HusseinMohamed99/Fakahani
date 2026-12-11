@@ -39,6 +39,7 @@ class ProductModel {
       isSeasonalOffer: entity.isSeasonalOffer,
       nameAr: entity.nameAr,
       nameEn: entity.nameEn,
+      categoryId: entity.categoryId,
       stock: entity.stock,
       isActive: entity.isActive,
     );
@@ -78,6 +79,7 @@ class ProductModel {
     this.isSeasonalOffer = false,
     this.nameAr,
     this.nameEn,
+    this.categoryId,
     this.stock,
     this.isActive = true,
   });
@@ -133,6 +135,7 @@ class ProductModel {
       isSeasonalOffer: json['isSeasonalOffer'] == true,
       nameAr: parseOptionalString(json['nameAr']),
       nameEn: parseOptionalString(json['nameEn']),
+      categoryId: parseOptionalString(json['categoryId']),
       stock: (json['stock'] as num?)?.toInt(),
       isActive: json['isActive'] != false,
     );
@@ -173,6 +176,7 @@ class ProductModel {
       isSeasonalOffer: isSeasonalOffer,
       nameAr: nameAr,
       nameEn: nameEn,
+      categoryId: categoryId,
       stock: stock,
       isActive: isActive,
     );
@@ -217,6 +221,7 @@ class ProductModel {
   /// ProductEntity).
   final String? nameAr;
   final String? nameEn;
+  final String? categoryId;
   final int? stock;
   final bool isActive;
 
@@ -255,6 +260,7 @@ class ProductModel {
       if (isSeasonalOffer) 'isSeasonalOffer': true,
       if (nameAr != null) 'nameAr': nameAr,
       if (nameEn != null) 'nameEn': nameEn,
+      if (categoryId != null) 'categoryId': categoryId,
       if (stock != null) 'stock': stock,
       'isActive': isActive,
     };

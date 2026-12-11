@@ -5,6 +5,7 @@ import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
+import 'package:fakahani/core/widgets/product_labels.dart' show isArabicLocale;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -41,7 +42,7 @@ class OurProductsHorizontalListView extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                productEntity.name,
+                productEntity.nameFor(isArabic: isArabicLocale(context)),
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 style: TextStyleManager.semiBold13(

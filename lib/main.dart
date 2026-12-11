@@ -13,8 +13,7 @@ import 'package:fakahani/core/remote_config/remote_config_service.dart';
 import 'package:fakahani/core/networking/firebase/firebase_auth_services.dart';
 import 'package:fakahani/core/routing/app_router.dart';
 import 'package:fakahani/fakahani_app.dart';
-import 'package:fakahani/firebase_options.dart';
-import 'package:firebase_core/firebase_core.dart';
+import 'package:fakahani/core/networking/firebase/firebase_startup.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
@@ -58,10 +57,10 @@ Future<void> _bootstrap() async {
 
 Future<void> initServices() async {
   // Firebase أولاً
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await ensureDefaultFirebaseApp();
 
   // تهيئة Google Sign-In (v7.1.1) قبل استخدامه
-  await initGoogleSignIn();
+  unawaited(initGoogleSignIn());
 
   // Push receive plumbing: background handler + foreground
   // listener. Permission is NOT requested here — only after
@@ -84,22 +83,23 @@ Future<void> initServices() async {
 
 /// تهيئة Google Sign-In مع تمرير المعرفات المناسبة لكل منصة
 Future<void> initGoogleSignIn() async {
-  final signIn = GoogleSignIn.instance;
-
-  await signIn.initialize(
-    // iOS/macOS: استخدم iOS CLIENT_ID من GoogleService-Info.plist (أو من --dart-define)
-    clientId: Platform.isIOS && AppConfig.iosClientId.isNotEmpty
-        ? AppConfig.iosClientId
-        : null,
-
-    // Android: مطلوب Web OAuth Client ID كـ serverClientId (من Google Cloud Console)
-    serverClientId: Platform.isAndroid && AppConfig.webClientId.isNotEmpty
-        ? AppConfig.webClientId
-        : null,
-  );
-
-  // (اختياري) محاولة تسجيل صامت لتحسين تجربة المستخدم
-  await signIn.attemptLightweightAuthentication();
+  try {
+    final signIn = GoogleSignIn.instance;
+    await signIn.initialize(
+      clientId: Platform.isIOS && AppConfig.iosClientId.isNotEmpty
+          ? AppConfig.iosClientId
+          : null,
+      serverClientId: Platform.isAndroid && AppConfig.webClientId.isNotEmpty
+          ? AppConfig.webClientId
+          : null,
+    );
+    // Android can also resolve a web client from google-services resources.
+    await signIn.attemptLightweightAuthentication();
+  } on GoogleSignInException catch (error) {
+    debugPrint('Optional Google Sign-In unavailable: ${error.code.name}');
+  } catch (error) {
+    debugPrint('Optional Google Sign-In unavailable: ${error.runtimeType}');
+  }
 }
 
 Future<void> checkIfOnBoarding() async {

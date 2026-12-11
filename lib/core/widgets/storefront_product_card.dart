@@ -46,7 +46,7 @@ class StorefrontProductCard extends StatelessWidget {
         product.pricePerKg != null ||
         product.pricePerPiece != null;
     return AppProductCard(
-      name: product.name,
+      name: product.nameFor(isArabic: isArabicLocale(context)),
       priceLabel:
           '${formatPriceValue(effectivePrice(product))} '
           '${localization.egp}',

@@ -3,10 +3,26 @@ allprojects {
         google()
         mavenCentral()
     }
-    tasks.withType(JavaCompile) {
-options. compilerArgs<< '-Xlint:-options'
-
+    tasks.withType(JavaCompile).configureEach {
+        options.compilerArgs << '-Xlint:-options'
+    }
 }
+
+subprojects { module ->
+    // Android supplies its own boot classpath, so use compileOptions instead of javac --release.
+    ['com.android.application', 'com.android.library'].each { pluginId ->
+        module.pluginManager.withPlugin(pluginId) {
+            module.androidComponents.finalizeDsl { android ->
+                android.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
+                android.compileOptions.targetCompatibility = JavaVersion.VERSION_17
+            }
+        }
+    }
+    module.tasks.configureEach { task ->
+        if (task.name.startsWith('compile') && task.hasProperty('kotlinOptions')) {
+            task.kotlinOptions.jvmTarget = '17'
+        }
+    }
 }
 
 rootProject.buildDir = "../build"

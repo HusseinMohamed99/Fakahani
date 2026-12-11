@@ -273,6 +273,8 @@ ReorderResult mergeReorder({
           unitPrice: product.price,
           productEntity: ProductEntity(
             name: product.name,
+            nameAr: product.nameAr,
+            nameEn: product.nameEn,
             id: product.code,
             code: product.code,
             description: '',
