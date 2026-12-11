@@ -2,7 +2,7 @@ import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/functions/get_user.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
-import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
+import 'package:fakahani/core/widgets/app_avatar.dart';
 import 'package:fakahani/core/widgets/custom_notifications_widgets.dart';
 import 'package:flutter/material.dart';
 
@@ -21,19 +21,7 @@ class CustomHomeAppBar extends StatelessWidget {
       children: [
         GestureDetector(
           onTap: onTap,
-          child: CircleAvatar(
-            radius: 26,
-            backgroundColor: colors.primaryContainer,
-            child: ClipOval(
-              child: CustomCachedNetworkImageWidget(
-                imageURL: user.image,
-                width: 52,
-                height: 52,
-                fit: BoxFit.cover,
-                borderRadius: BorderRadius.circular(26),
-              ),
-            ),
-          ),
+          child: AppAvatar(name: user.name, imageUrl: user.image, size: 52),
         ),
         const SizedBox(width: 12),
         Expanded(

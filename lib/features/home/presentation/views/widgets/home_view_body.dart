@@ -353,8 +353,8 @@ class _BannerSkeleton extends StatelessWidget {
 
 /// Deal strip (redesign, Noon-inspired): the real delivery rule
 /// and cash-on-delivery, plum panel with yellow accents. Copy is
-/// the owner's confirmed rule: 60 EGP, free at 1500+ (coupon
-/// orders pay 60 — stated at checkout).
+/// the owner's confirmed rule in full: 60 EGP, free at 1500+
+/// unless a coupon is used (coupon orders pay 60).
 class _DealStrip extends StatelessWidget {
   const _DealStrip();
 
@@ -383,8 +383,10 @@ class _DealStrip extends StatelessWidget {
           Expanded(
             child: Text(
               isArabic
-                  ? 'توصيل مجاني للطلبات من ١٥٠٠ جنيه — والدفع كاش عند الاستلام'
-                  : 'Free delivery on orders from 1500 EGP — cash on delivery',
+                  ? 'التوصيل ٦٠ جنيه، ومجاني من ١٥٠٠ جنيه من غير كوبون — '
+                        'والدفع كاش عند الاستلام'
+                  : 'Delivery 60 EGP, free from 1500 EGP without a '
+                        'coupon — cash on delivery',
               style: context.textStyles.bodyMedium.copyWith(
                 color: Colors.white,
                 fontWeight: FontWeight.w700,

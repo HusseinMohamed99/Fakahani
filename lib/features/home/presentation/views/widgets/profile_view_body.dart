@@ -8,7 +8,7 @@ import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
-import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
+import 'package:fakahani/core/widgets/app_avatar.dart';
 import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:fakahani/features/home/presentation/logic/home_cubit/home_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/general_settings_list_view.dart';
@@ -50,23 +50,11 @@ class ProfileViewBody extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Container(
-                width: 68,
-                height: 68,
-                decoration: BoxDecoration(
-                  color: colors.accent,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white, width: 2.5),
-                ),
-                child: ClipOval(
-                  child: CustomCachedNetworkImageWidget(
-                    imageURL: user.image,
-                    width: 68,
-                    height: 68,
-                    fit: BoxFit.cover,
-                    borderRadius: BorderRadius.circular(34),
-                  ),
-                ),
+              AppAvatar(
+                name: user.name,
+                imageUrl: user.image,
+                size: 68,
+                ringColor: Colors.white,
               ),
               Gaps.w16,
               Expanded(
@@ -266,13 +254,18 @@ class _Shortcut extends StatelessWidget {
                     child: FakahaniIcon(icon, size: 24),
                   ),
                   Gaps.h4,
-                  Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                    style: context.textStyles.bodySmall.copyWith(
-                      fontWeight: FontWeight.w700,
+                  SizedBox(
+                    height: 32,
+                    child: Text(
+                      label,
+                      maxLines: 2,
+                      softWrap: true,
+                      textAlign: TextAlign.center,
+                      style: context.textStyles.bodySmall.copyWith(
+                        fontSize: 12,
+                        height: 1.25,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ],
@@ -299,7 +292,6 @@ class _AccountRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: Material(
@@ -336,10 +328,11 @@ class _AccountRow extends StatelessWidget {
                     style: context.textStyles.labelLarge.copyWith(fontSize: 15),
                   ),
                 ),
+                // chevron_right_rounded mirrors automatically in
+                // RTL (points left in Arabic). Manual swapping
+                // double-flips it.
                 Icon(
-                  isArabic
-                      ? Icons.chevron_left_rounded
-                      : Icons.chevron_right_rounded,
+                  Icons.chevron_right_rounded,
                   color: colors.onSurfaceVariant,
                 ),
               ],

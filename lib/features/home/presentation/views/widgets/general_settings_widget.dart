@@ -21,7 +21,6 @@ class GeneralSettingsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: Material(
@@ -60,9 +59,8 @@ class GeneralSettingsWidget extends StatelessWidget {
                 ),
                 trailing ??
                     Icon(
-                      isArabic
-                          ? Icons.chevron_left_rounded
-                          : Icons.chevron_right_rounded,
+                      // Mirrors automatically in RTL; do not swap.
+                      Icons.chevron_right_rounded,
                       color: colors.onSurfaceVariant,
                     ),
               ],
