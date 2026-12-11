@@ -4,6 +4,7 @@ import 'package:fakahani/core/helpers/validations/validation_manager.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
 import 'package:fakahani/core/theming/color_manager/color_manager.dart';
 import 'package:fakahani/core/widgets/custom_text_form_field.dart';
+import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -31,6 +32,7 @@ class RegisterPasswordFormField extends StatelessWidget {
       },
       textInputType: TextInputType.visiblePassword,
       hintText: context.localization.password,
+      prefixIcon: const FakahaniIcon(FakahaniIconKind.lock, size: 22),
       textInputAction: TextInputAction.done,
       suffixIconOnTap: suffixIconOnTap,
       suffixIcon: Icon(

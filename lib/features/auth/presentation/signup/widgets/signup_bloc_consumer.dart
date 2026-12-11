@@ -16,13 +16,13 @@ class SignupBlocConsumer extends StatelessWidget {
     return BlocConsumer<SignupCubit, SignupState>(
       listener: (context, state) {
         if (state is SignupSuccess) {
-          context.showSnackBar(
+          context.showSuccessSnackBar(
             context.localization.account_created_successfully,
           );
           context.pop();
         }
         if (state is SignupError) {
-          context.showSnackBar(state.error);
+          context.showErrorSnackBar(state.error);
         }
       },
       builder: (context, state) {

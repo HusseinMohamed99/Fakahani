@@ -10,12 +10,14 @@ class CustomButton extends StatelessWidget {
     required this.onPressed,
     this.textStyle,
     this.backgroundColor,
+    this.foregroundColor,
   });
 
   final String text;
   final VoidCallback onPressed;
   final TextStyle? textStyle;
   final Color? backgroundColor;
+  final Color? foregroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +25,7 @@ class CustomButton extends StatelessWidget {
       label: text,
       onPressed: onPressed,
       backgroundColor: backgroundColor,
+      foregroundColor: foregroundColor,
     );
   }
 }

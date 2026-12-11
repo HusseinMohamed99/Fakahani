@@ -10,6 +10,7 @@ import 'package:fakahani/core/widgets/custom_button.dart';
 import 'package:fakahani/features/auth/presentation/logic/signin_cubit/signin_cubit.dart';
 import 'package:fakahani/features/auth/presentation/signin/widgets/email_form_field_widget.dart';
 import 'package:fakahani/features/auth/presentation/signin/widgets/password_form_field_widget.dart';
+import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -69,6 +70,8 @@ class _SigninFormFieldState extends State<SigninFormField> {
           ),
         ),
         CustomButton(
+          backgroundColor: context.colors.accent,
+          foregroundColor: context.colors.onAccent,
           text: context.localization.login,
           onPressed: () {
             if (signinCubit.formKey.currentState!.validate()) {

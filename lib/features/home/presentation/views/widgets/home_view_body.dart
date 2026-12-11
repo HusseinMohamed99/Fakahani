@@ -11,6 +11,7 @@ import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/app_section_header.dart';
+import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:fakahani/core/widgets/app_state_view.dart';
 import 'package:fakahani/core/widgets/product_grid_skeleton.dart';
 import 'package:fakahani/core/widgets/products_grid_view.dart';
@@ -165,6 +166,8 @@ class _HomeViewBodyState extends State<HomeViewBody> {
     return [
       if (showExtras) ...[
         SliverToBoxAdapter(child: HomeOffersBanner(products: products)),
+        const SliverToBoxAdapter(child: Gaps.h12),
+        const SliverToBoxAdapter(child: _DealStrip()),
         const SliverToBoxAdapter(child: Gaps.h16),
       ],
       if (state.categoriesFailed || state.categories.isEmpty)
@@ -296,7 +299,21 @@ class _HomeSearchEntry extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(Icons.search, color: colors.primary),
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: colors.accent,
+                  shape: BoxShape.circle,
+                ),
+                alignment: Alignment.center,
+                child: FakahaniIcon(
+                  FakahaniIconKind.search,
+                  size: 21,
+                  color: colors.onAccent,
+                  accentColor: colors.primary,
+                ),
+              ),
               Gaps.w8,
               Expanded(
                 child: Text(
@@ -306,7 +323,11 @@ class _HomeSearchEntry extends StatelessWidget {
                   ),
                 ),
               ),
-              Icon(Icons.tune, color: colors.onSurfaceVariant),
+              FakahaniIcon(
+                FakahaniIconKind.settings,
+                size: 22,
+                color: colors.onSurfaceVariant,
+              ),
             ],
           ),
         ),
@@ -325,6 +346,69 @@ class _BannerSkeleton extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.colors.shimmerBase,
         borderRadius: BorderRadius.circular(AppRadius.xxl),
+      ),
+    );
+  }
+}
+
+/// Deal strip (redesign, Noon-inspired): the real delivery rule
+/// and cash-on-delivery, plum panel with yellow accents. Copy is
+/// the owner's confirmed rule: 60 EGP, free at 1500+ (coupon
+/// orders pay 60 — stated at checkout).
+class _DealStrip extends StatelessWidget {
+  const _DealStrip();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm + 2,
+      ),
+      decoration: BoxDecoration(
+        color: const Color(0xFF4A044E),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+      ),
+      child: Row(
+        children: [
+          FakahaniIcon(
+            FakahaniIconKind.delivery,
+            size: 28,
+            color: Colors.white,
+            accentColor: colors.accent,
+          ),
+          Gaps.w12,
+          Expanded(
+            child: Text(
+              isArabic
+                  ? 'توصيل مجاني للطلبات من ١٥٠٠ جنيه — والدفع كاش عند الاستلام'
+                  : 'Free delivery on orders from 1500 EGP — cash on delivery',
+              style: context.textStyles.bodyMedium.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.sm,
+              vertical: AppSpacing.xxs,
+            ),
+            decoration: BoxDecoration(
+              color: colors.accent,
+              borderRadius: BorderRadius.circular(AppRadius.pill),
+            ),
+            child: Text(
+              isArabic ? 'كاش' : 'COD',
+              style: context.textStyles.bodySmall.copyWith(
+                color: colors.onAccent,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

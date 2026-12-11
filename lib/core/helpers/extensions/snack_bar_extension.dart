@@ -1,29 +1,14 @@
-import 'package:fakahani/core/theming/color_manager/color_manager.dart';
-import 'package:fakahani/core/theming/style_manager/text_style.dart';
+import 'package:fakahani/core/widgets/app_snackbar.dart';
 import 'package:flutter/material.dart';
 
+/// Legacy entry point kept for every existing caller; now renders
+/// through the one branded [AppSnackbar] system. Prefer the typed
+/// helpers in new code so success/error read correctly.
 extension SnackBarExtension on BuildContext {
-  void showSnackBar(String message) {
-    ScaffoldMessenger.of(this).showSnackBar(
-      SnackBar(
-        behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 1),
-        backgroundColor: ColorManager.darkGrey,
-        content: Text(message, style: TextStyleManager.bold13(context: this)),
-      ),
-    );
-  }
-}
+  void showSnackBar(String message) => AppSnackbar.info(this, message);
 
-void onTap(BuildContext context) {
-  // You Can Use
-  context.showSnackBar('Tapped');
+  void showSuccessSnackBar(String message) =>
+      AppSnackbar.success(this, message);
 
-  // Instead Of
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
-      backgroundColor: ColorManager.darkGrey,
-      content: Text('Tapped', style: TextStyleManager.bold13(context: context)),
-    ),
-  );
+  void showErrorSnackBar(String message) => AppSnackbar.error(this, message);
 }

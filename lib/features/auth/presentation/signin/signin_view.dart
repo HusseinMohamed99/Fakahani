@@ -1,21 +1,13 @@
-import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
-import 'package:fakahani/core/widgets/custom_secondary_app_bar.dart';
 import 'package:fakahani/features/auth/presentation/signin/widgets/signin_bloc_consumer.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
+/// Login screen (redesign): the hero shell lives in the body so
+/// login/signup share one identity; no plain app bar.
 class SigninView extends StatelessWidget {
   const SigninView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: customSecondaryAppBar(
-        context,
-        onBackPress: SystemNavigator.pop,
-        title: context.localization.login,
-      ),
-      body: const SigninBlocConsumer(),
-    );
+    return const Scaffold(body: SigninBlocConsumer());
   }
 }

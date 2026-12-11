@@ -16,6 +16,7 @@ class AppButton extends StatelessWidget {
     this.isLoading = false,
     this.icon,
     this.backgroundColor,
+    this.foregroundColor,
     this.fullWidth = true,
   }) : variant = AppButtonVariant.primary;
 
@@ -26,6 +27,7 @@ class AppButton extends StatelessWidget {
     this.isLoading = false,
     this.icon,
     this.backgroundColor,
+    this.foregroundColor,
     this.fullWidth = true,
   }) : variant = AppButtonVariant.secondary;
 
@@ -36,6 +38,7 @@ class AppButton extends StatelessWidget {
     this.isLoading = false,
     this.icon,
     this.backgroundColor,
+    this.foregroundColor,
     this.fullWidth = true,
   }) : variant = AppButtonVariant.outlined;
 
@@ -46,6 +49,7 @@ class AppButton extends StatelessWidget {
     this.isLoading = false,
     this.icon,
     this.backgroundColor,
+    this.foregroundColor,
     this.fullWidth = false,
   }) : variant = AppButtonVariant.text;
 
@@ -57,6 +61,7 @@ class AppButton extends StatelessWidget {
 
   /// Escape hatch for legacy callers that pass an explicit color.
   final Color? backgroundColor;
+  final Color? foregroundColor;
   final bool fullWidth;
 
   @override
@@ -69,7 +74,7 @@ class AppButton extends StatelessWidget {
             height: 22,
             child: CircularProgressIndicator(
               strokeWidth: 2.5,
-              color: _foreground(colors),
+              color: foregroundColor ?? _foreground(colors),
             ),
           )
         : Row(
@@ -86,10 +91,10 @@ class AppButton extends StatelessWidget {
         onPressed: enabled ? onPressed : null,
         style: ElevatedButton.styleFrom(
           backgroundColor: backgroundColor ?? _background(colors),
-          foregroundColor: _foreground(colors),
+          foregroundColor: foregroundColor ?? _foreground(colors),
           disabledBackgroundColor: (backgroundColor ?? _background(colors))
               .withValues(alpha: 0.5),
-          disabledForegroundColor: _foreground(colors),
+          disabledForegroundColor: foregroundColor ?? _foreground(colors),
         ),
         child: child,
       ),

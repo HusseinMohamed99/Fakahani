@@ -1,6 +1,7 @@
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
+import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:flutter/material.dart';
 
 /// One destination in [AppFloatingBottomNav].
@@ -10,9 +11,13 @@ class AppNavItem {
     required this.icon,
     required this.label,
     this.badgeCount = 0,
+    this.fakahaniIcon,
   });
 
   final IconData icon;
+
+  /// Identity icon; when set it replaces the material [icon].
+  final FakahaniIconKind? fakahaniIcon;
   final String label;
   final int badgeCount;
 }
@@ -88,9 +93,9 @@ class _NavPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final foreground = isSelected ? colors.primary : colors.onSurfaceVariant;
+    final foreground = isSelected ? Colors.white : colors.onSurfaceVariant;
     return Material(
-      color: isSelected ? colors.primaryContainer : Colors.transparent,
+      color: isSelected ? colors.primary : Colors.transparent,
       borderRadius: BorderRadius.circular(AppRadius.pill),
       child: InkWell(
         onTap: onTap,
@@ -105,7 +110,13 @@ class _NavPill extends StatelessWidget {
                 label: Text('${item.badgeCount}'),
                 backgroundColor: colors.accent,
                 textColor: colors.onAccent,
-                child: Icon(item.icon, color: foreground, size: 24),
+                child: item.fakahaniIcon != null
+                    ? FakahaniIcon(
+                        item.fakahaniIcon!,
+                        size: 25,
+                        color: foreground,
+                      )
+                    : Icon(item.icon, color: foreground, size: 24),
               ),
               const SizedBox(height: 2),
               Text(

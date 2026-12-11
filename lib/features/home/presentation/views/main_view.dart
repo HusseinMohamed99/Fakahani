@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/widgets/app_floating_bottom_nav.dart';
+import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_state.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/main_view_body_bloc_listener.dart';
@@ -52,18 +53,25 @@ class _MainViewState extends State<MainView> {
               selectedIndex: currentViewIndex,
               onItemTapped: _onItemTapped,
               items: [
-                AppNavItem(icon: Icons.home_rounded, label: localization.home),
+                AppNavItem(
+                  icon: Icons.home_rounded,
+                  fakahaniIcon: FakahaniIconKind.home,
+                  label: localization.home,
+                ),
                 AppNavItem(
                   icon: Icons.shopping_bag_outlined,
+                  fakahaniIcon: FakahaniIconKind.categories,
                   label: localization.products,
                 ),
                 AppNavItem(
                   icon: Icons.shopping_cart_outlined,
+                  fakahaniIcon: FakahaniIconKind.cart,
                   label: localization.cart,
                   badgeCount: cartCount,
                 ),
                 AppNavItem(
                   icon: Icons.person_outline_rounded,
+                  fakahaniIcon: FakahaniIconKind.profile,
                   label: localization.my_account,
                 ),
               ],

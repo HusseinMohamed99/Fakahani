@@ -8,6 +8,7 @@ import 'package:fakahani/features/auth/presentation/signup/widgets/email_form_fi
 import 'package:fakahani/features/auth/presentation/signup/widgets/full_name_form_field_widget.dart';
 import 'package:fakahani/features/auth/presentation/signup/widgets/password_form_field_widget.dart';
 import 'package:fakahani/features/auth/presentation/signup/widgets/terms_of_conditions.dart';
+import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -62,6 +63,8 @@ class _SignupFormFieldState extends State<SignupFormField> {
           },
         ),
         CustomButton(
+          backgroundColor: context.colors.accent,
+          foregroundColor: context.colors.onAccent,
           text: context.localization.create_new_account,
           onPressed: () {
             signup(signupCubit, context);
