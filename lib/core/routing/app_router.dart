@@ -37,6 +37,7 @@ import 'package:fakahani/features/profile/presentation/logic/profile_cubit.dart'
 import 'package:fakahani/features/profile/presentation/pages/personal_profile_view.dart';
 import 'package:fakahani/features/review/presentation/view/review_view.dart';
 import 'package:fakahani/features/search/presentation/logic/search_cubit.dart';
+import 'package:fakahani/features/deals/presentation/daily_deals_view.dart';
 import 'package:fakahani/features/search/presentation/search_view.dart';
 import 'package:fakahani/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -202,6 +203,20 @@ class AppRouters {
               BlocProvider(create: (context) => getIt<ProductsCubit>()),
             ],
             child: const SearchPage(),
+          ),
+        );
+      case Routes.dailyDealsView:
+        return MaterialPageRoute(
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) => getIt<ProductsCubit>()..getHomeProducts(),
+              ),
+              BlocProvider(
+                create: (context) => CartCubit(getIt<CartRepo>())..fetchCart(),
+              ),
+            ],
+            child: const DailyDealsPage(),
           ),
         );
       case Routes.adminView:
