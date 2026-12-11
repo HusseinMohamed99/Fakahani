@@ -18,8 +18,9 @@ class StepItem extends StatelessWidget {
       duration: const Duration(milliseconds: 300),
       firstChild: InActiveStepItem(index: index, text: text),
       secondChild: ActiveStepItem(text: text),
-      crossFadeState:
-          isActive ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+      crossFadeState: isActive
+          ? CrossFadeState.showSecond
+          : CrossFadeState.showFirst,
     );
   }
 }

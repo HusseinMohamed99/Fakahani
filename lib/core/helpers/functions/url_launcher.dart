@@ -8,7 +8,7 @@ Future<void> urlLauncher(BuildContext context, String? url) async {
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri);
     } else {
-      if(context.mounted) {
+      if (context.mounted) {
         context.showSnackBar('Could not launch $url');
       }
     }

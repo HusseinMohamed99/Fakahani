@@ -16,8 +16,7 @@ class AdminBasketsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localization = context.localization;
-    final bool isArabic =
-        Localizations.localeOf(context).languageCode == 'ar';
+    final bool isArabic = Localizations.localeOf(context).languageCode == 'ar';
     return Column(
       children: <Widget>[
         Expanded(
@@ -83,8 +82,7 @@ class AdminBasketsTab extends StatelessWidget {
       final bool confirmed = await showAdminConfirm(
         context,
         title: context.localization.delete,
-        message:
-            '${basket.id}\n${context.localization.admin_delete_confirm}',
+        message: '${basket.id}\n${context.localization.admin_delete_confirm}',
       );
       if (confirmed && context.mounted) {
         await context.read<AdminCubit>().deleteBasket(basket.id);
@@ -130,8 +128,7 @@ class _BasketFormDialogState extends State<_BasketFormDialog> {
     _items = TextEditingController(
       text: (b?.items ?? const <BasketItemSpec>[])
           .map(
-            (BasketItemSpec item) =>
-                '${item.productCode} x ${item.quantity}',
+            (BasketItemSpec item) => '${item.productCode} x ${item.quantity}',
           )
           .join('\n'),
     );
@@ -140,7 +137,11 @@ class _BasketFormDialogState extends State<_BasketFormDialog> {
   @override
   void dispose() {
     for (final TextEditingController controller in <TextEditingController>[
-      _id, _nameAr, _nameEn, _price, _items,
+      _id,
+      _nameAr,
+      _nameEn,
+      _price,
+      _items,
     ]) {
       controller.dispose();
     }
@@ -153,17 +154,14 @@ class _BasketFormDialogState extends State<_BasketFormDialog> {
       nameAr: _nameAr.text,
       nameEn: _nameEn.text,
       itemsText: _items.text,
-      price: _price.text.trim().isEmpty
-          ? null
-          : parseAdminDouble(_price.text),
+      price: _price.text.trim().isEmpty ? null : parseAdminDouble(_price.text),
     );
     final List<AdminFormError> errors = validateBasketForm(input);
     if (errors.isNotEmpty) {
       setState(() => _error = adminErrorText(context, errors.first));
       return;
     }
-    String? optional(String text) =>
-        text.trim().isEmpty ? null : text.trim();
+    String? optional(String text) => text.trim().isEmpty ? null : text.trim();
     Navigator.of(context).pop(
       WeeklyBasket(
         id: _id.text.trim(),
@@ -209,9 +207,7 @@ class _BasketFormDialogState extends State<_BasketFormDialog> {
               if (_error != null)
                 Text(
                   _error!,
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.error,
-                  ),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
             ],
           ),

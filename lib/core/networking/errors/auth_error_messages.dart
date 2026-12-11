@@ -1,5 +1,4 @@
 class AuthErrorMessages {
-
   AuthErrorMessages({
     this.userNotFoundMessage,
     this.generalErrorMessage,

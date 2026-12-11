@@ -37,13 +37,10 @@ class ProductsCubit extends Cubit<ProductsState> {
   Future<void> getHomeProducts() async {
     emit(ProductsLoading());
     final result = await productsRepo.getProducts();
-    final products = result.fold<List<ProductEntity>?>(
-      (failure) {
-        emit(ProductsError(failure.message));
-        return null;
-      },
-      (products) => products,
-    );
+    final products = result.fold<List<ProductEntity>?>((failure) {
+      emit(ProductsError(failure.message));
+      return null;
+    }, (products) => products);
     if (products == null) return;
 
     final bestSellingResult = await productsRepo.getBestSellingProducts();

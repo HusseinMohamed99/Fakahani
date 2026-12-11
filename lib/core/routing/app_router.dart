@@ -54,57 +54,47 @@ class AppRouters {
 
       case Routes.loginView:
         return MaterialPageRoute(
-          builder:
-              (_) => BlocProvider(
-                create: (context) => SigninCubit(getIt<AuthRepo>()),
-                child: const SigninView(),
-              ),
+          builder: (_) => BlocProvider(
+            create: (context) => SigninCubit(getIt<AuthRepo>()),
+            child: const SigninView(),
+          ),
         );
       case Routes.forgotPasswordView:
         return MaterialPageRoute(
-          builder:
-              (_) => BlocProvider(
-                create: (context) => ForgetPasswordCubit(getIt<AuthRepo>()),
-                child: const ForgetPasswordView(),
-              ),
+          builder: (_) => BlocProvider(
+            create: (context) => ForgetPasswordCubit(getIt<AuthRepo>()),
+            child: const ForgetPasswordView(),
+          ),
         );
       case Routes.registerView:
         return MaterialPageRoute(
-          builder:
-              (_) => BlocProvider(
-                create: (context) => SignupCubit(getIt<AuthRepo>()),
-                child: const SignupView(),
-              ),
+          builder: (_) => BlocProvider(
+            create: (context) => SignupCubit(getIt<AuthRepo>()),
+            child: const SignupView(),
+          ),
         );
       case Routes.mainView:
         return MaterialPageRoute(
-          builder:
-              (_) => BlocProvider(
-                create: (context) => CartCubit(getIt<CartRepo>())..fetchCart(),
-                child: const MainView(),
-              ),
+          builder: (_) => BlocProvider(
+            create: (context) => CartCubit(getIt<CartRepo>())..fetchCart(),
+            child: const MainView(),
+          ),
         );
       case Routes.bestSellingView:
         return MaterialPageRoute(
-          builder:
-              (_) => BlocProvider(
-                create: (context) =>
-                    CartCubit(getIt<CartRepo>())..fetchCart(),
-                child: const BestSellingView(),
-              ),
+          builder: (_) => BlocProvider(
+            create: (context) => CartCubit(getIt<CartRepo>())..fetchCart(),
+            child: const BestSellingView(),
+          ),
         );
       case Routes.personalProfileView:
         return MaterialPageRoute(builder: (_) => const PersonalProfileView());
       case Routes.myOrderView:
         return MaterialPageRoute(
-          builder:
-              (_) => BlocProvider(
-                create:
-                    (_) =>
-                        getIt<OrderCubit>()
-                          ..watchUserOrders(getUser().uId),
-                child: const MyOrderView(),
-              ),
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<OrderCubit>()..watchUserOrders(getUser().uId),
+            child: const MyOrderView(),
+          ),
         );
       case Routes.orderDetailsView:
         final order = arguments;
@@ -114,55 +104,42 @@ class AppRouters {
           );
         }
         return MaterialPageRoute(
-          builder:
-              (_) => BlocProvider(
-                create:
-                    (_) =>
-                        getIt<OrderCubit>()
-                          ..watchUserOrders(getUser().uId),
-                child: OrderDetailsView(order: order),
-              ),
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<OrderCubit>()..watchUserOrders(getUser().uId),
+            child: OrderDetailsView(order: order),
+          ),
         );
       case Routes.myWishlistView:
         return MaterialPageRoute(
-          builder:
-              (_) => MultiBlocProvider(
-                providers: [
-                  BlocProvider(
-                    create: (context) =>
-                        getIt<ProductsCubit>()..fetchWishlist(),
-                  ),
-                  BlocProvider(
-                    create: (context) =>
-                        CartCubit(getIt<CartRepo>())..fetchCart(),
-                  ),
-                ],
-                child: const MyWishlistView(),
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) => getIt<ProductsCubit>()..fetchWishlist(),
               ),
+              BlocProvider(
+                create: (context) => CartCubit(getIt<CartRepo>())..fetchCart(),
+              ),
+            ],
+            child: const MyWishlistView(),
+          ),
         );
       case Routes.savedAddressesView:
-        return MaterialPageRoute(
-          builder: (_) => const SavedAddressesView(),
-        );
+        return MaterialPageRoute(builder: (_) => const SavedAddressesView());
       case Routes.aboutUsView:
         return MaterialPageRoute(builder: (_) => const AboutUsView());
       case Routes.productDetailsView:
         return MaterialPageRoute(
-          builder:
-              (_) => MultiBlocProvider(
-                providers: [
-                  BlocProvider(
-                    create: (context) =>
-                        CartCubit(getIt<CartRepo>())..fetchCart(),
-                  ),
-                  BlocProvider(
-                    create: (context) => getIt<ProductsCubit>(),
-                  ),
-                ],
-                child: ProductsDetailsView(
-                  productEntity: arguments as ProductEntity,
-                ),
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) => CartCubit(getIt<CartRepo>())..fetchCart(),
               ),
+              BlocProvider(create: (context) => getIt<ProductsCubit>()),
+            ],
+            child: ProductsDetailsView(
+              productEntity: arguments as ProductEntity,
+            ),
+          ),
         );
       case Routes.notificationView:
         return MaterialPageRoute(
@@ -178,69 +155,54 @@ class AppRouters {
         );
       case Routes.weeklyBasketView:
         return MaterialPageRoute(
-          builder:
-              (_) => MultiBlocProvider(
-                providers: [
-                  BlocProvider(
-                    create: (context) =>
-                        getIt<ProductsCubit>()..getHomeProducts(),
-                  ),
-                  BlocProvider(
-                    create: (context) =>
-                        CartCubit(getIt<CartRepo>())..fetchCart(),
-                  ),
-                ],
-                child: const WeeklyBasketView(),
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) => getIt<ProductsCubit>()..getHomeProducts(),
               ),
+              BlocProvider(
+                create: (context) => CartCubit(getIt<CartRepo>())..fetchCart(),
+              ),
+            ],
+            child: const WeeklyBasketView(),
+          ),
         );
       case Routes.cartView:
         return MaterialPageRoute(
-          builder:
-              (context) => BlocProvider(
-                create: (context) =>
-                    CartCubit(getIt<CartRepo>())..fetchCart(),
-                child: Scaffold(
-                  appBar: AppBar(
-                    title: Text(S.of(context).cart_title),
-                  ),
-                  body: const SafeArea(child: CartView()),
-                ),
-              ),
+          builder: (context) => BlocProvider(
+            create: (context) => CartCubit(getIt<CartRepo>())..fetchCart(),
+            child: Scaffold(
+              appBar: AppBar(title: Text(S.of(context).cart_title)),
+              body: const SafeArea(child: CartView()),
+            ),
+          ),
         );
       case Routes.checkoutView:
         return MaterialPageRoute(
-          builder:
-              (_) => BlocProvider(
-                create: (context) => OrderCubit(getIt<OrdersRepo>()),
-                child: CheckOutView(cartEntity: arguments as CartEntity),
-              ),
+          builder: (_) => BlocProvider(
+            create: (context) => OrderCubit(getIt<OrdersRepo>()),
+            child: CheckOutView(cartEntity: arguments as CartEntity),
+          ),
         );
       case Routes.reviewView:
         return MaterialPageRoute(
-          builder:
-              (_) => BlocProvider(
-                create: (context) => getIt<ProductsCubit>(),
-                child: ReviewView(productEntity: arguments as ProductEntity),
-              ),
+          builder: (_) => BlocProvider(
+            create: (context) => getIt<ProductsCubit>(),
+            child: ReviewView(productEntity: arguments as ProductEntity),
+          ),
         );
       case Routes.searchView:
         return MaterialPageRoute(
-          builder:
-              (_) => MultiBlocProvider(
-                providers: [
-                  BlocProvider(
-                    create: (context) => getIt<SearchCubit>(),
-                  ),
-                  BlocProvider(
-                    create: (context) =>
-                        CartCubit(getIt<CartRepo>())..fetchCart(),
-                  ),
-                  BlocProvider(
-                    create: (context) => getIt<ProductsCubit>(),
-                  ),
-                ],
-                child: const SearchPage(),
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (context) => getIt<SearchCubit>()),
+              BlocProvider(
+                create: (context) => CartCubit(getIt<CartRepo>())..fetchCart(),
               ),
+              BlocProvider(create: (context) => getIt<ProductsCubit>()),
+            ],
+            child: const SearchPage(),
+          ),
         );
       case Routes.adminView:
         // Route guard: AdminCubit.start re-checks the user
@@ -248,27 +210,23 @@ class AppRouters {
         // non-admins only see the denied state.
         final UserEntity? adminUser = tryGetUser();
         return MaterialPageRoute(
-          builder:
-              (_) => BlocProvider(
-                create:
-                    (_) =>
-                        getIt<AdminCubit>()..start(
-                          userId: adminUser?.uId ?? '',
-                          email: adminUser?.email,
-                          cachedIsAdmin: adminUser?.isAdmin ?? false,
-                        ),
-                child: const AdminView(),
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<AdminCubit>()
+              ..start(
+                userId: adminUser?.uId ?? '',
+                email: adminUser?.email,
+                cachedIsAdmin: adminUser?.isAdmin ?? false,
               ),
+            child: const AdminView(),
+          ),
         );
       case Routes.profileView:
         return MaterialPageRoute(
-          builder:
-              (_) => BlocProvider(
-                create:
-                    (context) =>
-                        getIt<ProfileCubit>()..getUserProfile(getUser().uId),
-                child: const PersonalProfileView(),
-              ),
+          builder: (_) => BlocProvider(
+            create: (context) =>
+                getIt<ProfileCubit>()..getUserProfile(getUser().uId),
+            child: const PersonalProfileView(),
+          ),
         );
     }
 

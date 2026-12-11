@@ -29,16 +29,16 @@ class CachingNotificationsReadStore implements NotificationsReadStore {
     // Keep the list bounded: only the most recent ids matter,
     // older orders no longer surface as notifications.
     final trimmed = ids.toList();
-    final kept =
-        trimmed.length > 200 ? trimmed.sublist(trimmed.length - 200) : trimmed;
+    final kept = trimmed.length > 200
+        ? trimmed.sublist(trimmed.length - 200)
+        : trimmed;
     await CachingHelper.setData(SharedPrefKeys.readNotificationIds, kept);
   }
 }
 
 /// In-memory store for tests.
 class MemoryNotificationsReadStore implements NotificationsReadStore {
-  MemoryNotificationsReadStore([Set<String>? initial])
-      : _ids = {...?initial};
+  MemoryNotificationsReadStore([Set<String>? initial]) : _ids = {...?initial};
 
   Set<String> _ids;
 

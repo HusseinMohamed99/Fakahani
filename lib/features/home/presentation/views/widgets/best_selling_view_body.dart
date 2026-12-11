@@ -23,8 +23,7 @@ class BestSellingViewBody extends StatelessWidget {
     final localization = context.localization;
     return BlocProvider(
       create: (context) =>
-          ProductsCubit(getIt.get<ProductsRepo>())
-            ..getBestSellingProducts(),
+          ProductsCubit(getIt.get<ProductsRepo>())..getBestSellingProducts(),
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.pageHorizontal,
@@ -33,9 +32,7 @@ class BestSellingViewBody extends StatelessWidget {
         child: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
-              child: CustomPrimaryAppBar(
-                title: localization.best_selling,
-              ),
+              child: CustomPrimaryAppBar(title: localization.best_selling),
             ),
             const SliverToBoxAdapter(child: Gaps.h16),
             SliverToBoxAdapter(
@@ -64,8 +61,8 @@ class BestSellingViewBody extends StatelessWidget {
                     child: offline
                         ? AppStateView.offline(
                             title: localization.something_went_wrong,
-                            message: localization
-                                .network_request_failed_message,
+                            message:
+                                localization.network_request_failed_message,
                             actionLabel: localization.retry,
                             onAction: () => context
                                 .read<ProductsCubit>()

@@ -34,7 +34,7 @@ class CachingHelperKeyValueStore implements CheckoutKeyValueStore {
 /// them to the user document for cross-device use.
 class SavedAddressesStore {
   SavedAddressesStore([CheckoutKeyValueStore? store])
-      : _store = store ?? const CachingHelperKeyValueStore();
+    : _store = store ?? const CachingHelperKeyValueStore();
 
   final CheckoutKeyValueStore _store;
 
@@ -124,7 +124,7 @@ class SavedAddressesStore {
 /// (when still bookable) on the next checkout.
 class DeliverySlotStore {
   DeliverySlotStore([CheckoutKeyValueStore? store])
-      : _store = store ?? const CachingHelperKeyValueStore();
+    : _store = store ?? const CachingHelperKeyValueStore();
 
   final CheckoutKeyValueStore _store;
 

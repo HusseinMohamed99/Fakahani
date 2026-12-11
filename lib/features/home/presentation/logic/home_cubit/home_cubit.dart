@@ -7,11 +7,9 @@ import 'package:fakahani/core/networking/firebase/firebase_auth_services.dart';
 import 'package:fakahani/features/home/presentation/logic/home_cubit/home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
-  HomeCubit(
-    this.firebaseAuthServices, {
-    DatabaseServices? databaseServices,
-  })  : _databaseServices = databaseServices,
-        super(HomeInitial());
+  HomeCubit(this.firebaseAuthServices, {DatabaseServices? databaseServices})
+    : _databaseServices = databaseServices,
+      super(HomeInitial());
   final FirebaseAuthServices firebaseAuthServices;
   final DatabaseServices? _databaseServices;
 
@@ -44,13 +42,14 @@ class HomeCubit extends Cubit<HomeState> {
     }
     if (!isClosed) emit(HomeLoading());
     try {
-      final userId =
-          firebaseAuthServices.currentUserId ?? tryGetUserId();
+      final userId = firebaseAuthServices.currentUserId ?? tryGetUserId();
       final db = _databaseServices;
       if (userId != null &&
           userId.isNotEmpty &&
           db is TransactionalDatabaseServices) {
-        await (db as TransactionalDatabaseServices).deleteUserDocumentTree(userId);
+        await (db as TransactionalDatabaseServices).deleteUserDocumentTree(
+          userId,
+        );
       }
       await firebaseAuthServices.deleteUserAccount();
       await CachingHelper.removeData(SharedPrefKeys.userData);

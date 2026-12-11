@@ -133,16 +133,16 @@ class _CounterButton extends StatelessWidget {
       button: true,
       label: label,
       child: Material(
-      color: colors.primaryContainer,
-      borderRadius: BorderRadius.circular(AppRadius.md),
-      child: InkWell(
-        onTap: onPressed,
+        color: colors.primaryContainer,
         borderRadius: BorderRadius.circular(AppRadius.md),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xs),
-          child: Icon(icon, size: 20, color: colors.onPrimaryContainer),
+        child: InkWell(
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.xs),
+            child: Icon(icon, size: 20, color: colors.onPrimaryContainer),
+          ),
         ),
-      ),
       ),
     );
   }

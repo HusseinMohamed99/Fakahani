@@ -10,4 +10,5 @@ class ForgetPasswordError extends ForgetPasswordState {
   ForgetPasswordError(this.error);
   final String error;
 }
+
 class ForgetPasswordValidationFailed extends ForgetPasswordState {}

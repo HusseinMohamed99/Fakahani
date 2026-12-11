@@ -36,8 +36,7 @@ class MyWishlistViewBody extends StatelessWidget {
                       title: localization.favorites,
                       message: localization.no_products_yet,
                       actionLabel: localization.shop_now,
-                      onAction: () =>
-                          context.pushNamed(Routes.bestSellingView),
+                      onAction: () => context.pushNamed(Routes.bestSellingView),
                     ),
                   );
                 }
@@ -52,20 +51,17 @@ class MyWishlistViewBody extends StatelessWidget {
                   child: offline
                       ? AppStateView.offline(
                           title: localization.something_went_wrong,
-                          message: localization
-                              .network_request_failed_message,
+                          message: localization.network_request_failed_message,
                           actionLabel: localization.retry,
-                          onAction: () => context
-                              .read<ProductsCubit>()
-                              .fetchWishlist(),
+                          onAction: () =>
+                              context.read<ProductsCubit>().fetchWishlist(),
                         )
                       : AppStateView.error(
                           title: localization.something_went_wrong,
                           message: localization.general_error,
                           actionLabel: localization.retry,
-                          onAction: () => context
-                              .read<ProductsCubit>()
-                              .fetchWishlist(),
+                          onAction: () =>
+                              context.read<ProductsCubit>().fetchWishlist(),
                         ),
                 );
               }

@@ -28,10 +28,12 @@ class _AdminProductsTabState extends State<AdminProductsTab> {
     final localization = context.localization;
     final List<ProductEntity> visible = widget.products
         .where(
-          (ProductEntity product) => anySearchFieldMatches(
-            [product.name, product.nameAr, product.nameEn, product.code],
-            _query,
-          ),
+          (ProductEntity product) => anySearchFieldMatches([
+            product.name,
+            product.nameAr,
+            product.nameEn,
+            product.code,
+          ], _query),
         )
         .toList();
     return Column(
@@ -154,10 +156,7 @@ class _AdminProductsTabState extends State<AdminProductsTab> {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
-            Text(
-              localization.admin_empty_guided,
-              textAlign: TextAlign.center,
-            ),
+            Text(localization.admin_empty_guided, textAlign: TextAlign.center),
           ],
         ),
       ),
@@ -288,9 +287,21 @@ class _ProductFormDialogState extends State<_ProductFormDialog> {
   @override
   void dispose() {
     for (final TextEditingController controller in <TextEditingController>[
-      _name, _nameAr, _nameEn, _code, _price, _imageUrl, _stock,
-      _description, _pricePerKg, _pricePerPiece, _offerPrice,
-      _offerEnds, _harvestDate, _originAr, _originEn,
+      _name,
+      _nameAr,
+      _nameEn,
+      _code,
+      _price,
+      _imageUrl,
+      _stock,
+      _description,
+      _pricePerKg,
+      _pricePerPiece,
+      _offerPrice,
+      _offerEnds,
+      _harvestDate,
+      _originAr,
+      _originEn,
     ]) {
       controller.dispose();
     }
@@ -369,9 +380,7 @@ class _ProductFormDialogState extends State<_ProductFormDialog> {
   @override
   Widget build(BuildContext context) {
     final localization = context.localization;
-    const TextInputType number = TextInputType.numberWithOptions(
-      decimal: true,
-    );
+    const TextInputType number = TextInputType.numberWithOptions(decimal: true);
     return AlertDialog(
       title: Text(
         widget.existing == null
@@ -461,8 +470,7 @@ class _ProductFormDialogState extends State<_ProductFormDialog> {
               SwitchListTile(
                 title: Text(localization.admin_featured),
                 value: _featured,
-                onChanged: (bool value) =>
-                    setState(() => _featured = value),
+                onChanged: (bool value) => setState(() => _featured = value),
               ),
               SwitchListTile(
                 title: Text(localization.admin_organic),
@@ -472,15 +480,12 @@ class _ProductFormDialogState extends State<_ProductFormDialog> {
               SwitchListTile(
                 title: Text(localization.admin_seasonal_offer),
                 value: _seasonal,
-                onChanged: (bool value) =>
-                    setState(() => _seasonal = value),
+                onChanged: (bool value) => setState(() => _seasonal = value),
               ),
               if (_error != null)
                 Text(
                   _error!,
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.error,
-                  ),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
             ],
           ),

@@ -9,8 +9,7 @@ class ReviewEntity {
       image: map['image']?.toString() ?? '',
       ratting: (map['ratting'] as num?) ?? 0,
       date: map['date']?.toString() ?? '',
-      reviewDescription:
-          map['reviewDescription']?.toString() ?? '',
+      reviewDescription: map['reviewDescription']?.toString() ?? '',
       photoUrl: parseOptionalString(map['photoUrl']),
       orderId: parseOptionalString(map['orderId']),
     );
@@ -44,15 +43,15 @@ class ReviewEntity {
   final String? orderId;
 
   ReviewModel toModel() => ReviewModel(
-        id: id,
-        name: name,
-        image: image,
-        ratting: ratting,
-        date: date,
-        reviewDescription: reviewDescription,
-        photoUrl: photoUrl,
-        orderId: orderId,
-      );
+    id: id,
+    name: name,
+    image: image,
+    ratting: ratting,
+    date: date,
+    reviewDescription: reviewDescription,
+    photoUrl: photoUrl,
+    orderId: orderId,
+  );
 
   Map<String, dynamic> toMap() {
     return {
@@ -70,7 +69,9 @@ class ReviewEntity {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is ReviewEntity && runtimeType == other.runtimeType && id == other.id;
+      other is ReviewEntity &&
+          runtimeType == other.runtimeType &&
+          id == other.id;
 
   @override
   int get hashCode => id.hashCode;

@@ -202,7 +202,7 @@ class AuthRepoImpl extends AuthRepo {
     try {
       // تحقق من تنفيذ عملية إعادة تعيين كلمة المرور
       await firebaseAuthServices.forgetPassword(email: email);
-      
+
       return const Right(
         'تم إرسال رمز التحقق',
       ); // لأن عملية إعادة تعيين كلمة المرور لا ترجع أي قيمة

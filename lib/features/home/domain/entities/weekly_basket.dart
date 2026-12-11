@@ -11,10 +11,7 @@ import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 /// invented discount.
 
 class BasketItemSpec {
-  const BasketItemSpec({
-    required this.productCode,
-    this.quantity = 1,
-  });
+  const BasketItemSpec({required this.productCode, this.quantity = 1});
 
   final String productCode;
   final int quantity;
@@ -40,18 +37,14 @@ class WeeklyBasket {
     if (rawItems is List) {
       for (final raw in rawItems) {
         if (raw is! Map) continue;
-        final code = parseOptionalString(
-          raw['productCode'] ?? raw['code'],
-        );
+        final code = parseOptionalString(raw['productCode'] ?? raw['code']);
         if (code == null) continue;
         final quantity =
             (raw['quantity'] as num?)?.toInt() ??
             (raw['qty'] as num?)?.toInt() ??
             1;
         if (quantity <= 0) continue;
-        items.add(
-          BasketItemSpec(productCode: code, quantity: quantity),
-        );
+        items.add(BasketItemSpec(productCode: code, quantity: quantity));
       }
     }
     return WeeklyBasket(
@@ -81,11 +74,11 @@ class WeeklyBasket {
   final bool isFallback;
 
   String? nameFor({required bool isArabic}) => localizedOptional(
-        isArabic: isArabic,
-        arabic: nameAr,
-        english: nameEn,
-        shared: name,
-      );
+    isArabic: isArabic,
+    arabic: nameAr,
+    english: nameEn,
+    shared: name,
+  );
 }
 
 /// A basket resolved against the live catalogue.
@@ -107,15 +100,13 @@ class ResolvedBasket {
 
   bool get isEmpty => lines.isEmpty;
 
-  int get totalQuantity =>
-      lines.fold(0, (sum, line) => sum + line.quantity);
+  int get totalQuantity => lines.fold(0, (sum, line) => sum + line.quantity);
 
   /// Sum of the real (effective) product prices.
   double get itemsTotal => lines.fold(
-        0,
-        (sum, line) =>
-            sum + effectivePrice(line.product) * line.quantity,
-      );
+    0,
+    (sum, line) => sum + effectivePrice(line.product) * line.quantity,
+  );
 }
 
 /// Matches basket item codes to catalogue products.
@@ -134,11 +125,7 @@ ResolvedBasket resolveBasket(
       lines.add((product: product, quantity: spec.quantity));
     }
   }
-  return ResolvedBasket(
-    basket: basket,
-    lines: lines,
-    missingCodes: missing,
-  );
+  return ResolvedBasket(basket: basket, lines: lines, missingCodes: missing);
 }
 
 /// Fallback basket composed from real data: best-selling
@@ -194,10 +181,7 @@ List<ResolvedBasket> basketsToShow({
 }
 
 class BasketMergeResult {
-  const BasketMergeResult({
-    required this.cart,
-    required this.addedQuantity,
-  });
+  const BasketMergeResult({required this.cart, required this.addedQuantity});
 
   final CartEntity cart;
   final int addedQuantity;
@@ -218,10 +202,7 @@ BasketMergeResult mergeBasketIntoCart({
   for (final line in basket.lines) {
     // Stock-capped: report only what actually entered.
     added += cart.addCartItem(
-      CartItemEntity(
-        productEntity: line.product,
-        quantity: line.quantity,
-      ),
+      CartItemEntity(productEntity: line.product, quantity: line.quantity),
     );
   }
   return BasketMergeResult(cart: cart, addedQuantity: added);

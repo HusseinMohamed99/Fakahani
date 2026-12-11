@@ -39,13 +39,10 @@ Future<void> main() async {
     await _bootstrap();
     return;
   }
-  await SentryFlutter.init(
-    (SentryFlutterOptions options) {
-      options.dsn = sentryDsn;
-      options.environment = sentryEnvironment;
-    },
-    appRunner: _bootstrap,
-  );
+  await SentryFlutter.init((SentryFlutterOptions options) {
+    options.dsn = sentryDsn;
+    options.environment = sentryEnvironment;
+  }, appRunner: _bootstrap);
 }
 
 Future<void> _bootstrap() async {
@@ -70,9 +67,7 @@ Future<void> initServices() async {
   // listener. Permission is NOT requested here — only after
   // the user opts in (settings toggle / notifications prompt).
   // Guarded inside the service; never blocks startup.
-  FirebaseMessaging.onBackgroundMessage(
-    firebaseMessagingBackgroundHandler,
-  );
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
   // باقي الخدمات
   await setupGetIt();
@@ -94,13 +89,13 @@ Future<void> initGoogleSignIn() async {
   await signIn.initialize(
     // iOS/macOS: استخدم iOS CLIENT_ID من GoogleService-Info.plist (أو من --dart-define)
     clientId: Platform.isIOS && AppConfig.iosClientId.isNotEmpty
-          ? AppConfig.iosClientId
-          : null,
+        ? AppConfig.iosClientId
+        : null,
 
     // Android: مطلوب Web OAuth Client ID كـ serverClientId (من Google Cloud Console)
     serverClientId: Platform.isAndroid && AppConfig.webClientId.isNotEmpty
-          ? AppConfig.webClientId
-          : null,
+        ? AppConfig.webClientId
+        : null,
   );
 
   // (اختياري) محاولة تسجيل صامت لتحسين تجربة المستخدم

@@ -37,37 +37,34 @@ class FeaturedItem extends StatelessWidget {
               Container(
                 width: context.width * .5,
                 decoration: BoxDecoration(
-                    image: DecorationImage(
-                  image: svg.Svg(const $AssetsImagesGen().shapeFeatureItem),
-                  fit: BoxFit.fill,
-                )),
+                  image: DecorationImage(
+                    image: svg.Svg(const $AssetsImagesGen().shapeFeatureItem),
+                    fit: BoxFit.fill,
+                  ),
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     verticalSpacing(kPaddingDefaultVertical),
                     Text(
                       'عروض العيد',
-                      style:
-                          TextStyleManager.regular13(context: context).copyWith(
-                        color: ColorManager.pureWhite,
-                      ),
+                      style: TextStyleManager.regular13(
+                        context: context,
+                      ).copyWith(color: ColorManager.pureWhite),
                     ),
                     const Spacer(),
                     Text(
                       'خصم 25%',
-                      style: TextStyleManager.bold19(context: context).copyWith(
-                        color: ColorManager.pureWhite,
-                      ),
+                      style: TextStyleManager.bold19(
+                        context: context,
+                      ).copyWith(color: ColorManager.pureWhite),
                     ),
                     verticalSpacing(7),
-                    FeaturedItemButton(
-                      text: 'تسوق الان',
-                      onPressed: () {},
-                    ),
+                    FeaturedItemButton(text: 'تسوق الان', onPressed: () {}),
                     verticalSpacing(kPaddingButtonBottom),
                   ],
                 ).onlyPadding(rightPadding: kPaddingDefaultHorizontal),
-              )
+              ),
             ],
           ),
         ),

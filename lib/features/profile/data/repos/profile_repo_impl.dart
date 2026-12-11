@@ -10,18 +10,19 @@ class ProfileRepoImpl implements ProfileRepo {
   ProfileRepoImpl(this.databaseServices);
   final DatabaseServices databaseServices;
 
-@override
-Future<UserEntity> getProfile(String userId) async {
-  final data = await databaseServices.getData(
-    path: FirebaseEndpoints.usersCollection,
-    documentID: userId,
-  );
+  @override
+  Future<UserEntity> getProfile(String userId) async {
+    final data = await databaseServices.getData(
+      path: FirebaseEndpoints.usersCollection,
+      documentID: userId,
+    );
 
-  if (data == null) {
-    throw Exception('User not found for id: $userId');
+    if (data == null) {
+      throw Exception('User not found for id: $userId');
+    }
+
+    return UserModel.fromJson(data);
   }
-
- return UserModel.fromJson(data);}
 
   @override
   Future<void> updateProfile(UserEntity user) async {

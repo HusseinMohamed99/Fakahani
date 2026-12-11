@@ -10,7 +10,7 @@ class AppLogs {
     return '${now.minute}:${now.second}:${now.millisecond}';
   }
 
-//*Success
+  //*Success
   static void successLog(String message, [String tag = 'Success']) {
     if (kDebugMode) {
       log(
@@ -20,7 +20,7 @@ class AppLogs {
     }
   }
 
-//*debug
+  //*debug
   static void debugLog(String message, [String tag = 'Debug']) {
     if (kDebugMode) {
       log(
@@ -31,7 +31,7 @@ class AppLogs {
     }
   }
 
-//*info
+  //*info
   static void infoLog(String message, [String tag = 'Info']) {
     if (kDebugMode) {
       log(

@@ -28,85 +28,88 @@ class ProfileViewBody extends StatelessWidget {
     return Column(
       children: [
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const AvatarImageWidget(),
-              Text(
-                context.localization.general,
-                style: TextStyleManager.semiBold13(context: context),
-              ).onlyPadding(bottomPadding: kPaddingDefaultVertical.h),
-              Expanded(
-                child: CustomScrollView(
-                  slivers: [
-                    const GeneralSettingListView(),
-                    SliverToBoxAdapter(
-                      child: Text(
-                        context.localization.help,
-                        style: TextStyleManager.semiBold13(context: context),
-                      ).vPadding(kPaddingDefaultVertical.h),
-                    ),
-                    SliverToBoxAdapter(
-                      child: GestureDetector(
-                        onTap: () {
-                          context.pushNamed(Routes.aboutUsView);
-                        },
-                        child: Card(
-                          margin: EdgeInsets.only(
-                            bottom: kPaddingDefaultVertical.h,
-                          ),
-                          color: ColorManager.lighterBackground,
-                          elevation: 2,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                              kBorderRadiusDefault,
+          child:
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const AvatarImageWidget(),
+                  Text(
+                    context.localization.general,
+                    style: TextStyleManager.semiBold13(context: context),
+                  ).onlyPadding(bottomPadding: kPaddingDefaultVertical.h),
+                  Expanded(
+                    child: CustomScrollView(
+                      slivers: [
+                        const GeneralSettingListView(),
+                        SliverToBoxAdapter(
+                          child: Text(
+                            context.localization.help,
+                            style: TextStyleManager.semiBold13(
+                              context: context,
                             ),
-                          ),
-                          child: ListTile(
-                            leading: SvgPicture.asset(
-                              Assets.images.infoCircle,
-                            ),
-                            title: Text(
-                              context.localization.about_us,
-                              style: TextStyleManager.semiBold13(
-                                context: context,
+                          ).vPadding(kPaddingDefaultVertical.h),
+                        ),
+                        SliverToBoxAdapter(
+                          child: GestureDetector(
+                            onTap: () {
+                              context.pushNamed(Routes.aboutUsView);
+                            },
+                            child: Card(
+                              margin: EdgeInsets.only(
+                                bottom: kPaddingDefaultVertical.h,
+                              ),
+                              color: ColorManager.lighterBackground,
+                              elevation: 2,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                  kBorderRadiusDefault,
+                                ),
+                              ),
+                              child: ListTile(
+                                leading: SvgPicture.asset(
+                                  Assets.images.infoCircle,
+                                ),
+                                title: Text(
+                                  context.localization.about_us,
+                                  style: TextStyleManager.semiBold13(
+                                    context: context,
+                                  ),
+                                ),
+                                trailing: const Icon(Icons.arrow_forward_ios),
                               ),
                             ),
-                            trailing: const Icon(Icons.arrow_forward_ios),
                           ),
                         ),
-                      ),
+                        SliverToBoxAdapter(
+                          child: DeleteAccountTile(
+                            onDeleteAccount: () async {
+                              final homeCubit = context.read<HomeCubit>();
+                              final deleted = await homeCubit.deleteAccount();
+                              if (!context.mounted) return deleted;
+                              if (deleted) {
+                                unawaited(
+                                  context.pushNamedAndRemoveUntil(
+                                    Routes.loginView,
+                                    predicate: (route) => false,
+                                  ),
+                                );
+                              } else {
+                                context.showSnackBar(
+                                  context.localization.delete_account_failed,
+                                );
+                              }
+                              return deleted;
+                            },
+                          ),
+                        ),
+                      ],
                     ),
-                    SliverToBoxAdapter(
-                      child: DeleteAccountTile(
-                        onDeleteAccount: () async {
-                          final homeCubit = context.read<HomeCubit>();
-                          final deleted = await homeCubit.deleteAccount();
-                          if (!context.mounted) return deleted;
-                          if (deleted) {
-                            unawaited(
-                              context.pushNamedAndRemoveUntil(
-                                Routes.loginView,
-                                predicate: (route) => false,
-                              ),
-                            );
-                          } else {
-                            context.showSnackBar(
-                              context.localization.delete_account_failed,
-                            );
-                          }
-                          return deleted;
-                        },
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
+              ).allPadding(
+                vPadding: kPaddingDefaultVertical.h,
+                hPadding: kPaddingDefaultHorizontal.w,
               ),
-            ],
-          ).allPadding(
-            vPadding: kPaddingDefaultVertical.h,
-            hPadding: kPaddingDefaultHorizontal.w,
-          ),
         ),
         GestureDetector(
           onTap: () {

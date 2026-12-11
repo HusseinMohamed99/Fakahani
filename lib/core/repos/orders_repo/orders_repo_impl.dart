@@ -154,9 +154,7 @@ class OrdersRepoImpl implements OrdersRepo {
   }
 
   @override
-  Future<Either<Failure, OrderPreviewEntity>> trackOrder(
-    String orderId,
-  ) async {
+  Future<Either<Failure, OrderPreviewEntity>> trackOrder(String orderId) async {
     try {
       final order = await _findOrder(orderId);
       if (order == null) {
@@ -243,9 +241,7 @@ class OrdersRepoImpl implements OrdersRepo {
       documentID: orderId,
     );
     if (data == null) return null;
-    return OrderPreviewModel.fromJson(
-      Map<String, dynamic>.from(data as Map),
-    );
+    return OrderPreviewModel.fromJson(Map<String, dynamic>.from(data as Map));
   }
 
   /// Returns a failure when the order may not be cancelled or

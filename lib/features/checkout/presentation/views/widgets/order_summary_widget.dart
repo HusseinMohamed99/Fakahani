@@ -41,8 +41,7 @@ class OrderSummaryWidget extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Column(
-                        crossAxisAlignment:
-                            CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             '${item.productEntity.name} '
@@ -54,10 +53,8 @@ class OrderSummaryWidget extends StatelessWidget {
                           Text(
                             '${ripenessLabel(context, item.ripeness)}'
                             ' · ${unitLabel(context, item.effectiveUnit)}',
-                            style: context.textStyles.bodySmall
-                                .copyWith(
-                              color: context
-                                  .colors.onSurfaceVariant,
+                            style: context.textStyles.bodySmall.copyWith(
+                              color: context.colors.onSurfaceVariant,
                             ),
                           ),
                         ],
@@ -145,9 +142,7 @@ class OrderSummaryWidget extends StatelessWidget {
       children: [
         Icon(icon, size: 20, color: context.colors.primary),
         Gaps.w8,
-        Expanded(
-          child: Text(label, style: context.textStyles.bodyMedium),
-        ),
+        Expanded(child: Text(label, style: context.textStyles.bodyMedium)),
         Text(
           value,
           style: context.textStyles.bodyMedium.copyWith(

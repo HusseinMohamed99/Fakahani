@@ -11,7 +11,8 @@ class GeneralSettingsWidget extends StatelessWidget {
     super.key,
     required this.title,
     required this.leadingIcon,
-    this.trailing, this.onPressed,
+    this.trailing,
+    this.onPressed,
   });
   final String title, leadingIcon;
   final Widget? trailing;

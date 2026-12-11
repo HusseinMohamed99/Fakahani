@@ -19,9 +19,7 @@ bool canReviewOrderProduct({
   if (orderId.trim().isEmpty || productCode.trim().isEmpty) {
     return false;
   }
-  return !reviewedKeys.contains(
-    reviewMarkerKey(orderId, productCode),
-  );
+  return !reviewedKeys.contains(reviewMarkerKey(orderId, productCode));
 }
 
 /// Distinct product codes of an order, in order, skipping

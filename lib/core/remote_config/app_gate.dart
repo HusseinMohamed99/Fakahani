@@ -76,10 +76,7 @@ class AppRemoteConfig {
     }
 
     return AppRemoteConfig(
-      latestVersion: stringValue(
-        RemoteConfigKeys.latestVersion,
-        appVersion,
-      ),
+      latestVersion: stringValue(RemoteConfigKeys.latestVersion, appVersion),
       minSupportedVersion: stringValue(
         RemoteConfigKeys.minSupportedVersion,
         appVersion,
@@ -110,10 +107,12 @@ class AppRemoteConfig {
   final double minOrderEgp;
 
   String maintenanceMessage({required bool isArabic}) {
-    final String primary =
-        isArabic ? maintenanceMessageAr : maintenanceMessageEn;
-    final String secondary =
-        isArabic ? maintenanceMessageEn : maintenanceMessageAr;
+    final String primary = isArabic
+        ? maintenanceMessageAr
+        : maintenanceMessageEn;
+    final String secondary = isArabic
+        ? maintenanceMessageEn
+        : maintenanceMessageAr;
     return primary.trim().isNotEmpty ? primary.trim() : secondary.trim();
   }
 }

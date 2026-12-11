@@ -86,9 +86,7 @@ bool productInCategory(ProductEntity product, ProductCategory category) {
 
 /// Count per category, for the chips row. Every category is
 /// present in the result, even when its count is zero.
-Map<ProductCategory, int> productCategoryCounts(
-  List<ProductEntity> products,
-) {
+Map<ProductCategory, int> productCategoryCounts(List<ProductEntity> products) {
   return {
     for (final category in ProductCategory.values)
       category: products.where((p) => productInCategory(p, category)).length,
@@ -129,10 +127,12 @@ List<ProductEntity> applyProductFilter(
     final product = products[i];
     if (!productInCategory(product, criteria.category)) continue;
     if (query.isNotEmpty &&
-        !anySearchFieldMatches(
-          [product.name, product.nameAr, product.nameEn, product.code],
-          query,
-        )) {
+        !anySearchFieldMatches([
+          product.name,
+          product.nameAr,
+          product.nameEn,
+          product.code,
+        ], query)) {
       continue;
     }
     if (criteria.minPrice != null && product.price < criteria.minPrice!) {
@@ -154,8 +154,8 @@ List<ProductEntity> applyProductFilter(
       ProductSort.priceDesc => b.$2.price.compareTo(a.$2.price),
       ProductSort.rating => b.$2.avgRating.compareTo(a.$2.avgRating),
       ProductSort.nameAsc => normalizeSearchText(
-          a.$2.name,
-        ).compareTo(normalizeSearchText(b.$2.name)),
+        a.$2.name,
+      ).compareTo(normalizeSearchText(b.$2.name)),
     };
     return result != 0 ? result : a.$1.compareTo(b.$1);
   }

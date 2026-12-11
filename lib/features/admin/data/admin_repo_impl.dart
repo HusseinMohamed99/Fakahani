@@ -30,8 +30,7 @@ class AdminRepoImpl implements AdminRepo {
         path: FirebaseEndpoints.usersCollection,
         documentID: userId,
       );
-      final bool? documentFlag =
-          data is Map ? data['isAdmin'] == true : null;
+      final bool? documentFlag = data is Map ? data['isAdmin'] == true : null;
       return isAdminUser(
         documentIsAdmin: documentFlag,
         documentReadable: data is Map,
@@ -59,18 +58,18 @@ class AdminRepoImpl implements AdminRepo {
         query: <String, dynamic>{},
       );
       if (data is! List) return right(const <ProductEntity>[]);
-      final List<ProductEntity> products = data
-          .whereType<Map<dynamic, dynamic>>()
-          .map(
-            (Map<dynamic, dynamic> e) => ProductModel.fromJson(
-              Map<String, dynamic>.from(e),
-            ).toEntity(),
-          )
-          .toList()
-        ..sort(
-          (ProductEntity a, ProductEntity b) =>
-              a.name.compareTo(b.name),
-        );
+      final List<ProductEntity> products =
+          data
+              .whereType<Map<dynamic, dynamic>>()
+              .map(
+                (Map<dynamic, dynamic> e) => ProductModel.fromJson(
+                  Map<String, dynamic>.from(e),
+                ).toEntity(),
+              )
+              .toList()
+            ..sort(
+              (ProductEntity a, ProductEntity b) => a.name.compareTo(b.name),
+            );
       return right(products);
     } catch (e) {
       return left(ServerFailure(e.toString()));
@@ -125,9 +124,7 @@ class AdminRepoImpl implements AdminRepo {
   }
 
   @override
-  Future<Either<Failure, void>> deleteProduct(
-    ProductEntity product,
-  ) async {
+  Future<Either<Failure, void>> deleteProduct(ProductEntity product) async {
     try {
       await databaseServices.deleteData(
         path: FirebaseEndpoints.getProducts,
@@ -147,17 +144,18 @@ class AdminRepoImpl implements AdminRepo {
         query: <String, dynamic>{},
       );
       if (data is! List) return right(const <OrderPreviewEntity>[]);
-      final List<OrderPreviewEntity> orders = data
-          .whereType<Map<dynamic, dynamic>>()
-          .map(
-            (Map<dynamic, dynamic> e) =>
-                OrderPreviewModel.fromJson(Map<String, dynamic>.from(e)),
-          )
-          .toList()
-        ..sort(
-          (OrderPreviewEntity a, OrderPreviewEntity b) =>
-              b.date.compareTo(a.date),
-        );
+      final List<OrderPreviewEntity> orders =
+          data
+              .whereType<Map<dynamic, dynamic>>()
+              .map(
+                (Map<dynamic, dynamic> e) =>
+                    OrderPreviewModel.fromJson(Map<String, dynamic>.from(e)),
+              )
+              .toList()
+            ..sort(
+              (OrderPreviewEntity a, OrderPreviewEntity b) =>
+                  b.date.compareTo(a.date),
+            );
       return right(orders);
     } catch (e) {
       return left(ServerFailure(e.toString()));
@@ -182,8 +180,9 @@ class AdminRepoImpl implements AdminRepo {
       if (docs.isEmpty) {
         return left(ServerFailure('Order not found: $orderId'));
       }
-      final OrderStatus current =
-          OrderStatus.parse(docs.first['status']?.toString());
+      final OrderStatus current = OrderStatus.parse(
+        docs.first['status']?.toString(),
+      );
       if (!current.canTransitionTo(next)) {
         return left(
           ServerFailure(
@@ -217,15 +216,16 @@ class AdminRepoImpl implements AdminRepo {
         query: <String, dynamic>{},
       );
       if (data is! List) return right(const <Coupon>[]);
-      final List<Coupon> coupons = data
-          .whereType<Map<dynamic, dynamic>>()
-          .map(
-            (Map<dynamic, dynamic> e) =>
-                Coupon.fromJson(Map<String, dynamic>.from(e)),
-          )
-          .where((Coupon coupon) => coupon.code.isNotEmpty)
-          .toList()
-        ..sort((Coupon a, Coupon b) => a.code.compareTo(b.code));
+      final List<Coupon> coupons =
+          data
+              .whereType<Map<dynamic, dynamic>>()
+              .map(
+                (Map<dynamic, dynamic> e) =>
+                    Coupon.fromJson(Map<String, dynamic>.from(e)),
+              )
+              .where((Coupon coupon) => coupon.code.isNotEmpty)
+              .toList()
+            ..sort((Coupon a, Coupon b) => a.code.compareTo(b.code));
       return right(coupons);
     } catch (e) {
       return left(ServerFailure(e.toString()));
@@ -244,8 +244,7 @@ class AdminRepoImpl implements AdminRepo {
           if (coupon.percentOff != null) 'percentOff': coupon.percentOff,
           if (coupon.fixedOff != null) 'fixedOff': coupon.fixedOff,
           'minSubtotal': coupon.minSubtotal,
-          if (coupon.maxDiscount != null)
-            'maxDiscount': coupon.maxDiscount,
+          if (coupon.maxDiscount != null) 'maxDiscount': coupon.maxDiscount,
           if (coupon.expiresAt != null)
             'expiresAt': coupon.expiresAt!.toIso8601String(),
           'active': coupon.active,

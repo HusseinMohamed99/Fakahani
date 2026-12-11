@@ -26,10 +26,14 @@ void main() {
     });
 
     test('lerp at t=0 and t=1 returns the endpoints', () {
-      expect(AppColors.light.lerp(AppColors.dark, 0).primary,
-          AppColors.light.primary);
-      expect(AppColors.light.lerp(AppColors.dark, 1).primary,
-          AppColors.dark.primary);
+      expect(
+        AppColors.light.lerp(AppColors.dark, 0).primary,
+        AppColors.light.primary,
+      );
+      expect(
+        AppColors.light.lerp(AppColors.dark, 1).primary,
+        AppColors.dark.primary,
+      );
     });
   });
 

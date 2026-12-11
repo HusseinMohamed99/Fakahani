@@ -4,10 +4,11 @@ import 'package:fakahani/features/home/presentation/views/widgets/in_active_bott
 import 'package:flutter/material.dart';
 
 class NavigationBarItem extends StatelessWidget {
-  const NavigationBarItem(
-      {super.key,
-      required this.isSelectedItem,
-      required this.bottomNavigationBarEntity});
+  const NavigationBarItem({
+    super.key,
+    required this.isSelectedItem,
+    required this.bottomNavigationBarEntity,
+  });
   final bool isSelectedItem;
   final BottomNavigationBarEntity bottomNavigationBarEntity;
   @override
@@ -22,7 +23,8 @@ class NavigationBarItem extends StatelessWidget {
               title: bottomNavigationBarEntity.title,
             )
           : InactiveNavigationItem(
-              icon: bottomNavigationBarEntity.inActiveIcon),
+              icon: bottomNavigationBarEntity.inActiveIcon,
+            ),
     );
   }
 }

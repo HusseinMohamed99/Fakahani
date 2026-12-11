@@ -3,7 +3,6 @@ import 'package:fakahani/features/checkout/domain/entities/paypal_payment_entity
 import 'package:fakahani/features/checkout/domain/entities/paypal_payment_entity/item_list.dart';
 
 class PaypalPaymentEntity {
-
   PaypalPaymentEntity({this.amount, this.description, this.itemList});
 
   factory PaypalPaymentEntity.fromEntity(OrderEntity entity) {
@@ -18,8 +17,8 @@ class PaypalPaymentEntity {
   ItemList? itemList;
 
   Map<String, dynamic> toJson() => {
-        'amount': amount?.toJson(),
-        'description': description,
-        'item_list': itemList?.toJson(),
-      };
+    'amount': amount?.toJson(),
+    'description': description,
+    'item_list': itemList?.toJson(),
+  };
 }

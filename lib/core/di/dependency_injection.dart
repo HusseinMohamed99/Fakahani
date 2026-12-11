@@ -50,9 +50,7 @@ Future<void> setupGetIt() async {
   getIt.registerSingleton<OrdersRepo>(
     OrdersRepoImpl(getIt<DatabaseServices>()),
   );
-  getIt.registerSingleton<AdminRepo>(
-    AdminRepoImpl(getIt<DatabaseServices>()),
-  );
+  getIt.registerSingleton<AdminRepo>(AdminRepoImpl(getIt<DatabaseServices>()));
   getIt.registerFactory(() => AdminCubit(getIt<AdminRepo>()));
   getIt.registerLazySingleton<SearchRepo>(() => SearchRepoImpl(getIt()));
   getIt.registerFactory(() => SearchCubit(getIt<SearchRepo>()));

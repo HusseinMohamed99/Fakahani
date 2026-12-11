@@ -39,9 +39,10 @@ class StorefrontProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localization = context.localization;
-    final offerLive = hasActiveOffer(product) &&
-        effectivePrice(product) < product.price;
-    final hasUnitData = product.unit != null ||
+    final offerLive =
+        hasActiveOffer(product) && effectivePrice(product) < product.price;
+    final hasUnitData =
+        product.unit != null ||
         product.pricePerKg != null ||
         product.pricePerPiece != null;
     return AppProductCard(
@@ -51,14 +52,13 @@ class StorefrontProductCard extends StatelessWidget {
           '${localization.egp}',
       originalPriceLabel: offerLive
           ? '${formatPriceValue(product.price)} '
-              '${localization.egp}'
+                '${localization.egp}'
           : null,
       imageUrl: product.imageURL,
       weightLabel: hasUnitData
           ? perUnitLabel(context, product.defaultUnit)
           : '${product.uintAmount} ${localization.grams}',
-      subtitleLabel:
-          subtitleOverride ?? harvestOriginLabel(context, product),
+      subtitleLabel: subtitleOverride ?? harvestOriginLabel(context, product),
       rating: product.ratingCount > 0 || product.avgRating > 0
           ? product.avgRating.toDouble()
           : null,

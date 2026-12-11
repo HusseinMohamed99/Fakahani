@@ -16,14 +16,12 @@ class RemoteConfigService {
   static final ValueNotifier<AppRemoteConfig> config =
       ValueNotifier<AppRemoteConfig>(const AppRemoteConfig());
 
-  static AppGateDecision get decision =>
-      appGateDecision(config: config.value);
+  static AppGateDecision get decision => appGateDecision(config: config.value);
 
   /// Fire-and-forget from main() after Firebase init.
   static Future<void> initialize() async {
     try {
-      final FirebaseRemoteConfig remoteConfig =
-          FirebaseRemoteConfig.instance;
+      final FirebaseRemoteConfig remoteConfig = FirebaseRemoteConfig.instance;
       await remoteConfig.setDefaults(remoteConfigDefaults);
       await remoteConfig.setConfigSettings(
         RemoteConfigSettings(

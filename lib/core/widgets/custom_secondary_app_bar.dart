@@ -5,14 +5,18 @@ import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-AppBar customSecondaryAppBar(BuildContext context,
-    {VoidCallback? onBackPress, required String title}) {
+AppBar customSecondaryAppBar(
+  BuildContext context, {
+  VoidCallback? onBackPress,
+  required String title,
+}) {
   return AppBar(
     backgroundColor: ColorManager.pureWhite,
     elevation: 0,
     centerTitle: true,
     leading: GestureDetector(
-      onTap: onBackPress ??
+      onTap:
+          onBackPress ??
           () {
             context.pop();
           },

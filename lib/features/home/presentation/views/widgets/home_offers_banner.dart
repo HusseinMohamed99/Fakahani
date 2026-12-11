@@ -53,10 +53,7 @@ class _OfferBannerCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
-          context.pushNamed(
-            Routes.productDetailsView,
-            arguments: product,
-          );
+          context.pushNamed(Routes.productDetailsView, arguments: product);
         },
         child: SizedBox(
           width: width.clamp(260, 420).toDouble(),
@@ -65,9 +62,9 @@ class _OfferBannerCard extends StatelessWidget {
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.lg,
-                      vertical: AppSpacing.md,
-                    ),
+                    horizontal: AppSpacing.lg,
+                    vertical: AppSpacing.md,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -79,8 +76,7 @@ class _OfferBannerCard extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: colors.accent,
-                          borderRadius:
-                              BorderRadius.circular(AppRadius.pill),
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
                         ),
                         child: Text(
                           localization.featured_offers,

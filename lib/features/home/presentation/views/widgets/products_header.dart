@@ -14,14 +14,15 @@ class ProductsHeader extends StatelessWidget {
         Text(
           'منتجاتنا',
           textAlign: TextAlign.right,
-          style: TextStyleManager.bold16(context: context).copyWith(
-            color: ColorManager.darkBlack,
-          ),
+          style: TextStyleManager.bold16(
+            context: context,
+          ).copyWith(color: ColorManager.darkBlack),
         ),
         const Spacer(),
         IconButton(
-            onPressed: () {},
-            icon: SvgPicture.asset(Assets.images.swapHorizontal))
+          onPressed: () {},
+          icon: SvgPicture.asset(Assets.images.swapHorizontal),
+        ),
       ],
     );
   }

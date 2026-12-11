@@ -43,7 +43,8 @@ class ProductInfoCardDiscription extends StatelessWidget {
               TextSpan(
                 children: [
                   TextSpan(
-                    text: '${productEntity.price.toString()} ${context.localization.egp}',
+                    text:
+                        '${productEntity.price.toString()} ${context.localization.egp}',
                     style: TextStyleManager.bold13(
                       context: context,
                     ).copyWith(color: ColorManager.vibrantOrange),

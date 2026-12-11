@@ -34,8 +34,7 @@ class LanguageSettingsTile extends StatelessWidget {
           tileKey: const ValueKey('language-settings-tile'),
           icon: Icons.language_rounded,
           title: localization.language,
-          trailingLabel:
-              isArabic ? localization.arabic : localization.english,
+          trailingLabel: isArabic ? localization.arabic : localization.english,
           onTap: () => _showLanguageSheet(context, preferences),
         );
       },
@@ -96,10 +95,7 @@ class ThemeSettingsTile extends StatelessWidget {
     );
   }
 
-  void _showThemeSheet(
-    BuildContext context,
-    AppPreferencesState preferences,
-  ) {
+  void _showThemeSheet(BuildContext context, AppPreferencesState preferences) {
     final localization = context.localization;
     final cubit = context.read<AppPreferencesCubit>();
     _showOptionsSheet(
@@ -355,8 +351,7 @@ class PushNotificationsTile extends StatefulWidget {
   final PushNotificationService? pushService;
 
   @override
-  State<PushNotificationsTile> createState() =>
-      _PushNotificationsTileState();
+  State<PushNotificationsTile> createState() => _PushNotificationsTileState();
 }
 
 class _PushNotificationsTileState extends State<PushNotificationsTile> {
@@ -386,9 +381,7 @@ class _PushNotificationsTileState extends State<PushNotificationsTile> {
         await push.setEnabled(false);
         await push.unregister();
         if (!mounted) return;
-        context.showSnackBar(
-          context.localization.notifications_disabled,
-        );
+        context.showSnackBar(context.localization.notifications_disabled);
       }
     } finally {
       if (mounted) setState(() => _isBusy = false);
@@ -409,10 +402,7 @@ class _PushNotificationsTileState extends State<PushNotificationsTile> {
       ),
       child: SwitchListTile(
         key: const ValueKey('push-notifications-tile'),
-        secondary: Icon(
-          Icons.notifications_outlined,
-          color: colors.primary,
-        ),
+        secondary: Icon(Icons.notifications_outlined, color: colors.primary),
         title: Text(
           localization.push_notifications,
           style: context.textStyles.bodyLarge.copyWith(

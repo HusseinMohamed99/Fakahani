@@ -28,10 +28,7 @@ class CustomSocialButton extends StatelessWidget {
           backgroundColor: ColorManager.softWhite,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(kBorderRadiusDefault).r,
-            side: BorderSide(
-              color: ColorManager.lighterGrey,
-              width: 1.w,
-            ),
+            side: BorderSide(color: ColorManager.lighterGrey, width: 1.w),
           ),
         ),
         onPressed: onPressed,
@@ -39,8 +36,11 @@ class CustomSocialButton extends StatelessWidget {
           visualDensity: const VisualDensity(
             vertical: VisualDensity.minimumDensity,
           ),
-          leading: SvgPicture.asset(icon,
-              width: kSizeSecondaryWidth.w, height: kSizeSecondaryHeight.h),
+          leading: SvgPicture.asset(
+            icon,
+            width: kSizeSecondaryWidth.w,
+            height: kSizeSecondaryHeight.h,
+          ),
           title: Text(
             title,
             textAlign: TextAlign.center,

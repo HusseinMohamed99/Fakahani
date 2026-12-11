@@ -72,11 +72,7 @@ class ProductsGridView extends StatelessWidget {
 /// Non-sliver twin of [ProductsGridView] for plain grids
 /// (search results). Same card wiring.
 class ProductsGrid extends StatelessWidget {
-  const ProductsGrid({
-    super.key,
-    required this.products,
-    this.onFavorite,
-  });
+  const ProductsGrid({super.key, required this.products, this.onFavorite});
 
   final List<ProductEntity> products;
 
@@ -127,4 +123,3 @@ class ProductsGrid extends StatelessWidget {
     );
   }
 }
-

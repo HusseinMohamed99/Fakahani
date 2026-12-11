@@ -24,15 +24,12 @@ class CartCheckoutButton extends StatelessWidget {
           label: isEmpty
               ? localization.checkout
               : '${localization.checkout} · '
-                  '${formatPriceValue(cart.totalWithDelivery)} '
-                  '${localization.egp}',
+                    '${formatPriceValue(cart.totalWithDelivery)} '
+                    '${localization.egp}',
           icon: Icons.shopping_cart_checkout_outlined,
           onPressed: isEmpty
               ? null
-              : () => context.pushNamed(
-                    Routes.checkoutView,
-                    arguments: cart,
-                  ),
+              : () => context.pushNamed(Routes.checkoutView, arguments: cart),
         );
       },
     );

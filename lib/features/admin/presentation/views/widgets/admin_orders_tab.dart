@@ -149,9 +149,7 @@ class _AdminOrdersTabState extends State<AdminOrdersTab> {
                         FilledButton.tonal(
                           onPressed: () =>
                               Navigator.of(dialogContext).pop(status),
-                          child: Text(
-                            adminStatusLabel(dialogContext, status),
-                          ),
+                          child: Text(adminStatusLabel(dialogContext, status)),
                         ),
                     ],
                   ),

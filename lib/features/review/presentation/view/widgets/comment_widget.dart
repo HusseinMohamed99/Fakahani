@@ -47,8 +47,8 @@ class _CommentWidgetState extends State<CommentWidget> {
           allowHalfRating: true,
           itemSize: 32,
           itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
-          itemBuilder:
-              (context, _) => const Icon(Icons.star, color: Colors.amber),
+          itemBuilder: (context, _) =>
+              const Icon(Icons.star, color: Colors.amber),
           onRatingUpdate: (newRating) {
             setState(() {
               rating = newRating;
@@ -59,9 +59,9 @@ class _CommentWidgetState extends State<CommentWidget> {
         isSubmitting
             ? const CircularProgressIndicator()
             : ElevatedButton(
-              onPressed: isSubmitting ? null : _submitReview,
-              child: const Text('أضف التقييم'),
-            ),
+                onPressed: isSubmitting ? null : _submitReview,
+                child: const Text('أضف التقييم'),
+              ),
       ],
     );
   }

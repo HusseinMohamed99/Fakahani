@@ -28,8 +28,7 @@ class NotificationsViewBody extends StatefulWidget {
   final PushNotificationService? pushService;
 
   @override
-  State<NotificationsViewBody> createState() =>
-      _NotificationsViewBodyState();
+  State<NotificationsViewBody> createState() => _NotificationsViewBodyState();
 }
 
 class _NotificationsViewBodyState extends State<NotificationsViewBody> {
@@ -45,8 +44,7 @@ class _NotificationsViewBodyState extends State<NotificationsViewBody> {
   void initState() {
     super.initState();
     final push = _push;
-    _promptVisible =
-        push != null && !push.isEnabled && !push.promptDismissed;
+    _promptVisible = push != null && !push.isEnabled && !push.promptDismissed;
   }
 
   Future<void> _enablePush() async {
@@ -118,10 +116,10 @@ class _NotificationsViewBodyState extends State<NotificationsViewBody> {
                         onPressed: state.unreadCount == 0
                             ? null
                             : () => unawaited(
-                                  context
-                                      .read<NotificationsCubit>()
-                                      .markAllRead(),
-                                ),
+                                context
+                                    .read<NotificationsCubit>()
+                                    .markAllRead(),
+                              ),
                         child: Text(localization.mark_all_read),
                       ),
                     ],
@@ -136,9 +134,9 @@ class _NotificationsViewBodyState extends State<NotificationsViewBody> {
                           notification: item,
                           onTap: () {
                             unawaited(
-                              context
-                                  .read<NotificationsCubit>()
-                                  .markRead(item.id),
+                              context.read<NotificationsCubit>().markRead(
+                                item.id,
+                              ),
                             );
                             context.pushNamed(
                               Routes.orderDetailsView,
@@ -183,8 +181,7 @@ class _PushPromptCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.notifications_active_outlined,
-                  color: colors.primary),
+              Icon(Icons.notifications_active_outlined, color: colors.primary),
               Gaps.w8,
               Expanded(
                 child: Text(

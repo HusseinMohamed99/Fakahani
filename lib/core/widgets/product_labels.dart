@@ -15,8 +15,7 @@ String ripenessLabel(BuildContext context, RipenessChoice choice) {
   final localization = context.localization;
   return switch (choice) {
     RipenessChoice.readyToEat => localization.ripeness_ready,
-    RipenessChoice.ripenAtHome =>
-      localization.ripeness_ripen_at_home,
+    RipenessChoice.ripenAtHome => localization.ripeness_ripen_at_home,
   };
 }
 
@@ -51,9 +50,7 @@ String? harvestOriginLabel(
   } else if (age == HarvestAge.yesterday) {
     parts.add(localization.harvested_yesterday);
   }
-  final origin = product.originFor(
-    isArabic: isArabicLocale(context),
-  );
+  final origin = product.originFor(isArabic: isArabicLocale(context));
   if (origin != null) parts.add(origin);
   return parts.isEmpty ? null : parts.join(' · ');
 }
@@ -69,10 +66,8 @@ String? offerCountdownLabel(
   if (parts == null) return null;
   final localization = context.localization;
   final segments = <String>[
-    if (parts.days > 0)
-      '${parts.days}${localization.countdown_days}',
-    if (parts.hours > 0)
-      '${parts.hours}${localization.countdown_hours}',
+    if (parts.days > 0) '${parts.days}${localization.countdown_days}',
+    if (parts.hours > 0) '${parts.hours}${localization.countdown_hours}',
     if (parts.days == 0 && parts.minutes > 0)
       '${parts.minutes}${localization.countdown_minutes}',
   ];
@@ -82,13 +77,8 @@ String? offerCountdownLabel(
 
 /// Ripeness tip: the product's stored tip when present, else
 /// the generic tip for its fruit family.
-String ripenessTipLabel(
-  BuildContext context,
-  ProductEntity product,
-) {
-  final stored = product.ripenessTipFor(
-    isArabic: isArabicLocale(context),
-  );
+String ripenessTipLabel(BuildContext context, ProductEntity product) {
+  final stored = product.ripenessTipFor(isArabic: isArabicLocale(context));
   if (stored != null) return stored;
   final localization = context.localization;
   return switch (fruitTipKindFor(product)) {
@@ -106,13 +96,8 @@ String ripenessTipLabel(
 }
 
 /// Storage tip: stored tip first, generic family tip else.
-String storageTipLabel(
-  BuildContext context,
-  ProductEntity product,
-) {
-  final stored = product.storageTipFor(
-    isArabic: isArabicLocale(context),
-  );
+String storageTipLabel(BuildContext context, ProductEntity product) {
+  final stored = product.storageTipFor(isArabic: isArabicLocale(context));
   if (stored != null) return stored;
   final localization = context.localization;
   return switch (fruitTipKindFor(product)) {

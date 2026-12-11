@@ -5,7 +5,6 @@ import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/features/search/domain/repos/search_repo.dart';
 
 class SearchRepoImpl implements SearchRepo {
-
   SearchRepoImpl(this.db, {this.collectionPath = 'products'});
   final DatabaseServices db;
   final String collectionPath;
@@ -17,24 +16,21 @@ class SearchRepoImpl implements SearchRepo {
   /// name, English name and code; inactive products hide.
   @override
   Future<List<ProductEntity>> searchProducts(String query) async {
-    final dynamic data = await db.getData(
-      path: collectionPath,
-      query: {},
-    );
+    final dynamic data = await db.getData(path: collectionPath, query: {});
     if (data is! List) return const [];
     return data
         .whereType<Map<dynamic, dynamic>>()
         .map(
-          (e) => ProductModel.fromJson(
-            Map<String, dynamic>.from(e),
-          ).toEntity(),
+          (e) => ProductModel.fromJson(Map<String, dynamic>.from(e)).toEntity(),
         )
         .where((product) => product.isActive)
         .where(
-          (product) => anySearchFieldMatches(
-            [product.name, product.nameAr, product.nameEn, product.code],
-            query,
-          ),
+          (product) => anySearchFieldMatches([
+            product.name,
+            product.nameAr,
+            product.nameEn,
+            product.code,
+          ], query),
         )
         .toList();
   }

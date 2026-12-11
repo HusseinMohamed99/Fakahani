@@ -74,9 +74,7 @@ class DeliverySlotSelector extends StatelessWidget {
               color: slot == selected ? colors.primary : colors.border,
             ),
             labelStyle: context.textStyles.labelLarge.copyWith(
-              color: slot == selected
-                  ? colors.onPrimary
-                  : colors.onSurface,
+              color: slot == selected ? colors.onPrimary : colors.onSurface,
             ),
             showCheckmark: false,
           ),

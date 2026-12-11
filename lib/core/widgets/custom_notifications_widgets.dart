@@ -45,8 +45,7 @@ class CustomNotificationsWidgets extends StatelessWidget {
         ),
       ),
     );
-    if (!isNotifications ||
-        !getIt.isRegistered<NotificationsCubit>()) {
+    if (!isNotifications || !getIt.isRegistered<NotificationsCubit>()) {
       return bell;
     }
     final cubit = getIt<NotificationsCubit>();

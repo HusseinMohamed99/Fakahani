@@ -47,10 +47,7 @@ void main() {
 
     test('passes a thrown AppError through with its kind', () async {
       final result = await safeCall<int>(
-        () async => throw const AppError(
-          'offline',
-          kind: AppErrorKind.network,
-        ),
+        () async => throw const AppError('offline', kind: AppErrorKind.network),
       );
       expect(result.errorOrNull?.kind, AppErrorKind.network);
       expect(result.errorOrNull?.message, 'offline');

@@ -47,9 +47,7 @@ class _SignupFormFieldState extends State<SignupFormField> {
         RegisterFullNameFormField(
           fullNameController: signupCubit.nameController,
         ),
-        RegisterEmailFormField(
-          emailController: signupCubit.emailController,
-        ),
+        RegisterEmailFormField(emailController: signupCubit.emailController),
         RegisterPasswordFormField(
           isPassword: isPassword,
           suffixIconOnTap: () {

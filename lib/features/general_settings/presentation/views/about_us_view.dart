@@ -9,7 +9,7 @@ class AboutUsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-       appBar: customSecondaryAppBar(
+      appBar: customSecondaryAppBar(
         context,
         title: context.localization.about_us,
       ),

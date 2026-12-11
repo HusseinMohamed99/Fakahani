@@ -15,14 +15,15 @@ enum RipenessChoice {
   String get storageValue => name;
 
   static RipenessChoice parse(Object? raw) {
-    final normalized =
-        (raw?.toString() ?? '').toLowerCase().replaceAll(
-              RegExp(r'[\s_\-]'),
-              '',
-            );
+    final normalized = (raw?.toString() ?? '').toLowerCase().replaceAll(
+      RegExp(r'[\s_\-]'),
+      '',
+    );
     return switch (normalized) {
-      'ripenathome' || 'ripen' || 'unripe' || 'green' =>
-        RipenessChoice.ripenAtHome,
+      'ripenathome' ||
+      'ripen' ||
+      'unripe' ||
+      'green' => RipenessChoice.ripenAtHome,
       _ => RipenessChoice.readyToEat,
     };
   }
@@ -38,13 +39,15 @@ enum ProductUnit {
   /// Tolerant parser: `kg`, `kilo`, `كيلو` -> [kg];
   /// `piece`, `pc`, `حبة`, `قطعة` -> [piece]; else null.
   static ProductUnit? parse(Object? raw) {
-    final normalized =
-        (raw?.toString() ?? '').trim().toLowerCase();
+    final normalized = (raw?.toString() ?? '').trim().toLowerCase();
     return switch (normalized) {
-      'kg' || 'kilo' || 'kilogram' || 'كيلو' || 'كجم' =>
-        ProductUnit.kg,
-      'piece' || 'pc' || 'pcs' || 'unit' || 'حبة' || 'قطعة' =>
-        ProductUnit.piece,
+      'kg' || 'kilo' || 'kilogram' || 'كيلو' || 'كجم' => ProductUnit.kg,
+      'piece' ||
+      'pc' ||
+      'pcs' ||
+      'unit' ||
+      'حبة' ||
+      'قطعة' => ProductUnit.piece,
       _ => null,
     };
   }
@@ -69,7 +72,8 @@ DateTime? parseOptionalDate(Object? raw) {
     final seconds = raw['seconds'] ?? raw['_seconds'];
     if (seconds is num) {
       final nanos = raw['nanoseconds'] ?? raw['_nanoseconds'];
-      final millis = seconds.toInt() * 1000 +
+      final millis =
+          seconds.toInt() * 1000 +
           (nanos is num ? nanos.toInt() ~/ 1000000 : 0);
       return DateTime.fromMillisecondsSinceEpoch(millis);
     }

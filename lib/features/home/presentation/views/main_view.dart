@@ -43,16 +43,16 @@ class _MainViewState extends State<MainView> {
         ),
         bottomNavigationBar: BlocBuilder<CartCubit, CartState>(
           builder: (context, state) {
-            final cartCount =
-                context.read<CartCubit>().cartEntity.cartItems.length;
+            final cartCount = context
+                .read<CartCubit>()
+                .cartEntity
+                .cartItems
+                .length;
             return AppFloatingBottomNav(
               selectedIndex: currentViewIndex,
               onItemTapped: _onItemTapped,
               items: [
-                AppNavItem(
-                  icon: Icons.home_rounded,
-                  label: localization.home,
-                ),
+                AppNavItem(icon: Icons.home_rounded, label: localization.home),
                 AppNavItem(
                   icon: Icons.shopping_bag_outlined,
                   label: localization.products,

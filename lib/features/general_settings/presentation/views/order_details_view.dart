@@ -179,14 +179,13 @@ class _OrderDetailsBody extends StatelessWidget {
                   label: order.couponCode == null
                       ? localization.coupon_discount
                       : '${localization.coupon_discount} '
-                          '(${order.couponCode})',
+                            '(${order.couponCode})',
                   value: '-${_money(context, order.couponDiscount)}',
                 ),
               if (order.pointsRedeemed > 0)
                 _BreakdownRow(
                   label: localization.loyalty_discount,
-                  value:
-                      '-${_money(context, order.pointsRedeemed.toDouble())}',
+                  value: '-${_money(context, order.pointsRedeemed.toDouble())}',
                 ),
               _BreakdownRow(
                 label: localization.delivery_fee,
@@ -291,8 +290,7 @@ class _OrderDetailsBody extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  if (order.giftMessage?.trim().isNotEmpty ==
-                      true) ...[
+                  if (order.giftMessage?.trim().isNotEmpty == true) ...[
                     Gaps.h4,
                     Text(
                       order.giftMessage!.trim(),
@@ -513,9 +511,7 @@ class _EditOrderSheetState extends State<_EditOrderSheet> {
                         setState(() => _isSaving = false);
                         if (done) {
                           context.pop();
-                          context.showSnackBar(
-                            localization.order_updated,
-                          );
+                          context.showSnackBar(localization.order_updated);
                         } else {
                           context.showSnackBar(
                             localization.order_update_failed,

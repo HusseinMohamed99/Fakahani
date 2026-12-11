@@ -46,8 +46,8 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     this._ordersRepo,
     this._readStore, {
     DatabaseServices? databaseServices,
-  })  : _databaseServices = databaseServices,
-        super(const NotificationsState());
+  }) : _databaseServices = databaseServices,
+       super(const NotificationsState());
 
   final OrdersRepo _ordersRepo;
   final NotificationsReadStore _readStore;
@@ -71,32 +71,34 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     _userId = userId;
     emit(state.copyWith(isLoading: true, clearError: true));
     _subscription?.cancel();
-    _subscription = _ordersRepo.watchUserOrders(userId).listen(
-      (orders) {
-        _orders = orders;
-        _persistEntries(orders);
-        if (!isClosed) {
-          emit(
-            NotificationsState(
-              items: NotificationDerivation.fromOrders(
-                orders,
-                _readStore.readIds(),
-              ),
-            ),
-          );
-        }
-      },
-      onError: (Object error) {
-        if (!isClosed) {
-          emit(
-            state.copyWith(
-              isLoading: false,
-              errorMessage: error.toString(),
-            ),
-          );
-        }
-      },
-    );
+    _subscription = _ordersRepo
+        .watchUserOrders(userId)
+        .listen(
+          (orders) {
+            _orders = orders;
+            _persistEntries(orders);
+            if (!isClosed) {
+              emit(
+                NotificationsState(
+                  items: NotificationDerivation.fromOrders(
+                    orders,
+                    _readStore.readIds(),
+                  ),
+                ),
+              );
+            }
+          },
+          onError: (Object error) {
+            if (!isClosed) {
+              emit(
+                state.copyWith(
+                  isLoading: false,
+                  errorMessage: error.toString(),
+                ),
+              );
+            }
+          },
+        );
   }
 
   /// Writes one in-app notification entry per order status
@@ -108,10 +110,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     final userId = _userId;
     if (db == null || userId == null || userId.isEmpty) return;
     for (final order in orders) {
-      final id = AppNotification.idFor(
-        order.orderId,
-        order.orderStatus,
-      );
+      final id = AppNotification.idFor(order.orderId, order.orderStatus);
       if (!_persistedIds.add(id)) continue;
       db
           .addData(

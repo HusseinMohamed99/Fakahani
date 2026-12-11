@@ -15,8 +15,11 @@ enum HarvestAge { today, yesterday }
 /// older, in the future, or absent.
 HarvestAge? harvestAge(DateTime? harvestDate, DateTime now) {
   if (harvestDate == null) return null;
-  final harvestDay =
-      DateTime(harvestDate.year, harvestDate.month, harvestDate.day);
+  final harvestDay = DateTime(
+    harvestDate.year,
+    harvestDate.month,
+    harvestDate.day,
+  );
   final today = DateTime(now.year, now.month, now.day);
   final difference = today.difference(harvestDay).inDays;
   return switch (difference) {
@@ -37,9 +40,7 @@ List<ProductEntity> harvestProducts(
   final fresh = products
       .where((p) => harvestAge(p.harvestDate, reference) != null)
       .toList();
-  fresh.sort(
-    (a, b) => b.harvestDate!.compareTo(a.harvestDate!),
-  );
+  fresh.sort((a, b) => b.harvestDate!.compareTo(a.harvestDate!));
   return fresh;
 }
 
@@ -53,9 +54,7 @@ bool hasActiveOffer(ProductEntity product, {DateTime? now}) {
     return false;
   }
   final offerPrice = product.offerPrice;
-  if (offerPrice != null &&
-      offerPrice > 0 &&
-      offerPrice < product.price) {
+  if (offerPrice != null && offerPrice > 0 && offerPrice < product.price) {
     return true;
   }
   return product.isSeasonalOffer;
@@ -127,10 +126,7 @@ class UnitPriceOption {
 /// unit price (or the declared unit) yields one option; with
 /// no unit data at all the historic behaviour stands: the
 /// regular/offer price per kg.
-List<UnitPriceOption> unitPriceOptions(
-  ProductEntity product, {
-  DateTime? now,
-}) {
+List<UnitPriceOption> unitPriceOptions(ProductEntity product, {DateTime? now}) {
   final options = <UnitPriceOption>[];
   final perKg = product.pricePerKg;
   final perPiece = product.pricePerPiece;
@@ -138,9 +134,7 @@ List<UnitPriceOption> unitPriceOptions(
     options.add(UnitPriceOption(unit: ProductUnit.kg, price: perKg));
   }
   if (perPiece != null && perPiece > 0) {
-    options.add(
-      UnitPriceOption(unit: ProductUnit.piece, price: perPiece),
-    );
+    options.add(UnitPriceOption(unit: ProductUnit.piece, price: perPiece));
   }
   if (options.isNotEmpty) return options;
   return [
@@ -153,11 +147,7 @@ List<UnitPriceOption> unitPriceOptions(
 
 /// Price for [unit] on [product], falling back to the
 /// effective price when that unit has no stored price.
-double priceForUnit(
-  ProductEntity product,
-  ProductUnit unit, {
-  DateTime? now,
-}) {
+double priceForUnit(ProductEntity product, ProductUnit unit, {DateTime? now}) {
   for (final option in unitPriceOptions(product, now: now)) {
     if (option.unit == unit) return option.price;
   }

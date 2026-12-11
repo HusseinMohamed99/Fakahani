@@ -1,4 +1,1 @@
-enum LanguageType {
-  english,
-  arabic,
-}
+enum LanguageType { english, arabic }

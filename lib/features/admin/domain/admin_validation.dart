@@ -168,9 +168,7 @@ List<BasketItemSpec>? parseBasketItems(String text) {
     if (match == null) return null;
     final int quantity = int.tryParse(match.group(2) ?? '1') ?? 0;
     if (quantity <= 0) return null;
-    items.add(
-      BasketItemSpec(productCode: match.group(1)!, quantity: quantity),
-    );
+    items.add(BasketItemSpec(productCode: match.group(1)!, quantity: quantity));
   }
   return items;
 }

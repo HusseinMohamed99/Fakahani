@@ -7,8 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class FeaturedItemButton extends StatelessWidget {
-  const FeaturedItemButton(
-      {super.key, required this.text, required this.onPressed});
+  const FeaturedItemButton({
+    super.key,
+    required this.text,
+    required this.onPressed,
+  });
   final String text;
   final VoidCallback onPressed;
   @override
@@ -28,9 +31,9 @@ class FeaturedItemButton extends StatelessWidget {
           child: Text(
             text,
             textAlign: TextAlign.center,
-            style: TextStyleManager.bold13(context: context).copyWith(
-              color: ColorManager.primaryGreen,
-            ),
+            style: TextStyleManager.bold13(
+              context: context,
+            ).copyWith(color: ColorManager.primaryGreen),
           ).hPadding(kPaddingTextButton),
         ),
       ),

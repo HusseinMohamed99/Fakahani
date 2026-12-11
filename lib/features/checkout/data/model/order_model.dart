@@ -30,10 +30,9 @@ class OrderModel {
     shippingAddressModel: ShippingAddressModel.fromEntity(
       orderEntity.shippingAddressEntity,
     ),
-    orderProductModels:
-        orderEntity.cartEntity.cartItems
-            .map((e) => OrderProductModel.fromEntity(cartItemEntity: e))
-            .toList(),
+    orderProductModels: orderEntity.cartEntity.cartItems
+        .map((e) => OrderProductModel.fromEntity(cartItemEntity: e))
+        .toList(),
 
     // Cash on delivery is the only payment method.
     paymentMethod: 'Cash',
@@ -46,9 +45,7 @@ class OrderModel {
     giftRecipientName: orderEntity.isGift
         ? orderEntity.giftRecipientName?.trim()
         : null,
-    giftMessage: orderEntity.isGift
-        ? orderEntity.giftMessage?.trim()
-        : null,
+    giftMessage: orderEntity.isGift ? orderEntity.giftMessage?.trim() : null,
   );
   final double totalPrice;
   final String uId;
@@ -80,15 +77,13 @@ class OrderModel {
     'orderProducts': orderProductModels.map((e) => e.toJson()).toList(),
     'paymentMethod': paymentMethod,
     if (deliverySlot != null) 'deliverySlot': deliverySlot,
-    if (couponCode != null && couponDiscount > 0)
-      'couponCode': couponCode,
+    if (couponCode != null && couponDiscount > 0) 'couponCode': couponCode,
     if (couponDiscount > 0) 'couponDiscount': couponDiscount,
     'pointsRedeemed': pointsRedeemed,
     'pointsEarned': pointsEarned,
     'isGift': isGift,
     if (isGift && (giftRecipientName ?? '').isNotEmpty)
       'giftRecipientName': giftRecipientName,
-    if (isGift && (giftMessage ?? '').isNotEmpty)
-      'giftMessage': giftMessage,
+    if (isGift && (giftMessage ?? '').isNotEmpty) 'giftMessage': giftMessage,
   };
 }

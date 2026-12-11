@@ -24,11 +24,11 @@ class ShippingAddressEntity {
       (city?.trim().isNotEmpty ?? false);
 
   String get summary => [
-        address?.trim() ?? '',
-        city?.trim() ?? '',
-        floar?.trim() ?? '',
-        floarDetails?.trim() ?? '',
-      ].where((part) => part.isNotEmpty).join(', ');
+    address?.trim() ?? '',
+    city?.trim() ?? '',
+    floar?.trim() ?? '',
+    floarDetails?.trim() ?? '',
+  ].where((part) => part.isNotEmpty).join(', ');
 
   @override
   String toString() => summary;

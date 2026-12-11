@@ -81,13 +81,13 @@ class _SearchPageState extends State<SearchPage> {
         listener: (context, state) {
           // Favorite persistence failed: revert the local flip.
           if (state is ProductsError && _lastFavoriteToggleId != null) {
-            context
-                .read<SearchCubit>()
-                .toggleFavoriteLocally(_lastFavoriteToggleId!);
-            _lastFavoriteToggleId = null;
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(localization.general_error)),
+            context.read<SearchCubit>().toggleFavoriteLocally(
+              _lastFavoriteToggleId!,
             );
+            _lastFavoriteToggleId = null;
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(localization.general_error)));
           }
         },
         child: Column(
@@ -124,7 +124,8 @@ class _SearchPageState extends State<SearchPage> {
                   Gaps.w8,
                   BlocBuilder<SearchCubit, SearchState>(
                     builder: (context, state) {
-                      final hasFilters = state is SearchSuccess &&
+                      final hasFilters =
+                          state is SearchSuccess &&
                           state.criteria.hasActiveFilters;
                       return IconButton.filled(
                         onPressed: state is SearchSuccess
@@ -156,18 +157,16 @@ class _SearchPageState extends State<SearchPage> {
                     return offline
                         ? AppStateView.offline(
                             title: localization.something_went_wrong,
-                            message: localization
-                                .network_request_failed_message,
+                            message:
+                                localization.network_request_failed_message,
                             actionLabel: localization.retry,
-                            onAction: () =>
-                                context.read<SearchCubit>().retry(),
+                            onAction: () => context.read<SearchCubit>().retry(),
                           )
                         : AppStateView.error(
                             title: localization.something_went_wrong,
                             message: localization.general_error,
                             actionLabel: localization.retry,
-                            onAction: () =>
-                                context.read<SearchCubit>().retry(),
+                            onAction: () => context.read<SearchCubit>().retry(),
                           );
                   }
                   if (state is SearchSuccess) {
@@ -216,8 +215,8 @@ class _SearchPageState extends State<SearchPage> {
                 showCheckmark: false,
                 onSelected: (_) {
                   context.read<SearchCubit>().updateCriteria(
-                        state.criteria.copyWith(sort: sort),
-                      );
+                    state.criteria.copyWith(sort: sort),
+                  );
                 },
               );
             },
@@ -243,8 +242,7 @@ class _SearchPageState extends State<SearchPage> {
                   title: localization.no_products_found,
                   message: localization.try_different_search,
                   actionLabel: localization.clear_filters,
-                  onAction: () =>
-                      context.read<SearchCubit>().clearFilters(),
+                  onAction: () => context.read<SearchCubit>().clearFilters(),
                 )
               : ProductsGrid(
                   products: state.results,

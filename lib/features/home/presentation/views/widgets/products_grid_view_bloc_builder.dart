@@ -46,8 +46,7 @@ class ProductsGridViewBlocBuilder extends StatelessWidget {
               child: offline
                   ? AppStateView.offline(
                       title: localization.something_went_wrong,
-                      message:
-                          localization.network_request_failed_message,
+                      message: localization.network_request_failed_message,
                       actionLabel: localization.retry,
                       onAction: () => _retry(context),
                     )

@@ -45,16 +45,16 @@ class ReviewBodyView extends StatelessWidget {
         final int totalReviews = productEntity.reviews.length;
 
         // ✅ 2. حساب المتوسط بدقة
-        final double averageRating =
-            totalReviews == 0 ? 0 : totalScore / totalReviews;
+        final double averageRating = totalReviews == 0
+            ? 0
+            : totalScore / totalReviews;
 
         // ✅ 3. حساب نسبة اللي قيموا بـ 4 أو 5
 
         final int positiveReviews = ratingData[4]! + ratingData[5]!;
-        final int percentage =
-            totalReviews == 0
-                ? 0
-                : ((positiveReviews / totalReviews) * 100).round();
+        final int percentage = totalReviews == 0
+            ? 0
+            : ((positiveReviews / totalReviews) * 100).round();
 
         return Column(
           children: [
@@ -130,10 +130,9 @@ class ReviewBodyView extends StatelessWidget {
                     child: Column(
                       children: [
                         ...ratingData.entries.toList().reversed.map((entry) {
-                          final percentage =
-                              totalReviews == 0
-                                  ? 0.0
-                                  : entry.value / totalReviews;
+                          final percentage = totalReviews == 0
+                              ? 0.0
+                              : entry.value / totalReviews;
                           return Row(
                             children: [
                               Text(

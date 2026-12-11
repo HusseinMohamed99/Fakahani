@@ -32,10 +32,7 @@ class WeeklyBasketView extends StatelessWidget {
   Widget build(BuildContext context) {
     final localization = context.localization;
     return Scaffold(
-      appBar: customSecondaryAppBar(
-        context,
-        title: localization.weekly_basket,
-      ),
+      appBar: customSecondaryAppBar(context, title: localization.weekly_basket),
       body: BlocBuilder<ProductsCubit, ProductsState>(
         builder: (context, state) {
           if (state is ProductsError) {
@@ -43,26 +40,21 @@ class WeeklyBasketView extends StatelessWidget {
             return offline
                 ? AppStateView.offline(
                     title: localization.something_went_wrong,
-                    message:
-                        localization.network_request_failed_message,
+                    message: localization.network_request_failed_message,
                     actionLabel: localization.retry,
-                    onAction: () => context
-                        .read<ProductsCubit>()
-                        .getHomeProducts(),
+                    onAction: () =>
+                        context.read<ProductsCubit>().getHomeProducts(),
                   )
                 : AppStateView.error(
                     title: localization.something_went_wrong,
                     message: localization.general_error,
                     actionLabel: localization.retry,
-                    onAction: () => context
-                        .read<ProductsCubit>()
-                        .getHomeProducts(),
+                    onAction: () =>
+                        context.read<ProductsCubit>().getHomeProducts(),
                   );
           }
           if (state is! HomeProductsSuccess) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
           final baskets = basketsToShow(
             stored: state.baskets,
@@ -73,8 +65,7 @@ class WeeklyBasketView extends StatelessWidget {
             return AppStateView.empty(
               title: localization.no_basket_available,
               actionLabel: localization.retry,
-              onAction: () =>
-                  context.read<ProductsCubit>().getHomeProducts(),
+              onAction: () => context.read<ProductsCubit>().getHomeProducts(),
             );
           }
           return ListView.separated(
@@ -99,13 +90,12 @@ class _BasketDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     final localization = context.localization;
     final colors = context.colors;
-    final name = basket.basket.nameFor(
-          isArabic: isArabicLocale(context),
-        ) ??
+    final name =
+        basket.basket.nameFor(isArabic: isArabicLocale(context)) ??
         localization.weekly_basket;
     final storedPrice = basket.basket.price;
-    final priceDiffers = storedPrice != null &&
-        (storedPrice - basket.itemsTotal).abs() > 0.01;
+    final priceDiffers =
+        storedPrice != null && (storedPrice - basket.itemsTotal).abs() > 0.01;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
@@ -178,9 +168,7 @@ class _BasketDetails extends StatelessWidget {
             Text(
               '${localization.basket_missing_items}: '
               '${basket.missingCodes.length}',
-              style: context.textStyles.bodySmall.copyWith(
-                color: colors.error,
-              ),
+              style: context.textStyles.bodySmall.copyWith(color: colors.error),
             ),
             Gaps.h8,
           ],
@@ -215,9 +203,7 @@ class _BasketDetails extends StatelessWidget {
               Text(
                 '${formatPriceValue(basket.itemsTotal)} '
                 '${localization.egp}',
-                style: context.textStyles.price.copyWith(
-                  color: colors.primary,
-                ),
+                style: context.textStyles.price.copyWith(color: colors.primary),
               ),
             ],
           ),
@@ -227,8 +213,7 @@ class _BasketDetails extends StatelessWidget {
             label: localization.add_basket_to_cart,
             icon: Icons.shopping_basket_outlined,
             onPressed: () async {
-              final added =
-                  await context.read<CartCubit>().addBasket(basket);
+              final added = await context.read<CartCubit>().addBasket(basket);
               if (!context.mounted || added == 0) return;
               context.showSnackBar(localization.basket_added);
               context.pushNamed(Routes.cartView);

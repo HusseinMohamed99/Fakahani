@@ -28,13 +28,11 @@ class OrdersError extends OrderState {
 class TrackOrderLoading extends OrderState {}
 
 class TrackOrderLoaded extends OrderState {
-
   TrackOrderLoaded(this.order);
   final OrderPreviewEntity order;
 }
 
 class TrackOrderError extends OrderState {
-
   TrackOrderError(this.message);
   final String message;
 }

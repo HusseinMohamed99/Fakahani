@@ -88,15 +88,15 @@ Widget _host(Widget child) {
   return ScreenUtilInit(
     designSize: const Size(390, 844),
     builder: (context, _) => MaterialApp(
-    theme: ThemingManager.light(),
-    locale: const Locale('en'),
-    localizationsDelegates: const [
-      S.delegate,
-      GlobalMaterialLocalizations.delegate,
-      GlobalWidgetsLocalizations.delegate,
-      GlobalCupertinoLocalizations.delegate,
-    ],
-    supportedLocales: S.delegate.supportedLocales,
+      theme: ThemingManager.light(),
+      locale: const Locale('en'),
+      localizationsDelegates: const [
+        S.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: S.delegate.supportedLocales,
       home: Scaffold(body: child),
     ),
   );
@@ -121,9 +121,12 @@ void main() {
       expect(cart.totalWithDelivery, 0);
       expect(CartEntity.minOrderAmount, 0);
       expect(cart.meetsMinimumOrder, isTrue);
-      expect(CartEntity([
-        CartItemEntity(productEntity: _product('Apple', 1)),
-      ]).meetsMinimumOrder, isTrue);
+      expect(
+        CartEntity([
+          CartItemEntity(productEntity: _product('Apple', 1)),
+        ]).meetsMinimumOrder,
+        isTrue,
+      );
     });
 
     test('clearCart empties locally and persists via repo', () async {
@@ -226,10 +229,7 @@ void main() {
       expect(available.map((s) => s.id), contains('today_12_15'));
       expect(available.map((s) => s.id), contains('tomorrow_9_12'));
       final late = DateTime(2026, 12, 9, 22);
-      expect(
-        DeliverySlots.availableAt(late).every((s) => !s.isToday),
-        isTrue,
-      );
+      expect(DeliverySlots.availableAt(late).every((s) => !s.isToday), isTrue);
     });
 
     test('selection restores when bookable, else first available', () {
@@ -392,8 +392,7 @@ void main() {
       expect(find.textContaining('220 EGP'), findsWidgets);
     });
 
-    testWidgets('saved addresses: add via form, then listed',
-        (tester) async {
+    testWidgets('saved addresses: add via form, then listed', (tester) async {
       final store = SavedAddressesStore(_MemoryStore());
       await tester.pumpWidget(_host(SavedAddressesView(store: store)));
       await tester.pumpAndSettle();

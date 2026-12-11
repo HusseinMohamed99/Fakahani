@@ -16,34 +16,23 @@ class ProductEntity extends Equatable {
       imageURL: map['imageURL']?.toString(),
       isFeaturedItem: map['isFeaturedItem'] == true,
       expiryMonth: (map['expiryMonth'] as num?)?.toInt() ?? 0,
-      numberOfCalories:
-          (map['numberOfCalories'] as num?)?.toInt() ?? 0,
+      numberOfCalories: (map['numberOfCalories'] as num?)?.toInt() ?? 0,
       uintAmount: (map['uintAmount'] as num?)?.toInt() ?? 1,
       isOrganic: map['isOrganic'] == true,
       avgRating: (map['avgRating'] as num?) ?? 0,
       ratingCount: (map['ratingCount'] as num?)?.toInt() ?? 0,
       reviews: (map['reviews'] as List<dynamic>? ?? [])
           .whereType<Map<dynamic, dynamic>>()
-          .map(
-            (e) => ReviewEntity.fromMap(
-              Map<String, dynamic>.from(e),
-            ),
-          )
+          .map((e) => ReviewEntity.fromMap(Map<String, dynamic>.from(e)))
           .toList(),
       // isFavorite is per-user state (users/{uid}/favorites),
       // overlaid by the repo; a legacy global flag on the
       // product document is never read.
       isFavorite: false,
       harvestDate: parseOptionalDate(map['harvestDate']),
-      originAr: parseOptionalString(
-        map['originAr'] ?? map['governorateAr'],
-      ),
-      originEn: parseOptionalString(
-        map['originEn'] ?? map['governorateEn'],
-      ),
-      origin: parseOptionalString(
-        map['origin'] ?? map['governorate'],
-      ),
+      originAr: parseOptionalString(map['originAr'] ?? map['governorateAr']),
+      originEn: parseOptionalString(map['originEn'] ?? map['governorateEn']),
+      origin: parseOptionalString(map['origin'] ?? map['governorate']),
       ripenessTipAr: parseOptionalString(map['ripenessTipAr']),
       ripenessTipEn: parseOptionalString(map['ripenessTipEn']),
       ripenessTip: parseOptionalString(map['ripenessTip']),
@@ -51,9 +40,11 @@ class ProductEntity extends Equatable {
       storageTipEn: parseOptionalString(map['storageTipEn']),
       storageTip: parseOptionalString(map['storageTip']),
       unit: unit,
-      pricePerKg: parseOptionalNum(map['pricePerKg']) ??
+      pricePerKg:
+          parseOptionalNum(map['pricePerKg']) ??
           (unit == ProductUnit.piece ? null : unitPrice),
-      pricePerPiece: parseOptionalNum(map['pricePerPiece']) ??
+      pricePerPiece:
+          parseOptionalNum(map['pricePerPiece']) ??
           (unit == ProductUnit.piece ? unitPrice : null),
       offerPrice: parseOptionalNum(map['offerPrice']),
       offerEndsAt: parseOptionalDate(map['offerEndsAt']),
@@ -168,29 +159,26 @@ class ProductEntity extends Equatable {
   /// choose: the declared unit, else kg (the historic label).
   ProductUnit get defaultUnit => unit ?? ProductUnit.kg;
 
-  String? originFor({required bool isArabic}) =>
-      localizedOptional(
-        isArabic: isArabic,
-        arabic: originAr,
-        english: originEn,
-        shared: origin,
-      );
+  String? originFor({required bool isArabic}) => localizedOptional(
+    isArabic: isArabic,
+    arabic: originAr,
+    english: originEn,
+    shared: origin,
+  );
 
-  String? ripenessTipFor({required bool isArabic}) =>
-      localizedOptional(
-        isArabic: isArabic,
-        arabic: ripenessTipAr,
-        english: ripenessTipEn,
-        shared: ripenessTip,
-      );
+  String? ripenessTipFor({required bool isArabic}) => localizedOptional(
+    isArabic: isArabic,
+    arabic: ripenessTipAr,
+    english: ripenessTipEn,
+    shared: ripenessTip,
+  );
 
-  String? storageTipFor({required bool isArabic}) =>
-      localizedOptional(
-        isArabic: isArabic,
-        arabic: storageTipAr,
-        english: storageTipEn,
-        shared: storageTip,
-      );
+  String? storageTipFor({required bool isArabic}) => localizedOptional(
+    isArabic: isArabic,
+    arabic: storageTipAr,
+    english: storageTipEn,
+    shared: storageTip,
+  );
 
   bool isReviewExist(ReviewEntity review) {
     return reviews.any((existingReview) => existingReview.id == review.id);
@@ -203,46 +191,45 @@ class ProductEntity extends Equatable {
   }
 
   ProductModel toModel() => ProductModel(
-        name: name,
-        code: code,
-        id: id,
-        description: description,
-        price: price,
-        isFeaturedItem: isFeaturedItem,
-        imageURL: imageURL,
-        expiryMonth: expiryMonth,
-        numberOfCalories: numberOfCalories,
-        uintAmount: uintAmount,
-        isOrganic: isOrganic,
-        avgRating: avgRating,
-        ratingCount: ratingCount,
-        sellingCount: 0,
-        reviews: reviews.map((e) => e.toModel()).toList(),
-        isFavorite: isFavorite,
-        harvestDate: harvestDate,
-        originAr: originAr,
-        originEn: originEn,
-        origin: origin,
-        ripenessTipAr: ripenessTipAr,
-        ripenessTipEn: ripenessTipEn,
-        ripenessTip: ripenessTip,
-        storageTipAr: storageTipAr,
-        storageTipEn: storageTipEn,
-        storageTip: storageTip,
-        unit: unit,
-        pricePerKg: pricePerKg,
-        pricePerPiece: pricePerPiece,
-        offerPrice: offerPrice,
-        offerEndsAt: offerEndsAt,
-        isSeasonalOffer: isSeasonalOffer,
-        nameAr: nameAr,
-        nameEn: nameEn,
-        stock: stock,
-        isActive: isActive,
-      );
+    name: name,
+    code: code,
+    id: id,
+    description: description,
+    price: price,
+    isFeaturedItem: isFeaturedItem,
+    imageURL: imageURL,
+    expiryMonth: expiryMonth,
+    numberOfCalories: numberOfCalories,
+    uintAmount: uintAmount,
+    isOrganic: isOrganic,
+    avgRating: avgRating,
+    ratingCount: ratingCount,
+    sellingCount: 0,
+    reviews: reviews.map((e) => e.toModel()).toList(),
+    isFavorite: isFavorite,
+    harvestDate: harvestDate,
+    originAr: originAr,
+    originEn: originEn,
+    origin: origin,
+    ripenessTipAr: ripenessTipAr,
+    ripenessTipEn: ripenessTipEn,
+    ripenessTip: ripenessTip,
+    storageTipAr: storageTipAr,
+    storageTipEn: storageTipEn,
+    storageTip: storageTip,
+    unit: unit,
+    pricePerKg: pricePerKg,
+    pricePerPiece: pricePerPiece,
+    offerPrice: offerPrice,
+    offerEndsAt: offerEndsAt,
+    isSeasonalOffer: isSeasonalOffer,
+    nameAr: nameAr,
+    nameEn: nameEn,
+    stock: stock,
+    isActive: isActive,
+  );
 
-  static ProductEntity fromModel(ProductModel model) =>
-      model.toEntity();
+  static ProductEntity fromModel(ProductModel model) => model.toEntity();
 
   Map<String, dynamic> toMap() => toModel().toJson();
 

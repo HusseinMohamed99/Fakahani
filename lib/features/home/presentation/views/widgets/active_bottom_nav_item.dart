@@ -7,8 +7,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class BottomNavItemActive extends StatelessWidget {
-  const BottomNavItemActive(
-      {super.key, required this.icon, required this.title});
+  const BottomNavItemActive({
+    super.key,
+    required this.icon,
+    required this.title,
+  });
   final String icon, title;
   @override
   Widget build(BuildContext context) {
@@ -39,9 +42,9 @@ class BottomNavItemActive extends StatelessWidget {
             horizontalSpacing(kSpacingSmaller),
             Text(
               title,
-              style: TextStyleManager.semiBold11(context: context).copyWith(
-                color: ColorManager.primaryGreen,
-              ),
+              style: TextStyleManager.semiBold11(
+                context: context,
+              ).copyWith(color: ColorManager.primaryGreen),
             ),
           ],
         ),

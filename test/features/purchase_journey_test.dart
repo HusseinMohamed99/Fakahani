@@ -24,12 +24,12 @@ ProductEntity _product(String id, {int? stock, num price = 50}) {
 }
 
 SavedAddress _address(String id) => SavedAddress(
-      id: id,
-      name: 'Name $id',
-      phone: '0100',
-      address: 'Street $id',
-      city: 'Cairo',
-    );
+  id: id,
+  name: 'Name $id',
+  phone: '0100',
+  address: 'Street $id',
+  city: 'Cairo',
+);
 
 class _FakeDb implements DatabaseServices {
   final Map<String, Map<String, dynamic>> docs = {};
@@ -39,8 +39,7 @@ class _FakeDb implements DatabaseServices {
     required String path,
     String? documentID,
     Map<String, dynamic>? query,
-  }) async =>
-      docs['$path/$documentID'];
+  }) async => docs['$path/$documentID'];
 
   @override
   Future<void> addData({
@@ -82,19 +81,13 @@ void main() {
       final cart = CartEntity([]);
       expect(
         cart.addCartItem(
-          CartItemEntity(
-            productEntity: _product('a', stock: 3),
-            quantity: 2,
-          ),
+          CartItemEntity(productEntity: _product('a', stock: 3), quantity: 2),
         ),
         2,
       );
       expect(
         cart.addCartItem(
-          CartItemEntity(
-            productEntity: _product('a', stock: 3),
-            quantity: 5,
-          ),
+          CartItemEntity(productEntity: _product('a', stock: 3), quantity: 5),
         ),
         1,
       );
@@ -117,10 +110,7 @@ void main() {
 
     test('over-stock lines are surfaced for checkout', () {
       final cart = CartEntity([
-        CartItemEntity(
-          productEntity: _product('a', stock: 1),
-          quantity: 4,
-        ),
+        CartItemEntity(productEntity: _product('a', stock: 1), quantity: 4),
         CartItemEntity(productEntity: _product('b', stock: 0)),
       ]);
       expect(cart.overStockLines.length, 2);
@@ -136,21 +126,21 @@ void main() {
 
     test('parses number and string, rejects negative', () {
       expect(
-        AppRemoteConfig.fromValues(
-          {RemoteConfigKeys.minOrderEgp: 200},
-        ).minOrderEgp,
+        AppRemoteConfig.fromValues({
+          RemoteConfigKeys.minOrderEgp: 200,
+        }).minOrderEgp,
         200,
       );
       expect(
-        AppRemoteConfig.fromValues(
-          {RemoteConfigKeys.minOrderEgp: '150.5'},
-        ).minOrderEgp,
+        AppRemoteConfig.fromValues({
+          RemoteConfigKeys.minOrderEgp: '150.5',
+        }).minOrderEgp,
         150.5,
       );
       expect(
-        AppRemoteConfig.fromValues(
-          {RemoteConfigKeys.minOrderEgp: -10},
-        ).minOrderEgp,
+        AppRemoteConfig.fromValues({
+          RemoteConfigKeys.minOrderEgp: -10,
+        }).minOrderEgp,
         0,
       );
     });
@@ -164,14 +154,8 @@ void main() {
         CartEntity.remainingForMinimum(subtotal: 250, minOrderEgp: 200),
         0,
       );
-      expect(
-        CartEntity.remainingForMinimum(subtotal: 10, minOrderEgp: 0),
-        0,
-      );
-      expect(
-        CartEntity.meetsMinimum(subtotal: 200, minOrderEgp: 200),
-        isTrue,
-      );
+      expect(CartEntity.remainingForMinimum(subtotal: 10, minOrderEgp: 0), 0);
+      expect(CartEntity.meetsMinimum(subtotal: 200, minOrderEgp: 200), isTrue);
     });
   });
 
@@ -207,8 +191,7 @@ void main() {
     });
 
     test('push then pull round-trips through the user doc', () async {
-      final db = _FakeDb()
-        ..docs['users/u1'] = {'name': 'H', 'isAdmin': false};
+      final db = _FakeDb()..docs['users/u1'] = {'name': 'H', 'isAdmin': false};
       final store = CheckoutSyncStore(db, userIdProvider: () => 'u1');
       await store.push(
         CheckoutPrefs(

@@ -31,9 +31,7 @@ class NotificationsItem extends StatelessWidget {
         : notification.orderId;
     return Card(
       margin: EdgeInsets.zero,
-      color: notification.isRead
-          ? colors.surface
-          : colors.primaryContainer,
+      color: notification.isRead ? colors.surface : colors.primaryContainer,
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.lg),
@@ -56,10 +54,7 @@ class NotificationsItem extends StatelessWidget {
                   shape: BoxShape.circle,
                   border: Border.all(color: colors.border),
                 ),
-                child: Icon(
-                  notification.status.icon,
-                  color: colors.primary,
-                ),
+                child: Icon(notification.status.icon, color: colors.primary),
               ),
               Gaps.w12,
               Expanded(

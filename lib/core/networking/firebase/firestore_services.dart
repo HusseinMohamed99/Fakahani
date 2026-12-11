@@ -37,8 +37,10 @@ class FirestoreServices
   }) async {
     try {
       if (documentID != null) {
-        final documentResponse =
-            await firestore.collection(path).doc(documentID).get();
+        final documentResponse = await firestore
+            .collection(path)
+            .doc(documentID)
+            .get();
         return documentResponse.data();
       } else {
         Query<Map<String, dynamic>> documentResponse = firestore.collection(
@@ -92,8 +94,10 @@ class FirestoreServices
     required String documentID,
   }) async {
     try {
-      final documentResponse =
-          await firestore.collection(path).doc(documentID).get();
+      final documentResponse = await firestore
+          .collection(path)
+          .doc(documentID)
+          .get();
       return documentResponse.exists;
     } catch (e) {
       rethrow;
@@ -212,11 +216,9 @@ class FirestoreServices
       }
       transaction.set(orderRef, orderData);
       if (pointsEarned != 0 || pointsRedeemed != 0) {
-        transaction.set(
-          userRef,
-          {'loyaltyPoints': next},
-          SetOptions(merge: true),
-        );
+        transaction.set(userRef, {
+          'loyaltyPoints': next,
+        }, SetOptions(merge: true));
       }
     });
   }
@@ -233,8 +235,10 @@ class FirestoreServices
       'notifications',
     ]) {
       while (true) {
-        final snapshot =
-            await userRef.collection(subcollection).limit(200).get();
+        final snapshot = await userRef
+            .collection(subcollection)
+            .limit(200)
+            .get();
         if (snapshot.docs.isEmpty) break;
         final batch = firestore.batch();
         for (final doc in snapshot.docs) {

@@ -28,10 +28,8 @@ class PersonalProfileViewBody extends StatefulWidget {
 
 class _PersonalProfileViewBodyState extends State<PersonalProfileViewBody> {
   final _formKey = GlobalKey<FormState>();
-  late final _nameController =
-      TextEditingController(text: widget.user.name);
-  late final _emailController =
-      TextEditingController(text: widget.user.email);
+  late final _nameController = TextEditingController(text: widget.user.name);
+  late final _emailController = TextEditingController(text: widget.user.email);
   final _newPasswordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
   bool _saving = false;
@@ -102,10 +100,7 @@ class _PersonalProfileViewBodyState extends State<PersonalProfileViewBody> {
               children: [
                 Row(
                   children: [
-                    Icon(
-                      Icons.stars_outlined,
-                      color: colors.primary,
-                    ),
+                    Icon(Icons.stars_outlined, color: colors.primary),
                     Gaps.w8,
                     Expanded(
                       child: Text(
@@ -141,10 +136,9 @@ class _PersonalProfileViewBodyState extends State<PersonalProfileViewBody> {
             labelText: localization.full_name,
             keyboardType: TextInputType.name,
             textInputAction: TextInputAction.next,
-            validator: (value) =>
-                (value == null || value.trim().isEmpty)
-                    ? localization.required_field
-                    : null,
+            validator: (value) => (value == null || value.trim().isEmpty)
+                ? localization.required_field
+                : null,
           ),
           Gaps.h12,
           AppTextField(

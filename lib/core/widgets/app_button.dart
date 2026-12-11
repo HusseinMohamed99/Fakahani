@@ -76,36 +76,31 @@ class AppButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              if (icon != null) ...[
-                Icon(icon, size: 20),
-                Gaps.w8,
-              ],
+              if (icon != null) ...[Icon(icon, size: 20), Gaps.w8],
               Flexible(child: Text(label, textAlign: TextAlign.center)),
             ],
           );
 
     final button = switch (variant) {
-      AppButtonVariant.primary ||
-      AppButtonVariant.secondary =>
-        ElevatedButton(
-          onPressed: enabled ? onPressed : null,
-          style: ElevatedButton.styleFrom(
-            backgroundColor: backgroundColor ?? _background(colors),
-            foregroundColor: _foreground(colors),
-            disabledBackgroundColor:
-                (backgroundColor ?? _background(colors)).withValues(alpha: 0.5),
-            disabledForegroundColor: _foreground(colors),
-          ),
-          child: child,
+      AppButtonVariant.primary || AppButtonVariant.secondary => ElevatedButton(
+        onPressed: enabled ? onPressed : null,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: backgroundColor ?? _background(colors),
+          foregroundColor: _foreground(colors),
+          disabledBackgroundColor: (backgroundColor ?? _background(colors))
+              .withValues(alpha: 0.5),
+          disabledForegroundColor: _foreground(colors),
         ),
+        child: child,
+      ),
       AppButtonVariant.outlined => OutlinedButton(
-          onPressed: enabled ? onPressed : null,
-          child: child,
-        ),
+        onPressed: enabled ? onPressed : null,
+        child: child,
+      ),
       AppButtonVariant.text => TextButton(
-          onPressed: enabled ? onPressed : null,
-          child: child,
-        ),
+        onPressed: enabled ? onPressed : null,
+        child: child,
+      ),
     };
 
     return SizedBox(
@@ -116,14 +111,14 @@ class AppButton extends StatelessWidget {
   }
 
   Color _background(AppColors colors) => switch (variant) {
-        AppButtonVariant.primary => colors.primary,
-        AppButtonVariant.secondary => colors.secondary,
-        _ => colors.primary,
-      };
+    AppButtonVariant.primary => colors.primary,
+    AppButtonVariant.secondary => colors.secondary,
+    _ => colors.primary,
+  };
 
   Color _foreground(AppColors colors) => switch (variant) {
-        AppButtonVariant.primary => colors.onPrimary,
-        AppButtonVariant.secondary => colors.onSecondary,
-        _ => colors.primary,
-      };
+    AppButtonVariant.primary => colors.onPrimary,
+    AppButtonVariant.secondary => colors.onSecondary,
+    _ => colors.primary,
+  };
 }

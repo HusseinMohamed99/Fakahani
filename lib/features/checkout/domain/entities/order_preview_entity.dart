@@ -68,9 +68,9 @@ class OrderPreviewEntity {
       orderProducts.fold(0, (sum, product) => sum + product.quantity);
 
   double get subtotal => orderProducts.fold(
-        0,
-        (sum, product) => sum + product.price * product.quantity,
-      );
+    0,
+    (sum, product) => sum + product.price * product.quantity,
+  );
 
   /// The delivery fee inside [totalPrice]. New orders always
   /// carry the fixed 60 fee; deriving it keeps the breakdown

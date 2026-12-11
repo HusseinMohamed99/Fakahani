@@ -81,13 +81,11 @@ class _AddressInputSectionState extends State<AddressInputSection>
 
   Future<void> _pickSavedAddress() async {
     final picked = await Navigator.of(context).push<SavedAddress>(
-      MaterialPageRoute(
-        builder: (_) => const SavedAddressesView(picker: true),
-      ),
+      MaterialPageRoute(builder: (_) => const SavedAddressesView(picker: true)),
     );
     if (picked == null || !mounted) return;
-    context.read<OrderEntity>().shippingAddressEntity =
-        picked.toShippingAddressEntity();
+    context.read<OrderEntity>().shippingAddressEntity = picked
+        .toShippingAddressEntity();
     setState(_fillFromEntity);
   }
 
@@ -110,12 +108,12 @@ class _AddressInputSectionState extends State<AddressInputSection>
       floorDetails: _floorDetails.text.trim(),
     );
     final alreadySaved = store.load().any(
-          (item) =>
-              item.name == address.name &&
-              item.phone == address.phone &&
-              item.address == address.address &&
-              item.city == address.city,
-        );
+      (item) =>
+          item.name == address.name &&
+          item.phone == address.phone &&
+          item.address == address.address &&
+          item.city == address.city,
+    );
     if (!alreadySaved) {
       await store.add(address);
       await store.select(address.id);
@@ -136,10 +134,9 @@ class _AddressInputSectionState extends State<AddressInputSection>
   Widget build(BuildContext context) {
     super.build(context);
     final localization = context.localization;
-    String? required(String? value) =>
-        (value == null || value.trim().isEmpty)
-            ? localization.required_field
-            : null;
+    String? required(String? value) => (value == null || value.trim().isEmpty)
+        ? localization.required_field
+        : null;
     return ValueListenableBuilder<AutovalidateMode>(
       valueListenable: widget.valueListenable,
       builder: (context, autovalidate, _) => Form(
@@ -161,10 +158,9 @@ class _AddressInputSectionState extends State<AddressInputSection>
               keyboardType: TextInputType.name,
               textInputAction: TextInputAction.next,
               validator: required,
-              onSaved: (value) => context
-                  .read<OrderEntity>()
-                  .shippingAddressEntity
-                  .name = value?.trim(),
+              onSaved: (value) =>
+                  context.read<OrderEntity>().shippingAddressEntity.name = value
+                      ?.trim(),
             ),
             Gaps.h12,
             AppTextField(
@@ -173,10 +169,9 @@ class _AddressInputSectionState extends State<AddressInputSection>
               keyboardType: TextInputType.phone,
               textInputAction: TextInputAction.next,
               validator: required,
-              onSaved: (value) => context
-                  .read<OrderEntity>()
-                  .shippingAddressEntity
-                  .phone = value?.trim(),
+              onSaved: (value) =>
+                  context.read<OrderEntity>().shippingAddressEntity.phone =
+                      value?.trim(),
             ),
             Gaps.h12,
             AppTextField(
@@ -185,10 +180,9 @@ class _AddressInputSectionState extends State<AddressInputSection>
               keyboardType: TextInputType.streetAddress,
               textInputAction: TextInputAction.next,
               validator: required,
-              onSaved: (value) => context
-                  .read<OrderEntity>()
-                  .shippingAddressEntity
-                  .address = value?.trim(),
+              onSaved: (value) =>
+                  context.read<OrderEntity>().shippingAddressEntity.address =
+                      value?.trim(),
             ),
             Gaps.h12,
             AppTextField(
@@ -196,10 +190,9 @@ class _AddressInputSectionState extends State<AddressInputSection>
               labelText: localization.city,
               textInputAction: TextInputAction.next,
               validator: required,
-              onSaved: (value) => context
-                  .read<OrderEntity>()
-                  .shippingAddressEntity
-                  .city = value?.trim(),
+              onSaved: (value) =>
+                  context.read<OrderEntity>().shippingAddressEntity.city = value
+                      ?.trim(),
             ),
             Gaps.h12,
             AppTextField(
@@ -207,10 +200,9 @@ class _AddressInputSectionState extends State<AddressInputSection>
               labelText: localization.email,
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.next,
-              onSaved: (value) => context
-                  .read<OrderEntity>()
-                  .shippingAddressEntity
-                  .email = value?.trim(),
+              onSaved: (value) =>
+                  context.read<OrderEntity>().shippingAddressEntity.email =
+                      value?.trim(),
             ),
             Gaps.h12,
             AppTextField(
@@ -218,10 +210,9 @@ class _AddressInputSectionState extends State<AddressInputSection>
               labelText: localization.floor_number,
               keyboardType: TextInputType.number,
               textInputAction: TextInputAction.next,
-              onSaved: (value) => context
-                  .read<OrderEntity>()
-                  .shippingAddressEntity
-                  .floar = value?.trim(),
+              onSaved: (value) =>
+                  context.read<OrderEntity>().shippingAddressEntity.floar =
+                      value?.trim(),
             ),
             Gaps.h12,
             AppTextField(
@@ -229,10 +220,12 @@ class _AddressInputSectionState extends State<AddressInputSection>
               labelText: localization.house_number,
               keyboardType: TextInputType.number,
               textInputAction: TextInputAction.done,
-              onSaved: (value) => context
-                  .read<OrderEntity>()
-                  .shippingAddressEntity
-                  .floarDetails = value?.trim(),
+              onSaved: (value) =>
+                  context
+                      .read<OrderEntity>()
+                      .shippingAddressEntity
+                      .floarDetails = value
+                      ?.trim(),
             ),
             Gaps.h16,
             AppButton.text(

@@ -105,8 +105,7 @@ class AppProductCard extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: colors.accent,
-                          borderRadius:
-                              BorderRadius.circular(AppRadius.pill),
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
                         ),
                         child: Text(
                           badgeLabel!,
@@ -125,9 +124,7 @@ class AppProductCard extends StatelessWidget {
                         onPressed: onFavorite,
                         tooltip: favoriteLabel,
                         icon: Icon(
-                          isFavorite
-                              ? Icons.favorite
-                              : Icons.favorite_border,
+                          isFavorite ? Icons.favorite : Icons.favorite_border,
                           color: colors.primary,
                         ),
                       ),
@@ -215,16 +212,16 @@ class AppProductCard extends StatelessWidget {
                             originalPriceLabel!,
                             style: textStyles.bodySmall.copyWith(
                               color: colors.onSurfaceVariant,
-                              decoration:
-                                  TextDecoration.lineThrough,
+                              decoration: TextDecoration.lineThrough,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
                         Text(
                           priceLabel,
-                          style: textStyles.price
-                              .copyWith(color: colors.primary),
+                          style: textStyles.price.copyWith(
+                            color: colors.primary,
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -294,12 +291,12 @@ class _AddOrCounter extends StatelessWidget {
                 button: true,
                 label: addLabel,
                 child: InkWell(
-                onTap: onAdd,
-                borderRadius: BorderRadius.circular(AppRadius.md),
-                child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.xs),
-                  child: Icon(Icons.add, color: colors.onPrimary, size: 22),
-                ),
+                  onTap: onAdd,
+                  borderRadius: BorderRadius.circular(AppRadius.md),
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSpacing.xs),
+                    child: Icon(Icons.add, color: colors.onPrimary, size: 22),
+                  ),
                 ),
               ),
             )
@@ -356,8 +353,8 @@ class _CounterButton extends StatelessWidget {
       button: true,
       label: label,
       child: InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(AppRadius.md),
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppRadius.md),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.xs),
           child: Icon(icon, color: color, size: 20),

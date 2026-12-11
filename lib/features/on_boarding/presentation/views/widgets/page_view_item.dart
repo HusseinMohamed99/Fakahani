@@ -35,18 +35,13 @@ class PageViewItem extends StatelessWidget {
           child: Stack(
             children: [
               Positioned.fill(
-                child: SvgPicture.asset(
-                  backgroundImage,
-                  fit: BoxFit.fill,
-                ),
+                child: SvgPicture.asset(backgroundImage, fit: BoxFit.fill),
               ),
               Positioned(
                 bottom: 0,
                 left: 29.w,
                 right: 29.w,
-                child: SvgPicture.asset(
-                  image,
-                ),
+                child: SvgPicture.asset(image),
               ),
               Visibility(
                 visible: isVisible,
@@ -57,16 +52,17 @@ class PageViewItem extends StatelessWidget {
                       CachingHelper.setData(SharedPrefKeys.isOnBoarding, true);
                       context.pushReplacementNamed(Routes.loginView);
                     },
-                    child: Text(
-                      context.localization.skip,
-                      style: TextStyleManager.regular13(
-                        context: context,
-                        color: ColorManager.mediumGrey,
-                      ),
-                    ).allPadding(
-                      vPadding: kPaddingDefaultHorizontal,
-                      hPadding: kPaddingDefaultVertical,
-                    ),
+                    child:
+                        Text(
+                          context.localization.skip,
+                          style: TextStyleManager.regular13(
+                            context: context,
+                            color: ColorManager.mediumGrey,
+                          ),
+                        ).allPadding(
+                          vPadding: kPaddingDefaultHorizontal,
+                          hPadding: kPaddingDefaultVertical,
+                        ),
                   ),
                 ),
               ),
