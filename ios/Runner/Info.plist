@@ -76,6 +76,14 @@
 				<string>fb1912097163476552</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.990510477669-uj0t4n8012sutfsdt4rfeaig67nk3v05</string>
+			</array>
+		</dict>
 	</array>
 </dict>
 </plist>
