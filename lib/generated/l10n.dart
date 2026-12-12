@@ -1166,7 +1166,12 @@ class S {
 
   /// `Delete Account`
   String get delete_account {
-    return Intl.message('Delete Account', name: 'delete_account', desc: '', args: []);
+    return Intl.message(
+      'Delete Account',
+      name: 'delete_account',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Are you sure you want to delete your account? This action is permanent and cannot be undone.`
@@ -1193,6 +1198,7 @@ class S {
   String get cancel {
     return Intl.message('Cancel', name: 'cancel', desc: '', args: []);
   }
+
   /// `All`
   String get all {
     return Intl.message('All', name: 'all', desc: '', args: []);
@@ -1200,12 +1206,22 @@ class S {
 
   /// `All Products`
   String get all_products {
-    return Intl.message('All Products', name: 'all_products', desc: '', args: []);
+    return Intl.message(
+      'All Products',
+      name: 'all_products',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Apply Filters`
   String get apply_filters {
-    return Intl.message('Apply Filters', name: 'apply_filters', desc: '', args: []);
+    return Intl.message(
+      'Apply Filters',
+      name: 'apply_filters',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Calories`
@@ -1215,7 +1231,12 @@ class S {
 
   /// `Clear Filters`
   String get clear_filters {
-    return Intl.message('Clear Filters', name: 'clear_filters', desc: '', args: []);
+    return Intl.message(
+      'Clear Filters',
+      name: 'clear_filters',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Description`
@@ -1235,7 +1256,12 @@ class S {
 
   /// `Featured Offers`
   String get featured_offers {
-    return Intl.message('Featured Offers', name: 'featured_offers', desc: '', args: []);
+    return Intl.message(
+      'Featured Offers',
+      name: 'featured_offers',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Filters`
@@ -1250,7 +1276,12 @@ class S {
 
   /// `Minimum Rating`
   String get min_rating {
-    return Intl.message('Minimum Rating', name: 'min_rating', desc: '', args: []);
+    return Intl.message(
+      'Minimum Rating',
+      name: 'min_rating',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `months`
@@ -1260,12 +1291,22 @@ class S {
 
   /// `No products yet`
   String get no_products_yet {
-    return Intl.message('No products yet', name: 'no_products_yet', desc: '', args: []);
+    return Intl.message(
+      'No products yet',
+      name: 'no_products_yet',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `No reviews yet. Be the first to review this product.`
   String get no_reviews_yet {
-    return Intl.message('No reviews yet. Be the first to review this product.', name: 'no_reviews_yet', desc: '', args: []);
+    return Intl.message(
+      'No reviews yet. Be the first to review this product.',
+      name: 'no_reviews_yet',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Not organic`
@@ -1275,12 +1316,22 @@ class S {
 
   /// `Featured only`
   String get only_featured {
-    return Intl.message('Featured only', name: 'only_featured', desc: '', args: []);
+    return Intl.message(
+      'Featured only',
+      name: 'only_featured',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Organic only`
   String get only_organic {
-    return Intl.message('Organic only', name: 'only_organic', desc: '', args: []);
+    return Intl.message(
+      'Organic only',
+      name: 'only_organic',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Organic`
@@ -1310,7 +1361,12 @@ class S {
 
   /// `See all reviews`
   String get see_all_reviews {
-    return Intl.message('See all reviews', name: 'see_all_reviews', desc: '', args: []);
+    return Intl.message(
+      'See all reviews',
+      name: 'see_all_reviews',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Shop Now`
@@ -1320,7 +1376,12 @@ class S {
 
   /// `Something went wrong`
   String get something_went_wrong {
-    return Intl.message('Something went wrong', name: 'something_went_wrong', desc: '', args: []);
+    return Intl.message(
+      'Something went wrong',
+      name: 'something_went_wrong',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Sort By`
@@ -1335,22 +1396,42 @@ class S {
 
   /// `Price: Low to High`
   String get sort_price_asc {
-    return Intl.message('Price: Low to High', name: 'sort_price_asc', desc: '', args: []);
+    return Intl.message(
+      'Price: Low to High',
+      name: 'sort_price_asc',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Price: High to Low`
   String get sort_price_desc {
-    return Intl.message('Price: High to Low', name: 'sort_price_desc', desc: '', args: []);
+    return Intl.message(
+      'Price: High to Low',
+      name: 'sort_price_desc',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Highest Rated`
   String get sort_rating {
-    return Intl.message('Highest Rated', name: 'sort_rating', desc: '', args: []);
+    return Intl.message(
+      'Highest Rated',
+      name: 'sort_rating',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Most Relevant`
   String get sort_relevance {
-    return Intl.message('Most Relevant', name: 'sort_relevance', desc: '', args: []);
+    return Intl.message(
+      'Most Relevant',
+      name: 'sort_relevance',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Top Rated`
@@ -1365,7 +1446,12 @@ class S {
 
   /// `Try a different search or adjust the filters`
   String get try_different_search {
-    return Intl.message('Try a different search or adjust the filters', name: 'try_different_search', desc: '', args: []);
+    return Intl.message(
+      'Try a different search or adjust the filters',
+      name: 'try_different_search',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `View All`
@@ -1380,7 +1466,12 @@ class S {
 
   /// `Write a Review`
   String get write_review {
-    return Intl.message('Write a Review', name: 'write_review', desc: '', args: []);
+    return Intl.message(
+      'Write a Review',
+      name: 'write_review',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Add Address`
@@ -1390,22 +1481,42 @@ class S {
 
   /// `Address saved`
   String get address_saved {
-    return Intl.message('Address saved', name: 'address_saved', desc: '', args: []);
+    return Intl.message(
+      'Address saved',
+      name: 'address_saved',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Cart cleared`
   String get cart_cleared {
-    return Intl.message('Cart cleared', name: 'cart_cleared', desc: '', args: []);
+    return Intl.message(
+      'Cart cleared',
+      name: 'cart_cleared',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Cash on Delivery`
   String get cash_on_delivery {
-    return Intl.message('Cash on Delivery', name: 'cash_on_delivery', desc: '', args: []);
+    return Intl.message(
+      'Cash on Delivery',
+      name: 'cash_on_delivery',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Pay in cash when your order arrives`
   String get cash_on_delivery_message {
-    return Intl.message('Pay in cash when your order arrives', name: 'cash_on_delivery_message', desc: '', args: []);
+    return Intl.message(
+      'Pay in cash when your order arrives',
+      name: 'cash_on_delivery_message',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Checkout`
@@ -1415,7 +1526,12 @@ class S {
 
   /// `Choose a Saved Address`
   String get choose_saved_address {
-    return Intl.message('Choose a Saved Address', name: 'choose_saved_address', desc: '', args: []);
+    return Intl.message(
+      'Choose a Saved Address',
+      name: 'choose_saved_address',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Clear Cart`
@@ -1425,12 +1541,22 @@ class S {
 
   /// `Remove all items from your cart?`
   String get clear_cart_confirmation {
-    return Intl.message('Remove all items from your cart?', name: 'clear_cart_confirmation', desc: '', args: []);
+    return Intl.message(
+      'Remove all items from your cart?',
+      name: 'clear_cart_confirmation',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Confirm Order`
   String get confirm_order {
-    return Intl.message('Confirm Order', name: 'confirm_order', desc: '', args: []);
+    return Intl.message(
+      'Confirm Order',
+      name: 'confirm_order',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Delete`
@@ -1440,22 +1566,42 @@ class S {
 
   /// `Delete Address`
   String get delete_address {
-    return Intl.message('Delete Address', name: 'delete_address', desc: '', args: []);
+    return Intl.message(
+      'Delete Address',
+      name: 'delete_address',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Delete this saved address?`
   String get delete_address_confirmation {
-    return Intl.message('Delete this saved address?', name: 'delete_address_confirmation', desc: '', args: []);
+    return Intl.message(
+      'Delete this saved address?',
+      name: 'delete_address_confirmation',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Delivery Address`
   String get delivery_address {
-    return Intl.message('Delivery Address', name: 'delivery_address', desc: '', args: []);
+    return Intl.message(
+      'Delivery Address',
+      name: 'delivery_address',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Delivery Fee`
   String get delivery_fee {
-    return Intl.message('Delivery Fee', name: 'delivery_fee', desc: '', args: []);
+    return Intl.message(
+      'Delivery Fee',
+      name: 'delivery_fee',
+      desc: '',
+      args: [],
+    );
   }
 
   String get free_delivery {
@@ -1464,7 +1610,12 @@ class S {
 
   /// `Delivery Time`
   String get delivery_time {
-    return Intl.message('Delivery Time', name: 'delivery_time', desc: '', args: []);
+    return Intl.message(
+      'Delivery Time',
+      name: 'delivery_time',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Edit`
@@ -1474,77 +1625,152 @@ class S {
 
   /// `Edit Address`
   String get edit_address {
-    return Intl.message('Edit Address', name: 'edit_address', desc: '', args: []);
+    return Intl.message(
+      'Edit Address',
+      name: 'edit_address',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Email cannot be changed here`
   String get email_read_only_note {
-    return Intl.message('Email cannot be changed here', name: 'email_read_only_note', desc: '', args: []);
+    return Intl.message(
+      'Email cannot be changed here',
+      name: 'email_read_only_note',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Add some fresh fruit to get started`
   String get empty_cart_message {
-    return Intl.message('Add some fresh fruit to get started', name: 'empty_cart_message', desc: '', args: []);
+    return Intl.message(
+      'Add some fresh fruit to get started',
+      name: 'empty_cart_message',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Minimum order is`
   String get min_order_notice {
-    return Intl.message('Minimum order is', name: 'min_order_notice', desc: '', args: []);
+    return Intl.message(
+      'Minimum order is',
+      name: 'min_order_notice',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `No saved addresses yet`
   String get no_saved_addresses {
-    return Intl.message('No saved addresses yet', name: 'no_saved_addresses', desc: '', args: []);
+    return Intl.message(
+      'No saved addresses yet',
+      name: 'no_saved_addresses',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Could not place the order`
   String get order_failed {
-    return Intl.message('Could not place the order', name: 'order_failed', desc: '', args: []);
+    return Intl.message(
+      'Could not place the order',
+      name: 'order_failed',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Order Placed Successfully`
   String get order_success {
-    return Intl.message('Order Placed Successfully', name: 'order_success', desc: '', args: []);
+    return Intl.message(
+      'Order Placed Successfully',
+      name: 'order_success',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `We will deliver it at your chosen time. Pay in cash on delivery.`
   String get order_success_message {
-    return Intl.message('We will deliver it at your chosen time. Pay in cash on delivery.', name: 'order_success_message', desc: '', args: []);
+    return Intl.message(
+      'We will deliver it at your chosen time. Pay in cash on delivery.',
+      name: 'order_success_message',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Order Summary`
   String get order_summary {
-    return Intl.message('Order Summary', name: 'order_summary', desc: '', args: []);
+    return Intl.message(
+      'Order Summary',
+      name: 'order_summary',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Password must be at least 6 characters`
   String get password_too_short {
-    return Intl.message('Password must be at least 6 characters', name: 'password_too_short', desc: '', args: []);
+    return Intl.message(
+      'Password must be at least 6 characters',
+      name: 'password_too_short',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Payment Method`
   String get payment_method {
-    return Intl.message('Payment Method', name: 'payment_method', desc: '', args: []);
+    return Intl.message(
+      'Payment Method',
+      name: 'payment_method',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Profile updated`
   String get profile_updated {
-    return Intl.message('Profile updated', name: 'profile_updated', desc: '', args: []);
+    return Intl.message(
+      'Profile updated',
+      name: 'profile_updated',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `This field is required`
   String get required_field {
-    return Intl.message('This field is required', name: 'required_field', desc: '', args: []);
+    return Intl.message(
+      'This field is required',
+      name: 'required_field',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Save this address for next time`
   String get save_address_for_next_time {
-    return Intl.message('Save this address for next time', name: 'save_address_for_next_time', desc: '', args: []);
+    return Intl.message(
+      'Save this address for next time',
+      name: 'save_address_for_next_time',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Saved Addresses`
   String get saved_addresses {
-    return Intl.message('Saved Addresses', name: 'saved_addresses', desc: '', args: []);
+    return Intl.message(
+      'Saved Addresses',
+      name: 'saved_addresses',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Subtotal`
@@ -1564,27 +1790,52 @@ class S {
 
   /// `Received`
   String get order_status_received {
-    return Intl.message('Received', name: 'order_status_received', desc: '', args: []);
+    return Intl.message(
+      'Received',
+      name: 'order_status_received',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Preparing`
   String get order_status_preparing {
-    return Intl.message('Preparing', name: 'order_status_preparing', desc: '', args: []);
+    return Intl.message(
+      'Preparing',
+      name: 'order_status_preparing',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `On the way`
   String get order_status_on_the_way {
-    return Intl.message('On the way', name: 'order_status_on_the_way', desc: '', args: []);
+    return Intl.message(
+      'On the way',
+      name: 'order_status_on_the_way',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Delivered`
   String get order_status_delivered {
-    return Intl.message('Delivered', name: 'order_status_delivered', desc: '', args: []);
+    return Intl.message(
+      'Delivered',
+      name: 'order_status_delivered',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Cancelled`
   String get order_status_cancelled {
-    return Intl.message('Cancelled', name: 'order_status_cancelled', desc: '', args: []);
+    return Intl.message(
+      'Cancelled',
+      name: 'order_status_cancelled',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Track Order`
@@ -1594,7 +1845,12 @@ class S {
 
   /// `Order Details`
   String get order_details {
-    return Intl.message('Order Details', name: 'order_details', desc: '', args: []);
+    return Intl.message(
+      'Order Details',
+      name: 'order_details',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Order Items`
@@ -1609,27 +1865,52 @@ class S {
 
   /// `Placed on`
   String get order_placed_on {
-    return Intl.message('Placed on', name: 'order_placed_on', desc: '', args: []);
+    return Intl.message(
+      'Placed on',
+      name: 'order_placed_on',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Cancel Order`
   String get cancel_order {
-    return Intl.message('Cancel Order', name: 'cancel_order', desc: '', args: []);
+    return Intl.message(
+      'Cancel Order',
+      name: 'cancel_order',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Cancel this order? You can only cancel before preparation starts.`
   String get cancel_order_confirmation {
-    return Intl.message('Cancel this order? You can only cancel before preparation starts.', name: 'cancel_order_confirmation', desc: '', args: []);
+    return Intl.message(
+      'Cancel this order? You can only cancel before preparation starts.',
+      name: 'cancel_order_confirmation',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Order cancelled`
   String get order_cancelled_success {
-    return Intl.message('Order cancelled', name: 'order_cancelled_success', desc: '', args: []);
+    return Intl.message(
+      'Order cancelled',
+      name: 'order_cancelled_success',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Could not cancel the order`
   String get cancel_order_failed {
-    return Intl.message('Could not cancel the order', name: 'cancel_order_failed', desc: '', args: []);
+    return Intl.message(
+      'Could not cancel the order',
+      name: 'cancel_order_failed',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Edit Order`
@@ -1639,27 +1920,52 @@ class S {
 
   /// `Delivery note`
   String get address_note {
-    return Intl.message('Delivery note', name: 'address_note', desc: '', args: []);
+    return Intl.message(
+      'Delivery note',
+      name: 'address_note',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `e.g. Ring the bell twice`
   String get address_note_hint {
-    return Intl.message('e.g. Ring the bell twice', name: 'address_note_hint', desc: '', args: []);
+    return Intl.message(
+      'e.g. Ring the bell twice',
+      name: 'address_note_hint',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Order updated`
   String get order_updated {
-    return Intl.message('Order updated', name: 'order_updated', desc: '', args: []);
+    return Intl.message(
+      'Order updated',
+      name: 'order_updated',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Could not update the order`
   String get order_update_failed {
-    return Intl.message('Could not update the order', name: 'order_update_failed', desc: '', args: []);
+    return Intl.message(
+      'Could not update the order',
+      name: 'order_update_failed',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `This order can no longer be edited or cancelled because preparation has started.`
   String get order_not_editable {
-    return Intl.message('This order can no longer be edited or cancelled because preparation has started.', name: 'order_not_editable', desc: '', args: []);
+    return Intl.message(
+      'This order can no longer be edited or cancelled because preparation has started.',
+      name: 'order_not_editable',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `No orders yet`
@@ -1669,42 +1975,82 @@ class S {
 
   /// `Your orders will appear here after you place one.`
   String get no_orders_message {
-    return Intl.message('Your orders will appear here after you place one.', name: 'no_orders_message', desc: '', args: []);
+    return Intl.message(
+      'Your orders will appear here after you place one.',
+      name: 'no_orders_message',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Could not load your orders`
   String get orders_load_failed {
-    return Intl.message('Could not load your orders', name: 'orders_load_failed', desc: '', args: []);
+    return Intl.message(
+      'Could not load your orders',
+      name: 'orders_load_failed',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Address not available`
   String get address_not_available {
-    return Intl.message('Address not available', name: 'address_not_available', desc: '', args: []);
+    return Intl.message(
+      'Address not available',
+      name: 'address_not_available',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Delivery time not set`
   String get delivery_slot_not_set {
-    return Intl.message('Delivery time not set', name: 'delivery_slot_not_set', desc: '', args: []);
+    return Intl.message(
+      'Delivery time not set',
+      name: 'delivery_slot_not_set',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `No notifications yet`
   String get notifications_empty {
-    return Intl.message('No notifications yet', name: 'notifications_empty', desc: '', args: []);
+    return Intl.message(
+      'No notifications yet',
+      name: 'notifications_empty',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Updates about your orders will appear here.`
   String get notifications_empty_message {
-    return Intl.message('Updates about your orders will appear here.', name: 'notifications_empty_message', desc: '', args: []);
+    return Intl.message(
+      'Updates about your orders will appear here.',
+      name: 'notifications_empty_message',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Could not load notifications`
   String get notifications_load_failed {
-    return Intl.message('Could not load notifications', name: 'notifications_load_failed', desc: '', args: []);
+    return Intl.message(
+      'Could not load notifications',
+      name: 'notifications_load_failed',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Mark all as read`
   String get mark_all_read {
-    return Intl.message('Mark all as read', name: 'mark_all_read', desc: '', args: []);
+    return Intl.message(
+      'Mark all as read',
+      name: 'mark_all_read',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Unread`
@@ -1714,27 +2060,52 @@ class S {
 
   /// `Order update`
   String get order_update_notification {
-    return Intl.message('Order update', name: 'order_update_notification', desc: '', args: []);
+    return Intl.message(
+      'Order update',
+      name: 'order_update_notification',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Push notifications`
   String get push_notifications {
-    return Intl.message('Push notifications', name: 'push_notifications', desc: '', args: []);
+    return Intl.message(
+      'Push notifications',
+      name: 'push_notifications',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Get notified when your order status changes`
   String get push_notifications_subtitle {
-    return Intl.message('Get notified when your order status changes', name: 'push_notifications_subtitle', desc: '', args: []);
+    return Intl.message(
+      'Get notified when your order status changes',
+      name: 'push_notifications_subtitle',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Enable notifications`
   String get enable_notifications {
-    return Intl.message('Enable notifications', name: 'enable_notifications', desc: '', args: []);
+    return Intl.message(
+      'Enable notifications',
+      name: 'enable_notifications',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Turn on notifications to follow your order from preparation to delivery.`
   String get enable_notifications_message {
-    return Intl.message('Turn on notifications to follow your order from preparation to delivery.', name: 'enable_notifications_message', desc: '', args: []);
+    return Intl.message(
+      'Turn on notifications to follow your order from preparation to delivery.',
+      name: 'enable_notifications_message',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Not now`
@@ -1744,21 +2115,41 @@ class S {
 
   /// `Notifications enabled`
   String get notifications_enabled {
-    return Intl.message('Notifications enabled', name: 'notifications_enabled', desc: '', args: []);
+    return Intl.message(
+      'Notifications enabled',
+      name: 'notifications_enabled',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Notifications turned off`
   String get notifications_disabled {
-    return Intl.message('Notifications turned off', name: 'notifications_disabled', desc: '', args: []);
+    return Intl.message(
+      'Notifications turned off',
+      name: 'notifications_disabled',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Notification permission was not granted`
   String get notification_permission_denied {
-    return Intl.message('Notification permission was not granted', name: 'notification_permission_denied', desc: '', args: []);
+    return Intl.message(
+      'Notification permission was not granted',
+      name: 'notification_permission_denied',
+      desc: '',
+      args: [],
+    );
   }
 
   String get coupon_and_points {
-    return Intl.message('Coupon & points', name: 'coupon_and_points', desc: '', args: []);
+    return Intl.message(
+      'Coupon & points',
+      name: 'coupon_and_points',
+      desc: '',
+      args: [],
+    );
   }
 
   String get coupon_code {
@@ -1766,7 +2157,12 @@ class S {
   }
 
   String get coupon_code_hint {
-    return Intl.message('Enter your coupon code', name: 'coupon_code_hint', desc: '', args: []);
+    return Intl.message(
+      'Enter your coupon code',
+      name: 'coupon_code_hint',
+      desc: '',
+      args: [],
+    );
   }
 
   String get apply_coupon {
@@ -1778,31 +2174,66 @@ class S {
   }
 
   String get coupon_applied {
-    return Intl.message('Coupon applied', name: 'coupon_applied', desc: '', args: []);
+    return Intl.message(
+      'Coupon applied',
+      name: 'coupon_applied',
+      desc: '',
+      args: [],
+    );
   }
 
   String get coupon_invalid {
-    return Intl.message('This coupon code is not valid', name: 'coupon_invalid', desc: '', args: []);
+    return Intl.message(
+      'This coupon code is not valid',
+      name: 'coupon_invalid',
+      desc: '',
+      args: [],
+    );
   }
 
   String get coupon_expired {
-    return Intl.message('This coupon has expired', name: 'coupon_expired', desc: '', args: []);
+    return Intl.message(
+      'This coupon has expired',
+      name: 'coupon_expired',
+      desc: '',
+      args: [],
+    );
   }
 
   String get coupon_inactive {
-    return Intl.message('This coupon is not active', name: 'coupon_inactive', desc: '', args: []);
+    return Intl.message(
+      'This coupon is not active',
+      name: 'coupon_inactive',
+      desc: '',
+      args: [],
+    );
   }
 
   String get coupon_below_minimum {
-    return Intl.message('Your order is below the minimum for this coupon', name: 'coupon_below_minimum', desc: '', args: []);
+    return Intl.message(
+      'Your order is below the minimum for this coupon',
+      name: 'coupon_below_minimum',
+      desc: '',
+      args: [],
+    );
   }
 
   String get coupon_discount {
-    return Intl.message('Coupon discount', name: 'coupon_discount', desc: '', args: []);
+    return Intl.message(
+      'Coupon discount',
+      name: 'coupon_discount',
+      desc: '',
+      args: [],
+    );
   }
 
   String get loyalty_points {
-    return Intl.message('Loyalty points', name: 'loyalty_points', desc: '', args: []);
+    return Intl.message(
+      'Loyalty points',
+      name: 'loyalty_points',
+      desc: '',
+      args: [],
+    );
   }
 
   String get points_unit {
@@ -1810,51 +2241,111 @@ class S {
   }
 
   String get loyalty_discount {
-    return Intl.message('Points discount', name: 'loyalty_discount', desc: '', args: []);
+    return Intl.message(
+      'Points discount',
+      name: 'loyalty_discount',
+      desc: '',
+      args: [],
+    );
   }
 
   String get loyalty_earned {
-    return Intl.message('Points earned', name: 'loyalty_earned', desc: '', args: []);
+    return Intl.message(
+      'Points earned',
+      name: 'loyalty_earned',
+      desc: '',
+      args: [],
+    );
   }
 
   String get loyalty_no_points {
-    return Intl.message('You have no points yet. Earn points with every order.', name: 'loyalty_no_points', desc: '', args: []);
+    return Intl.message(
+      'You have no points yet. Earn points with every order.',
+      name: 'loyalty_no_points',
+      desc: '',
+      args: [],
+    );
   }
 
   String get loyalty_redeem_hint {
-    return Intl.message('Redeem up to', name: 'loyalty_redeem_hint', desc: '', args: []);
+    return Intl.message(
+      'Redeem up to',
+      name: 'loyalty_redeem_hint',
+      desc: '',
+      args: [],
+    );
   }
 
   String get loyalty_below_minimum {
-    return Intl.message('Points can be redeemed from 50 points, up to 20% of the order.', name: 'loyalty_below_minimum', desc: '', args: []);
+    return Intl.message(
+      'Points can be redeemed from 50 points, up to 20% of the order.',
+      name: 'loyalty_below_minimum',
+      desc: '',
+      args: [],
+    );
   }
 
   String get loyalty_explanation {
-    return Intl.message('Earn 1 point for every 10 EGP after discounts. Each point is worth 1 EGP when redeemed (from 50 points, up to 20% of the order).', name: 'loyalty_explanation', desc: '', args: []);
+    return Intl.message(
+      'Earn 1 point for every 10 EGP after discounts. Each point is worth 1 EGP when redeemed (from 50 points, up to 20% of the order).',
+      name: 'loyalty_explanation',
+      desc: '',
+      args: [],
+    );
   }
 
   String get gift_order {
-    return Intl.message('This is a gift', name: 'gift_order', desc: '', args: []);
+    return Intl.message(
+      'This is a gift',
+      name: 'gift_order',
+      desc: '',
+      args: [],
+    );
   }
 
   String get gift_order_hint {
-    return Intl.message('Add the recipient name and a message card', name: 'gift_order_hint', desc: '', args: []);
+    return Intl.message(
+      'Add the recipient name and a message card',
+      name: 'gift_order_hint',
+      desc: '',
+      args: [],
+    );
   }
 
   String get gift_recipient {
-    return Intl.message('Recipient name', name: 'gift_recipient', desc: '', args: []);
+    return Intl.message(
+      'Recipient name',
+      name: 'gift_recipient',
+      desc: '',
+      args: [],
+    );
   }
 
   String get gift_recipient_required {
-    return Intl.message('Please enter the gift recipient name', name: 'gift_recipient_required', desc: '', args: []);
+    return Intl.message(
+      'Please enter the gift recipient name',
+      name: 'gift_recipient_required',
+      desc: '',
+      args: [],
+    );
   }
 
   String get gift_message {
-    return Intl.message('Message card', name: 'gift_message', desc: '', args: []);
+    return Intl.message(
+      'Message card',
+      name: 'gift_message',
+      desc: '',
+      args: [],
+    );
   }
 
   String get gift_message_hint {
-    return Intl.message('Write a short message (optional)', name: 'gift_message_hint', desc: '', args: []);
+    return Intl.message(
+      'Write a short message (optional)',
+      name: 'gift_message_hint',
+      desc: '',
+      args: [],
+    );
   }
 
   String get reorder {
@@ -1862,23 +2353,48 @@ class S {
   }
 
   String get reorder_confirmation {
-    return Intl.message('Add the items of this order to your cart? Quantities merge with what is already there.', name: 'reorder_confirmation', desc: '', args: []);
+    return Intl.message(
+      'Add the items of this order to your cart? Quantities merge with what is already there.',
+      name: 'reorder_confirmation',
+      desc: '',
+      args: [],
+    );
   }
 
   String get reorder_added {
-    return Intl.message('Added to cart', name: 'reorder_added', desc: '', args: []);
+    return Intl.message(
+      'Added to cart',
+      name: 'reorder_added',
+      desc: '',
+      args: [],
+    );
   }
 
   String get reorder_skipped {
-    return Intl.message('skipped items', name: 'reorder_skipped', desc: '', args: []);
+    return Intl.message(
+      'skipped items',
+      name: 'reorder_skipped',
+      desc: '',
+      args: [],
+    );
   }
 
   String get reorder_nothing_added {
-    return Intl.message('None of this order items could be added', name: 'reorder_nothing_added', desc: '', args: []);
+    return Intl.message(
+      'None of this order items could be added',
+      name: 'reorder_nothing_added',
+      desc: '',
+      args: [],
+    );
   }
 
   String get reorder_failed {
-    return Intl.message('Could not reorder. Please try again.', name: 'reorder_failed', desc: '', args: []);
+    return Intl.message(
+      'Could not reorder. Please try again.',
+      name: 'reorder_failed',
+      desc: '',
+      args: [],
+    );
   }
 
   String get go_to_cart {
@@ -1890,39 +2406,84 @@ class S {
   }
 
   String get weekly_basket {
-    return Intl.message("Weekly basket", name: 'weekly_basket', desc: '', args: []);
+    return Intl.message(
+      "Weekly basket",
+      name: 'weekly_basket',
+      desc: '',
+      args: [],
+    );
   }
 
   String get weekly_basket_subtitle {
-    return Intl.message("A ready basket for the week, added to your cart in one tap", name: 'weekly_basket_subtitle', desc: '', args: []);
+    return Intl.message(
+      "A ready basket for the week, added to your cart in one tap",
+      name: 'weekly_basket_subtitle',
+      desc: '',
+      args: [],
+    );
   }
 
   String get basket_fallback_note {
-    return Intl.message("Composed from our best-selling and featured fruits at their real prices", name: 'basket_fallback_note', desc: '', args: []);
+    return Intl.message(
+      "Composed from our best-selling and featured fruits at their real prices",
+      name: 'basket_fallback_note',
+      desc: '',
+      args: [],
+    );
   }
 
   String get basket_items_total {
-    return Intl.message("Items total", name: 'basket_items_total', desc: '', args: []);
+    return Intl.message(
+      "Items total",
+      name: 'basket_items_total',
+      desc: '',
+      args: [],
+    );
   }
 
   String get basket_stored_price {
-    return Intl.message("Basket price", name: 'basket_stored_price', desc: '', args: []);
+    return Intl.message(
+      "Basket price",
+      name: 'basket_stored_price',
+      desc: '',
+      args: [],
+    );
   }
 
   String get basket_price_note {
-    return Intl.message("Cart lines are priced at the real product prices shown", name: 'basket_price_note', desc: '', args: []);
+    return Intl.message(
+      "Cart lines are priced at the real product prices shown",
+      name: 'basket_price_note',
+      desc: '',
+      args: [],
+    );
   }
 
   String get basket_missing_items {
-    return Intl.message("Unavailable items skipped", name: 'basket_missing_items', desc: '', args: []);
+    return Intl.message(
+      "Unavailable items skipped",
+      name: 'basket_missing_items',
+      desc: '',
+      args: [],
+    );
   }
 
   String get add_basket_to_cart {
-    return Intl.message("Add basket to cart", name: 'add_basket_to_cart', desc: '', args: []);
+    return Intl.message(
+      "Add basket to cart",
+      name: 'add_basket_to_cart',
+      desc: '',
+      args: [],
+    );
   }
 
   String get basket_added {
-    return Intl.message("Basket added to cart", name: 'basket_added', desc: '', args: []);
+    return Intl.message(
+      "Basket added to cart",
+      name: 'basket_added',
+      desc: '',
+      args: [],
+    );
   }
 
   String get view_basket {
@@ -1930,19 +2491,39 @@ class S {
   }
 
   String get no_basket_available {
-    return Intl.message("No weekly basket is available right now", name: 'no_basket_available', desc: '', args: []);
+    return Intl.message(
+      "No weekly basket is available right now",
+      name: 'no_basket_available',
+      desc: '',
+      args: [],
+    );
   }
 
   String get harvest_of_today {
-    return Intl.message("Today's harvest", name: 'harvest_of_today', desc: '', args: []);
+    return Intl.message(
+      "Today's harvest",
+      name: 'harvest_of_today',
+      desc: '',
+      args: [],
+    );
   }
 
   String get harvested_today {
-    return Intl.message("Harvested today", name: 'harvested_today', desc: '', args: []);
+    return Intl.message(
+      "Harvested today",
+      name: 'harvested_today',
+      desc: '',
+      args: [],
+    );
   }
 
   String get harvested_yesterday {
-    return Intl.message("Harvested yesterday", name: 'harvested_yesterday', desc: '', args: []);
+    return Intl.message(
+      "Harvested yesterday",
+      name: 'harvested_yesterday',
+      desc: '',
+      args: [],
+    );
   }
 
   String get origin_label {
@@ -1950,7 +2531,12 @@ class S {
   }
 
   String get seasonal_offers {
-    return Intl.message("Seasonal offers", name: 'seasonal_offers', desc: '', args: []);
+    return Intl.message(
+      "Seasonal offers",
+      name: 'seasonal_offers',
+      desc: '',
+      args: [],
+    );
   }
 
   String get offer_ends_in {
@@ -1970,19 +2556,39 @@ class S {
   }
 
   String get ripeness_choice {
-    return Intl.message("How ripe do you want it?", name: 'ripeness_choice', desc: '', args: []);
+    return Intl.message(
+      "How ripe do you want it?",
+      name: 'ripeness_choice',
+      desc: '',
+      args: [],
+    );
   }
 
   String get ripeness_ready {
-    return Intl.message("Ready to eat", name: 'ripeness_ready', desc: '', args: []);
+    return Intl.message(
+      "Ready to eat",
+      name: 'ripeness_ready',
+      desc: '',
+      args: [],
+    );
   }
 
   String get ripeness_ripen_at_home {
-    return Intl.message("Ripen at home", name: 'ripeness_ripen_at_home', desc: '', args: []);
+    return Intl.message(
+      "Ripen at home",
+      name: 'ripeness_ripen_at_home',
+      desc: '',
+      args: [],
+    );
   }
 
   String get unit_choice {
-    return Intl.message("Selling unit", name: 'unit_choice', desc: '', args: []);
+    return Intl.message(
+      "Selling unit",
+      name: 'unit_choice',
+      desc: '',
+      args: [],
+    );
   }
 
   String get unit_kg {
@@ -2002,7 +2608,12 @@ class S {
   }
 
   String get ripeness_tip {
-    return Intl.message("Ripeness tip", name: 'ripeness_tip', desc: '', args: []);
+    return Intl.message(
+      "Ripeness tip",
+      name: 'ripeness_tip',
+      desc: '',
+      args: [],
+    );
   }
 
   String get storage_tip {
@@ -2010,91 +2621,201 @@ class S {
   }
 
   String get rate_your_order {
-    return Intl.message("Rate your order", name: 'rate_your_order', desc: '', args: []);
+    return Intl.message(
+      "Rate your order",
+      name: 'rate_your_order',
+      desc: '',
+      args: [],
+    );
   }
 
   String get rate_product_hint {
-    return Intl.message("Write your review (optional)", name: 'rate_product_hint', desc: '', args: []);
+    return Intl.message(
+      "Write your review (optional)",
+      name: 'rate_product_hint',
+      desc: '',
+      args: [],
+    );
   }
 
   String get submit_review {
-    return Intl.message("Submit review", name: 'submit_review', desc: '', args: []);
+    return Intl.message(
+      "Submit review",
+      name: 'submit_review',
+      desc: '',
+      args: [],
+    );
   }
 
   String get review_submitted {
-    return Intl.message("Thanks! Your review was submitted", name: 'review_submitted', desc: '', args: []);
+    return Intl.message(
+      "Thanks! Your review was submitted",
+      name: 'review_submitted',
+      desc: '',
+      args: [],
+    );
   }
 
   String get review_already_submitted {
-    return Intl.message("You reviewed this item", name: 'review_already_submitted', desc: '', args: []);
+    return Intl.message(
+      "You reviewed this item",
+      name: 'review_already_submitted',
+      desc: '',
+      args: [],
+    );
   }
 
   String get review_submit_failed {
-    return Intl.message("Could not submit the review. Please try again.", name: 'review_submit_failed', desc: '', args: []);
+    return Intl.message(
+      "Could not submit the review. Please try again.",
+      name: 'review_submit_failed',
+      desc: '',
+      args: [],
+    );
   }
 
   String get review_photo_note {
-    return Intl.message("You can attach a photo of the fruit you received to your review", name: 'review_photo_note', desc: '', args: []);
+    return Intl.message(
+      "You can attach a photo of the fruit you received to your review",
+      name: 'review_photo_note',
+      desc: '',
+      args: [],
+    );
   }
 
   String get review_add_photo {
-    return Intl.message("Add a photo", name: 'review_add_photo', desc: '', args: []);
+    return Intl.message(
+      "Add a photo",
+      name: 'review_add_photo',
+      desc: '',
+      args: [],
+    );
   }
 
   String get review_photo_gallery {
-    return Intl.message("From gallery", name: 'review_photo_gallery', desc: '', args: []);
+    return Intl.message(
+      "From gallery",
+      name: 'review_photo_gallery',
+      desc: '',
+      args: [],
+    );
   }
 
   String get review_photo_camera {
-    return Intl.message("Take a photo", name: 'review_photo_camera', desc: '', args: []);
+    return Intl.message(
+      "Take a photo",
+      name: 'review_photo_camera',
+      desc: '',
+      args: [],
+    );
   }
 
   String get review_remove_photo {
-    return Intl.message("Remove photo", name: 'review_remove_photo', desc: '', args: []);
+    return Intl.message(
+      "Remove photo",
+      name: 'review_remove_photo',
+      desc: '',
+      args: [],
+    );
   }
 
   String get review_photo_too_large {
-    return Intl.message("That photo is too large, pick a smaller one", name: 'review_photo_too_large', desc: '', args: []);
+    return Intl.message(
+      "That photo is too large, pick a smaller one",
+      name: 'review_photo_too_large',
+      desc: '',
+      args: [],
+    );
   }
 
   String get review_photo_pick_failed {
-    return Intl.message("Could not open that photo, please try again", name: 'review_photo_pick_failed', desc: '', args: []);
+    return Intl.message(
+      "Could not open that photo, please try again",
+      name: 'review_photo_pick_failed',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_seed_categories {
-    return Intl.message("Seed categories", name: 'admin_seed_categories', desc: '', args: []);
+    return Intl.message(
+      "Seed categories",
+      name: 'admin_seed_categories',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_seed_done_prefix {
-    return Intl.message("Seeded", name: 'admin_seed_done_prefix', desc: '', args: []);
+    return Intl.message(
+      "Seeded",
+      name: 'admin_seed_done_prefix',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_seed_done_suffix {
-    return Intl.message("categories", name: 'admin_seed_done_suffix', desc: '', args: []);
+    return Intl.message(
+      "categories",
+      name: 'admin_seed_done_suffix',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_empty_guided {
-    return Intl.message("Start here: seed the categories, then add your first product with its real price and photo.", name: 'admin_empty_guided', desc: '', args: []);
+    return Intl.message(
+      "Start here: seed the categories, then add your first product with its real price and photo.",
+      name: 'admin_empty_guided',
+      desc: '',
+      args: [],
+    );
   }
 
   String get catalog_empty_message {
-    return Intl.message("The shop is being stocked. Check back soon — no products are listed yet.", name: 'catalog_empty_message', desc: '', args: []);
+    return Intl.message(
+      "The shop is being stocked. Check back soon — no products are listed yet.",
+      name: 'catalog_empty_message',
+      desc: '',
+      args: [],
+    );
   }
 
   String get increase_quantity {
-    return Intl.message("Increase quantity", name: 'increase_quantity', desc: '', args: []);
+    return Intl.message(
+      "Increase quantity",
+      name: 'increase_quantity',
+      desc: '',
+      args: [],
+    );
   }
 
   String get decrease_quantity {
-    return Intl.message("Decrease quantity", name: 'decrease_quantity', desc: '', args: []);
+    return Intl.message(
+      "Decrease quantity",
+      name: 'decrease_quantity',
+      desc: '',
+      args: [],
+    );
   }
 
   String get terms_of_use {
-    return Intl.message("Terms of Use", name: 'terms_of_use', desc: '', args: []);
+    return Intl.message(
+      "Terms of Use",
+      name: 'terms_of_use',
+      desc: '',
+      args: [],
+    );
   }
 
   String get out_of_stock {
-    return Intl.message("Out of stock", name: 'out_of_stock', desc: '', args: []);
+    return Intl.message(
+      "Out of stock",
+      name: 'out_of_stock',
+      desc: '',
+      args: [],
+    );
   }
 
   String get stock_left_prefix {
@@ -2106,91 +2827,201 @@ class S {
   }
 
   String get min_order_remaining_prefix {
-    return Intl.message("Add", name: 'min_order_remaining_prefix', desc: '', args: []);
+    return Intl.message(
+      "Add",
+      name: 'min_order_remaining_prefix',
+      desc: '',
+      args: [],
+    );
   }
 
   String get min_order_remaining_suffix {
-    return Intl.message("more to reach the minimum order", name: 'min_order_remaining_suffix', desc: '', args: []);
+    return Intl.message(
+      "more to reach the minimum order",
+      name: 'min_order_remaining_suffix',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_banana_ripeness {
-    return Intl.message("Yellow with a few brown spots means sweet and ready; green bananas ripen in 2-3 days at room temperature.", name: 'tip_banana_ripeness', desc: '', args: []);
+    return Intl.message(
+      "Yellow with a few brown spots means sweet and ready; green bananas ripen in 2-3 days at room temperature.",
+      name: 'tip_banana_ripeness',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_banana_storage {
-    return Intl.message("Keep at room temperature away from other fruit; refrigerate only once ripe to slow browning.", name: 'tip_banana_storage', desc: '', args: []);
+    return Intl.message(
+      "Keep at room temperature away from other fruit; refrigerate only once ripe to slow browning.",
+      name: 'tip_banana_storage',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_mango_ripeness {
-    return Intl.message("A ripe mango gives slightly to gentle pressure and smells sweet near the stem.", name: 'tip_mango_ripeness', desc: '', args: []);
+    return Intl.message(
+      "A ripe mango gives slightly to gentle pressure and smells sweet near the stem.",
+      name: 'tip_mango_ripeness',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_mango_storage {
-    return Intl.message("Ripen at room temperature, then refrigerate and eat within a few days.", name: 'tip_mango_storage', desc: '', args: []);
+    return Intl.message(
+      "Ripen at room temperature, then refrigerate and eat within a few days.",
+      name: 'tip_mango_storage',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_avocado_ripeness {
-    return Intl.message("Ready when it yields to gentle pressure in your palm; hard fruit needs a few days.", name: 'tip_avocado_ripeness', desc: '', args: []);
+    return Intl.message(
+      "Ready when it yields to gentle pressure in your palm; hard fruit needs a few days.",
+      name: 'tip_avocado_ripeness',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_avocado_storage {
-    return Intl.message("Ripen on the counter; once ripe, refrigerate to hold it for a few more days.", name: 'tip_avocado_storage', desc: '', args: []);
+    return Intl.message(
+      "Ripen on the counter; once ripe, refrigerate to hold it for a few more days.",
+      name: 'tip_avocado_storage',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_berries_ripeness {
-    return Intl.message("Berries do not ripen after picking; choose deep, even color with no soft spots.", name: 'tip_berries_ripeness', desc: '', args: []);
+    return Intl.message(
+      "Berries do not ripen after picking; choose deep, even color with no soft spots.",
+      name: 'tip_berries_ripeness',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_berries_storage {
-    return Intl.message("Refrigerate unwashed in a breathable container and wash just before eating.", name: 'tip_berries_storage', desc: '', args: []);
+    return Intl.message(
+      "Refrigerate unwashed in a breathable container and wash just before eating.",
+      name: 'tip_berries_storage',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_citrus_ripeness {
-    return Intl.message("Citrus is picked ripe; heavier fruit for its size is juicier.", name: 'tip_citrus_ripeness', desc: '', args: []);
+    return Intl.message(
+      "Citrus is picked ripe; heavier fruit for its size is juicier.",
+      name: 'tip_citrus_ripeness',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_citrus_storage {
-    return Intl.message("Keep at room temperature for a week, or refrigerate for longer storage.", name: 'tip_citrus_storage', desc: '', args: []);
+    return Intl.message(
+      "Keep at room temperature for a week, or refrigerate for longer storage.",
+      name: 'tip_citrus_storage',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_melon_ripeness {
-    return Intl.message("A ripe melon smells sweet at the blossom end and sounds hollow when tapped.", name: 'tip_melon_ripeness', desc: '', args: []);
+    return Intl.message(
+      "A ripe melon smells sweet at the blossom end and sounds hollow when tapped.",
+      name: 'tip_melon_ripeness',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_melon_storage {
-    return Intl.message("Keep whole at room temperature; refrigerate once cut and cover the flesh.", name: 'tip_melon_storage', desc: '', args: []);
+    return Intl.message(
+      "Keep whole at room temperature; refrigerate once cut and cover the flesh.",
+      name: 'tip_melon_storage',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_apple_pear_ripeness {
-    return Intl.message("Apples are ready firm and crisp; pears ripen from the inside, so check near the stem.", name: 'tip_apple_pear_ripeness', desc: '', args: []);
+    return Intl.message(
+      "Apples are ready firm and crisp; pears ripen from the inside, so check near the stem.",
+      name: 'tip_apple_pear_ripeness',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_apple_pear_storage {
-    return Intl.message("Refrigerate in the crisper drawer away from strong-smelling foods.", name: 'tip_apple_pear_storage', desc: '', args: []);
+    return Intl.message(
+      "Refrigerate in the crisper drawer away from strong-smelling foods.",
+      name: 'tip_apple_pear_storage',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_stone_ripeness {
-    return Intl.message("Ripe stone fruit is fragrant and gives slightly; avoid hard, green-tinged fruit.", name: 'tip_stone_ripeness', desc: '', args: []);
+    return Intl.message(
+      "Ripe stone fruit is fragrant and gives slightly; avoid hard, green-tinged fruit.",
+      name: 'tip_stone_ripeness',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_stone_storage {
-    return Intl.message("Ripen at room temperature, then refrigerate and eat within 2-3 days.", name: 'tip_stone_storage', desc: '', args: []);
+    return Intl.message(
+      "Ripen at room temperature, then refrigerate and eat within 2-3 days.",
+      name: 'tip_stone_storage',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_grapes_ripeness {
-    return Intl.message("Grapes do not ripen after picking; plump, firmly attached berries are freshest.", name: 'tip_grapes_ripeness', desc: '', args: []);
+    return Intl.message(
+      "Grapes do not ripen after picking; plump, firmly attached berries are freshest.",
+      name: 'tip_grapes_ripeness',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_grapes_storage {
-    return Intl.message("Refrigerate unwashed in a ventilated bag and rinse before eating.", name: 'tip_grapes_storage', desc: '', args: []);
+    return Intl.message(
+      "Refrigerate unwashed in a ventilated bag and rinse before eating.",
+      name: 'tip_grapes_storage',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_generic_ripeness {
-    return Intl.message("Ripe fruit usually smells sweet and gives slightly to gentle pressure.", name: 'tip_generic_ripeness', desc: '', args: []);
+    return Intl.message(
+      "Ripe fruit usually smells sweet and gives slightly to gentle pressure.",
+      name: 'tip_generic_ripeness',
+      desc: '',
+      args: [],
+    );
   }
 
   String get tip_generic_storage {
-    return Intl.message("Keep at room temperature until ripe, then refrigerate to keep it fresh longer.", name: 'tip_generic_storage', desc: '', args: []);
+    return Intl.message(
+      "Keep at room temperature until ripe, then refrigerate to keep it fresh longer.",
+      name: 'tip_generic_storage',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_title {
@@ -2214,67 +3045,147 @@ class S {
   }
 
   String get admin_denied_title {
-    return Intl.message("Admin access only", name: 'admin_denied_title', desc: '', args: []);
+    return Intl.message(
+      "Admin access only",
+      name: 'admin_denied_title',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_denied_message {
-    return Intl.message("This area is for store admins. If you should have access, ask the owner to enable it on your account.", name: 'admin_denied_message', desc: '', args: []);
+    return Intl.message(
+      "This area is for store admins. If you should have access, ask the owner to enable it on your account.",
+      name: 'admin_denied_message',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_checking {
-    return Intl.message("Checking access\u2026", name: 'admin_checking', desc: '', args: []);
+    return Intl.message(
+      "Checking access\u2026",
+      name: 'admin_checking',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_saved {
-    return Intl.message("Saved successfully", name: 'admin_saved', desc: '', args: []);
+    return Intl.message(
+      "Saved successfully",
+      name: 'admin_saved',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_failed {
-    return Intl.message("Something went wrong. Check your connection and try again.", name: 'admin_failed', desc: '', args: []);
+    return Intl.message(
+      "Something went wrong. Check your connection and try again.",
+      name: 'admin_failed',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_empty_products {
-    return Intl.message("No products yet. Add the first one.", name: 'admin_empty_products', desc: '', args: []);
+    return Intl.message(
+      "No products yet. Add the first one.",
+      name: 'admin_empty_products',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_empty_orders {
-    return Intl.message("No orders in this state.", name: 'admin_empty_orders', desc: '', args: []);
+    return Intl.message(
+      "No orders in this state.",
+      name: 'admin_empty_orders',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_empty_coupons {
-    return Intl.message("No coupons yet. Create the first one.", name: 'admin_empty_coupons', desc: '', args: []);
+    return Intl.message(
+      "No coupons yet. Create the first one.",
+      name: 'admin_empty_coupons',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_empty_baskets {
-    return Intl.message("No weekly baskets yet. Create the first one.", name: 'admin_empty_baskets', desc: '', args: []);
+    return Intl.message(
+      "No weekly baskets yet. Create the first one.",
+      name: 'admin_empty_baskets',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_search_products {
-    return Intl.message("Search by name or code", name: 'admin_search_products', desc: '', args: []);
+    return Intl.message(
+      "Search by name or code",
+      name: 'admin_search_products',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_add_product {
-    return Intl.message("Add product", name: 'admin_add_product', desc: '', args: []);
+    return Intl.message(
+      "Add product",
+      name: 'admin_add_product',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_edit_product {
-    return Intl.message("Edit product", name: 'admin_edit_product', desc: '', args: []);
+    return Intl.message(
+      "Edit product",
+      name: 'admin_edit_product',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_add_coupon {
-    return Intl.message("Add coupon", name: 'admin_add_coupon', desc: '', args: []);
+    return Intl.message(
+      "Add coupon",
+      name: 'admin_add_coupon',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_edit_coupon {
-    return Intl.message("Edit coupon", name: 'admin_edit_coupon', desc: '', args: []);
+    return Intl.message(
+      "Edit coupon",
+      name: 'admin_edit_coupon',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_add_basket {
-    return Intl.message("Add basket", name: 'admin_add_basket', desc: '', args: []);
+    return Intl.message(
+      "Add basket",
+      name: 'admin_add_basket',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_edit_basket {
-    return Intl.message("Edit basket", name: 'admin_edit_basket', desc: '', args: []);
+    return Intl.message(
+      "Edit basket",
+      name: 'admin_edit_basket',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_name {
@@ -2282,11 +3193,21 @@ class S {
   }
 
   String get admin_name_ar {
-    return Intl.message("Name (Arabic)", name: 'admin_name_ar', desc: '', args: []);
+    return Intl.message(
+      "Name (Arabic)",
+      name: 'admin_name_ar',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_name_en {
-    return Intl.message("Name (English)", name: 'admin_name_en', desc: '', args: []);
+    return Intl.message(
+      "Name (English)",
+      name: 'admin_name_en',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_code {
@@ -2298,15 +3219,30 @@ class S {
   }
 
   String get admin_image_url {
-    return Intl.message("Image URL", name: 'admin_image_url', desc: '', args: []);
+    return Intl.message(
+      "Image URL",
+      name: 'admin_image_url',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_stock {
-    return Intl.message("Stock quantity (optional)", name: 'admin_stock', desc: '', args: []);
+    return Intl.message(
+      "Stock quantity (optional)",
+      name: 'admin_stock',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_description {
-    return Intl.message("Description", name: 'admin_description', desc: '', args: []);
+    return Intl.message(
+      "Description",
+      name: 'admin_description',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_unit {
@@ -2326,31 +3262,66 @@ class S {
   }
 
   String get admin_price_per_kg {
-    return Intl.message("Price per kg (optional)", name: 'admin_price_per_kg', desc: '', args: []);
+    return Intl.message(
+      "Price per kg (optional)",
+      name: 'admin_price_per_kg',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_price_per_piece {
-    return Intl.message("Price per piece (optional)", name: 'admin_price_per_piece', desc: '', args: []);
+    return Intl.message(
+      "Price per piece (optional)",
+      name: 'admin_price_per_piece',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_offer_price {
-    return Intl.message("Offer price (optional)", name: 'admin_offer_price', desc: '', args: []);
+    return Intl.message(
+      "Offer price (optional)",
+      name: 'admin_offer_price',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_offer_ends {
-    return Intl.message("Offer ends (YYYY-MM-DD, optional)", name: 'admin_offer_ends', desc: '', args: []);
+    return Intl.message(
+      "Offer ends (YYYY-MM-DD, optional)",
+      name: 'admin_offer_ends',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_harvest_date {
-    return Intl.message("Harvest date (YYYY-MM-DD, optional)", name: 'admin_harvest_date', desc: '', args: []);
+    return Intl.message(
+      "Harvest date (YYYY-MM-DD, optional)",
+      name: 'admin_harvest_date',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_origin_ar {
-    return Intl.message("Origin / governorate (Arabic)", name: 'admin_origin_ar', desc: '', args: []);
+    return Intl.message(
+      "Origin / governorate (Arabic)",
+      name: 'admin_origin_ar',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_origin_en {
-    return Intl.message("Origin / governorate (English)", name: 'admin_origin_en', desc: '', args: []);
+    return Intl.message(
+      "Origin / governorate (English)",
+      name: 'admin_origin_en',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_featured {
@@ -2358,11 +3329,21 @@ class S {
   }
 
   String get admin_active {
-    return Intl.message("Active in store", name: 'admin_active', desc: '', args: []);
+    return Intl.message(
+      "Active in store",
+      name: 'admin_active',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_inactive {
-    return Intl.message("Hidden from store", name: 'admin_inactive', desc: '', args: []);
+    return Intl.message(
+      "Hidden from store",
+      name: 'admin_inactive',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_organic {
@@ -2370,59 +3351,129 @@ class S {
   }
 
   String get admin_seasonal_offer {
-    return Intl.message("Seasonal offer", name: 'admin_seasonal_offer', desc: '', args: []);
+    return Intl.message(
+      "Seasonal offer",
+      name: 'admin_seasonal_offer',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_delete_confirm {
-    return Intl.message("Delete this item permanently?", name: 'admin_delete_confirm', desc: '', args: []);
+    return Intl.message(
+      "Delete this item permanently?",
+      name: 'admin_delete_confirm',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_percent_off {
-    return Intl.message("Percent off % (optional)", name: 'admin_percent_off', desc: '', args: []);
+    return Intl.message(
+      "Percent off % (optional)",
+      name: 'admin_percent_off',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_fixed_off {
-    return Intl.message("Fixed amount off EGP (optional)", name: 'admin_fixed_off', desc: '', args: []);
+    return Intl.message(
+      "Fixed amount off EGP (optional)",
+      name: 'admin_fixed_off',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_min_subtotal {
-    return Intl.message("Minimum subtotal (EGP)", name: 'admin_min_subtotal', desc: '', args: []);
+    return Intl.message(
+      "Minimum subtotal (EGP)",
+      name: 'admin_min_subtotal',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_max_discount {
-    return Intl.message("Max discount cap (optional)", name: 'admin_max_discount', desc: '', args: []);
+    return Intl.message(
+      "Max discount cap (optional)",
+      name: 'admin_max_discount',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_expires_at {
-    return Intl.message("Expiry (YYYY-MM-DD, optional)", name: 'admin_expires_at', desc: '', args: []);
+    return Intl.message(
+      "Expiry (YYYY-MM-DD, optional)",
+      name: 'admin_expires_at',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_coupon_active {
-    return Intl.message("Coupon active", name: 'admin_coupon_active', desc: '', args: []);
+    return Intl.message(
+      "Coupon active",
+      name: 'admin_coupon_active',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_deactivate {
-    return Intl.message("Deactivate", name: 'admin_deactivate', desc: '', args: []);
+    return Intl.message(
+      "Deactivate",
+      name: 'admin_deactivate',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_basket_id {
-    return Intl.message("Basket id", name: 'admin_basket_id', desc: '', args: []);
+    return Intl.message(
+      "Basket id",
+      name: 'admin_basket_id',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_basket_items {
-    return Intl.message("Items, one per line: code or code x quantity", name: 'admin_basket_items', desc: '', args: []);
+    return Intl.message(
+      "Items, one per line: code or code x quantity",
+      name: 'admin_basket_items',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_basket_price {
-    return Intl.message("Basket price (optional)", name: 'admin_basket_price', desc: '', args: []);
+    return Intl.message(
+      "Basket price (optional)",
+      name: 'admin_basket_price',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_order_status_change {
-    return Intl.message("Change status", name: 'admin_order_status_change', desc: '', args: []);
+    return Intl.message(
+      "Change status",
+      name: 'admin_order_status_change',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_order_status_confirm {
-    return Intl.message("Move this order to the new status? The customer will see the update.", name: 'admin_order_status_confirm', desc: '', args: []);
+    return Intl.message(
+      "Move this order to the new status? The customer will see the update.",
+      name: 'admin_order_status_confirm',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_all_statuses {
@@ -2430,67 +3481,147 @@ class S {
   }
 
   String get admin_cash_on_delivery {
-    return Intl.message("Cash on delivery", name: 'admin_cash_on_delivery', desc: '', args: []);
+    return Intl.message(
+      "Cash on delivery",
+      name: 'admin_cash_on_delivery',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_err_name {
-    return Intl.message("A name is required", name: 'admin_err_name', desc: '', args: []);
+    return Intl.message(
+      "A name is required",
+      name: 'admin_err_name',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_err_code {
-    return Intl.message("A code without spaces is required", name: 'admin_err_code', desc: '', args: []);
+    return Intl.message(
+      "A code without spaces is required",
+      name: 'admin_err_code',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_err_price {
-    return Intl.message("Enter a price greater than zero", name: 'admin_err_price', desc: '', args: []);
+    return Intl.message(
+      "Enter a price greater than zero",
+      name: 'admin_err_price',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_err_stock {
-    return Intl.message("Stock cannot be negative", name: 'admin_err_stock', desc: '', args: []);
+    return Intl.message(
+      "Stock cannot be negative",
+      name: 'admin_err_stock',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_err_image {
-    return Intl.message("Image URL must start with http:// or https://", name: 'admin_err_image', desc: '', args: []);
+    return Intl.message(
+      "Image URL must start with http:// or https://",
+      name: 'admin_err_image',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_err_offer {
-    return Intl.message("Offer price must be positive and below the price", name: 'admin_err_offer', desc: '', args: []);
+    return Intl.message(
+      "Offer price must be positive and below the price",
+      name: 'admin_err_offer',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_err_date {
-    return Intl.message("Enter a valid date like 2026-12-31", name: 'admin_err_date', desc: '', args: []);
+    return Intl.message(
+      "Enter a valid date like 2026-12-31",
+      name: 'admin_err_date',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_err_coupon_discount {
-    return Intl.message("Set a percent or a fixed discount", name: 'admin_err_coupon_discount', desc: '', args: []);
+    return Intl.message(
+      "Set a percent or a fixed discount",
+      name: 'admin_err_coupon_discount',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_err_coupon_percent {
-    return Intl.message("Percent must be between 1 and 100", name: 'admin_err_coupon_percent', desc: '', args: []);
+    return Intl.message(
+      "Percent must be between 1 and 100",
+      name: 'admin_err_coupon_percent',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_err_coupon_amount {
-    return Intl.message("Amounts cannot be negative or zero here", name: 'admin_err_coupon_amount', desc: '', args: []);
+    return Intl.message(
+      "Amounts cannot be negative or zero here",
+      name: 'admin_err_coupon_amount',
+      desc: '',
+      args: [],
+    );
   }
 
   String get admin_err_basket_items {
-    return Intl.message("Add at least one item line: code or code x quantity", name: 'admin_err_basket_items', desc: '', args: []);
+    return Intl.message(
+      "Add at least one item line: code or code x quantity",
+      name: 'admin_err_basket_items',
+      desc: '',
+      args: [],
+    );
   }
 
   String get gate_force_update_title {
-    return Intl.message("Please update Fakahani", name: 'gate_force_update_title', desc: '', args: []);
+    return Intl.message(
+      "Please update Fakahani",
+      name: 'gate_force_update_title',
+      desc: '',
+      args: [],
+    );
   }
 
   String get gate_force_update_message {
-    return Intl.message("This version is no longer supported. Update the app to keep ordering fresh fruit.", name: 'gate_force_update_message', desc: '', args: []);
+    return Intl.message(
+      "This version is no longer supported. Update the app to keep ordering fresh fruit.",
+      name: 'gate_force_update_message',
+      desc: '',
+      args: [],
+    );
   }
 
   String get gate_maintenance_title {
-    return Intl.message("We are doing maintenance", name: 'gate_maintenance_title', desc: '', args: []);
+    return Intl.message(
+      "We are doing maintenance",
+      name: 'gate_maintenance_title',
+      desc: '',
+      args: [],
+    );
   }
 
   String get gate_maintenance_message {
-    return Intl.message("Fakahani is briefly unavailable while we improve it. Please try again soon.", name: 'gate_maintenance_message', desc: '', args: []);
+    return Intl.message(
+      "Fakahani is briefly unavailable while we improve it. Please try again soon.",
+      name: 'gate_maintenance_message',
+      desc: '',
+      args: [],
+    );
   }
 
   String get gate_retry {
@@ -2500,7 +3631,6 @@ class S {
   String get admin_confirm {
     return Intl.message("Confirm", name: 'admin_confirm', desc: '', args: []);
   }
-
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
