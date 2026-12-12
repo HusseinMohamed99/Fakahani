@@ -1,4 +1,13 @@
-# Changelog
+# سجل التغييرات / Changelog
+
+## 2.1.0+6 — إعادة التصميم والاكتمال / Redesign & completeness
+- إعادة تصميم إبداعية كاملة: دخول وحساب جديد وحسابي، أيقونات هوية مرسومة، إشعارات موحدة، رئيسية مستوحاة من أفكار نون، فاتح فقط.
+- بحث ذكي وبحث صوتي وعروض يومية، اشتري تاني واشتراك أسبوعي وتذكير ذكي.
+- ولاء بمستويات وكوبونات شخصية وإحالة صديق.
+- بانرات من الإدارة ومناطق توصيل وتنبيه رجوع مخزون ووضع هدية.
+- لوحة تحكم قوية: مبيعات ومخزون وعملاء ومراجعات، تتبع مندوب، سلة عيلة مشتركة، وصفات من السلة.
+- الدفع عند الاستلام فقط. إصلاحات جودة شاملة.
+- Full creative redesign, light only; smart+voice search, daily deals, buy-again, weekly subscription, loyalty tiers, referral, admin banners/zones, gift mode, strong admin dashboard, courier tracking, shared family cart, recipes. Cash on delivery only.
 
 ## 2.0.1+5 — الأدمن والكتالوج / Admin & catalog
 

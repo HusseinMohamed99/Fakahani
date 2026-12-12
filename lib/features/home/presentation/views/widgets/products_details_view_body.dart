@@ -284,14 +284,6 @@ class _ProductsDetailsViewBodyState extends State<ProductsDetailsViewBody> {
             color: colors.onSurfaceVariant,
           ),
         ),
-        if (options.length == 1 &&
-            (product.pricePerKg != null || product.pricePerPiece != null))
-          Text(
-            perUnitLabel(context, options.first.unit),
-            style: context.textStyles.bodyMedium.copyWith(
-              color: colors.onSurfaceVariant,
-            ),
-          ),
       ],
     );
   }
