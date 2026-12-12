@@ -307,10 +307,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms_of_service": MessageLookupByLibrary.simpleMessage(
       "الشروط والأحكام الخاصة بنا",
     ),
-    "theme_dark": MessageLookupByLibrary.simpleMessage("داكن"),
-    "theme_light": MessageLookupByLibrary.simpleMessage("فاتح"),
-    "theme_mode": MessageLookupByLibrary.simpleMessage("الوضع"),
-    "theme_system": MessageLookupByLibrary.simpleMessage("حسب النظام"),
     "too_many_requests_message": MessageLookupByLibrary.simpleMessage(
       "تم إرسال العديد من الطلبات. يرجى المحاولة لاحقًا.",
     ),

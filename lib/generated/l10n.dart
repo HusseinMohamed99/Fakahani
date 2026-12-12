@@ -1075,10 +1075,6 @@ class S {
   }
 
   /// `Theme Mode`
-  String get theme_mode {
-    return Intl.message('Theme Mode', name: 'theme_mode', desc: '', args: []);
-  }
-
   /// `Personal Account`
   String get personal_account {
     return Intl.message(
@@ -1150,20 +1146,8 @@ class S {
   }
 
   /// `Light`
-  String get theme_light {
-    return Intl.message('Light', name: 'theme_light', desc: '', args: []);
-  }
-
   /// `Dark`
-  String get theme_dark {
-    return Intl.message('Dark', name: 'theme_dark', desc: '', args: []);
-  }
-
   /// `System`
-  String get theme_system {
-    return Intl.message('System', name: 'theme_system', desc: '', args: []);
-  }
-
   /// `Delete Account`
   String get delete_account {
     return Intl.message(

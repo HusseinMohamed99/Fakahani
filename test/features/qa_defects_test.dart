@@ -2,7 +2,11 @@ import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/networking/cache/caching_helper.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/networking/firebase/firebase_auth_services.dart';
+import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/theming_manager.dart';
+import 'package:fakahani/core/widgets/app_section_header.dart';
+import 'package:fakahani/core/widgets/app_snackbar.dart';
+import 'package:fakahani/core/widgets/storefront_product_card.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
@@ -93,7 +97,7 @@ Widget _host(Widget child, {Locale locale = const Locale('en')}) {
   return ScreenUtilInit(
     designSize: const Size(390, 844),
     builder: (context, _) => MaterialApp(
-      theme: ThemingManager.dark(),
+      theme: ThemingManager.light(),
       locale: locale,
       localizationsDelegates: const [
         S.delegate,
@@ -146,11 +150,86 @@ void main() {
     expect(find.textContaining('family cart'), findsWidgets);
   });
 
-  testWidgets('PRODUCTS-01 heading localized in English dark', (tester) async {
+  testWidgets('PRODUCTS-01 heading localized in English light', (tester) async {
     await tester.pumpWidget(_host(const ProductsHeader()));
     await tester.pumpAndSettle();
     expect(find.text('Our products'), findsOneWidget);
     expect(find.text('منتجاتنا'), findsNothing);
+  });
+
+  testWidgets('PRODUCTS-01 section title uses readable onSurface', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _host(const AppSectionHeader(title: 'Top Products')),
+    );
+    await tester.pumpAndSettle();
+    final text = tester.widget<Text>(find.text('Top Products'));
+    expect(text.style?.color, AppColors.light.onSurface);
+  });
+
+  testWidgets('DETAILS-01 legacy 1g shows per-kg only on card', (tester) async {
+    await tester.pumpWidget(
+      _host(
+        SizedBox(
+          width: 180,
+          height: 320,
+          child: StorefrontProductCard(product: _product('Blueberry')),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('1 g'), findsNothing);
+    expect(find.textContaining('KiLo'), findsWidgets);
+  });
+
+  testWidgets('SNACKBAR-01 details clearance sits above sticky CTA', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(390, 844),
+        builder: (context, _) => MaterialApp(
+          theme: ThemingManager.light(),
+          locale: const Locale('en'),
+          localizationsDelegates: const [
+            S.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: S.delegate.supportedLocales,
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => Center(
+                child: ElevatedButton(
+                  onPressed: () => AppSnackbar.success(
+                    context,
+                    'Added',
+                    bottomClearance: 102,
+                  ),
+                  child: const Text('add'),
+                ),
+              ),
+            ),
+            bottomNavigationBar: const SizedBox(
+              height: 102,
+              child: Center(child: Text('quantity and add to cart')),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('add'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    final snackBottom = tester.getBottomLeft(find.text('Added')).dy;
+    final ctaTop = tester.getTopLeft(find.text('quantity and add to cart')).dy;
+    expect(snackBottom, lessThan(ctaTop));
   });
 
   group('ACCOUNT-01 deletion order', () {

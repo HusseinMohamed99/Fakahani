@@ -108,13 +108,11 @@ class _PromoBannerCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final isArabic = isArabicLocale(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final width = MediaQuery.sizeOf(context).width - 64;
     return Material(
       key: ValueKey('promo-banner-${banner.id}'),
-      // Magenta in light, deep plum in dark — the identity
-      // panel the offers banner already uses.
-      color: isDark ? const Color(0xFF4A044E) : colors.primary,
+      // Magenta identity banner panel.
+      color: colors.primary,
       borderRadius: BorderRadius.circular(AppRadius.xxl),
       clipBehavior: Clip.antiAlias,
       child: InkWell(

@@ -74,29 +74,6 @@ class AppColors extends ThemeExtension<AppColors> {
     shimmerHighlight: Color(0xFFFFFFFF),
   );
 
-  static const AppColors dark = AppColors(
-    primary: Color(0xFFD946EF),
-    onPrimary: Color(0xFFFFFFFF),
-    primaryContainer: Color(0xFF701A75),
-    onPrimaryContainer: Color(0xFFFAE8FF),
-    secondary: Color(0xFFF0ABFC),
-    onSecondary: Color(0xFF4A044E),
-    accent: Color(0xFFFACC15),
-    onAccent: Color(0xFF4A044E),
-    background: Color(0xFF1E0A24),
-    surface: Color(0xFF2E1238),
-    surfaceVariant: Color(0xFF3D1A4A),
-    onSurface: Color(0xFFFDF4FF),
-    onSurfaceVariant: Color(0xFFCBB8D4),
-    border: Color(0xFF4A2A5A),
-    error: Color(0xFFFF8A80),
-    onError: Color(0xFF4A0000),
-    success: Color(0xFF81C784),
-    warning: Color(0xFFFFB74D),
-    shimmerBase: Color(0xFF3D1A4A),
-    shimmerHighlight: Color(0xFF5A2E6E),
-  );
-
   @override
   AppColors copyWith({
     Color? primary,

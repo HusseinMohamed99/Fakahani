@@ -17,6 +17,7 @@ import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/app_button.dart';
+import 'package:fakahani/core/widgets/app_snackbar.dart';
 import 'package:fakahani/core/widgets/app_section_header.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
 import 'package:fakahani/core/widgets/product_labels.dart';
@@ -61,6 +62,11 @@ class _ProductsDetailsViewBodyState extends State<ProductsDetailsViewBody> {
   ProductUnit? _unit;
 
   ProductEntity get product => widget.productEntity;
+
+  /// Sticky bottom bar height (vertical padding + 54 CTA) plus
+  /// breathing room, so snackbars sit fully above quantity and
+  /// add-to-cart controls.
+  static const double _detailsBarClearance = 54 + 24 + 24;
 
   /// Known stock 0 = out of stock; unknown stock is
   /// unlimited (historic 99 cap for the stepper only).
@@ -130,16 +136,20 @@ class _ProductsDetailsViewBodyState extends State<ProductsDetailsViewBody> {
       listener: (context, state) {
         if (state is ProductsError) {
           setState(() => _isFavorite = !_isFavorite);
-          ScaffoldMessenger.of(
+          AppSnackbar.error(
             context,
-          ).showSnackBar(SnackBar(content: Text(localization.general_error)));
+            localization.general_error,
+            bottomClearance: _detailsBarClearance,
+          );
         }
       },
       child: BlocListener<CartCubit, CartState>(
         listener: (context, state) {
           if (state is CartUpdated) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(localization.product_added_successfully)),
+            AppSnackbar.success(
+              context,
+              localization.product_added_successfully,
+              bottomClearance: _detailsBarClearance,
             );
           }
         },
@@ -265,8 +275,11 @@ class _ProductsDetailsViewBodyState extends State<ProductsDetailsViewBody> {
         Text(
           options.length > 1
               ? perUnitLabel(context, _selectedUnit)
-              : '/ ${localization.kilo} · '
-                    '${product.uintAmount} ${localization.grams}',
+              // Legacy 1-gram default is not real data: per-kg only.
+              : product.uintAmount > 1
+              ? '/ ${localization.kilo} · '
+                    '${product.uintAmount} ${localization.grams}'
+              : '/ ${localization.kilo}',
           style: context.textStyles.bodyMedium.copyWith(
             color: colors.onSurfaceVariant,
           ),

@@ -15,7 +15,6 @@ extension ContextExtensions on BuildContext {
   double get keyboardHeight => MediaQuery.viewInsetsOf(this).bottom;
   EdgeInsets get safePadding => MediaQuery.paddingOf(this);
 
-  bool get isDarkMode => theme.brightness == Brightness.dark;
   bool get isArabic => Localizations.localeOf(this).languageCode == 'ar';
   bool get isRtl => Directionality.of(this) == TextDirection.rtl;
 }

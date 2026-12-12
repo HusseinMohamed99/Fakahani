@@ -7,45 +7,30 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 typedef PreferenceReader = String Function(String key);
 typedef PreferenceWriter = Future<bool> Function(String key, String value);
 
-/// Theme/language preferences in Cubit form (the project keeps
+/// Language preference in Cubit form (the project keeps
 /// Bloc/Cubit): initial state is read synchronously from the
-/// already-initialized cache so there is no theme flash, updates
-/// are optimistic, and a failed write rolls the state back.
-/// Stored values are parsed defensively — anything unrecognized
-/// falls back to light mode / Arabic, the app's current defaults.
+/// already-initialized cache, updates are optimistic, and a
+/// failed write rolls the state back. The app is light-only:
+/// any legacy stored themeMode value is migrated to 'light'
+/// on startup and otherwise ignored.
 class AppPreferencesCubit extends Cubit<AppPreferencesState> {
   AppPreferencesCubit({PreferenceReader? reader, PreferenceWriter? writer})
     : _reader = reader ?? CachingHelper.getString,
       _writer = writer ?? CachingHelper.setData,
       super(
         AppPreferencesState(
-          themeMode: _parseThemeMode(
-            (reader ?? CachingHelper.getString)(SharedPrefKeys.themeMode),
-          ),
           locale: _parseLocale(
             (reader ?? CachingHelper.getString)(SharedPrefKeys.language),
           ),
         ),
-      );
+      ) {
+    _migrateLegacyThemeMode();
+  }
 
   final PreferenceReader _reader;
   final PreferenceWriter _writer;
 
   static const List<String> supportedLanguageCodes = ['ar', 'en'];
-
-  Future<void> setThemeMode(ThemeMode mode) async {
-    if (mode == state.themeMode) return;
-    final previous = state;
-    emit(state.copyWith(themeMode: mode));
-    final saved = await _write(SharedPrefKeys.themeMode, mode.name);
-    if (!saved && !isClosed) emit(previous);
-  }
-
-  Future<void> toggleTheme() {
-    return setThemeMode(
-      state.themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark,
-    );
-  }
 
   Future<void> setLocale(Locale locale) async {
     if (!supportedLanguageCodes.contains(locale.languageCode)) return;
@@ -64,17 +49,27 @@ class AppPreferencesCubit extends Cubit<AppPreferencesState> {
     }
   }
 
-  static ThemeMode _parseThemeMode(String stored) {
-    return ThemeMode.values.firstWhere(
-      (mode) => mode.name == stored,
-      orElse: () => ThemeMode.light,
-    );
-  }
-
   static Locale _parseLocale(String stored) {
     return supportedLanguageCodes.contains(stored)
         ? Locale(stored)
         : const Locale('ar');
+  }
+
+  /// Legacy dark/system preference migration: overwrite any
+  /// stored themeMode with 'light' so no stale value can
+  /// resurrect dark mode. Fire-and-forget; failure is harmless
+  /// because nothing reads the key anymore.
+  void _migrateLegacyThemeMode() {
+    try {
+      if (_reader(SharedPrefKeys.themeMode) != 'light') {
+        _writer(
+          SharedPrefKeys.themeMode,
+          'light',
+        ).then((_) => true, onError: (_) => false);
+      }
+    } catch (_) {
+      // Cache not ready in bare tests; nothing to migrate.
+    }
   }
 
   /// Exposed for tests/diagnostics: the raw stored values.

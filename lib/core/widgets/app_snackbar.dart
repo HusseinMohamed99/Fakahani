@@ -19,6 +19,11 @@ abstract final class AppSnackbar {
     String? actionLabel,
     VoidCallback? onAction,
     Duration? duration,
+
+    /// Extra bottom clearance for screens with a sticky CTA bar
+    /// taller than the floating nav (product details quantity +
+    /// add-to-cart bar), so feedback never covers controls.
+    double bottomClearance = 84,
   }) {
     final colors = context.colors;
     final (icon, disc) = switch (kind) {
@@ -41,7 +46,9 @@ abstract final class AppSnackbar {
           AppSpacing.md,
           0,
           AppSpacing.md,
-          AppSpacing.md + MediaQuery.paddingOf(context).bottom + 84,
+          AppSpacing.md +
+              MediaQuery.paddingOf(context).bottom +
+              bottomClearance,
         ),
         content: Container(
           decoration: BoxDecoration(
@@ -131,15 +138,28 @@ abstract final class AppSnackbar {
     );
   }
 
-  static void success(BuildContext context, String message) => show(
+  static void success(
+    BuildContext context,
+    String message, {
+    double bottomClearance = 84,
+  }) => show(
     context,
     message,
     kind: AppSnackbarKind.success,
     duration: const Duration(seconds: 2),
+    bottomClearance: bottomClearance,
   );
 
-  static void error(BuildContext context, String message) =>
-      show(context, message, kind: AppSnackbarKind.error);
+  static void error(
+    BuildContext context,
+    String message, {
+    double bottomClearance = 84,
+  }) => show(
+    context,
+    message,
+    kind: AppSnackbarKind.error,
+    bottomClearance: bottomClearance,
+  );
 
   static void info(BuildContext context, String message) =>
       show(context, message, kind: AppSnackbarKind.info);

@@ -12,11 +12,11 @@ import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Settings entries for language, theme and account deletion.
+/// Settings entries for language and account deletion (light-only app).
 ///
-/// Language/theme read and write [AppPreferencesCubit], which is
+/// Language reads and writes [AppPreferencesCubit], which is
 /// provided above `MaterialApp`, so a change here rebuilds the whole
-/// app with the new locale (RTL/LTR included) or theme mode and is
+/// app with the new locale (RTL/LTR included) and is
 /// persisted by the cubit. Deletion is delegated to a callback so
 /// this widget stays testable without Firebase; the profile screen
 /// wires it to the auth service and handles navigation.
@@ -73,61 +73,6 @@ class LanguageSettingsTile extends StatelessWidget {
         ),
       ],
     );
-  }
-}
-
-class ThemeSettingsTile extends StatelessWidget {
-  const ThemeSettingsTile({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<AppPreferencesCubit, AppPreferencesState>(
-      builder: (context, preferences) {
-        final localization = context.localization;
-        return _SettingsTile(
-          tileKey: const ValueKey('theme-settings-tile'),
-          icon: Icons.brightness_6_outlined,
-          title: localization.theme_mode,
-          trailingLabel: _themeLabel(context, preferences.themeMode),
-          onTap: () => _showThemeSheet(context, preferences),
-        );
-      },
-    );
-  }
-
-  void _showThemeSheet(BuildContext context, AppPreferencesState preferences) {
-    final localization = context.localization;
-    final cubit = context.read<AppPreferencesCubit>();
-    _showOptionsSheet(
-      context,
-      title: localization.theme_mode,
-      children: [
-        for (final mode in ThemeMode.values)
-          _OptionTile(
-            tileKey: ValueKey('theme-option-${mode.name}'),
-            icon: switch (mode) {
-              ThemeMode.light => Icons.light_mode_outlined,
-              ThemeMode.dark => Icons.dark_mode_outlined,
-              ThemeMode.system => Icons.settings_brightness_outlined,
-            },
-            label: _themeLabel(context, mode),
-            isSelected: preferences.themeMode == mode,
-            onTap: () {
-              unawaited(cubit.setThemeMode(mode));
-              Navigator.of(context).pop();
-            },
-          ),
-      ],
-    );
-  }
-
-  String _themeLabel(BuildContext context, ThemeMode mode) {
-    final localization = context.localization;
-    return switch (mode) {
-      ThemeMode.light => localization.theme_light,
-      ThemeMode.dark => localization.theme_dark,
-      ThemeMode.system => localization.theme_system,
-    };
   }
 }
 

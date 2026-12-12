@@ -13,7 +13,7 @@ not published on any store yet.
   التوصيل، وشوف السعر النهائي بوضوح قبل ما تأكد — والدفع عند الاستلام،
   من غير كارت. تابع حالة طلبك لحظة بلحظة، واستفيد من الكوبونات ونقاط
   الولاء، واهدي سلة فاكهة للي تحبهم مع كارت رسالة. التطبيق بالعربي
-  والإنجليزي، وبوضع فاتح وداكن.
+  والإنجليزي.
 - **ما الجديد (2.0.0):** هوية جديدة، عربي/إنجليزي، سلة الأسبوع،
   تتبع طلب، كوبونات ونقاط ولاء، وعروض موسمية.
 - **الكلمات المفتاحية:** فاكهة، توصيل، مانجو، فراولة، سلة فاكهة، سوق
@@ -28,7 +28,7 @@ not published on any store yet.
   order, choose your address and delivery slot, and see the final price
   clearly before confirming — you pay cash on delivery, no card needed.
   Track your order live, use coupons and loyalty points, and gift a fruit
-  basket with a message card. Arabic and English, light and dark themes.
+  basket with a message card. Arabic and English.
 - **What's new (2.0.0):** New identity, Arabic/English, weekly basket,
   order tracking, coupons and loyalty points, seasonal offers.
 - **Keywords:** fruit, delivery, mango, strawberry, fruit basket, market
