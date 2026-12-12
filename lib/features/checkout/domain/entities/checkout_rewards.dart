@@ -118,9 +118,14 @@ abstract final class LoyaltyRules {
   /// subtotal after the coupon discount.
   static const double maxRedeemShare = 0.20;
 
-  static int pointsEarned(double subtotalAfterDiscounts) {
-    if (subtotalAfterDiscounts <= 0) return 0;
-    return (subtotalAfterDiscounts / egpPerEarnedPoint).floor();
+  /// [multiplier] is the loyalty-tier earn multiplier
+  /// (base x1, silver x1.5, gold x2); floored to whole points.
+  static int pointsEarned(
+    double subtotalAfterDiscounts, {
+    double multiplier = 1,
+  }) {
+    if (subtotalAfterDiscounts <= 0 || multiplier <= 0) return 0;
+    return (subtotalAfterDiscounts / egpPerEarnedPoint * multiplier).floor();
   }
 
   /// Points that may actually be redeemed now: capped by the
@@ -174,12 +179,14 @@ class PriceBreakdown {
     double couponDiscount = 0,
     double loyaltyDiscount = 0,
     double? deliveryFee,
+    double? freeDeliveryThreshold,
   }) {
     final fee =
         deliveryFee ??
         CartEntity.deliveryFeeFor(
           subtotal: subtotal,
           hasCoupon: couponDiscount > 0,
+          freeThreshold: freeDeliveryThreshold,
         );
     final coupon = _round2(
       math.min(math.max(couponDiscount, 0), math.max(subtotal, 0)),

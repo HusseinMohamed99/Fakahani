@@ -11,6 +11,7 @@ import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/app_avatar.dart';
 import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:fakahani/features/home/presentation/logic/home_cubit/home_cubit.dart';
+import 'package:fakahani/features/loyalty/presentation/loyalty_account_card.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/general_settings_list_view.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/preferences_settings_widgets.dart';
 import 'package:flutter/material.dart';
@@ -127,6 +128,8 @@ class ProfileViewBody extends StatelessWidget {
             ),
           ],
         ),
+        Gaps.h16,
+        LoyaltyAccountCard(userId: user.uId),
         Gaps.h20,
         Text(localization.general, style: context.textStyles.titleMedium),
         Gaps.h12,

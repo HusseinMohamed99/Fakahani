@@ -53,8 +53,13 @@ class _CheckoutExtrasSectionState extends State<CheckoutExtrasSection> {
   }
 
   Future<void> _loadBalance() async {
-    final balance = await getIt<OrdersRepo>().getLoyaltyBalance(_order.userID);
-    if (mounted) setState(() => _balance = balance);
+    final profile = await getIt<OrdersRepo>().getLoyaltyProfile(_order.userID);
+    if (!mounted) return;
+    // Tier drives earn multiplier + gold free-delivery
+    // threshold in the shared order math.
+    _order.loyaltyTier = profile.tier;
+    setState(() => _balance = profile.balance);
+    widget.onChanged();
   }
 
   int get _redeemable => LoyaltyRules.redeemablePoints(
@@ -78,7 +83,10 @@ class _CheckoutExtrasSectionState extends State<CheckoutExtrasSection> {
       _applying = true;
       _couponError = null;
     });
-    final coupon = await getIt<OrdersRepo>().getCoupon(code);
+    final coupon = await getIt<OrdersRepo>().getCoupon(
+      code,
+      userId: _order.userID,
+    );
     if (!mounted) return;
     final result =
         coupon?.validate(subtotal: _order.subtotal) ??

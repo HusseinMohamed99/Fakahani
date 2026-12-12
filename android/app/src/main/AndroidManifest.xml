@@ -2,6 +2,15 @@
 <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Push notifications (requested at runtime, opt-in only) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Voice search (speech_to_text, requested at runtime) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
 
     <application
         android:label="فاكهاني"

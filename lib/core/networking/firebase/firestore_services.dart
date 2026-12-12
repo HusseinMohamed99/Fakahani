@@ -216,10 +216,106 @@ class FirestoreServices
       }
       transaction.set(orderRef, orderData);
       if (pointsEarned != 0 || pointsRedeemed != 0) {
+        // Lifetime earned drives loyalty tiers and only grows;
+        // redeeming never demotes a tier.
+        final rawLifetime = userSnapshot.data()?['lifetimePointsEarned'];
+        final lifetime = rawLifetime is num && rawLifetime > 0
+            ? rawLifetime.toInt()
+            : 0;
         transaction.set(userRef, {
           'loyaltyPoints': next,
+          'lifetimePointsEarned': lifetime + pointsEarned,
         }, SetOptions(merge: true));
       }
+    });
+  }
+
+  @override
+  Future<String> redeemReferralCode({
+    required String userId,
+    required String code,
+    required int rewardPoints,
+  }) async {
+    final codeRef = firestore.collection('referralCodes').doc(code);
+    final userRef = firestore.collection('users').doc(userId);
+    return firestore.runTransaction((transaction) async {
+      final codeSnapshot = await transaction.get(codeRef);
+      final referrerId = codeSnapshot.data()?['userId']?.toString();
+      if (!codeSnapshot.exists || referrerId == null || referrerId.isEmpty) {
+        return 'notFound';
+      }
+      if (referrerId == userId) return 'selfReferral';
+      final userSnapshot = await transaction.get(userRef);
+      final data = userSnapshot.data() ?? const <String, dynamic>{};
+      if ((data['referredBy']?.toString() ?? '').isNotEmpty) {
+        return 'alreadyRedeemed';
+      }
+      int read(String key) {
+        final value = (data[key] as num?)?.toInt() ?? 0;
+        return value < 0 ? 0 : value;
+      }
+
+      transaction.set(userRef, {
+        'loyaltyPoints': read('loyaltyPoints') + rewardPoints,
+        'lifetimePointsEarned': read('lifetimePointsEarned') + rewardPoints,
+        'referredBy': code,
+        'referredByUserId': referrerId,
+      }, SetOptions(merge: true));
+      // Referrer reward as a claimable credit under their own
+      // tree; the document id is the redeemer, so it can be
+      // created exactly once per friend.
+      final creditRef = firestore
+          .collection('users')
+          .doc(referrerId)
+          .collection('referralCredits')
+          .doc(userId);
+      transaction.set(creditRef, {
+        'points': rewardPoints,
+        'claimed': false,
+        'fromUserId': userId,
+        'code': code,
+        'createdAt': DateTime.now().toIso8601String(),
+      });
+      return 'success';
+    });
+  }
+
+  @override
+  Future<int> claimReferralCredits(String userId) async {
+    final creditsRef = firestore
+        .collection('users')
+        .doc(userId)
+        .collection('referralCredits');
+    final snapshot = await creditsRef
+        .where('claimed', isEqualTo: false)
+        .limit(50)
+        .get();
+    if (snapshot.docs.isEmpty) return 0;
+    final userRef = firestore.collection('users').doc(userId);
+    return firestore.runTransaction((transaction) async {
+      final userSnapshot = await transaction.get(userRef);
+      final data = userSnapshot.data() ?? const <String, dynamic>{};
+      int read(String key) {
+        final value = (data[key] as num?)?.toInt() ?? 0;
+        return value < 0 ? 0 : value;
+      }
+
+      var total = 0;
+      for (final doc in snapshot.docs) {
+        final fresh = await transaction.get(doc.reference);
+        if (fresh.data()?['claimed'] == true) continue;
+        final points = (fresh.data()?['points'] as num?)?.toInt() ?? 0;
+        if (points <= 0) continue;
+        total += points;
+        transaction.update(doc.reference, {'claimed': true});
+      }
+      if (total > 0) {
+        transaction.set(userRef, {
+          'loyaltyPoints': read('loyaltyPoints') + total,
+          'lifetimePointsEarned': read('lifetimePointsEarned') + total,
+        }, SetOptions(merge: true));
+      }
+      return total;
     });
   }
 
@@ -233,6 +329,8 @@ class FirestoreServices
       'favorites',
       'addresses',
       'notifications',
+      'coupons',
+      'referralCredits',
     ]) {
       while (true) {
         final snapshot = await userRef

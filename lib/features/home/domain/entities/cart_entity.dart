@@ -11,12 +11,18 @@ class CartEntity {
   /// unless a discount coupon is used, then the fee applies.
   static const double freeDeliveryThreshold = 1500;
 
+  /// [freeThreshold] overrides the standard threshold for
+  /// loyalty tiers (gold: 1,000 EGP). A coupon always cancels
+  /// free delivery, at every tier.
   static double deliveryFeeFor({
     required double subtotal,
     bool hasCoupon = false,
+    double? freeThreshold,
   }) {
     if (subtotal <= 0) return 0;
-    if (!hasCoupon && subtotal >= freeDeliveryThreshold) return 0;
+    if (!hasCoupon && subtotal >= (freeThreshold ?? freeDeliveryThreshold)) {
+      return 0;
+    }
     return deliveryFee;
   }
 

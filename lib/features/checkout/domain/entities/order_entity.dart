@@ -2,6 +2,7 @@ import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart
 import 'package:fakahani/features/checkout/domain/entities/delivery_slot.dart';
 import 'package:fakahani/features/checkout/domain/entities/shipping_address_entity.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
+import 'package:fakahani/features/loyalty/domain/loyalty_tier.dart';
 
 class OrderEntity {
   OrderEntity(
@@ -29,6 +30,10 @@ class OrderEntity {
   /// Loyalty points redeemed on this order (1 point = 1 EGP).
   int pointsRedeemed = 0;
 
+  /// Buyer's loyalty tier, loaded at checkout. Drives the
+  /// earn multiplier and the gold free-delivery threshold.
+  LoyaltyTier loyaltyTier = LoyaltyTier.base;
+
   /// Gift order (additive): recipient name is required when
   /// [isGift]; the message card is optional.
   bool isGift = false;
@@ -41,12 +46,15 @@ class OrderEntity {
     subtotal: subtotal,
     couponDiscount: couponDiscount,
     loyaltyDiscount: LoyaltyRules.discountFor(pointsRedeemed),
+    freeDeliveryThreshold: loyaltyTier.freeDeliveryThreshold,
   );
 
   /// Points this order earns, on the subtotal left after
   /// coupon and redeemed-points discounts.
-  int get pointsEarned =>
-      LoyaltyRules.pointsEarned(breakdown.subtotalAfterDiscounts);
+  int get pointsEarned => LoyaltyRules.pointsEarned(
+    breakdown.subtotalAfterDiscounts,
+    multiplier: loyaltyTier.earnMultiplier,
+  );
 
   /// Cash on delivery is the only payment method. Delivery is
   /// free at subtotal >= 1500 EGP unless a coupon is used.

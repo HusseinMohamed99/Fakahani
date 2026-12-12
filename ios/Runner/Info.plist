@@ -56,5 +56,9 @@
 	<string>Fakahani uses the camera so you can attach a photo to your review.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Fakahani accesses your photos so you can attach a photo to your review.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Fakahani uses the microphone for voice search. / يستخدم فاكهاني الميكروفون للبحث الصوتي.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Fakahani uses speech recognition to turn your voice into a search. / يستخدم فاكهاني التعرف على الصوت لتحويل كلامك لبحث.</string>
 </dict>
 </plist>

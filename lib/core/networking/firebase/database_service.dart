@@ -75,4 +75,21 @@ abstract interface class TransactionalDatabaseServices {
   /// Auth account itself is deleted, while the owner is still
   /// signed in and the rules still allow the writes.
   Future<void> deleteUserDocumentTree(String userId);
+
+  /// Stage 3 referral redemption in ONE transaction: validates
+  /// the code document, self-referral and one-time guards
+  /// against live data, credits the redeemer, and records a
+  /// claimable credit under the referrer (rules forbid writing
+  /// another user's balance directly). Returns a status string:
+  /// success | notFound | selfReferral | alreadyRedeemed.
+  Future<String> redeemReferralCode({
+    required String userId,
+    required String code,
+    required int rewardPoints,
+  });
+
+  /// Claims all unclaimed referral credits for [userId] into
+  /// their loyalty balance in one transaction. Returns the
+  /// points claimed (0 when none).
+  Future<int> claimReferralCredits(String userId);
 }
