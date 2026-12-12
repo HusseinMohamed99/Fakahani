@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Hosts the settings tiles the same way FakahaniApp does: the
 /// preferences cubit sits above MaterialApp and drives its locale
-/// and themeMode, so switching in the UI rebuilds the whole app.
+/// (light-only app), so switching rebuilds the whole app.
 Widget _host(
   AppPreferencesCubit cubit, {
   Future<bool> Function()? onDeleteAccount,
@@ -21,8 +21,7 @@ Widget _host(
       builder: (context, preferences) {
         return MaterialApp(
           theme: ThemingManager.light(),
-          darkTheme: ThemingManager.dark(),
-          themeMode: preferences.themeMode,
+          themeMode: ThemeMode.light,
           locale: preferences.locale,
           localizationsDelegates: const [
             S.delegate,
@@ -35,7 +34,6 @@ Widget _host(
             body: ListView(
               children: [
                 const LanguageSettingsTile(),
-                const ThemeSettingsTile(),
                 DeleteAccountTile(
                   onDeleteAccount: onDeleteAccount ?? () async => true,
                 ),
@@ -91,37 +89,6 @@ void main() {
         ),
         TextDirection.ltr,
       );
-    });
-  });
-
-  group('ThemeSettingsTile', () {
-    testWidgets('switches light to dark to system and persists', (
-      tester,
-    ) async {
-      final stored = <String, String>{};
-      final cubit = _cubit(stored);
-      addTearDown(cubit.close);
-      await tester.pumpWidget(_host(cubit));
-      await tester.pumpAndSettle();
-      expect(cubit.state.themeMode, ThemeMode.light);
-
-      await tester.tap(find.byKey(const ValueKey('theme-settings-tile')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('theme-option-dark')));
-      await tester.pumpAndSettle();
-
-      expect(cubit.state.themeMode, ThemeMode.dark);
-      expect(stored['themeMode'], 'dark');
-      final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
-      expect(app.themeMode, ThemeMode.dark);
-
-      await tester.tap(find.byKey(const ValueKey('theme-settings-tile')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('theme-option-system')));
-      await tester.pumpAndSettle();
-
-      expect(cubit.state.themeMode, ThemeMode.system);
-      expect(stored['themeMode'], 'system');
     });
   });
 

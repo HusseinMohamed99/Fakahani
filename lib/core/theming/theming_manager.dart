@@ -5,16 +5,12 @@ import 'package:fakahani/core/theming/style_manager/font_family.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Builds the light and dark [ThemeData] from the same tokens.
-/// Light/dark differ only in the [AppColors] instance and brightness,
-/// so component styling can never drift between modes.
+/// Builds the (light-only) [ThemeData] from the identity tokens.
 abstract final class ThemingManager {
-  static ThemeData light() => _build(AppColors.light, Brightness.light);
+  static ThemeData light() => _build(AppColors.light);
 
-  static ThemeData dark() => _build(AppColors.dark, Brightness.dark);
-
-  static ThemeData _build(AppColors colors, Brightness brightness) {
-    final isDark = brightness == Brightness.dark;
+  static ThemeData _build(AppColors colors) {
+    const brightness = Brightness.light;
     final textStyles = AppTextStyles.build(
       fontFamily: FontFamilyHelper.standardFont,
       color: colors.onSurface,
@@ -57,8 +53,8 @@ abstract final class ThemingManager {
         centerTitle: true,
         systemOverlayStyle: SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
-          statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
-          statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+          statusBarIconBrightness: Brightness.dark,
+          statusBarBrightness: Brightness.light,
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(

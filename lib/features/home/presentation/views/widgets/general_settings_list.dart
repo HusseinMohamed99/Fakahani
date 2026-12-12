@@ -51,7 +51,6 @@ List<Widget> generalSettingsList(BuildContext context) => [
     },
   ),
   const LanguageSettingsTile(),
-  const ThemeSettingsTile(),
   const PushNotificationsTile(),
   // Visible only to admins; renders nothing otherwise.
   const AdminSettingsTile(),

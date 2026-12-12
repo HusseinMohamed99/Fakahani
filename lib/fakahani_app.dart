@@ -50,9 +50,9 @@ class FakahaniApp extends StatelessWidget {
             return BlocBuilder<AppPreferencesCubit, AppPreferencesState>(
               builder: (context, preferences) {
                 return MaterialApp(
+                  // Light only (owner order): no dark theme.
                   theme: ThemingManager.light(),
-                  darkTheme: ThemingManager.dark(),
-                  themeMode: preferences.themeMode,
+                  themeMode: ThemeMode.light,
                   locale: preferences.locale,
                   debugShowCheckedModeBanner: false,
                   localizationsDelegates: const [

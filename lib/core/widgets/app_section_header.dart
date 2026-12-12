@@ -24,7 +24,9 @@ class AppSectionHeader extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            style: context.textStyles.titleLarge,
+            style: context.textStyles.titleLarge.copyWith(
+              color: context.colors.onSurface,
+            ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

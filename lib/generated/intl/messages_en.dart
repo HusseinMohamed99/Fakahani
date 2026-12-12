@@ -317,10 +317,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms_of_service": MessageLookupByLibrary.simpleMessage(
       "Terms of Service",
     ),
-    "theme_dark": MessageLookupByLibrary.simpleMessage("Dark"),
-    "theme_light": MessageLookupByLibrary.simpleMessage("Light"),
-    "theme_mode": MessageLookupByLibrary.simpleMessage("Theme Mode"),
-    "theme_system": MessageLookupByLibrary.simpleMessage("System"),
     "too_many_requests_message": MessageLookupByLibrary.simpleMessage(
       "Too many requests. Please try again later.",
     ),

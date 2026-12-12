@@ -57,7 +57,10 @@ class StorefrontProductCard extends StatelessWidget {
       imageUrl: product.imageURL,
       weightLabel: hasUnitData
           ? perUnitLabel(context, product.defaultUnit)
-          : '${product.uintAmount} ${localization.grams}',
+          // Legacy 1-gram default: show per-kg, never "1 g".
+          : product.uintAmount > 1
+          ? '${product.uintAmount} ${localization.grams}'
+          : '/ ${localization.kilo}',
       subtitleLabel: subtitleOverride ?? harvestOriginLabel(context, product),
       rating: product.ratingCount > 0 || product.avgRating > 0
           ? product.avgRating.toDouble()
