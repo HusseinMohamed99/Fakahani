@@ -5,7 +5,7 @@
 /// network to start.
 
 /// Keep this in sync with the version in pubspec.yaml, excluding the build number.
-const String appVersion = '2.1.0';
+const String appVersion = '2.1.1';
 
 /// Remote Config parameter names, exactly as they must be
 /// created in the Firebase console.
