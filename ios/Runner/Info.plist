@@ -60,5 +60,22 @@
 	<string>Fakahani uses the microphone for voice search. / يستخدم فاكهاني الميكروفون للبحث الصوتي.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Fakahani uses speech recognition to turn your voice into a search. / يستخدم فاكهاني التعرف على الصوت لتحويل كلامك لبحث.</string>
+	<key>FacebookAppID</key>
+	<string>1912097163476552</string>
+	<key>FacebookClientToken</key>
+	<string>REPLACE_WITH_FACEBOOK_CLIENT_TOKEN</string>
+	<key>FacebookDisplayName</key>
+	<string>Fakahani</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb1912097163476552</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>
