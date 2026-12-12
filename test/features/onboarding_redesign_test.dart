@@ -69,5 +69,26 @@ void main() {
       expect(find.text('Next'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+    testWidgets('small height: ripeness cards clear the nav chrome', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(_host(const Locale('ar')));
+      await tester.pump();
+      await tester.tap(find.text('التالي'));
+      await tester.pumpAndSettle();
+      final cardBottom = tester.getBottomLeft(find.text('تتاكل على طول')).dy;
+      final progressTop = tester
+          .getTopLeft(find.byType(LinearProgressIndicator))
+          .dy;
+      expect(cardBottom, lessThanOrEqualTo(progressTop));
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text('التالي'));
+      await tester.pumpAndSettle();
+      expect(find.text('ابدأ الآن'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
   });
 }
