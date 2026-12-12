@@ -8,8 +8,16 @@
 /// is cash on delivery, so the app holds no payment credentials at all.
 abstract final class AppConfig {
   /// Google Sign-In iOS client id (`--dart-define=IOS_CLIENT_ID=...`).
-  static const String iosClientId = String.fromEnvironment('IOS_CLIENT_ID');
+  static const String iosClientId = String.fromEnvironment(
+    'IOS_CLIENT_ID',
+    defaultValue:
+        '990510477669-uj0t4n8012sutfsdt4rfeaig67nk3v05.apps.googleusercontent.com',
+  );
 
   /// Google Sign-In web/server client id (`--dart-define=WEB_CLIENT_ID=...`).
-  static const String webClientId = String.fromEnvironment('WEB_CLIENT_ID');
+  static const String webClientId = String.fromEnvironment(
+    'WEB_CLIENT_ID',
+    defaultValue:
+        '990510477669-42lietn6iv96cjbpaluhookq1oqfv068.apps.googleusercontent.com',
+  );
 }
