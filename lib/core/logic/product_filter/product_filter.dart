@@ -185,7 +185,8 @@ class ProductRatingSummary {
 
 ProductRatingSummary productRatingSummary(ProductEntity product) {
   final distribution = {for (var star = 1; star <= 5; star++) star: 0};
-  if (product.reviews.isEmpty) {
+  final visible = product.visibleReviews;
+  if (visible.isEmpty) {
     return ProductRatingSummary(
       average: product.avgRating.toDouble(),
       count: product.ratingCount,
@@ -193,14 +194,14 @@ ProductRatingSummary productRatingSummary(ProductEntity product) {
     );
   }
   var total = 0.0;
-  for (final review in product.reviews) {
+  for (final review in visible) {
     total += review.ratting;
     final bucket = review.ratting.round().clamp(1, 5).toInt();
     distribution[bucket] = distribution[bucket]! + 1;
   }
   return ProductRatingSummary(
-    average: total / product.reviews.length,
-    count: product.reviews.length,
+    average: total / visible.length,
+    count: visible.length,
     distribution: distribution,
   );
 }

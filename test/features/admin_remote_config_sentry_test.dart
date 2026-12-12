@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/entities/review_entity.dart';
 import 'package:fakahani/core/entities/promo_banner.dart';
 import 'package:fakahani/core/networking/errors/failures.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
@@ -9,6 +10,8 @@ import 'package:fakahani/core/remote_config/app_gate.dart';
 import 'package:fakahani/features/admin/data/admin_repo_impl.dart';
 import 'package:fakahani/features/admin/domain/admin_gate.dart';
 import 'package:fakahani/features/admin/domain/admin_repo.dart';
+import 'package:fakahani/features/admin/domain/dashboard_stats.dart';
+import 'package:fakahani/features/checkout/domain/entities/courier_info.dart';
 import 'package:fakahani/features/admin/domain/admin_validation.dart';
 import 'package:fakahani/features/admin/presentation/logic/admin_cubit.dart';
 import 'package:fakahani/features/auth/data/models/user_model.dart';
@@ -622,5 +625,30 @@ class _FakeAdminRepo implements AdminRepo {
 
   @override
   Future<Either<Failure, void>> saveGiftWrappingFee(double fee) async =>
+      right(null);
+
+  @override
+  Future<Either<Failure, List<AdminCustomer>>> getCustomers(
+    List<OrderPreviewEntity> orders,
+  ) async => right(aggregateCustomers(orders: orders));
+
+  @override
+  Future<Either<Failure, void>> updateCourier({
+    required String orderId,
+    required CourierInfo courier,
+  }) async => right(null);
+
+  @override
+  Future<Either<Failure, void>> moderateReview({
+    required ProductEntity product,
+    required ReviewEntity review,
+    required ReviewModeration action,
+  }) async => right(null);
+
+  @override
+  Future<Either<Failure, double>> getMinOrderEgp() async => right(0);
+
+  @override
+  Future<Either<Failure, void>> saveMinOrderEgp(double value) async =>
       right(null);
 }

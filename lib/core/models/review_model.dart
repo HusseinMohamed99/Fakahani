@@ -11,6 +11,8 @@ class ReviewModel {
     reviewDescription: json['reviewDescription']?.toString() ?? '',
     photoUrl: parseOptionalString(json['photoUrl']),
     orderId: parseOptionalString(json['orderId']),
+    isHidden: json['isHidden'] == true,
+    isApproved: json['isApproved'] != false,
   );
 
   factory ReviewModel.fromEntity(ReviewEntity e) => ReviewModel(
@@ -22,6 +24,8 @@ class ReviewModel {
     reviewDescription: e.reviewDescription,
     photoUrl: e.photoUrl,
     orderId: e.orderId,
+    isHidden: e.isHidden,
+    isApproved: e.isApproved,
   );
   ReviewModel({
     required this.id,
@@ -32,6 +36,8 @@ class ReviewModel {
     required this.reviewDescription,
     this.photoUrl,
     this.orderId,
+    this.isHidden = false,
+    this.isApproved = true,
   });
 
   final String id;
@@ -45,6 +51,13 @@ class ReviewModel {
   final String? photoUrl;
   final String? orderId;
 
+  /// Stage 5 moderation: hidden reviews never render to
+  /// customers; approved defaults true for historic reviews.
+  final bool isHidden;
+  final bool isApproved;
+
+  bool get isVisible => !isHidden && isApproved;
+
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -55,6 +68,8 @@ class ReviewModel {
       'reviewDescription': reviewDescription,
       if (photoUrl != null) 'photoUrl': photoUrl,
       if (orderId != null) 'orderId': orderId,
+      'isHidden': isHidden,
+      'isApproved': isApproved,
     };
   }
 
@@ -67,5 +82,7 @@ class ReviewModel {
     reviewDescription: reviewDescription,
     photoUrl: photoUrl,
     orderId: orderId,
+    isHidden: isHidden,
+    isApproved: isApproved,
   );
 }

@@ -2,7 +2,10 @@ import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/entities/promo_banner.dart';
 import 'package:fakahani/core/networking/errors/failures.dart';
+import 'package:fakahani/core/entities/review_entity.dart';
+import 'package:fakahani/features/admin/domain/dashboard_stats.dart';
 import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
+import 'package:fakahani/features/checkout/domain/entities/courier_info.dart';
 import 'package:fakahani/features/checkout/domain/entities/delivery_zone.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_status.dart';
@@ -99,4 +102,40 @@ abstract class AdminRepo {
 
   Future<Either<Failure, void>> saveGiftWrappingFee(double fee) async =>
       right(null);
+
+  // Stage 5: strong dashboard. Default bodies keep existing
+  // test fakes compiling; the real implementation overrides.
+
+  /// Customers aggregated from real orders, enriched with
+  /// user documents (admin read) when reachable.
+  Future<Either<Failure, List<AdminCustomer>>> getCustomers(
+    List<OrderPreviewEntity> orders,
+  ) async => right(aggregateCustomers(orders: orders));
+
+  /// Sets/clears the courier assignment on an order (live
+  /// tracking fields). Also writes the customer's in-app
+  /// notification entry for the courier update.
+  Future<Either<Failure, void>> updateCourier({
+    required String orderId,
+    required CourierInfo courier,
+  }) async => right(null);
+
+  /// Moderates one embedded product review: approve
+  /// (visible), hide, or delete it from the product.
+  Future<Either<Failure, void>> moderateReview({
+    required ProductEntity product,
+    required ReviewEntity review,
+    required ReviewModeration action,
+  }) async => right(null);
+
+  /// Admin-set minimum order (`settings/store.minOrderEgp`),
+  /// 0 = no minimum. Remote Config `min_order_egp`, when set
+  /// in the console, takes precedence in the app.
+  Future<Either<Failure, double>> getMinOrderEgp() async => right(0);
+
+  Future<Either<Failure, void>> saveMinOrderEgp(double value) async =>
+      right(null);
 }
+
+/// Review moderation actions (Stage 5).
+enum ReviewModeration { approve, hide, delete }

@@ -1,5 +1,6 @@
 import 'package:fakahani/features/checkout/data/model/order_product_model.dart';
 import 'package:fakahani/features/checkout/data/model/shipping_address_model.dart';
+import 'package:fakahani/features/checkout/domain/entities/courier_info.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 
 class OrderPreviewModel extends OrderPreviewEntity {
@@ -27,6 +28,8 @@ class OrderPreviewModel extends OrderPreviewEntity {
     super.deliveryZoneNameAr,
     super.deliveryZoneNameEn,
     super.deliveryZoneFee,
+    super.userId,
+    super.courier,
   });
 
   factory OrderPreviewModel.fromJson(Map<String, dynamic> json) {
@@ -68,6 +71,8 @@ class OrderPreviewModel extends OrderPreviewEntity {
       deliveryZoneNameAr: json['deliveryZoneNameAr']?.toString(),
       deliveryZoneNameEn: json['deliveryZoneNameEn']?.toString(),
       deliveryZoneFee: (json['deliveryZoneFee'] as num?)?.toDouble(),
+      userId: json['userId']?.toString() ?? json['uId']?.toString() ?? '',
+      courier: CourierInfo.fromJson(json),
     );
   }
 
@@ -96,6 +101,8 @@ class OrderPreviewModel extends OrderPreviewEntity {
       if (deliveryZoneNameAr != null) 'deliveryZoneNameAr': deliveryZoneNameAr,
       if (deliveryZoneNameEn != null) 'deliveryZoneNameEn': deliveryZoneNameEn,
       if (deliveryZoneFee != null) 'deliveryZoneFee': deliveryZoneFee,
+      if (userId.isNotEmpty) 'userId': userId,
+      ...courier.toJson(),
     };
   }
 }

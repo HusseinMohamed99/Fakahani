@@ -156,6 +156,39 @@ service cloud.firestore {
       allow read, write: if isOwner(uid);
     }
 
+    // Shared family cart (Stage 5): document id = share code.
+    // Knowing the code lets a signed-in user read the cart to
+    // join it (the code is the invite); only members update
+    // items, joining/leaving may change ONLY memberIds by
+    // adding/removing your own uid, and only the owner
+    // creates or deletes the cart.
+    match /sharedCarts/{code} {
+      function isMember() {
+        return signedIn()
+          && (resource.data.get('ownerId', '') == request.auth.uid
+            || request.auth.uid in resource.data.get('memberIds', []));
+      }
+      function onlyMembershipChange() {
+        return request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly(['memberIds', 'updatedAt']);
+      }
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.get('ownerId', '') == request.auth.uid
+        && request.auth.uid in request.resource.data.get('memberIds', []);
+      allow update: if (isMember()
+            && request.resource.data.get('ownerId', '')
+                 == resource.data.get('ownerId', '')
+            && request.resource.data.get('code', code) == code)
+        || (signedIn()
+            && onlyMembershipChange()
+            && request.resource.data.get('memberIds', [])
+                 .hasAll(resource.data.get('memberIds', []))
+            && request.auth.uid in request.resource.data.get('memberIds', []));
+      allow delete: if signedIn()
+        && resource.data.get('ownerId', '') == request.auth.uid;
+    }
+
     // Everything else: denied by default.
     match /{document=**} {
       allow read, write: if false;

@@ -11,6 +11,8 @@ import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_state.
 import 'package:fakahani/features/home/presentation/views/widgets/cart_checkout_button.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/cart_header.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/cart_list_view.dart';
+import 'package:fakahani/features/recipes/presentation/cart_recipes_section.dart';
+import 'package:fakahani/features/shared_cart/presentation/shared_cart_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shimmer/shimmer.dart';
@@ -93,12 +95,21 @@ class CartViewBody extends StatelessWidget {
             );
     }
     if (cart.cartItems.isEmpty) {
-      return AppStateView.empty(
-        icon: Icons.shopping_cart_outlined,
-        title: localization.empty_cart,
-        message: localization.empty_cart_message,
-        actionLabel: localization.shop_now,
-        onAction: onBrowse,
+      return ListView(
+        children: [
+          SizedBox(
+            height: 320,
+            child: AppStateView.empty(
+              icon: Icons.shopping_cart_outlined,
+              title: localization.empty_cart,
+              message: localization.empty_cart_message,
+              actionLabel: localization.shop_now,
+              onAction: onBrowse,
+            ),
+          ),
+          Gaps.h16,
+          const SharedCartSection(),
+        ],
       );
     }
     return CustomScrollView(
@@ -108,6 +119,12 @@ class CartViewBody extends StatelessWidget {
         CartListView(cartItems: cart.cartItems),
         const SliverToBoxAdapter(child: Gaps.h16),
         SliverToBoxAdapter(child: CartPriceBreakdown(cart: cart)),
+        const SliverToBoxAdapter(child: Gaps.h16),
+        const SliverToBoxAdapter(child: SharedCartSection()),
+        const SliverToBoxAdapter(child: Gaps.h16),
+        SliverToBoxAdapter(
+          child: CartRecipesSection(cartItems: cart.cartItems),
+        ),
         const SliverToBoxAdapter(child: Gaps.h8),
       ],
     );

@@ -1,4 +1,5 @@
 import 'package:fakahani/features/checkout/data/model/order_product_model.dart';
+import 'package:fakahani/features/checkout/domain/entities/courier_info.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_status.dart';
 import 'package:fakahani/features/checkout/domain/entities/shipping_address_entity.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
@@ -32,6 +33,8 @@ class OrderPreviewEntity {
     this.deliveryZoneNameAr,
     this.deliveryZoneNameEn,
     this.deliveryZoneFee,
+    this.userId = '',
+    this.courier = const CourierInfo(),
   });
 
   final String orderId;
@@ -72,6 +75,13 @@ class OrderPreviewEntity {
   final String? deliveryZoneNameAr;
   final String? deliveryZoneNameEn;
   final double? deliveryZoneFee;
+
+  /// Owner uid (`userId`, falling back to historic `uId`).
+  /// Empty only on malformed/legacy documents.
+  final String userId;
+
+  /// Stage 5 courier assignment for live tracking.
+  final CourierInfo courier;
 
   String? deliveryZoneNameFor({required bool isArabic}) {
     final primary = isArabic ? deliveryZoneNameAr : deliveryZoneNameEn;
@@ -135,6 +145,8 @@ class OrderPreviewEntity {
       deliveryZoneNameAr: deliveryZoneNameAr,
       deliveryZoneNameEn: deliveryZoneNameEn,
       deliveryZoneFee: deliveryZoneFee,
+      userId: userId,
+      courier: courier,
     );
   }
 }

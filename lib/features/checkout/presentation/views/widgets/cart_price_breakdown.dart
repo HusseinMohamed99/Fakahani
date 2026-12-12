@@ -1,3 +1,4 @@
+import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/logic/product_filter/product_filter.dart';
 import 'package:fakahani/core/remote_config/app_gate.dart';
@@ -7,6 +8,7 @@ import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
+import 'package:fakahani/features/storefront/data/storefront_store.dart';
 import 'package:flutter/material.dart';
 
 /// The one honest price breakdown, shared by the cart screen and
@@ -125,31 +127,46 @@ class CartPriceBreakdown extends StatelessWidget {
           ValueListenableBuilder<AppRemoteConfig>(
             valueListenable: RemoteConfigService.config,
             builder: (context, config, _) {
-              final remaining = cart.remainingForMinimumOrder(
-                config.minOrderEgp,
-              );
-              if (config.minOrderEgp <= 0 || remaining <= 0) {
+              // Remote Config wins when set; otherwise the
+              // admin in-app minimum (settings/store) applies.
+              if (config.minOrderEgp > 0) {
+                return _minOrderNotice(context, config.minOrderEgp);
+              }
+              if (!getIt.isRegistered<StorefrontStore>()) {
                 return const SizedBox.shrink();
               }
-              return Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.sm),
-                child: Text(
-                  '${localization.min_order_notice} '
-                  '${formatPriceValue(config.minOrderEgp)} '
-                  '${localization.egp} · '
-                  '${localization.min_order_remaining_prefix} '
-                  '${formatPriceValue(remaining)} '
-                  '${localization.egp} '
-                  '${localization.min_order_remaining_suffix}',
-                  style: context.textStyles.bodySmall.copyWith(
-                    color: colors.error,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+              return FutureBuilder<double>(
+                future: getIt<StorefrontStore>().loadMinOrderEgp(),
+                builder: (context, snapshot) =>
+                    _minOrderNotice(context, snapshot.data ?? 0),
               );
             },
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _minOrderNotice(BuildContext context, double minOrderEgp) {
+    final localization = context.localization;
+    final remaining = cart.remainingForMinimumOrder(minOrderEgp);
+    if (minOrderEgp <= 0 || remaining <= 0) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.sm),
+      child: Text(
+        '${localization.min_order_notice} '
+        '${formatPriceValue(minOrderEgp)} '
+        '${localization.egp} · '
+        '${localization.min_order_remaining_prefix} '
+        '${formatPriceValue(remaining)} '
+        '${localization.egp} '
+        '${localization.min_order_remaining_suffix}',
+        style: context.textStyles.bodySmall.copyWith(
+          color: context.colors.error,
+          fontWeight: FontWeight.w700,
+        ),
       ),
     );
   }

@@ -12,6 +12,7 @@ import 'package:fakahani/features/checkout/presentation/logic/order_cubit/order_
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_steps.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/check_out_steps_page_view.dart';
 import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
+import 'package:fakahani/features/storefront/data/storefront_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -97,9 +98,16 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
       context.showSnackBar(context.localization.out_of_stock);
       return;
     }
-    // Minimum order only when Remote Config sets one (> 0);
-    // the breakdown already showed the remaining amount.
-    final minOrder = RemoteConfigService.config.value.minOrderEgp;
+    // Minimum order: Remote Config when set (> 0), else the
+    // admin in-app setting; breakdown showed the remainder.
+    final storeMinOrder = getIt.isRegistered<StorefrontStore>()
+        ? await getIt<StorefrontStore>().loadMinOrderEgp()
+        : 0.0;
+    if (!mounted) return;
+    final minOrder = effectiveMinOrderEgp(
+      remoteConfigValue: RemoteConfigService.config.value.minOrderEgp,
+      storeValue: storeMinOrder,
+    );
     final remaining = order.cartEntity.remainingForMinimumOrder(minOrder);
     if (minOrder > 0 && remaining > 0) {
       context.showSnackBar(

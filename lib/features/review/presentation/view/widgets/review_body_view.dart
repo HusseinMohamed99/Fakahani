@@ -34,7 +34,7 @@ class ReviewBodyView extends StatelessWidget {
 
         double totalScore = 0;
 
-        for (final review in productEntity.reviews) {
+        for (final review in productEntity.visibleReviews) {
           final int roundedRating = review.ratting.round(); // لعرض الـ Bar فقط
           if (ratingData.containsKey(roundedRating)) {
             ratingData[roundedRating] = ratingData[roundedRating]! + 1;
@@ -42,7 +42,7 @@ class ReviewBodyView extends StatelessWidget {
           totalScore += review.ratting; // نستخدم القيمة الأصلية لحساب المتوسط
         }
 
-        final int totalReviews = productEntity.reviews.length;
+        final int totalReviews = productEntity.visibleReviews.length;
 
         // ✅ 2. حساب المتوسط بدقة
         final double averageRating = totalReviews == 0

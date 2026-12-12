@@ -12,15 +12,16 @@ class ReviewListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return SliverList.separated(
       itemBuilder: (context, index) => ReviewItem(
-        name: productEntity.reviews[index].name,
-        image: productEntity.reviews[index].image,
-        ratting: productEntity.reviews[index].ratting,
-        date: productEntity.reviews[index].date,
-        reviewDescription: productEntity.reviews[index].reviewDescription,
-        photoUrl: productEntity.reviews[index].photoUrl,
+        name: productEntity.visibleReviews[index].name,
+        image: productEntity.visibleReviews[index].image,
+        ratting: productEntity.visibleReviews[index].ratting,
+        date: productEntity.visibleReviews[index].date,
+        reviewDescription:
+            productEntity.visibleReviews[index].reviewDescription,
+        photoUrl: productEntity.visibleReviews[index].photoUrl,
       ),
       separatorBuilder: (context, index) => verticalSpacing(kSpacingDefault),
-      itemCount: productEntity.reviews.length,
+      itemCount: productEntity.visibleReviews.length,
     );
   }
 }

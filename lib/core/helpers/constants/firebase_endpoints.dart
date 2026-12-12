@@ -11,4 +11,6 @@ class FirebaseEndpoints {
   static const banners = 'banners';
   static const deliveryZones = 'delivery_zones';
   static const settings = 'settings';
+  static const sharedCarts = 'sharedCarts';
+  static const reviews = 'reviews';
 }

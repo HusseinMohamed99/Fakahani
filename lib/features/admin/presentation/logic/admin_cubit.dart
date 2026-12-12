@@ -1,5 +1,8 @@
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/entities/review_entity.dart';
+import 'package:fakahani/features/admin/domain/dashboard_stats.dart';
+import 'package:fakahani/features/checkout/domain/entities/courier_info.dart';
 import 'package:fakahani/core/entities/promo_banner.dart';
 import 'package:fakahani/core/networking/errors/failures.dart';
 import 'package:fakahani/features/admin/domain/admin_repo.dart';
@@ -25,6 +28,8 @@ class AdminState {
     this.banners = const <PromoBanner>[],
     this.zones = const <DeliveryZone>[],
     this.giftWrappingFee = 0,
+    this.customers = const <AdminCustomer>[],
+    this.minOrderEgp = 0,
     this.busy = false,
     this.errorMessage,
     this.actionSucceeded = false,
@@ -40,6 +45,12 @@ class AdminState {
 
   /// Admin-set gift-wrapping fee (EGP), 0 = free wrapping.
   final double giftWrappingFee;
+
+  /// Stage 5 dashboard customers (from real orders).
+  final List<AdminCustomer> customers;
+
+  /// Admin in-app minimum order, 0 = none.
+  final double minOrderEgp;
 
   /// A save/delete/status action is in flight.
   final bool busy;
@@ -60,6 +71,8 @@ class AdminState {
     List<PromoBanner>? banners,
     List<DeliveryZone>? zones,
     double? giftWrappingFee,
+    List<AdminCustomer>? customers,
+    double? minOrderEgp,
     bool? busy,
     String? errorMessage,
     bool clearError = false,
@@ -74,6 +87,8 @@ class AdminState {
       banners: banners ?? this.banners,
       zones: zones ?? this.zones,
       giftWrappingFee: giftWrappingFee ?? this.giftWrappingFee,
+      customers: customers ?? this.customers,
+      minOrderEgp: minOrderEgp ?? this.minOrderEgp,
       busy: busy ?? this.busy,
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       actionSucceeded: actionSucceeded ?? this.actionSucceeded,
@@ -120,6 +135,10 @@ class AdminCubit extends Cubit<AdminState> {
     final banners = await adminRepo.getBanners();
     final zones = await adminRepo.getZones();
     final giftFee = await adminRepo.getGiftWrappingFee();
+    final minOrder = await adminRepo.getMinOrderEgp();
+    final customers = await adminRepo.getCustomers(
+      orders.getOrElse(() => state.orders),
+    );
     if (isClosed) return;
     final List<String> errors = <String>[
       ...products.fold(
@@ -150,6 +169,14 @@ class AdminCubit extends Cubit<AdminState> {
         (Failure f) => <String>[f.message],
         (_) => const <String>[],
       ),
+      ...minOrder.fold(
+        (Failure f) => <String>[f.message],
+        (_) => const <String>[],
+      ),
+      ...customers.fold(
+        (Failure f) => <String>[f.message],
+        (_) => const <String>[],
+      ),
     ];
     emit(
       state.copyWith(
@@ -161,6 +188,8 @@ class AdminCubit extends Cubit<AdminState> {
         banners: banners.getOrElse(() => state.banners),
         zones: zones.getOrElse(() => state.zones),
         giftWrappingFee: giftFee.getOrElse(() => state.giftWrappingFee),
+        customers: customers.getOrElse(() => state.customers),
+        minOrderEgp: minOrder.getOrElse(() => state.minOrderEgp),
         errorMessage: errors.isEmpty ? null : errors.first,
         clearError: errors.isEmpty,
       ),
@@ -217,6 +246,22 @@ class AdminCubit extends Cubit<AdminState> {
 
   Future<void> saveGiftWrappingFee(double fee) =>
       _run(adminRepo.saveGiftWrappingFee(fee));
+
+  Future<void> updateCourier({
+    required String orderId,
+    required CourierInfo courier,
+  }) => _run(adminRepo.updateCourier(orderId: orderId, courier: courier));
+
+  Future<void> moderateReview({
+    required ProductEntity product,
+    required ReviewEntity review,
+    required ReviewModeration action,
+  }) => _run(
+    adminRepo.moderateReview(product: product, review: review, action: action),
+  );
+
+  Future<void> saveMinOrderEgp(double value) =>
+      _run(adminRepo.saveMinOrderEgp(value));
 
   /// Idempotent category seed; returns how many categories
   /// were newly added, or null on failure (error surfaced in

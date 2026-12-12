@@ -183,6 +183,10 @@ class ProductEntity extends Equatable {
     shared: storageTip,
   );
 
+  /// Reviews customers may see (Stage 5 moderation).
+  List<ReviewEntity> get visibleReviews =>
+      reviews.where((review) => review.isVisible).toList();
+
   bool isReviewExist(ReviewEntity review) {
     return reviews.any((existingReview) => existingReview.id == review.id);
   }

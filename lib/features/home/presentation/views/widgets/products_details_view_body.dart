@@ -498,7 +498,7 @@ class _ProductsDetailsViewBodyState extends State<ProductsDetailsViewBody> {
   Widget _reviewsSection(BuildContext context) {
     final localization = context.localization;
     final summary = productRatingSummary(product);
-    final reviews = product.reviews;
+    final reviews = product.visibleReviews;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

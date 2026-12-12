@@ -49,9 +49,7 @@ class StorefrontStore {
       return activeZones(
         data
             .whereType<Map<dynamic, dynamic>>()
-            .map(
-              (doc) => DeliveryZone.fromJson(Map<String, dynamic>.from(doc)),
-            )
+            .map((doc) => DeliveryZone.fromJson(Map<String, dynamic>.from(doc)))
             .where((zone) => zone.id.isNotEmpty)
             .toList(),
       );
@@ -64,6 +62,22 @@ class StorefrontStore {
   /// (`giftWrappingFee`, EGP). Honest default 0 when unset,
   /// negative, or unreachable — wrapping is then free and
   /// the UI says so.
+  /// Admin-set minimum order from `settings/store`
+  /// (`minOrderEgp`, EGP). 0 = no minimum. Remote Config
+  /// `min_order_egp` takes precedence when the owner sets it
+  /// in the console; this is the in-app admin control.
+  Future<double> loadMinOrderEgp() async {
+    try {
+      final data = await _db.getData(
+        path: FirebaseEndpoints.settings,
+        documentID: 'store',
+      );
+      return parseMinOrderEgp(data);
+    } catch (_) {
+      return 0;
+    }
+  }
+
   Future<double> loadGiftWrappingFee() async {
     try {
       final data = await _db.getData(
@@ -88,3 +102,21 @@ double parseGiftWrappingFee(Object? data) {
   if (value == null || value.isNaN || value < 0) return 0;
   return value;
 }
+
+/// Parses `settings/store.minOrderEgp`; missing/invalid = 0.
+double parseMinOrderEgp(Object? data) {
+  if (data is! Map) return 0;
+  final raw = data['minOrderEgp'];
+  final value = raw is num
+      ? raw.toDouble()
+      : double.tryParse(raw?.toString().trim() ?? '');
+  if (value == null || value.isNaN || value < 0) return 0;
+  return value;
+}
+
+/// Effective minimum: Remote Config wins when set (> 0),
+/// otherwise the admin in-app setting applies.
+double effectiveMinOrderEgp({
+  required double remoteConfigValue,
+  required double storeValue,
+}) => remoteConfigValue > 0 ? remoteConfigValue : storeValue;
