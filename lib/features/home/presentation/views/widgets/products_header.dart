@@ -1,4 +1,4 @@
-import 'package:fakahani/core/theming/color_manager/color_manager.dart';
+import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
@@ -12,11 +12,13 @@ class ProductsHeader extends StatelessWidget {
     return Row(
       children: [
         Text(
-          'منتجاتنا',
+          Localizations.localeOf(context).languageCode == 'ar'
+              ? 'منتجاتنا'
+              : 'Our products',
           textAlign: TextAlign.right,
           style: TextStyleManager.bold16(
             context: context,
-          ).copyWith(color: ColorManager.darkBlack),
+          ).copyWith(color: context.colors.onSurface),
         ),
         const Spacer(),
         IconButton(

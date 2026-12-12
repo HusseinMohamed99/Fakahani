@@ -18,7 +18,7 @@ abstract final class AppSnackbar {
     AppSnackbarKind kind = AppSnackbarKind.info,
     String? actionLabel,
     VoidCallback? onAction,
-    Duration duration = const Duration(seconds: 3),
+    Duration? duration,
   }) {
     final colors = context.colors;
     final (icon, disc) = switch (kind) {
@@ -31,15 +31,17 @@ abstract final class AppSnackbar {
     messenger.showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        duration: duration,
+        duration: duration ?? const Duration(seconds: 3),
         elevation: 0,
         backgroundColor: Colors.transparent,
         padding: EdgeInsets.zero,
-        margin: const EdgeInsets.fromLTRB(
+        // Sit above the floating bottom nav / product CTA so
+        // success feedback never obscures interactive controls.
+        margin: EdgeInsets.fromLTRB(
           AppSpacing.md,
           0,
           AppSpacing.md,
-          AppSpacing.md,
+          AppSpacing.md + MediaQuery.paddingOf(context).bottom + 84,
         ),
         content: Container(
           decoration: BoxDecoration(
@@ -129,8 +131,12 @@ abstract final class AppSnackbar {
     );
   }
 
-  static void success(BuildContext context, String message) =>
-      show(context, message, kind: AppSnackbarKind.success);
+  static void success(BuildContext context, String message) => show(
+    context,
+    message,
+    kind: AppSnackbarKind.success,
+    duration: const Duration(seconds: 2),
+  );
 
   static void error(BuildContext context, String message) =>
       show(context, message, kind: AppSnackbarKind.error);

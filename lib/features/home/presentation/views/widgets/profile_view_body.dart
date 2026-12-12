@@ -145,8 +145,17 @@ class ProfileViewBody extends StatelessWidget {
         DeleteAccountTile(
           onDeleteAccount: () async {
             final homeCubit = context.read<HomeCubit>();
-            final deleted = await homeCubit.deleteAccount();
-            if (!context.mounted) return deleted;
+            var result = await homeCubit.deleteAccount();
+            if (!context.mounted) return false;
+            if (result == DeleteAccountResult.needsPassword) {
+              // Nothing deleted yet: collect the password for
+              // reauthentication, then retry the whole flow.
+              final password = await _askPassword(context);
+              if (password == null || !context.mounted) return false;
+              result = await homeCubit.deleteAccount(password: password);
+              if (!context.mounted) return false;
+            }
+            final deleted = result == DeleteAccountResult.success;
             if (deleted) {
               unawaited(
                 context.pushNamedAndRemoveUntil(
@@ -345,4 +354,53 @@ class _AccountRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Password prompt for reauthentication before account
+/// deletion (ACCOUNT-01), ar/en.
+Future<String?> _askPassword(BuildContext context) {
+  final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+  final controller = TextEditingController();
+  return showDialog<String>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: Text(isArabic ? 'أكد كلمة المرور' : 'Confirm your password'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            isArabic
+                ? 'لأمانك، اكتب كلمة المرور عشان نكمل حذف الحساب. لسه ما اتحذفش حاجة.'
+                : 'For your security, enter your password to finish deleting your account. Nothing has been deleted yet.',
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const ValueKey('delete-account-password'),
+            controller: controller,
+            obscureText: true,
+            autofocus: true,
+            decoration: InputDecoration(
+              labelText: isArabic ? 'كلمة المرور' : 'Password',
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(),
+          child: Text(isArabic ? 'إلغاء' : 'Cancel'),
+        ),
+        TextButton(
+          key: const ValueKey('delete-account-password-confirm'),
+          style: TextButton.styleFrom(
+            foregroundColor: dialogContext.colors.error,
+          ),
+          onPressed: () => Navigator.of(
+            dialogContext,
+          ).pop(controller.text.isEmpty ? null : controller.text),
+          child: Text(isArabic ? 'حذف الحساب' : 'Delete account'),
+        ),
+      ],
+    ),
+  );
 }
