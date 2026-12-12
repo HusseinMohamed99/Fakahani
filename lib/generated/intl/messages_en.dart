@@ -352,42 +352,76 @@ class MessageLookup extends MessageLookupByLibrary {
     "add_address": MessageLookupByLibrary.simpleMessage("Add Address"),
     "address_saved": MessageLookupByLibrary.simpleMessage("Address saved"),
     "cart_cleared": MessageLookupByLibrary.simpleMessage("Cart cleared"),
-    "cash_on_delivery": MessageLookupByLibrary.simpleMessage("Cash on Delivery"),
-    "cash_on_delivery_message": MessageLookupByLibrary.simpleMessage("Pay in cash when your order arrives"),
+    "cash_on_delivery": MessageLookupByLibrary.simpleMessage(
+      "Cash on Delivery",
+    ),
+    "cash_on_delivery_message": MessageLookupByLibrary.simpleMessage(
+      "Pay in cash when your order arrives",
+    ),
     "checkout": MessageLookupByLibrary.simpleMessage("Checkout"),
-    "choose_saved_address": MessageLookupByLibrary.simpleMessage("Choose a Saved Address"),
+    "choose_saved_address": MessageLookupByLibrary.simpleMessage(
+      "Choose a Saved Address",
+    ),
     "clear_cart": MessageLookupByLibrary.simpleMessage("Clear Cart"),
-    "clear_cart_confirmation": MessageLookupByLibrary.simpleMessage("Remove all items from your cart?"),
+    "clear_cart_confirmation": MessageLookupByLibrary.simpleMessage(
+      "Remove all items from your cart?",
+    ),
     "confirm_order": MessageLookupByLibrary.simpleMessage("Confirm Order"),
     "delete": MessageLookupByLibrary.simpleMessage("Delete"),
     "delete_address": MessageLookupByLibrary.simpleMessage("Delete Address"),
-    "delete_address_confirmation": MessageLookupByLibrary.simpleMessage("Delete this saved address?"),
-    "delivery_address": MessageLookupByLibrary.simpleMessage("Delivery Address"),
+    "delete_address_confirmation": MessageLookupByLibrary.simpleMessage(
+      "Delete this saved address?",
+    ),
+    "delivery_address": MessageLookupByLibrary.simpleMessage(
+      "Delivery Address",
+    ),
     "delivery_fee": MessageLookupByLibrary.simpleMessage("Delivery Fee"),
     "free_delivery": MessageLookupByLibrary.simpleMessage("Free"),
     "delivery_time": MessageLookupByLibrary.simpleMessage("Delivery Time"),
     "edit": MessageLookupByLibrary.simpleMessage("Edit"),
     "edit_address": MessageLookupByLibrary.simpleMessage("Edit Address"),
-    "email_read_only_note": MessageLookupByLibrary.simpleMessage("Email cannot be changed here"),
-    "empty_cart_message": MessageLookupByLibrary.simpleMessage("Add some fresh fruit to get started"),
-    "min_order_notice": MessageLookupByLibrary.simpleMessage("Minimum order is"),
-    "no_saved_addresses": MessageLookupByLibrary.simpleMessage("No saved addresses yet"),
-    "order_failed": MessageLookupByLibrary.simpleMessage("Could not place the order"),
-    "order_success": MessageLookupByLibrary.simpleMessage("Order Placed Successfully"),
-    "order_success_message": MessageLookupByLibrary.simpleMessage("We will deliver it at your chosen time. Pay in cash on delivery."),
+    "email_read_only_note": MessageLookupByLibrary.simpleMessage(
+      "Email cannot be changed here",
+    ),
+    "empty_cart_message": MessageLookupByLibrary.simpleMessage(
+      "Add some fresh fruit to get started",
+    ),
+    "min_order_notice": MessageLookupByLibrary.simpleMessage(
+      "Minimum order is",
+    ),
+    "no_saved_addresses": MessageLookupByLibrary.simpleMessage(
+      "No saved addresses yet",
+    ),
+    "order_failed": MessageLookupByLibrary.simpleMessage(
+      "Could not place the order",
+    ),
+    "order_success": MessageLookupByLibrary.simpleMessage(
+      "Order Placed Successfully",
+    ),
+    "order_success_message": MessageLookupByLibrary.simpleMessage(
+      "We will deliver it at your chosen time. Pay in cash on delivery.",
+    ),
     "order_summary": MessageLookupByLibrary.simpleMessage("Order Summary"),
-    "password_too_short": MessageLookupByLibrary.simpleMessage("Password must be at least 6 characters"),
+    "password_too_short": MessageLookupByLibrary.simpleMessage(
+      "Password must be at least 6 characters",
+    ),
     "payment_method": MessageLookupByLibrary.simpleMessage("Payment Method"),
     "profile_updated": MessageLookupByLibrary.simpleMessage("Profile updated"),
-    "required_field": MessageLookupByLibrary.simpleMessage("This field is required"),
-    "save_address_for_next_time": MessageLookupByLibrary.simpleMessage("Save this address for next time"),
+    "required_field": MessageLookupByLibrary.simpleMessage(
+      "This field is required",
+    ),
+    "save_address_for_next_time": MessageLookupByLibrary.simpleMessage(
+      "Save this address for next time",
+    ),
     "saved_addresses": MessageLookupByLibrary.simpleMessage("Saved Addresses"),
     "subtotal": MessageLookupByLibrary.simpleMessage("Subtotal"),
     "today": MessageLookupByLibrary.simpleMessage("Today"),
     "tomorrow": MessageLookupByLibrary.simpleMessage("Tomorrow"),
     "order_status_received": MessageLookupByLibrary.simpleMessage("Received"),
     "order_status_preparing": MessageLookupByLibrary.simpleMessage("Preparing"),
-    "order_status_on_the_way": MessageLookupByLibrary.simpleMessage("On the way"),
+    "order_status_on_the_way": MessageLookupByLibrary.simpleMessage(
+      "On the way",
+    ),
     "order_status_delivered": MessageLookupByLibrary.simpleMessage("Delivered"),
     "order_status_cancelled": MessageLookupByLibrary.simpleMessage("Cancelled"),
     "track_order": MessageLookupByLibrary.simpleMessage("Track Order"),
@@ -396,90 +430,182 @@ class MessageLookup extends MessageLookupByLibrary {
     "order_number": MessageLookupByLibrary.simpleMessage("Order"),
     "order_placed_on": MessageLookupByLibrary.simpleMessage("Placed on"),
     "cancel_order": MessageLookupByLibrary.simpleMessage("Cancel Order"),
-    "cancel_order_confirmation": MessageLookupByLibrary.simpleMessage("Cancel this order? You can only cancel before preparation starts."),
-    "order_cancelled_success": MessageLookupByLibrary.simpleMessage("Order cancelled"),
-    "cancel_order_failed": MessageLookupByLibrary.simpleMessage("Could not cancel the order"),
+    "cancel_order_confirmation": MessageLookupByLibrary.simpleMessage(
+      "Cancel this order? You can only cancel before preparation starts.",
+    ),
+    "order_cancelled_success": MessageLookupByLibrary.simpleMessage(
+      "Order cancelled",
+    ),
+    "cancel_order_failed": MessageLookupByLibrary.simpleMessage(
+      "Could not cancel the order",
+    ),
     "edit_order": MessageLookupByLibrary.simpleMessage("Edit Order"),
     "address_note": MessageLookupByLibrary.simpleMessage("Delivery note"),
-    "address_note_hint": MessageLookupByLibrary.simpleMessage("e.g. Ring the bell twice"),
+    "address_note_hint": MessageLookupByLibrary.simpleMessage(
+      "e.g. Ring the bell twice",
+    ),
     "order_updated": MessageLookupByLibrary.simpleMessage("Order updated"),
-    "order_update_failed": MessageLookupByLibrary.simpleMessage("Could not update the order"),
-    "order_not_editable": MessageLookupByLibrary.simpleMessage("This order can no longer be edited or cancelled because preparation has started."),
+    "order_update_failed": MessageLookupByLibrary.simpleMessage(
+      "Could not update the order",
+    ),
+    "order_not_editable": MessageLookupByLibrary.simpleMessage(
+      "This order can no longer be edited or cancelled because preparation has started.",
+    ),
     "no_orders": MessageLookupByLibrary.simpleMessage("No orders yet"),
-    "no_orders_message": MessageLookupByLibrary.simpleMessage("Your orders will appear here after you place one."),
-    "orders_load_failed": MessageLookupByLibrary.simpleMessage("Could not load your orders"),
-    "address_not_available": MessageLookupByLibrary.simpleMessage("Address not available"),
-    "delivery_slot_not_set": MessageLookupByLibrary.simpleMessage("Delivery time not set"),
-    "notifications_empty": MessageLookupByLibrary.simpleMessage("No notifications yet"),
-    "notifications_empty_message": MessageLookupByLibrary.simpleMessage("Updates about your orders will appear here."),
-    "notifications_load_failed": MessageLookupByLibrary.simpleMessage("Could not load notifications"),
+    "no_orders_message": MessageLookupByLibrary.simpleMessage(
+      "Your orders will appear here after you place one.",
+    ),
+    "orders_load_failed": MessageLookupByLibrary.simpleMessage(
+      "Could not load your orders",
+    ),
+    "address_not_available": MessageLookupByLibrary.simpleMessage(
+      "Address not available",
+    ),
+    "delivery_slot_not_set": MessageLookupByLibrary.simpleMessage(
+      "Delivery time not set",
+    ),
+    "notifications_empty": MessageLookupByLibrary.simpleMessage(
+      "No notifications yet",
+    ),
+    "notifications_empty_message": MessageLookupByLibrary.simpleMessage(
+      "Updates about your orders will appear here.",
+    ),
+    "notifications_load_failed": MessageLookupByLibrary.simpleMessage(
+      "Could not load notifications",
+    ),
     "mark_all_read": MessageLookupByLibrary.simpleMessage("Mark all as read"),
     "unread": MessageLookupByLibrary.simpleMessage("Unread"),
-    "order_update_notification": MessageLookupByLibrary.simpleMessage("Order update"),
-    "push_notifications": MessageLookupByLibrary.simpleMessage("Push notifications"),
-    "push_notifications_subtitle": MessageLookupByLibrary.simpleMessage("Get notified when your order status changes"),
-    "enable_notifications": MessageLookupByLibrary.simpleMessage("Enable notifications"),
-    "enable_notifications_message": MessageLookupByLibrary.simpleMessage("Turn on notifications to follow your order from preparation to delivery."),
+    "order_update_notification": MessageLookupByLibrary.simpleMessage(
+      "Order update",
+    ),
+    "push_notifications": MessageLookupByLibrary.simpleMessage(
+      "Push notifications",
+    ),
+    "push_notifications_subtitle": MessageLookupByLibrary.simpleMessage(
+      "Get notified when your order status changes",
+    ),
+    "enable_notifications": MessageLookupByLibrary.simpleMessage(
+      "Enable notifications",
+    ),
+    "enable_notifications_message": MessageLookupByLibrary.simpleMessage(
+      "Turn on notifications to follow your order from preparation to delivery.",
+    ),
     "not_now": MessageLookupByLibrary.simpleMessage("Not now"),
-    "notifications_enabled": MessageLookupByLibrary.simpleMessage("Notifications enabled"),
-    "notifications_disabled": MessageLookupByLibrary.simpleMessage("Notifications turned off"),
-    "notification_permission_denied": MessageLookupByLibrary.simpleMessage("Notification permission was not granted"),
-    "coupon_and_points": MessageLookupByLibrary.simpleMessage("Coupon & points"),
+    "notifications_enabled": MessageLookupByLibrary.simpleMessage(
+      "Notifications enabled",
+    ),
+    "notifications_disabled": MessageLookupByLibrary.simpleMessage(
+      "Notifications turned off",
+    ),
+    "notification_permission_denied": MessageLookupByLibrary.simpleMessage(
+      "Notification permission was not granted",
+    ),
+    "coupon_and_points": MessageLookupByLibrary.simpleMessage(
+      "Coupon & points",
+    ),
     "coupon_code": MessageLookupByLibrary.simpleMessage("Coupon code"),
-    "coupon_code_hint": MessageLookupByLibrary.simpleMessage("Enter your coupon code"),
+    "coupon_code_hint": MessageLookupByLibrary.simpleMessage(
+      "Enter your coupon code",
+    ),
     "apply_coupon": MessageLookupByLibrary.simpleMessage("Apply"),
     "remove_coupon": MessageLookupByLibrary.simpleMessage("Remove"),
     "coupon_applied": MessageLookupByLibrary.simpleMessage("Coupon applied"),
-    "coupon_invalid": MessageLookupByLibrary.simpleMessage("This coupon code is not valid"),
-    "coupon_expired": MessageLookupByLibrary.simpleMessage("This coupon has expired"),
-    "coupon_inactive": MessageLookupByLibrary.simpleMessage("This coupon is not active"),
-    "coupon_below_minimum": MessageLookupByLibrary.simpleMessage("Your order is below the minimum for this coupon"),
+    "coupon_invalid": MessageLookupByLibrary.simpleMessage(
+      "This coupon code is not valid",
+    ),
+    "coupon_expired": MessageLookupByLibrary.simpleMessage(
+      "This coupon has expired",
+    ),
+    "coupon_inactive": MessageLookupByLibrary.simpleMessage(
+      "This coupon is not active",
+    ),
+    "coupon_below_minimum": MessageLookupByLibrary.simpleMessage(
+      "Your order is below the minimum for this coupon",
+    ),
     "coupon_discount": MessageLookupByLibrary.simpleMessage("Coupon discount"),
     "loyalty_points": MessageLookupByLibrary.simpleMessage("Loyalty points"),
     "points_unit": MessageLookupByLibrary.simpleMessage("points"),
     "loyalty_discount": MessageLookupByLibrary.simpleMessage("Points discount"),
     "loyalty_earned": MessageLookupByLibrary.simpleMessage("Points earned"),
-    "loyalty_no_points": MessageLookupByLibrary.simpleMessage("You have no points yet. Earn points with every order."),
+    "loyalty_no_points": MessageLookupByLibrary.simpleMessage(
+      "You have no points yet. Earn points with every order.",
+    ),
     "loyalty_redeem_hint": MessageLookupByLibrary.simpleMessage("Redeem up to"),
-    "loyalty_below_minimum": MessageLookupByLibrary.simpleMessage("Points can be redeemed from 50 points, up to 20% of the order."),
-    "loyalty_explanation": MessageLookupByLibrary.simpleMessage("Earn 1 point for every 10 EGP after discounts. Each point is worth 1 EGP when redeemed (from 50 points, up to 20% of the order)."),
+    "loyalty_below_minimum": MessageLookupByLibrary.simpleMessage(
+      "Points can be redeemed from 50 points, up to 20% of the order.",
+    ),
+    "loyalty_explanation": MessageLookupByLibrary.simpleMessage(
+      "Earn 1 point for every 10 EGP after discounts. Each point is worth 1 EGP when redeemed (from 50 points, up to 20% of the order).",
+    ),
     "gift_order": MessageLookupByLibrary.simpleMessage("This is a gift"),
-    "gift_order_hint": MessageLookupByLibrary.simpleMessage("Add the recipient name and a message card"),
+    "gift_order_hint": MessageLookupByLibrary.simpleMessage(
+      "Add the recipient name and a message card",
+    ),
     "gift_recipient": MessageLookupByLibrary.simpleMessage("Recipient name"),
-    "gift_recipient_required": MessageLookupByLibrary.simpleMessage("Please enter the gift recipient name"),
+    "gift_recipient_required": MessageLookupByLibrary.simpleMessage(
+      "Please enter the gift recipient name",
+    ),
     "gift_message": MessageLookupByLibrary.simpleMessage("Message card"),
-    "gift_message_hint": MessageLookupByLibrary.simpleMessage("Write a short message (optional)"),
+    "gift_message_hint": MessageLookupByLibrary.simpleMessage(
+      "Write a short message (optional)",
+    ),
     "reorder": MessageLookupByLibrary.simpleMessage("Reorder"),
-    "reorder_confirmation": MessageLookupByLibrary.simpleMessage("Add the items of this order to your cart? Quantities merge with what is already there."),
+    "reorder_confirmation": MessageLookupByLibrary.simpleMessage(
+      "Add the items of this order to your cart? Quantities merge with what is already there.",
+    ),
     "reorder_added": MessageLookupByLibrary.simpleMessage("Added to cart"),
     "reorder_skipped": MessageLookupByLibrary.simpleMessage("skipped items"),
-    "reorder_nothing_added": MessageLookupByLibrary.simpleMessage("None of this order items could be added"),
-    "reorder_failed": MessageLookupByLibrary.simpleMessage("Could not reorder. Please try again."),
+    "reorder_nothing_added": MessageLookupByLibrary.simpleMessage(
+      "None of this order items could be added",
+    ),
+    "reorder_failed": MessageLookupByLibrary.simpleMessage(
+      "Could not reorder. Please try again.",
+    ),
     "go_to_cart": MessageLookupByLibrary.simpleMessage("Go to cart"),
     "stay_here": MessageLookupByLibrary.simpleMessage("Stay here"),
     "weekly_basket": MessageLookupByLibrary.simpleMessage("Weekly basket"),
-    "weekly_basket_subtitle": MessageLookupByLibrary.simpleMessage("A ready basket for the week, added to your cart in one tap"),
-    "basket_fallback_note": MessageLookupByLibrary.simpleMessage("Composed from our best-selling and featured fruits at their real prices"),
+    "weekly_basket_subtitle": MessageLookupByLibrary.simpleMessage(
+      "A ready basket for the week, added to your cart in one tap",
+    ),
+    "basket_fallback_note": MessageLookupByLibrary.simpleMessage(
+      "Composed from our best-selling and featured fruits at their real prices",
+    ),
     "basket_items_total": MessageLookupByLibrary.simpleMessage("Items total"),
     "basket_stored_price": MessageLookupByLibrary.simpleMessage("Basket price"),
-    "basket_price_note": MessageLookupByLibrary.simpleMessage("Cart lines are priced at the real product prices shown"),
-    "basket_missing_items": MessageLookupByLibrary.simpleMessage("Unavailable items skipped"),
-    "add_basket_to_cart": MessageLookupByLibrary.simpleMessage("Add basket to cart"),
-    "basket_added": MessageLookupByLibrary.simpleMessage("Basket added to cart"),
+    "basket_price_note": MessageLookupByLibrary.simpleMessage(
+      "Cart lines are priced at the real product prices shown",
+    ),
+    "basket_missing_items": MessageLookupByLibrary.simpleMessage(
+      "Unavailable items skipped",
+    ),
+    "add_basket_to_cart": MessageLookupByLibrary.simpleMessage(
+      "Add basket to cart",
+    ),
+    "basket_added": MessageLookupByLibrary.simpleMessage(
+      "Basket added to cart",
+    ),
     "view_basket": MessageLookupByLibrary.simpleMessage("View basket"),
-    "no_basket_available": MessageLookupByLibrary.simpleMessage("No weekly basket is available right now"),
+    "no_basket_available": MessageLookupByLibrary.simpleMessage(
+      "No weekly basket is available right now",
+    ),
     "harvest_of_today": MessageLookupByLibrary.simpleMessage("Today's harvest"),
     "harvested_today": MessageLookupByLibrary.simpleMessage("Harvested today"),
-    "harvested_yesterday": MessageLookupByLibrary.simpleMessage("Harvested yesterday"),
+    "harvested_yesterday": MessageLookupByLibrary.simpleMessage(
+      "Harvested yesterday",
+    ),
     "origin_label": MessageLookupByLibrary.simpleMessage("Origin"),
     "seasonal_offers": MessageLookupByLibrary.simpleMessage("Seasonal offers"),
     "offer_ends_in": MessageLookupByLibrary.simpleMessage("Ends in"),
     "countdown_days": MessageLookupByLibrary.simpleMessage("d"),
     "countdown_hours": MessageLookupByLibrary.simpleMessage("h"),
     "countdown_minutes": MessageLookupByLibrary.simpleMessage("m"),
-    "ripeness_choice": MessageLookupByLibrary.simpleMessage("How ripe do you want it?"),
+    "ripeness_choice": MessageLookupByLibrary.simpleMessage(
+      "How ripe do you want it?",
+    ),
     "ripeness_ready": MessageLookupByLibrary.simpleMessage("Ready to eat"),
-    "ripeness_ripen_at_home": MessageLookupByLibrary.simpleMessage("Ripen at home"),
+    "ripeness_ripen_at_home": MessageLookupByLibrary.simpleMessage(
+      "Ripen at home",
+    ),
     "unit_choice": MessageLookupByLibrary.simpleMessage("Selling unit"),
     "unit_kg": MessageLookupByLibrary.simpleMessage("kg"),
     "unit_piece": MessageLookupByLibrary.simpleMessage("piece"),
@@ -488,53 +614,125 @@ class MessageLookup extends MessageLookupByLibrary {
     "ripeness_tip": MessageLookupByLibrary.simpleMessage("Ripeness tip"),
     "storage_tip": MessageLookupByLibrary.simpleMessage("Storage tip"),
     "rate_your_order": MessageLookupByLibrary.simpleMessage("Rate your order"),
-    "rate_product_hint": MessageLookupByLibrary.simpleMessage("Write your review (optional)"),
+    "rate_product_hint": MessageLookupByLibrary.simpleMessage(
+      "Write your review (optional)",
+    ),
     "submit_review": MessageLookupByLibrary.simpleMessage("Submit review"),
-    "review_submitted": MessageLookupByLibrary.simpleMessage("Thanks! Your review was submitted"),
-    "review_already_submitted": MessageLookupByLibrary.simpleMessage("You reviewed this item"),
-    "review_submit_failed": MessageLookupByLibrary.simpleMessage("Could not submit the review. Please try again."),
-    "review_photo_note": MessageLookupByLibrary.simpleMessage("You can attach a photo of the fruit you received to your review"),
+    "review_submitted": MessageLookupByLibrary.simpleMessage(
+      "Thanks! Your review was submitted",
+    ),
+    "review_already_submitted": MessageLookupByLibrary.simpleMessage(
+      "You reviewed this item",
+    ),
+    "review_submit_failed": MessageLookupByLibrary.simpleMessage(
+      "Could not submit the review. Please try again.",
+    ),
+    "review_photo_note": MessageLookupByLibrary.simpleMessage(
+      "You can attach a photo of the fruit you received to your review",
+    ),
     "review_add_photo": MessageLookupByLibrary.simpleMessage("Add a photo"),
-    "review_photo_gallery": MessageLookupByLibrary.simpleMessage("From gallery"),
+    "review_photo_gallery": MessageLookupByLibrary.simpleMessage(
+      "From gallery",
+    ),
     "review_photo_camera": MessageLookupByLibrary.simpleMessage("Take a photo"),
     "review_remove_photo": MessageLookupByLibrary.simpleMessage("Remove photo"),
-    "review_photo_too_large": MessageLookupByLibrary.simpleMessage("That photo is too large, pick a smaller one"),
-    "review_photo_pick_failed": MessageLookupByLibrary.simpleMessage("Could not open that photo, please try again"),
-    "tip_banana_ripeness": MessageLookupByLibrary.simpleMessage("Yellow with a few brown spots means sweet and ready; green bananas ripen in 2-3 days at room temperature."),
-    "tip_banana_storage": MessageLookupByLibrary.simpleMessage("Keep at room temperature away from other fruit; refrigerate only once ripe to slow browning."),
-    "tip_mango_ripeness": MessageLookupByLibrary.simpleMessage("A ripe mango gives slightly to gentle pressure and smells sweet near the stem."),
-    "tip_mango_storage": MessageLookupByLibrary.simpleMessage("Ripen at room temperature, then refrigerate and eat within a few days."),
-    "tip_avocado_ripeness": MessageLookupByLibrary.simpleMessage("Ready when it yields to gentle pressure in your palm; hard fruit needs a few days."),
-    "tip_avocado_storage": MessageLookupByLibrary.simpleMessage("Ripen on the counter; once ripe, refrigerate to hold it for a few more days."),
-    "tip_berries_ripeness": MessageLookupByLibrary.simpleMessage("Berries do not ripen after picking; choose deep, even color with no soft spots."),
-    "tip_berries_storage": MessageLookupByLibrary.simpleMessage("Refrigerate unwashed in a breathable container and wash just before eating."),
-    "tip_citrus_ripeness": MessageLookupByLibrary.simpleMessage("Citrus is picked ripe; heavier fruit for its size is juicier."),
-    "tip_citrus_storage": MessageLookupByLibrary.simpleMessage("Keep at room temperature for a week, or refrigerate for longer storage."),
-    "tip_melon_ripeness": MessageLookupByLibrary.simpleMessage("A ripe melon smells sweet at the blossom end and sounds hollow when tapped."),
-    "tip_melon_storage": MessageLookupByLibrary.simpleMessage("Keep whole at room temperature; refrigerate once cut and cover the flesh."),
-    "tip_apple_pear_ripeness": MessageLookupByLibrary.simpleMessage("Apples are ready firm and crisp; pears ripen from the inside, so check near the stem."),
-    "tip_apple_pear_storage": MessageLookupByLibrary.simpleMessage("Refrigerate in the crisper drawer away from strong-smelling foods."),
-    "tip_stone_ripeness": MessageLookupByLibrary.simpleMessage("Ripe stone fruit is fragrant and gives slightly; avoid hard, green-tinged fruit."),
-    "tip_stone_storage": MessageLookupByLibrary.simpleMessage("Ripen at room temperature, then refrigerate and eat within 2-3 days."),
-    "tip_grapes_ripeness": MessageLookupByLibrary.simpleMessage("Grapes do not ripen after picking; plump, firmly attached berries are freshest."),
-    "tip_grapes_storage": MessageLookupByLibrary.simpleMessage("Refrigerate unwashed in a ventilated bag and rinse before eating."),
-    "tip_generic_ripeness": MessageLookupByLibrary.simpleMessage("Ripe fruit usually smells sweet and gives slightly to gentle pressure."),
-    "tip_generic_storage": MessageLookupByLibrary.simpleMessage("Keep at room temperature until ripe, then refrigerate to keep it fresh longer."),
+    "review_photo_too_large": MessageLookupByLibrary.simpleMessage(
+      "That photo is too large, pick a smaller one",
+    ),
+    "review_photo_pick_failed": MessageLookupByLibrary.simpleMessage(
+      "Could not open that photo, please try again",
+    ),
+    "tip_banana_ripeness": MessageLookupByLibrary.simpleMessage(
+      "Yellow with a few brown spots means sweet and ready; green bananas ripen in 2-3 days at room temperature.",
+    ),
+    "tip_banana_storage": MessageLookupByLibrary.simpleMessage(
+      "Keep at room temperature away from other fruit; refrigerate only once ripe to slow browning.",
+    ),
+    "tip_mango_ripeness": MessageLookupByLibrary.simpleMessage(
+      "A ripe mango gives slightly to gentle pressure and smells sweet near the stem.",
+    ),
+    "tip_mango_storage": MessageLookupByLibrary.simpleMessage(
+      "Ripen at room temperature, then refrigerate and eat within a few days.",
+    ),
+    "tip_avocado_ripeness": MessageLookupByLibrary.simpleMessage(
+      "Ready when it yields to gentle pressure in your palm; hard fruit needs a few days.",
+    ),
+    "tip_avocado_storage": MessageLookupByLibrary.simpleMessage(
+      "Ripen on the counter; once ripe, refrigerate to hold it for a few more days.",
+    ),
+    "tip_berries_ripeness": MessageLookupByLibrary.simpleMessage(
+      "Berries do not ripen after picking; choose deep, even color with no soft spots.",
+    ),
+    "tip_berries_storage": MessageLookupByLibrary.simpleMessage(
+      "Refrigerate unwashed in a breathable container and wash just before eating.",
+    ),
+    "tip_citrus_ripeness": MessageLookupByLibrary.simpleMessage(
+      "Citrus is picked ripe; heavier fruit for its size is juicier.",
+    ),
+    "tip_citrus_storage": MessageLookupByLibrary.simpleMessage(
+      "Keep at room temperature for a week, or refrigerate for longer storage.",
+    ),
+    "tip_melon_ripeness": MessageLookupByLibrary.simpleMessage(
+      "A ripe melon smells sweet at the blossom end and sounds hollow when tapped.",
+    ),
+    "tip_melon_storage": MessageLookupByLibrary.simpleMessage(
+      "Keep whole at room temperature; refrigerate once cut and cover the flesh.",
+    ),
+    "tip_apple_pear_ripeness": MessageLookupByLibrary.simpleMessage(
+      "Apples are ready firm and crisp; pears ripen from the inside, so check near the stem.",
+    ),
+    "tip_apple_pear_storage": MessageLookupByLibrary.simpleMessage(
+      "Refrigerate in the crisper drawer away from strong-smelling foods.",
+    ),
+    "tip_stone_ripeness": MessageLookupByLibrary.simpleMessage(
+      "Ripe stone fruit is fragrant and gives slightly; avoid hard, green-tinged fruit.",
+    ),
+    "tip_stone_storage": MessageLookupByLibrary.simpleMessage(
+      "Ripen at room temperature, then refrigerate and eat within 2-3 days.",
+    ),
+    "tip_grapes_ripeness": MessageLookupByLibrary.simpleMessage(
+      "Grapes do not ripen after picking; plump, firmly attached berries are freshest.",
+    ),
+    "tip_grapes_storage": MessageLookupByLibrary.simpleMessage(
+      "Refrigerate unwashed in a ventilated bag and rinse before eating.",
+    ),
+    "tip_generic_ripeness": MessageLookupByLibrary.simpleMessage(
+      "Ripe fruit usually smells sweet and gives slightly to gentle pressure.",
+    ),
+    "tip_generic_storage": MessageLookupByLibrary.simpleMessage(
+      "Keep at room temperature until ripe, then refrigerate to keep it fresh longer.",
+    ),
     "admin_title": MessageLookupByLibrary.simpleMessage("Admin"),
     "admin_products": MessageLookupByLibrary.simpleMessage("Products"),
     "admin_orders": MessageLookupByLibrary.simpleMessage("Orders"),
     "admin_coupons": MessageLookupByLibrary.simpleMessage("Coupons"),
     "admin_baskets": MessageLookupByLibrary.simpleMessage("Baskets"),
-    "admin_denied_title": MessageLookupByLibrary.simpleMessage("Admin access only"),
-    "admin_denied_message": MessageLookupByLibrary.simpleMessage("This area is for store admins. If you should have access, ask the owner to enable it on your account."),
+    "admin_denied_title": MessageLookupByLibrary.simpleMessage(
+      "Admin access only",
+    ),
+    "admin_denied_message": MessageLookupByLibrary.simpleMessage(
+      "This area is for store admins. If you should have access, ask the owner to enable it on your account.",
+    ),
     "admin_checking": MessageLookupByLibrary.simpleMessage("Checking access…"),
     "admin_saved": MessageLookupByLibrary.simpleMessage("Saved successfully"),
-    "admin_failed": MessageLookupByLibrary.simpleMessage("Something went wrong. Check your connection and try again."),
-    "admin_empty_products": MessageLookupByLibrary.simpleMessage("No products yet. Add the first one."),
-    "admin_empty_orders": MessageLookupByLibrary.simpleMessage("No orders in this state."),
-    "admin_empty_coupons": MessageLookupByLibrary.simpleMessage("No coupons yet. Create the first one."),
-    "admin_empty_baskets": MessageLookupByLibrary.simpleMessage("No weekly baskets yet. Create the first one."),
-    "admin_search_products": MessageLookupByLibrary.simpleMessage("Search by name or code"),
+    "admin_failed": MessageLookupByLibrary.simpleMessage(
+      "Something went wrong. Check your connection and try again.",
+    ),
+    "admin_empty_products": MessageLookupByLibrary.simpleMessage(
+      "No products yet. Add the first one.",
+    ),
+    "admin_empty_orders": MessageLookupByLibrary.simpleMessage(
+      "No orders in this state.",
+    ),
+    "admin_empty_coupons": MessageLookupByLibrary.simpleMessage(
+      "No coupons yet. Create the first one.",
+    ),
+    "admin_empty_baskets": MessageLookupByLibrary.simpleMessage(
+      "No weekly baskets yet. Create the first one.",
+    ),
+    "admin_search_products": MessageLookupByLibrary.simpleMessage(
+      "Search by name or code",
+    ),
     "admin_add_product": MessageLookupByLibrary.simpleMessage("Add product"),
     "admin_edit_product": MessageLookupByLibrary.simpleMessage("Edit product"),
     "admin_add_coupon": MessageLookupByLibrary.simpleMessage("Add coupon"),
@@ -547,68 +745,154 @@ class MessageLookup extends MessageLookupByLibrary {
     "admin_code": MessageLookupByLibrary.simpleMessage("Code"),
     "admin_price": MessageLookupByLibrary.simpleMessage("Price (EGP)"),
     "admin_image_url": MessageLookupByLibrary.simpleMessage("Image URL"),
-    "admin_stock": MessageLookupByLibrary.simpleMessage("Stock quantity (optional)"),
+    "admin_stock": MessageLookupByLibrary.simpleMessage(
+      "Stock quantity (optional)",
+    ),
     "admin_description": MessageLookupByLibrary.simpleMessage("Description"),
     "admin_unit": MessageLookupByLibrary.simpleMessage("Selling unit"),
     "admin_unit_none": MessageLookupByLibrary.simpleMessage("Not set"),
     "admin_unit_kg": MessageLookupByLibrary.simpleMessage("Kilogram"),
     "admin_unit_piece": MessageLookupByLibrary.simpleMessage("Piece"),
-    "admin_price_per_kg": MessageLookupByLibrary.simpleMessage("Price per kg (optional)"),
-    "admin_price_per_piece": MessageLookupByLibrary.simpleMessage("Price per piece (optional)"),
-    "admin_offer_price": MessageLookupByLibrary.simpleMessage("Offer price (optional)"),
-    "admin_offer_ends": MessageLookupByLibrary.simpleMessage("Offer ends (YYYY-MM-DD, optional)"),
-    "admin_harvest_date": MessageLookupByLibrary.simpleMessage("Harvest date (YYYY-MM-DD, optional)"),
-    "admin_origin_ar": MessageLookupByLibrary.simpleMessage("Origin / governorate (Arabic)"),
-    "admin_origin_en": MessageLookupByLibrary.simpleMessage("Origin / governorate (English)"),
+    "admin_price_per_kg": MessageLookupByLibrary.simpleMessage(
+      "Price per kg (optional)",
+    ),
+    "admin_price_per_piece": MessageLookupByLibrary.simpleMessage(
+      "Price per piece (optional)",
+    ),
+    "admin_offer_price": MessageLookupByLibrary.simpleMessage(
+      "Offer price (optional)",
+    ),
+    "admin_offer_ends": MessageLookupByLibrary.simpleMessage(
+      "Offer ends (YYYY-MM-DD, optional)",
+    ),
+    "admin_harvest_date": MessageLookupByLibrary.simpleMessage(
+      "Harvest date (YYYY-MM-DD, optional)",
+    ),
+    "admin_origin_ar": MessageLookupByLibrary.simpleMessage(
+      "Origin / governorate (Arabic)",
+    ),
+    "admin_origin_en": MessageLookupByLibrary.simpleMessage(
+      "Origin / governorate (English)",
+    ),
     "admin_featured": MessageLookupByLibrary.simpleMessage("Featured"),
     "admin_active": MessageLookupByLibrary.simpleMessage("Active in store"),
     "admin_inactive": MessageLookupByLibrary.simpleMessage("Hidden from store"),
     "admin_organic": MessageLookupByLibrary.simpleMessage("Organic"),
-    "admin_seasonal_offer": MessageLookupByLibrary.simpleMessage("Seasonal offer"),
-    "admin_delete_confirm": MessageLookupByLibrary.simpleMessage("Delete this item permanently?"),
-    "admin_percent_off": MessageLookupByLibrary.simpleMessage("Percent off % (optional)"),
-    "admin_fixed_off": MessageLookupByLibrary.simpleMessage("Fixed amount off EGP (optional)"),
-    "admin_min_subtotal": MessageLookupByLibrary.simpleMessage("Minimum subtotal (EGP)"),
-    "admin_max_discount": MessageLookupByLibrary.simpleMessage("Max discount cap (optional)"),
-    "admin_expires_at": MessageLookupByLibrary.simpleMessage("Expiry (YYYY-MM-DD, optional)"),
-    "admin_coupon_active": MessageLookupByLibrary.simpleMessage("Coupon active"),
+    "admin_seasonal_offer": MessageLookupByLibrary.simpleMessage(
+      "Seasonal offer",
+    ),
+    "admin_delete_confirm": MessageLookupByLibrary.simpleMessage(
+      "Delete this item permanently?",
+    ),
+    "admin_percent_off": MessageLookupByLibrary.simpleMessage(
+      "Percent off % (optional)",
+    ),
+    "admin_fixed_off": MessageLookupByLibrary.simpleMessage(
+      "Fixed amount off EGP (optional)",
+    ),
+    "admin_min_subtotal": MessageLookupByLibrary.simpleMessage(
+      "Minimum subtotal (EGP)",
+    ),
+    "admin_max_discount": MessageLookupByLibrary.simpleMessage(
+      "Max discount cap (optional)",
+    ),
+    "admin_expires_at": MessageLookupByLibrary.simpleMessage(
+      "Expiry (YYYY-MM-DD, optional)",
+    ),
+    "admin_coupon_active": MessageLookupByLibrary.simpleMessage(
+      "Coupon active",
+    ),
     "admin_deactivate": MessageLookupByLibrary.simpleMessage("Deactivate"),
     "admin_basket_id": MessageLookupByLibrary.simpleMessage("Basket id"),
-    "admin_basket_items": MessageLookupByLibrary.simpleMessage("Items, one per line: code or code x quantity"),
-    "admin_basket_price": MessageLookupByLibrary.simpleMessage("Basket price (optional)"),
-    "admin_order_status_change": MessageLookupByLibrary.simpleMessage("Change status"),
-    "admin_order_status_confirm": MessageLookupByLibrary.simpleMessage("Move this order to the new status? The customer will see the update."),
+    "admin_basket_items": MessageLookupByLibrary.simpleMessage(
+      "Items, one per line: code or code x quantity",
+    ),
+    "admin_basket_price": MessageLookupByLibrary.simpleMessage(
+      "Basket price (optional)",
+    ),
+    "admin_order_status_change": MessageLookupByLibrary.simpleMessage(
+      "Change status",
+    ),
+    "admin_order_status_confirm": MessageLookupByLibrary.simpleMessage(
+      "Move this order to the new status? The customer will see the update.",
+    ),
     "admin_all_statuses": MessageLookupByLibrary.simpleMessage("All"),
-    "admin_cash_on_delivery": MessageLookupByLibrary.simpleMessage("Cash on delivery"),
-    "admin_err_name": MessageLookupByLibrary.simpleMessage("A name is required"),
-    "admin_err_code": MessageLookupByLibrary.simpleMessage("A code without spaces is required"),
-    "admin_err_price": MessageLookupByLibrary.simpleMessage("Enter a price greater than zero"),
-    "admin_err_stock": MessageLookupByLibrary.simpleMessage("Stock cannot be negative"),
-    "admin_err_image": MessageLookupByLibrary.simpleMessage("Image URL must start with http:// or https://"),
-    "admin_err_offer": MessageLookupByLibrary.simpleMessage("Offer price must be positive and below the price"),
-    "admin_err_date": MessageLookupByLibrary.simpleMessage("Enter a valid date like 2026-12-31"),
-    "admin_err_coupon_discount": MessageLookupByLibrary.simpleMessage("Set a percent or a fixed discount"),
-    "admin_err_coupon_percent": MessageLookupByLibrary.simpleMessage("Percent must be between 1 and 100"),
-    "admin_err_coupon_amount": MessageLookupByLibrary.simpleMessage("Amounts cannot be negative or zero here"),
-    "admin_err_basket_items": MessageLookupByLibrary.simpleMessage("Add at least one item line: code or code x quantity"),
-    "gate_force_update_title": MessageLookupByLibrary.simpleMessage("Please update Fakahani"),
-    "gate_force_update_message": MessageLookupByLibrary.simpleMessage("This version is no longer supported. Update the app to keep ordering fresh fruit."),
-    "gate_maintenance_title": MessageLookupByLibrary.simpleMessage("We are doing maintenance"),
-    "gate_maintenance_message": MessageLookupByLibrary.simpleMessage("Fakahani is briefly unavailable while we improve it. Please try again soon."),
+    "admin_cash_on_delivery": MessageLookupByLibrary.simpleMessage(
+      "Cash on delivery",
+    ),
+    "admin_err_name": MessageLookupByLibrary.simpleMessage(
+      "A name is required",
+    ),
+    "admin_err_code": MessageLookupByLibrary.simpleMessage(
+      "A code without spaces is required",
+    ),
+    "admin_err_price": MessageLookupByLibrary.simpleMessage(
+      "Enter a price greater than zero",
+    ),
+    "admin_err_stock": MessageLookupByLibrary.simpleMessage(
+      "Stock cannot be negative",
+    ),
+    "admin_err_image": MessageLookupByLibrary.simpleMessage(
+      "Image URL must start with http:// or https://",
+    ),
+    "admin_err_offer": MessageLookupByLibrary.simpleMessage(
+      "Offer price must be positive and below the price",
+    ),
+    "admin_err_date": MessageLookupByLibrary.simpleMessage(
+      "Enter a valid date like 2026-12-31",
+    ),
+    "admin_err_coupon_discount": MessageLookupByLibrary.simpleMessage(
+      "Set a percent or a fixed discount",
+    ),
+    "admin_err_coupon_percent": MessageLookupByLibrary.simpleMessage(
+      "Percent must be between 1 and 100",
+    ),
+    "admin_err_coupon_amount": MessageLookupByLibrary.simpleMessage(
+      "Amounts cannot be negative or zero here",
+    ),
+    "admin_err_basket_items": MessageLookupByLibrary.simpleMessage(
+      "Add at least one item line: code or code x quantity",
+    ),
+    "gate_force_update_title": MessageLookupByLibrary.simpleMessage(
+      "Please update Fakahani",
+    ),
+    "gate_force_update_message": MessageLookupByLibrary.simpleMessage(
+      "This version is no longer supported. Update the app to keep ordering fresh fruit.",
+    ),
+    "gate_maintenance_title": MessageLookupByLibrary.simpleMessage(
+      "We are doing maintenance",
+    ),
+    "gate_maintenance_message": MessageLookupByLibrary.simpleMessage(
+      "Fakahani is briefly unavailable while we improve it. Please try again soon.",
+    ),
     "gate_retry": MessageLookupByLibrary.simpleMessage("Check again"),
     "admin_confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
     "out_of_stock": MessageLookupByLibrary.simpleMessage("Out of stock"),
     "stock_left_prefix": MessageLookupByLibrary.simpleMessage("Only"),
     "stock_left_suffix": MessageLookupByLibrary.simpleMessage("left"),
     "min_order_remaining_prefix": MessageLookupByLibrary.simpleMessage("Add"),
-    "min_order_remaining_suffix": MessageLookupByLibrary.simpleMessage("more to reach the minimum order"),
-    "admin_seed_categories": MessageLookupByLibrary.simpleMessage("Seed categories"),
+    "min_order_remaining_suffix": MessageLookupByLibrary.simpleMessage(
+      "more to reach the minimum order",
+    ),
+    "admin_seed_categories": MessageLookupByLibrary.simpleMessage(
+      "Seed categories",
+    ),
     "admin_seed_done_prefix": MessageLookupByLibrary.simpleMessage("Seeded"),
-    "admin_seed_done_suffix": MessageLookupByLibrary.simpleMessage("categories"),
-    "admin_empty_guided": MessageLookupByLibrary.simpleMessage("Start here: seed the categories, then add your first product with its real price and photo."),
-    "catalog_empty_message": MessageLookupByLibrary.simpleMessage("The shop is being stocked. Check back soon — no products are listed yet."),
-    "increase_quantity": MessageLookupByLibrary.simpleMessage("Increase quantity"),
-    "decrease_quantity": MessageLookupByLibrary.simpleMessage("Decrease quantity"),
+    "admin_seed_done_suffix": MessageLookupByLibrary.simpleMessage(
+      "categories",
+    ),
+    "admin_empty_guided": MessageLookupByLibrary.simpleMessage(
+      "Start here: seed the categories, then add your first product with its real price and photo.",
+    ),
+    "catalog_empty_message": MessageLookupByLibrary.simpleMessage(
+      "The shop is being stocked. Check back soon — no products are listed yet.",
+    ),
+    "increase_quantity": MessageLookupByLibrary.simpleMessage(
+      "Increase quantity",
+    ),
+    "decrease_quantity": MessageLookupByLibrary.simpleMessage(
+      "Decrease quantity",
+    ),
     "terms_of_use": MessageLookupByLibrary.simpleMessage("Terms of Use"),
   };
 }
