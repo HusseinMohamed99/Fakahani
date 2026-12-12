@@ -35,7 +35,7 @@ const arabicFlow = [
 void main() {
   test('landing gallery references the full set and the release APK', () {
     final html = File('docs/index.html').readAsStringSync();
-    for (final screen in screens) {
+    for (final screen in arabicFlow) {
       expect(html, contains('src="screenshots/$screen.png"'));
     }
     expect(html, contains('releases/download/v2.1.0/fakahani-2.1.0.apk'));

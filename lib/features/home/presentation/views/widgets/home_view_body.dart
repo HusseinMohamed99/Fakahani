@@ -335,6 +335,9 @@ class _HomeSearchEntry extends StatelessWidget {
               Expanded(
                 child: Text(
                   context.localization.look_for,
+                  maxLines: 1,
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
                   style: context.textStyles.bodyMedium.copyWith(
                     color: colors.onSurfaceVariant,
                   ),
@@ -381,8 +384,8 @@ class _DealStrip extends StatelessWidget {
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.sm + 2,
+        horizontal: AppSpacing.md + 2,
+        vertical: AppSpacing.md,
       ),
       decoration: BoxDecoration(
         color: const Color(0xFF4A044E),
@@ -390,11 +393,20 @@ class _DealStrip extends StatelessWidget {
       ),
       child: Row(
         children: [
-          FakahaniIcon(
-            FakahaniIconKind.delivery,
-            size: 28,
-            color: Colors.white,
-            accentColor: colors.accent,
+          Container(
+            width: 44,
+            height: 44,
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.12),
+              shape: BoxShape.circle,
+            ),
+            child: FakahaniIcon(
+              FakahaniIconKind.delivery,
+              size: 28,
+              color: Colors.white,
+              accentColor: colors.accent,
+            ),
           ),
           Gaps.w12,
           Expanded(
