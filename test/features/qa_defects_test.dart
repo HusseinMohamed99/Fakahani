@@ -181,6 +181,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('1 g'), findsNothing);
     expect(find.textContaining('KiLo'), findsWidgets);
+    // Single unit label only: never "/ Kilo" plus "per kg" together.
+    expect(find.textContaining('per kg'), findsNothing);
   });
 
   testWidgets('SNACKBAR-01 details clearance sits above sticky CTA', (
