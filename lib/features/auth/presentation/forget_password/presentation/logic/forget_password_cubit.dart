@@ -21,8 +21,7 @@ class ForgetPasswordCubit extends Cubit<ForgetPasswordState> {
 
     emit(ForgetPasswordLoading());
 
-    final result = await authRepo.forgetPassword(emailController.text);
-    print(emailController.text);
+    final result = await authRepo.forgetPassword(emailController.text.trim());
 
     result.fold(
       (failure) => emit(ForgetPasswordError(failure.message)),

@@ -31,7 +31,7 @@ class ForgetPasswordView extends StatelessWidget {
           BlocConsumer<ForgetPasswordCubit, ForgetPasswordState>(
             listener: (context, state) {
               if (state is ForgetPasswordSuccess) {
-                context.showSnackBar('تم ارسال رمز التحقق');
+                context.showSnackBar(context.localization.forgot_password_sent);
 
                 Future.delayed(const Duration(seconds: 3), () {
                   context.pushReplacementNamed(Routes.loginView);
@@ -44,7 +44,7 @@ class ForgetPasswordView extends StatelessWidget {
               return Column(
                 children: [
                   Text(
-                    'لا تقلق ، ما عليك سوى كتابة رقم هاتفك وسنرسل رمز التحقق.',
+                    context.localization.forgot_password_instructions,
                     style: TextStyleManager.semiBold16(
                       context: context,
                       color: ColorManager.mediumGrey,
