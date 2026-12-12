@@ -1,5 +1,8 @@
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/entities/review_entity.dart';
+import 'package:fakahani/features/admin/domain/dashboard_stats.dart';
+import 'package:fakahani/features/checkout/domain/entities/courier_info.dart';
 import 'package:fakahani/core/entities/promo_banner.dart';
 import 'package:fakahani/core/helpers/constants/firebase_endpoints.dart';
 import 'package:fakahani/core/models/product_model.dart';
@@ -205,6 +208,26 @@ class AdminRepoImpl implements AdminRepo {
       if (!updated) {
         return left(ServerFailure('Order not found: $orderId'));
       }
+      // Stage 5: write the customer's in-app notification
+      // entry right away (users/{uid}/notifications, admin
+      // write allowed by rules). True server push still needs
+      // a trusted sender (Cloud Function / server with FCM
+      // credentials) — the stored fcmToken is ready for it,
+      // but this app never fakes a push it cannot send.
+      final ownerId =
+          docs.first['userId']?.toString() ??
+          docs.first['uId']?.toString() ??
+          '';
+      await _writeCustomerNotification(
+        userId: ownerId,
+        id: 'order_${orderId}_${next.name}',
+        data: <String, dynamic>{
+          'orderId': orderId,
+          'status': next.firestoreValue,
+          'type': 'order_status',
+          'createdAt': DateTime.now().toIso8601String(),
+        },
+      );
       return right(null);
     } catch (e) {
       return left(ServerFailure(e.toString()));
@@ -500,6 +523,204 @@ class AdminRepoImpl implements AdminRepo {
           documentID: 'store',
           data: <String, dynamic>{
             'giftWrappingFee': value,
+            'updatedAt': DateTime.now().toIso8601String(),
+          },
+        );
+      }
+      return right(null);
+    } catch (e) {
+      return left(ServerFailure(e.toString()));
+    }
+  }
+
+  /// Best-effort in-app notification write for one customer.
+  /// The derived notifications center works even if this
+  /// fails (offline/rules), so a failure never rolls back
+  /// the admin action that triggered it.
+  Future<void> _writeCustomerNotification({
+    required String userId,
+    required String id,
+    required Map<String, dynamic> data,
+  }) async {
+    if (userId.trim().isEmpty) return;
+    try {
+      await databaseServices.addData(
+        path: '${FirebaseEndpoints.usersCollection}/$userId/notifications',
+        documentID: id,
+        data: data,
+      );
+    } catch (_) {
+      // See doc comment: derived center is the fallback.
+    }
+  }
+
+  Future<Map<dynamic, dynamic>?> _findOrderDoc(String orderId) async {
+    final dynamic result = await databaseServices.getData(
+      path: FirebaseEndpoints.addOrders,
+      query: <String, dynamic>{'field': 'orderId', 'isEqualTo': orderId},
+    );
+    if (result is! List) return null;
+    final docs = result.whereType<Map<dynamic, dynamic>>().toList();
+    return docs.isEmpty ? null : docs.first;
+  }
+
+  @override
+  Future<Either<Failure, List<AdminCustomer>>> getCustomers(
+    List<OrderPreviewEntity> orders,
+  ) async {
+    // Enrich from user documents when admin can read them;
+    // orders alone still produce an honest customer list.
+    var usersById = const <String, Map<String, dynamic>>{};
+    try {
+      final dynamic data = await databaseServices.getData(
+        path: FirebaseEndpoints.usersCollection,
+        query: <String, dynamic>{},
+      );
+      if (data is List) {
+        usersById = <String, Map<String, dynamic>>{
+          for (final doc in data.whereType<Map<dynamic, dynamic>>())
+            if ((doc['uId']?.toString() ?? '').isNotEmpty)
+              doc['uId'].toString(): Map<String, dynamic>.from(doc),
+        };
+      }
+    } catch (_) {
+      usersById = const <String, Map<String, dynamic>>{};
+    }
+    return right(aggregateCustomers(orders: orders, usersById: usersById));
+  }
+
+  @override
+  Future<Either<Failure, void>> updateCourier({
+    required String orderId,
+    required CourierInfo courier,
+  }) async {
+    try {
+      final doc = await _findOrderDoc(orderId);
+      if (doc == null) {
+        return left(ServerFailure('Order not found: $orderId'));
+      }
+      final bool updated = await databaseServices.updateWhere(
+        path: FirebaseEndpoints.addOrders,
+        field: 'orderId',
+        isEqualTo: orderId,
+        data: courier.toJson(),
+      );
+      if (!updated) {
+        return left(ServerFailure('Order not found: $orderId'));
+      }
+      final ownerId = doc['userId']?.toString() ?? doc['uId']?.toString() ?? '';
+      await _writeCustomerNotification(
+        userId: ownerId,
+        id: 'order_${orderId}_courier_${courier.status.name}',
+        data: <String, dynamic>{
+          'orderId': orderId,
+          'status': doc['status']?.toString() ?? '',
+          'type': 'courier_update',
+          'courierStatus': courier.status.firestoreValue,
+          if (courier.etaAt != null)
+            'courierEtaAt': courier.etaAt!.toIso8601String(),
+          'createdAt': DateTime.now().toIso8601String(),
+        },
+      );
+      return right(null);
+    } catch (e) {
+      return left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> moderateReview({
+    required ProductEntity product,
+    required ReviewEntity review,
+    required ReviewModeration action,
+  }) async {
+    try {
+      // Reviews live embedded on the product document; write
+      // the moderated list back (admin write by rules).
+      final List<Map<String, dynamic>> reviews = <Map<String, dynamic>>[
+        for (final existing in product.reviews)
+          if (existing.id == review.id)
+            if (action != ReviewModeration.delete)
+              <String, dynamic>{
+                ...existing.toMap(),
+                'isHidden': action == ReviewModeration.hide,
+                'isApproved': action == ReviewModeration.approve,
+              }
+            else
+              ...const <Map<String, dynamic>>[]
+          else
+            existing.toMap(),
+      ];
+      final visible = reviews
+          .where((r) => r['isHidden'] != true && r['isApproved'] != false)
+          .toList();
+      final double avg = visible.isEmpty
+          ? 0
+          : visible.fold<double>(
+                  0,
+                  (sum, r) => sum + ((r['ratting'] as num?) ?? 0),
+                ) /
+                visible.length;
+      final data = <String, dynamic>{
+        'reviews': reviews,
+        'avgRating': avg,
+        'ratingCount': visible.length,
+      };
+      try {
+        await databaseServices.updateData(
+          path: FirebaseEndpoints.getProducts,
+          data: data,
+          documentID: product.id.isEmpty ? product.code : product.id,
+        );
+      } catch (_) {
+        final bool updated = await databaseServices.updateWhere(
+          path: FirebaseEndpoints.getProducts,
+          field: 'code',
+          isEqualTo: product.code,
+          data: data,
+        );
+        if (!updated) {
+          return left(ServerFailure('Product not found: ${product.code}'));
+        }
+      }
+      return right(null);
+    } catch (e) {
+      return left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, double>> getMinOrderEgp() async {
+    try {
+      final dynamic data = await databaseServices.getData(
+        path: FirebaseEndpoints.settings,
+        documentID: 'store',
+      );
+      return right(parseMinOrderEgp(data));
+    } catch (e) {
+      return left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> saveMinOrderEgp(double value) async {
+    final double clamped = value < 0 ? 0 : value;
+    try {
+      try {
+        await databaseServices.updateData(
+          path: FirebaseEndpoints.settings,
+          documentID: 'store',
+          data: <String, dynamic>{
+            'minOrderEgp': clamped,
+            'updatedAt': DateTime.now().toIso8601String(),
+          },
+        );
+      } catch (_) {
+        await databaseServices.addData(
+          path: FirebaseEndpoints.settings,
+          documentID: 'store',
+          data: <String, dynamic>{
+            'minOrderEgp': clamped,
             'updatedAt': DateTime.now().toIso8601String(),
           },
         );

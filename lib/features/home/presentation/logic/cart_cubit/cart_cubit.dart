@@ -65,6 +65,25 @@ class CartCubit extends Cubit<CartState> {
     return result.addedQuantity;
   }
 
+  /// Merges shared-cart lines into the personal cart
+  /// (Stage 5 family cart), respecting stock caps, then
+  /// persists. Returns the quantity actually added.
+  Future<int> mergeItems(List<CartItemEntity> items) async {
+    var added = 0;
+    for (final item in items) {
+      added += cartEntity.addCartItem(item.copyWithQuantity(item.quantity));
+    }
+    if (added > 0) {
+      emit(CartUpdated(cartEntity));
+      try {
+        await cartRepo.saveCart(cartEntity);
+      } catch (_) {
+        // Local state already updated; reconciled on fetch.
+      }
+    }
+    return added;
+  }
+
   Future<void> removeCartItem(CartItemEntity cartItemEntity) async {
     cartEntity.removeCartItem(cartItemEntity);
     emit(CartRemove(cartEntity));

@@ -12,6 +12,8 @@ class ReviewEntity {
       reviewDescription: map['reviewDescription']?.toString() ?? '',
       photoUrl: parseOptionalString(map['photoUrl']),
       orderId: parseOptionalString(map['orderId']),
+      isHidden: map['isHidden'] == true,
+      isApproved: map['isApproved'] != false,
     );
   }
   ReviewEntity({
@@ -23,6 +25,8 @@ class ReviewEntity {
     required this.reviewDescription,
     this.photoUrl,
     this.orderId,
+    this.isHidden = false,
+    this.isApproved = true,
   });
 
   final String id;
@@ -42,6 +46,13 @@ class ReviewEntity {
   /// Used to prevent a duplicate review per order + product.
   final String? orderId;
 
+  /// Stage 5 moderation: hidden reviews never render to
+  /// customers; approved defaults true for historic reviews.
+  final bool isHidden;
+  final bool isApproved;
+
+  bool get isVisible => !isHidden && isApproved;
+
   ReviewModel toModel() => ReviewModel(
     id: id,
     name: name,
@@ -51,6 +62,8 @@ class ReviewEntity {
     reviewDescription: reviewDescription,
     photoUrl: photoUrl,
     orderId: orderId,
+    isHidden: isHidden,
+    isApproved: isApproved,
   );
 
   Map<String, dynamic> toMap() {
@@ -63,6 +76,8 @@ class ReviewEntity {
       'reviewDescription': reviewDescription,
       if (photoUrl != null) 'photoUrl': photoUrl,
       if (orderId != null) 'orderId': orderId,
+      'isHidden': isHidden,
+      'isApproved': isApproved,
     };
   }
 
