@@ -12,7 +12,20 @@
           "package_name": "com.hsmsoftware.fakahani"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "990510477669-6q34ckdmp5gque1as07ob9c02hiuoni1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hsmsoftware.fakahani",
+            "certificate_hash": "ca4e54909576f3d14103621c71060606f3c59152"
+          }
+        },
+        {
+          "client_id": "990510477669-42lietn6iv96cjbpaluhookq1oqfv068.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCoMTMwIDe-dv8-VSB8Z66NDyOCtIfm0bc"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "990510477669-42lietn6iv96cjbpaluhookq1oqfv068.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "990510477669-uj0t4n8012sutfsdt4rfeaig67nk3v05.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.hsmsoftware.fakahani"
+              }
+            }
+          ]
         }
       }
     }
