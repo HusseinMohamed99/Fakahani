@@ -149,7 +149,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "good_afternoon": MessageLookupByLibrary.simpleMessage("مساء الخير"),
     "good_evening": MessageLookupByLibrary.simpleMessage("مساء الخير"),
     "good_morning": MessageLookupByLibrary.simpleMessage("صباح الخير"),
-    "good_night": MessageLookupByLibrary.simpleMessage("تصبح على خير"),
+    "good_night": MessageLookupByLibrary.simpleMessage("مساء الخير"),
     "grams": MessageLookupByLibrary.simpleMessage("جرام"),
     "hani": MessageLookupByLibrary.simpleMessage("هانى"),
     "have_account": MessageLookupByLibrary.simpleMessage("تمتلك حساب بالفعل؟"),
