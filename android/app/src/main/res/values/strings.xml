@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 <string name="app_name">Fakahani</string>
-<string name="facebook_app_id">956479122636141</string>
-<string name="fb_login_protocol_scheme">fb1234</string>
-<string name="facebook_client_token">38f1390ab2ebd34e0f67fc082c783efc</string>
-
+<string name="facebook_app_id">1912097163476552</string>
+<string name="fb_login_protocol_scheme">fb1912097163476552</string>
+<!-- TODO(owner): paste the client token from Meta app settings > Advanced -->
+<string name="facebook_client_token">REPLACE_WITH_FACEBOOK_CLIENT_TOKEN</string>
 </resources>
