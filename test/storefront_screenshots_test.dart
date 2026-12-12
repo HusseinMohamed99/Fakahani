@@ -21,7 +21,7 @@ void main() {
     for (final screen in screens) {
       expect(html, contains('src="screenshots/$screen.png"'));
     }
-    expect(html, contains('releases/download/v2.0.1/fakahani-2.0.1.apk'));
+    expect(html, contains('releases/download/v2.1.0/fakahani-2.1.0.apk'));
     expect(html, contains('لا توجد تقييمات بعد'));
     expect(File('docs/favicon.svg').existsSync(), isTrue);
   });
