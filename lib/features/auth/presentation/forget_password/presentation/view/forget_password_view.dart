@@ -51,12 +51,12 @@ class ForgetPasswordView extends StatelessWidget {
                     ),
                   ),
                   verticalSpacing(kSpacingXXLarge),
-                  Form(
-                    key: context.read<ForgetPasswordCubit>().formKey,
-                    autovalidateMode: context
-                        .read<ForgetPasswordCubit>()
-                        .autovalidateMode,
-                    child: Expanded(
+                  Expanded(
+                    child: Form(
+                      key: context.read<ForgetPasswordCubit>().formKey,
+                      autovalidateMode: context
+                          .read<ForgetPasswordCubit>()
+                          .autovalidateMode,
                       child: CustomScrollView(
                         slivers: [
                           SliverToBoxAdapter(
