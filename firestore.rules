@@ -56,6 +56,16 @@ service cloud.firestore {
         || (signedIn() && resource.data.get('userId', '') == request.auth.uid);
     }
 
+    // Referral codes (Stage 3): signed-in users may look up a
+    // code to redeem it; only the owner creates their own code
+    // document, and codes are never edited or deleted by users.
+    match /referralCodes/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.get('userId', '') == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
     // User data: owner only (admin may read for support/orders).
     // A user can never grant themselves isAdmin.
     match /users/{uid} {
@@ -67,6 +77,18 @@ service cloud.firestore {
             && request.resource.data.get('isAdmin', false)
                == resource.data.get('isAdmin', false));
       allow delete: if isOwner(uid) || isAdmin();
+
+      // Referral credits: a friend redeeming your code creates
+      // exactly one credit doc named by their own uid with the
+      // fixed reward; only you (or admin) read/claim it.
+      match /referralCredits/{fromUid} {
+        allow read, update, delete: if isOwner(uid) || isAdmin();
+        allow create: if signedIn()
+          && request.auth.uid == fromUid
+          && request.resource.data.get('fromUserId', '') == request.auth.uid
+          && request.resource.data.get('points', 0) == 50
+          && request.resource.data.get('claimed', true) == false;
+      }
 
       match /{document=**} {
         allow read, write: if isOwner(uid) || isAdmin();

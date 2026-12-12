@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:fakahani/core/entities/catalog_category.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
 import 'package:fakahani/core/logic/product_filter/product_filter.dart';
 import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
 import 'package:fakahani/core/logic/products_cubit/products_state.dart';
@@ -15,6 +16,7 @@ import 'package:fakahani/core/widgets/product_grid_skeleton.dart';
 import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:fakahani/core/widgets/products_grid_view.dart';
 import 'package:fakahani/features/search/data/search_history_store.dart';
+import 'package:fakahani/features/search/data/voice_search_service.dart';
 import 'package:fakahani/features/search/domain/smart_search.dart';
 import 'package:fakahani/features/search/presentation/logic/search_cubit.dart';
 import 'package:fakahani/features/search/presentation/logic/search_state.dart';
@@ -37,6 +39,8 @@ class SearchPage extends StatefulWidget {
 class _SearchPageState extends State<SearchPage> {
   final TextEditingController _controller = TextEditingController();
   final SearchHistoryStore _historyStore = SearchHistoryStore();
+  final VoiceSearchService _voice = VoiceSearchService();
+  bool _listening = false;
   Timer? _debounce;
   String? _lastFavoriteToggleId;
   String _typedQuery = '';
@@ -70,8 +74,51 @@ class _SearchPageState extends State<SearchPage> {
   @override
   void dispose() {
     _debounce?.cancel();
+    unawaited(_voice.stop());
     _controller.dispose();
     super.dispose();
+  }
+
+  Future<void> _toggleVoice() async {
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    if (_listening) {
+      await _voice.stop();
+      if (mounted) setState(() => _listening = false);
+      return;
+    }
+    final status = await _voice.start(
+      isArabic: isArabic,
+      onWords: (words, isFinal) {
+        if (!mounted || words.trim().isEmpty) return;
+        _controller.text = words;
+        _controller.selection = TextSelection.collapsed(offset: words.length);
+        setState(() => _typedQuery = words);
+        if (isFinal) {
+          setState(() => _listening = false);
+          unawaited(_runSearch(words));
+        } else {
+          _onQueryChanged(words);
+        }
+      },
+      onDone: () {
+        if (mounted && _listening) setState(() => _listening = false);
+      },
+    );
+    if (!mounted) return;
+    if (status == VoiceSearchStatus.listening) {
+      setState(() => _listening = true);
+    } else {
+      setState(() => _listening = false);
+      context.showErrorSnackBar(
+        status == VoiceSearchStatus.denied
+            ? (isArabic
+                  ? 'محتاجين إذن الميكروفون للبحث الصوتي'
+                  : 'Microphone permission is needed for voice search')
+            : (isArabic
+                  ? 'البحث الصوتي مش متاح على الجهاز ده'
+                  : 'Voice search is not available on this device'),
+      );
+    }
   }
 
   void _onQueryChanged(String value) {
@@ -151,6 +198,24 @@ class _SearchPageState extends State<SearchPage> {
                       onChanged: _onQueryChanged,
                       onFieldSubmitted: _runSearch,
                     ),
+                  ),
+                  Gaps.w8,
+                  IconButton.filled(
+                    key: const ValueKey('voice-search-button'),
+                    onPressed: _toggleVoice,
+                    tooltip:
+                        Localizations.localeOf(context).languageCode == 'ar'
+                        ? 'بحث صوتي'
+                        : 'Voice search',
+                    style: IconButton.styleFrom(
+                      backgroundColor: _listening
+                          ? colors.accent
+                          : colors.primaryContainer,
+                      foregroundColor: _listening
+                          ? colors.onAccent
+                          : colors.primary,
+                    ),
+                    icon: Icon(_listening ? Icons.mic : Icons.mic_none),
                   ),
                   Gaps.w8,
                   BlocBuilder<SearchCubit, SearchState>(

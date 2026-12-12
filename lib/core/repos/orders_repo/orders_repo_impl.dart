@@ -9,6 +9,7 @@ import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_status.dart';
+import 'package:fakahani/features/loyalty/domain/loyalty_tier.dart';
 
 class OrdersRepoImpl implements OrdersRepo {
   OrdersRepoImpl(this.databaseServices);
@@ -63,19 +64,39 @@ class OrdersRepoImpl implements OrdersRepo {
   }
 
   @override
-  Future<Coupon?> getCoupon(String code) async {
+  Future<Coupon?> getCoupon(String code, {String? userId}) async {
     final normalized = Coupon.normalizeCode(code);
     if (normalized.isEmpty) return null;
     try {
+      // Personal coupon first: issued to this user, unused.
+      if (userId != null && userId.isNotEmpty) {
+        final personal = await databaseServices.getData(
+          path: 'users/$userId/coupons',
+          documentID: normalized,
+        );
+        if (personal is Map) {
+          final parsed = PersonalCoupon.fromJson(
+            Map<String, dynamic>.from(personal),
+            documentId: normalized,
+            fallbackOwnerId: userId,
+          );
+          if (!parsed.used &&
+              (parsed.ownerId.isEmpty || parsed.ownerId == userId)) {
+            return parsed.coupon;
+          }
+          return null;
+        }
+      }
       final byId = await databaseServices.getData(
         path: FirebaseEndpoints.coupons,
         documentID: normalized,
       );
       if (byId is Map) {
-        return Coupon.fromJson(
-          Map<String, dynamic>.from(byId),
-          documentId: normalized,
-        );
+        final map = Map<String, dynamic>.from(byId);
+        final owner = map['ownerId']?.toString() ?? '';
+        if (owner.isNotEmpty && owner != userId) return null;
+        if (map['used'] == true) return null;
+        return Coupon.fromJson(map, documentId: normalized);
       }
       final byField = await databaseServices.getData(
         path: FirebaseEndpoints.coupons,
@@ -84,7 +105,11 @@ class OrdersRepoImpl implements OrdersRepo {
       if (byField is List && byField.isNotEmpty) {
         final first = byField.first;
         if (first is Map) {
-          return Coupon.fromJson(Map<String, dynamic>.from(first));
+          final map = Map<String, dynamic>.from(first);
+          final owner = map['ownerId']?.toString() ?? '';
+          if (owner.isNotEmpty && owner != userId) return null;
+          if (map['used'] == true) return null;
+          return Coupon.fromJson(map);
         }
       }
       return null;
@@ -107,6 +132,114 @@ class OrdersRepoImpl implements OrdersRepo {
         return points == null || points < 0 ? 0 : points;
       }
       return 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  @override
+  Future<LoyaltyProfile> getLoyaltyProfile(String userId) async {
+    try {
+      final data = await databaseServices.getData(
+        path: FirebaseEndpoints.usersCollection,
+        documentID: userId,
+      );
+      if (data is Map) {
+        return LoyaltyProfile.fromUserData(Map<String, dynamic>.from(data));
+      }
+      return const LoyaltyProfile();
+    } catch (_) {
+      return const LoyaltyProfile();
+    }
+  }
+
+  @override
+  Future<List<PersonalCoupon>> getPersonalCoupons(String userId) async {
+    try {
+      final result = await databaseServices.getData(
+        path: 'users/$userId/coupons',
+      );
+      if (result is! List) return const [];
+      return result
+          .whereType<Map<dynamic, dynamic>>()
+          .map(
+            (e) => PersonalCoupon.fromJson(
+              Map<String, dynamic>.from(e),
+              fallbackOwnerId: userId,
+            ),
+          )
+          .where((c) => c.code.isNotEmpty)
+          .toList();
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  @override
+  Future<String> ensureReferralCode(String userId) async {
+    final code = ReferralRules.codeForUser(userId);
+    try {
+      final existing = await databaseServices.getData(
+        path: 'referralCodes',
+        documentID: code,
+      );
+      if (existing is! Map) {
+        await databaseServices.addData(
+          path: 'referralCodes',
+          documentID: code,
+          data: {
+            'userId': userId,
+            'code': code,
+            'createdAt': DateTime.now().toIso8601String(),
+          },
+        );
+      }
+    } catch (_) {
+      // Code is deterministic; showing it never blocks on the
+      // registry write (rules publish pending is reported).
+    }
+    return code;
+  }
+
+  @override
+  Future<ReferralStatus> redeemReferral({
+    required String userId,
+    required String code,
+  }) async {
+    final normalized = ReferralRules.normalizeCode(code);
+    if (!ReferralRules.isWellFormed(normalized)) {
+      return ReferralStatus.invalidCode;
+    }
+    final db = databaseServices;
+    if (db is! TransactionalDatabaseServices) {
+      return ReferralStatus.failure;
+    }
+    try {
+      final status = await (db as TransactionalDatabaseServices)
+          .redeemReferralCode(
+            userId: userId,
+            code: normalized,
+            rewardPoints: ReferralRules.rewardPoints,
+          );
+      return switch (status) {
+        'success' => ReferralStatus.success,
+        'selfReferral' => ReferralStatus.selfReferral,
+        'alreadyRedeemed' => ReferralStatus.alreadyRedeemed,
+        _ => ReferralStatus.notFound,
+      };
+    } catch (_) {
+      return ReferralStatus.failure;
+    }
+  }
+
+  @override
+  Future<int> claimReferralCredits(String userId) async {
+    final db = databaseServices;
+    if (db is! TransactionalDatabaseServices) return 0;
+    try {
+      return await (db as TransactionalDatabaseServices).claimReferralCredits(
+        userId,
+      );
     } catch (_) {
       return 0;
     }

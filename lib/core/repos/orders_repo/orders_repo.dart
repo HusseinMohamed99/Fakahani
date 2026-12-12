@@ -3,6 +3,7 @@ import 'package:fakahani/core/networking/errors/failures.dart';
 import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
+import 'package:fakahani/features/loyalty/domain/loyalty_tier.dart';
 
 abstract class OrdersRepo {
   Future<Either<Failure, void>> addOrder({required OrderEntity orderEntity});
@@ -11,11 +12,34 @@ abstract class OrdersRepo {
   /// document id may be the code, or a `code` field may carry
   /// it). Null when no such coupon exists; never throws for a
   /// missing collection, so checkout stays graceful.
-  Future<Coupon?> getCoupon(String code);
+  Future<Coupon?> getCoupon(String code, {String? userId});
 
   /// Loyalty balance from the additive `loyaltyPoints` user
   /// field; 0 when absent or unreadable.
   Future<int> getLoyaltyBalance(String userId);
+
+  /// Balance + lifetime earned (tier basis) from the user doc.
+  Future<LoyaltyProfile> getLoyaltyProfile(String userId);
+
+  /// Coupons issued to this user (`users/{uid}/coupons`),
+  /// newest definition first as stored; empty when none.
+  Future<List<PersonalCoupon>> getPersonalCoupons(String userId);
+
+  /// Ensures the user's referral code document exists so a
+  /// friend can redeem it; returns the code.
+  Future<String> ensureReferralCode(String userId);
+
+  /// Redeems a friend's referral code once. Guards (self,
+  /// already redeemed, unknown code) return their status
+  /// without writing.
+  Future<ReferralStatus> redeemReferral({
+    required String userId,
+    required String code,
+  });
+
+  /// Claims referral credits friends earned for this user.
+  /// Returns points claimed.
+  Future<int> claimReferralCredits(String userId);
 
   Future<Either<Failure, List<OrderPreviewEntity>>> getUserOrders(
     String userId,
