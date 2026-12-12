@@ -534,9 +534,10 @@ class _AdminInventoryTabState extends State<AdminInventoryTab> {
           return aStock.compareTo(bStock);
         });
     final labels = isArabic
-        ? const <String>['الكل', 'قرب يخلص', 'خلص', 'مخزون غير معروف']
-        : const <String>['All', 'Low stock', 'Out of stock', 'Unknown stock'];
+        ? const <String>['الكل', 'قرب يخلص', 'خلص', 'غير معروف']
+        : const <String>['All', 'Low', 'Out', 'Unknown'];
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
@@ -550,18 +551,32 @@ class _AdminInventoryTabState extends State<AdminInventoryTab> {
             ),
           ),
         ),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+        // One equal-width row: all four filters always fully
+        // visible in RTL and LTR, nothing clipped at the edge.
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 0),
           child: Row(
             children: [
               for (var i = 0; i < labels.length; i++) ...[
-                ChoiceChip(
-                  label: Text(labels[i]),
-                  selected: _filter == i,
-                  onSelected: (_) => setState(() => _filter = i),
+                if (i > 0) const SizedBox(width: 8),
+                Expanded(
+                  child: ChoiceChip(
+                    label: SizedBox(
+                      width: double.infinity,
+                      child: Text(
+                        labels[i],
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    labelPadding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
+                    showCheckmark: false,
+                    selected: _filter == i,
+                    onSelected: (_) => setState(() => _filter = i),
+                  ),
                 ),
-                const SizedBox(width: 8),
               ],
             ],
           ),

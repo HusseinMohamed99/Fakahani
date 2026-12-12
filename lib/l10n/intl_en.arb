@@ -118,7 +118,7 @@
   "@phone_valid": {},
   "phone_already_exists": "Phone number already exists",
   "@phone_already_exists": {},
-  "phone_invalid_format": "Please enter a valid Egyptian mobile number.",
+  "phone_invalid_format": "Enter a valid Egyptian mobile number: 11 digits starting with 010, 011, 012 or 015.",
   "@phone_invalid_format": {},
   "otp_empty": "OTP can't be empty",
   "@otp_empty": {},

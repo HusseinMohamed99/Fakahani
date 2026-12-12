@@ -254,7 +254,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Phone number can\'t be empty",
     ),
     "phone_invalid_format": MessageLookupByLibrary.simpleMessage(
-      "Please enter a valid Egyptian mobile number.",
+      "Enter a valid Egyptian mobile number: 11 digits starting with 010, 011, 012 or 015.",
     ),
     "phone_number": MessageLookupByLibrary.simpleMessage("Phone Number"),
     "phone_valid": MessageLookupByLibrary.simpleMessage(

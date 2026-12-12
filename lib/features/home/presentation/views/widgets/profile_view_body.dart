@@ -70,12 +70,19 @@ class ProfileViewBody extends StatelessWidget {
                         color: Colors.white,
                       ),
                     ),
-                    Text(
-                      user.email,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.textStyles.bodyMedium.copyWith(
-                        color: Colors.white.withValues(alpha: 0.85),
+                    // Full email always visible: shrink to fit
+                    // instead of truncating with an ellipsis.
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        user.email,
+                        maxLines: 1,
+                        softWrap: false,
+                        textDirection: TextDirection.ltr,
+                        style: context.textStyles.bodyMedium.copyWith(
+                          color: Colors.white.withValues(alpha: 0.85),
+                        ),
                       ),
                     ),
                     Gaps.h8,
