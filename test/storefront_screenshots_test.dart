@@ -15,6 +15,23 @@ const screens = [
   'en-details',
 ];
 
+const arabicFlow = [
+  '01-login',
+  '02-signup',
+  '03-onboarding-page1',
+  '04-onboarding-page2',
+  '05-onboarding-page3',
+  '06-home',
+  '07-categories-search',
+  '08-product-details',
+  '09-cart',
+  '10-checkout',
+  '11-orders-tracking',
+  '12-my-account',
+  '13-daily-deals',
+  '14-subscription',
+];
+
 void main() {
   test('landing gallery references the full set and the release APK', () {
     final html = File('docs/index.html').readAsStringSync();
@@ -26,7 +43,7 @@ void main() {
     expect(File('docs/favicon.svg').existsSync(), isTrue);
   });
 
-  for (final screen in screens) {
+  for (final screen in [...screens, ...arabicFlow]) {
     test('$screen keeps the native Pixel capture dimensions', () {
       final file = File('docs/screenshots/$screen.png').openSync();
       addTearDown(file.closeSync);
