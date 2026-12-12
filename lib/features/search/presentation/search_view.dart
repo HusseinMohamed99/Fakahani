@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fakahani/core/entities/catalog_category.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/logic/product_filter/product_filter.dart';
@@ -11,7 +12,10 @@ import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/app_state_view.dart';
 import 'package:fakahani/core/widgets/app_text_field.dart';
 import 'package:fakahani/core/widgets/product_grid_skeleton.dart';
+import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:fakahani/core/widgets/products_grid_view.dart';
+import 'package:fakahani/features/search/data/search_history_store.dart';
+import 'package:fakahani/features/search/domain/smart_search.dart';
 import 'package:fakahani/features/search/presentation/logic/search_cubit.dart';
 import 'package:fakahani/features/search/presentation/logic/search_state.dart';
 import 'package:fakahani/features/search/presentation/widgets/search_filter_sheet.dart';
@@ -32,8 +36,36 @@ class SearchPage extends StatefulWidget {
 
 class _SearchPageState extends State<SearchPage> {
   final TextEditingController _controller = TextEditingController();
+  final SearchHistoryStore _historyStore = SearchHistoryStore();
   Timer? _debounce;
   String? _lastFavoriteToggleId;
+  String _typedQuery = '';
+  List<String> _history = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    // Catalogue powers live suggestions + popular searches.
+    final productsCubit = context.read<ProductsCubit>();
+    if (productsCubit.state is! HomeProductsSuccess) {
+      productsCubit.getHomeProducts();
+    }
+    _historyStore.load().then((history) {
+      if (mounted) setState(() => _history = history);
+    });
+  }
+
+  Future<void> _runSearch(String value) async {
+    final query = value.trim();
+    if (query.isEmpty) return;
+    _debounce?.cancel();
+    _controller.text = query;
+    _controller.selection = TextSelection.collapsed(offset: query.length);
+    setState(() => _typedQuery = query);
+    context.read<SearchCubit>().search(query);
+    final history = await _historyStore.record(query);
+    if (mounted) setState(() => _history = history);
+  }
 
   @override
   void dispose() {
@@ -43,6 +75,7 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   void _onQueryChanged(String value) {
+    setState(() => _typedQuery = value);
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 400), () {
       if (!mounted) return;
@@ -111,14 +144,12 @@ class _SearchPageState extends State<SearchPage> {
                         icon: const Icon(Icons.clear),
                         onPressed: () {
                           _controller.clear();
+                          setState(() => _typedQuery = '');
                           context.read<SearchCubit>().clearSearch();
                         },
                       ),
                       onChanged: _onQueryChanged,
-                      onFieldSubmitted: (value) {
-                        _debounce?.cancel();
-                        context.read<SearchCubit>().search(value);
-                      },
+                      onFieldSubmitted: _runSearch,
                     ),
                   ),
                   Gaps.w8,
@@ -146,6 +177,7 @@ class _SearchPageState extends State<SearchPage> {
                 ],
               ),
             ),
+            _smartPanel(context),
             Expanded(
               child: BlocBuilder<SearchCubit, SearchState>(
                 builder: (context, state) {
@@ -250,6 +282,160 @@ class _SearchPageState extends State<SearchPage> {
                 ),
         ),
       ],
+    );
+  }
+
+  /// Smart-search panel: live suggestions while typing; when the
+  /// field is empty, recent searches (clearable) + popular
+  /// searches from real categories/products, each as ONE
+  /// horizontally scrollable row.
+  Widget _smartPanel(BuildContext context) {
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final colors = context.colors;
+    return BlocBuilder<ProductsCubit, ProductsState>(
+      builder: (context, state) {
+        final products = switch (state) {
+          HomeProductsSuccess(:final products) => products,
+          ProductsSuccess(:final products) => products,
+          _ => const <ProductEntity>[],
+        };
+        final List<CatalogCategory> categories = state is HomeProductsSuccess
+            ? state.categories
+            : const [];
+        if (_typedQuery.trim().isNotEmpty) {
+          final suggestions = searchSuggestions(
+            products: products,
+            categories: categories,
+            rawQuery: _typedQuery,
+            isArabic: isArabic,
+          );
+          if (suggestions.isEmpty) return const SizedBox.shrink();
+          return SizedBox(
+            height: 48,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.pageHorizontal,
+              ),
+              itemCount: suggestions.length,
+              separatorBuilder: (_, _) => Gaps.w8,
+              itemBuilder: (context, index) {
+                final suggestion = suggestions[index];
+                return ActionChip(
+                  avatar: FakahaniIcon(
+                    suggestion.isCategory
+                        ? FakahaniIconKind.categories
+                        : FakahaniIconKind.search,
+                    size: 18,
+                    color: colors.primary,
+                  ),
+                  label: Text(suggestion.label),
+                  backgroundColor: colors.primaryContainer,
+                  side: BorderSide(color: colors.accent),
+                  onPressed: () => _runSearch(suggestion.query),
+                );
+              },
+            ),
+          );
+        }
+        final popular = popularSearches(
+          products: products,
+          categories: categories,
+          isArabic: isArabic,
+        );
+        if (_history.isEmpty && popular.isEmpty) {
+          return const SizedBox.shrink();
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (_history.isNotEmpty) ...[
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.pageHorizontal,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        isArabic ? 'بحثت عنه قبل كده' : 'Recent searches',
+                        style: context.textStyles.titleMedium,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () async {
+                        await _historyStore.clear();
+                        if (mounted) setState(() => _history = const []);
+                      },
+                      child: Text(isArabic ? 'مسح الكل' : 'Clear all'),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(
+                height: 44,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.pageHorizontal,
+                  ),
+                  itemCount: _history.length,
+                  separatorBuilder: (_, _) => Gaps.w8,
+                  itemBuilder: (context, index) {
+                    final entry = _history[index];
+                    return InputChip(
+                      label: Text(entry),
+                      onPressed: () => _runSearch(entry),
+                      onDeleted: () async {
+                        final next = await _historyStore.remove(entry);
+                        if (mounted) setState(() => _history = next);
+                      },
+                    );
+                  },
+                ),
+              ),
+            ],
+            if (popular.isNotEmpty) ...[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.pageHorizontal,
+                  AppSpacing.sm,
+                  AppSpacing.pageHorizontal,
+                  AppSpacing.xs,
+                ),
+                child: Text(
+                  isArabic ? 'الأكثر بحثًا' : 'Popular searches',
+                  style: context.textStyles.titleMedium,
+                ),
+              ),
+              SizedBox(
+                height: 44,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.pageHorizontal,
+                  ),
+                  itemCount: popular.length,
+                  separatorBuilder: (_, _) => Gaps.w8,
+                  itemBuilder: (context, index) {
+                    final entry = popular[index];
+                    return ActionChip(
+                      avatar: FakahaniIcon(
+                        FakahaniIconKind.leaf,
+                        size: 18,
+                        color: colors.primary,
+                      ),
+                      label: Text(entry),
+                      onPressed: () => _runSearch(entry),
+                    );
+                  },
+                ),
+              ),
+            ],
+            Gaps.h8,
+          ],
+        );
+      },
     );
   }
 }

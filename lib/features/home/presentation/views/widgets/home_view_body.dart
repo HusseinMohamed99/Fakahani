@@ -168,6 +168,14 @@ class _HomeViewBodyState extends State<HomeViewBody> {
         SliverToBoxAdapter(child: HomeOffersBanner(products: products)),
         const SliverToBoxAdapter(child: Gaps.h12),
         const SliverToBoxAdapter(child: _DealStrip()),
+        const SliverToBoxAdapter(child: Gaps.h12),
+        SliverToBoxAdapter(
+          child: AppSectionHeader(
+            title: language == 'ar' ? 'عروض النهاردة' : "Today's deals",
+            actionLabel: localization.view_all,
+            onAction: () => context.pushNamed(Routes.dailyDealsView),
+          ),
+        ),
         const SliverToBoxAdapter(child: Gaps.h16),
       ],
       if (state.categoriesFailed || state.categories.isEmpty)
