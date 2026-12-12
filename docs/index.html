@@ -199,42 +199,93 @@
 <script>
 (function () {
   var track = document.getElementById('track');
-  var slides = track.children;
+  var originals = Array.prototype.slice.call(track.children);
+  var count = originals.length;
   var dotsBox = document.getElementById('dots');
   var bar = document.getElementById('progressBar');
   var carousel = document.getElementById('carousel');
-  var index = 0, timer = null, raf = null, startedAt = 0, paused = false;
+  var raf = null, startedAt = 0, paused = false;
   var DURATION = 2600;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Seamless infinite loop: clone the full set before and after the
+  // originals, so scrolling past either end lands on identical slides.
+  // Once the transition finishes inside a clone set, the track jumps
+  // back by exactly one set with transitions disabled — the visible
+  // screens are identical, so there is no visible reset.
+  function makeClone(slide) {
+    var clone = slide.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.setAttribute('data-clone', 'seamless-loop');
+    return clone;
+  }
+  var before = document.createDocumentFragment();
+  var after = document.createDocumentFragment();
+  originals.forEach(function (slide) {
+    before.appendChild(makeClone(slide));
+    after.appendChild(makeClone(slide));
+  });
+  track.insertBefore(before, track.firstChild);
+  track.appendChild(after);
+  // Virtual position inside the track; originals live at [count, 2*count).
+  var position = count;
   var dots = [];
-  for (var i = 0; i < slides.length; i++) {
+  for (var i = 0; i < count; i++) {
     (function (n) {
       var d = document.createElement('button');
       d.type = 'button'; d.className = 'dotbtn';
       d.setAttribute('aria-label', 'Slide ' + (n + 1));
-      d.addEventListener('click', function () { go(n); restart(); });
+      d.addEventListener('click', function () { goTo(n); restart(); });
       dotsBox.appendChild(d); dots.push(d);
     })(i);
   }
-  function maxIndex() {
-    var step = slides[0].offsetWidth || 1;
-    var maxOffset = Math.max(0, track.scrollWidth - document.getElementById('viewport').clientWidth);
-    return Math.ceil(maxOffset / step);
+  function logicalIndex() {
+    return ((position - count) % count + count) % count;
   }
-  function render() {
+  function render(instant) {
     var rtl = document.documentElement.dir === 'rtl';
-    var step = slides[0].offsetWidth || 0;
-    var maxOffset = Math.max(0, track.scrollWidth - document.getElementById('viewport').clientWidth);
-    var offset = Math.min(index * step, maxOffset);
+    var step = track.children[0].offsetWidth || 0;
+    var offset = position * step;
+    if (instant) track.style.transition = 'none';
     track.style.transform = 'translateX(' + (rtl ? offset : -offset) + 'px)';
-    dots.forEach(function (d, n) { d.classList.toggle('active', n === index); });
+    if (instant) { void track.offsetWidth; track.style.transition = ''; }
+    var active = logicalIndex();
+    dots.forEach(function (d, n) { d.classList.toggle('active', n === active); });
   }
-  function go(n) { var m = maxIndex(); index = n > m ? 0 : (n < 0 ? m : n); render(); }
+  // If the position sits in a clone set, shift it by one full set back
+  // onto the identical originals, without animating.
+  function normalize() {
+    if (position >= count && position < count * 2) return;
+    while (position >= count * 2) position -= count;
+    while (position < count) position += count;
+    render(true);
+  }
+  track.addEventListener('transitionend', function (e) {
+    if (e.propertyName === 'transform') normalize();
+  });
+  function move(delta) {
+    normalize(); // settle any finished clone excursion first
+    position += delta;
+    render();
+    if (reduced) normalize();
+  }
+  function goTo(n) {
+    normalize();
+    // Animate to the copy of slide n nearest the current position, so
+    // dot navigation never sweeps across the whole strip.
+    var candidates = [n, count + n, count * 2 + n];
+    var best = candidates[1];
+    candidates.forEach(function (c) {
+      if (Math.abs(c - position) < Math.abs(best - position)) best = c;
+    });
+    position = best;
+    render();
+    if (reduced) normalize();
+  }
   function tick(now) {
     if (paused || reduced) return;
     var elapsed = now - startedAt;
     bar.style.width = Math.min(100, elapsed / DURATION * 100) + '%';
-    if (elapsed >= DURATION) { go(index + 1); startedAt = now; }
+    if (elapsed >= DURATION) { move(1); startedAt = now; }
     raf = requestAnimationFrame(tick);
   }
   function start() {
@@ -246,8 +297,8 @@
   function restart() { start(); }
   function pause() { paused = true; stop(); }
   function resume() { if (!reduced) start(); }
-  document.getElementById('nextBtn').addEventListener('click', function () { go(index + 1); restart(); });
-  document.getElementById('prevBtn').addEventListener('click', function () { go(index - 1); restart(); });
+  document.getElementById('nextBtn').addEventListener('click', function () { move(1); restart(); });
+  document.getElementById('prevBtn').addEventListener('click', function () { move(-1); restart(); });
   carousel.addEventListener('mouseenter', pause);
   carousel.addEventListener('mouseleave', resume);
   carousel.addEventListener('focusin', pause);
@@ -258,12 +309,12 @@
     if (startX === null) return;
     var dx = e.changedTouches[0].clientX - startX;
     var rtl = document.documentElement.dir === 'rtl';
-    if (Math.abs(dx) > 40) go(index + ((dx < 0) !== rtl ? 1 : -1));
+    if (Math.abs(dx) > 40) move((dx < 0) !== rtl ? 1 : -1);
     startX = null; resume();
   }, {passive: true});
   document.addEventListener('visibilitychange', function () { document.hidden ? pause() : resume(); });
-  addEventListener('resize', render);
-  render(); start();
+  addEventListener('resize', function () { render(true); });
+  render(true); start();
 
   var btn = document.getElementById('langBtn');
   btn.addEventListener('click', function () {
@@ -275,7 +326,7 @@
     document.getElementById('nextBtn').setAttribute('aria-label', toEn ? 'Next' : 'التالي');
     btn.textContent = toEn ? 'العربية' : 'English';
     document.title = toEn ? 'Fakahani — Fresh fruit to your door' : 'فاكهاني — فاكهة طازة لحد بابك';
-    render(); restart();
+    render(true); restart();
   });
 })();
 </script>
