@@ -121,6 +121,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "featured_offers": MessageLookupByLibrary.simpleMessage("Featured Offers"),
     "filters": MessageLookupByLibrary.simpleMessage("Filters"),
     "floor_number": MessageLookupByLibrary.simpleMessage("Flour Number"),
+    "forgot_password_instructions": MessageLookupByLibrary.simpleMessage("No worries — enter your email and we will send you a password reset link."),
+    "forgot_password_sent": MessageLookupByLibrary.simpleMessage("If this email is registered, a reset link is on its way. Check your inbox and spam folder."),
     "forgot_password": MessageLookupByLibrary.simpleMessage("Forgot Password"),
     "full_name": MessageLookupByLibrary.simpleMessage("Full Name"),
     "full_name_cannot_be_only_numbers": MessageLookupByLibrary.simpleMessage(

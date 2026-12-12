@@ -155,6 +155,24 @@ class S {
   }
 
   /// `Forgot Password`
+  String get forgot_password_instructions {
+    return Intl.message(
+      'No worries — enter your email and we will send you a password reset link.',
+      name: 'forgot_password_instructions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get forgot_password_sent {
+    return Intl.message(
+      'If this email is registered, a reset link is on its way. Check your inbox and spam folder.',
+      name: 'forgot_password_sent',
+      desc: '',
+      args: [],
+    );
+  }
+
   String get forgot_password {
     return Intl.message(
       'Forgot Password',

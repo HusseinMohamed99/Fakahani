@@ -52,5 +52,7 @@ void main() {
     expect(find.byType(CustomScrollView), findsOneWidget);
     expect(find.byType(TextFormField), findsOneWidget);
     expect(tester.takeException(), isNull);
+    expect(find.textContaining('بريدك الإلكتروني'), findsOneWidget);
+    expect(find.textContaining('رقم هاتفك'), findsNothing);
   });
 }
