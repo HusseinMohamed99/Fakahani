@@ -18,7 +18,7 @@ import 'package:fakahani/core/widgets/products_grid_view.dart';
 import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/category_chips_row.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/custom_home_app_bar.dart';
-import 'package:fakahani/features/home/presentation/views/widgets/home_offers_banner.dart';
+import 'package:fakahani/features/home/presentation/views/widgets/promo_banners_carousel.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/home_storefront_sections.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -165,7 +165,16 @@ class _HomeViewBodyState extends State<HomeViewBody> {
 
     return [
       if (showExtras) ...[
-        SliverToBoxAdapter(child: HomeOffersBanner(products: products)),
+        SliverToBoxAdapter(
+          child: PromoBannersCarousel(
+            banners: state.banners,
+            products: products,
+            categories: state.categories,
+            onCategorySelected: (category) {
+              setState(() => _category = category);
+            },
+          ),
+        ),
         const SliverToBoxAdapter(child: Gaps.h12),
         const SliverToBoxAdapter(child: _DealStrip()),
         const SliverToBoxAdapter(child: Gaps.h12),

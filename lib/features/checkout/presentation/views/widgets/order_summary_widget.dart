@@ -109,6 +109,17 @@ class OrderSummaryWidget extends StatelessWidget {
                   '${localization.points_unit}',
                 ),
               ],
+              if (order.deliveryZone != null) ...[
+                Gaps.h8,
+                _infoRow(
+                  context,
+                  Icons.local_shipping_outlined,
+                  isArabicLocale(context) ? 'منطقة التوصيل' : 'Delivery zone',
+                  order.deliveryZone!.nameFor(
+                    isArabic: isArabicLocale(context),
+                  ),
+                ),
+              ],
               if (order.deliverySlot != null) ...[
                 Gaps.h8,
                 _infoRow(
@@ -127,6 +138,11 @@ class OrderSummaryWidget extends StatelessWidget {
           couponDiscount: order.couponDiscount,
           loyaltyDiscount: order.pointsRedeemed.toDouble(),
           couponCode: order.couponCode,
+          breakdownOverride: order.breakdown,
+          deliveryZoneName: order.deliveryZone?.nameFor(
+            isArabic: isArabicLocale(context),
+          ),
+          giftWrapping: order.isGift && order.giftWrapping,
         ),
       ],
     );

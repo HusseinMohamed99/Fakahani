@@ -1,4 +1,5 @@
 import 'package:fakahani/core/entities/catalog_category.dart';
+import 'package:fakahani/core/entities/promo_banner.dart';
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
@@ -23,5 +24,11 @@ abstract class ProductsRepo {
   /// collection; empty when none are stored (the home screen
   /// then composes a fallback from the real catalogue).
   Future<Either<Failure, List<WeeklyBasket>>> getWeeklyBaskets() async =>
+      right(const []);
+
+  /// Active admin promo banners (Stage 4); empty when none
+  /// are stored or readable — the home screen then falls
+  /// back to the featured-offers banner.
+  Future<Either<Failure, List<PromoBanner>>> getBanners() async =>
       right(const []);
 }

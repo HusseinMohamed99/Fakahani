@@ -1,8 +1,10 @@
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/entities/promo_banner.dart';
 import 'package:fakahani/core/networking/errors/failures.dart';
 import 'package:fakahani/features/admin/domain/admin_repo.dart';
 import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
+import 'package:fakahani/features/checkout/domain/entities/delivery_zone.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_status.dart';
 import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
@@ -20,6 +22,9 @@ class AdminState {
     this.orders = const <OrderPreviewEntity>[],
     this.coupons = const <Coupon>[],
     this.baskets = const <WeeklyBasket>[],
+    this.banners = const <PromoBanner>[],
+    this.zones = const <DeliveryZone>[],
+    this.giftWrappingFee = 0,
     this.busy = false,
     this.errorMessage,
     this.actionSucceeded = false,
@@ -30,6 +35,11 @@ class AdminState {
   final List<OrderPreviewEntity> orders;
   final List<Coupon> coupons;
   final List<WeeklyBasket> baskets;
+  final List<PromoBanner> banners;
+  final List<DeliveryZone> zones;
+
+  /// Admin-set gift-wrapping fee (EGP), 0 = free wrapping.
+  final double giftWrappingFee;
 
   /// A save/delete/status action is in flight.
   final bool busy;
@@ -47,6 +57,9 @@ class AdminState {
     List<OrderPreviewEntity>? orders,
     List<Coupon>? coupons,
     List<WeeklyBasket>? baskets,
+    List<PromoBanner>? banners,
+    List<DeliveryZone>? zones,
+    double? giftWrappingFee,
     bool? busy,
     String? errorMessage,
     bool clearError = false,
@@ -58,6 +71,9 @@ class AdminState {
       orders: orders ?? this.orders,
       coupons: coupons ?? this.coupons,
       baskets: baskets ?? this.baskets,
+      banners: banners ?? this.banners,
+      zones: zones ?? this.zones,
+      giftWrappingFee: giftWrappingFee ?? this.giftWrappingFee,
       busy: busy ?? this.busy,
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       actionSucceeded: actionSucceeded ?? this.actionSucceeded,
@@ -101,6 +117,9 @@ class AdminCubit extends Cubit<AdminState> {
     final Either<Failure, List<Coupon>> coupons = await adminRepo.getCoupons();
     final Either<Failure, List<WeeklyBasket>> baskets = await adminRepo
         .getBaskets();
+    final banners = await adminRepo.getBanners();
+    final zones = await adminRepo.getZones();
+    final giftFee = await adminRepo.getGiftWrappingFee();
     if (isClosed) return;
     final List<String> errors = <String>[
       ...products.fold(
@@ -119,6 +138,18 @@ class AdminCubit extends Cubit<AdminState> {
         (Failure f) => <String>[f.message],
         (_) => const <String>[],
       ),
+      ...banners.fold(
+        (Failure f) => <String>[f.message],
+        (_) => const <String>[],
+      ),
+      ...zones.fold(
+        (Failure f) => <String>[f.message],
+        (_) => const <String>[],
+      ),
+      ...giftFee.fold(
+        (Failure f) => <String>[f.message],
+        (_) => const <String>[],
+      ),
     ];
     emit(
       state.copyWith(
@@ -127,6 +158,9 @@ class AdminCubit extends Cubit<AdminState> {
         orders: orders.getOrElse(() => state.orders),
         coupons: coupons.getOrElse(() => state.coupons),
         baskets: baskets.getOrElse(() => state.baskets),
+        banners: banners.getOrElse(() => state.banners),
+        zones: zones.getOrElse(() => state.zones),
+        giftWrappingFee: giftFee.getOrElse(() => state.giftWrappingFee),
         errorMessage: errors.isEmpty ? null : errors.first,
         clearError: errors.isEmpty,
       ),
@@ -171,6 +205,18 @@ class AdminCubit extends Cubit<AdminState> {
       _run(adminRepo.saveBasket(basket));
 
   Future<void> deleteBasket(String id) => _run(adminRepo.deleteBasket(id));
+
+  Future<void> saveBanner(PromoBanner banner) =>
+      _run(adminRepo.saveBanner(banner));
+
+  Future<void> deleteBanner(String id) => _run(adminRepo.deleteBanner(id));
+
+  Future<void> saveZone(DeliveryZone zone) => _run(adminRepo.saveZone(zone));
+
+  Future<void> deleteZone(String id) => _run(adminRepo.deleteZone(id));
+
+  Future<void> saveGiftWrappingFee(double fee) =>
+      _run(adminRepo.saveGiftWrappingFee(fee));
 
   /// Idempotent category seed; returns how many categories
   /// were newly added, or null on failure (error surfaced in

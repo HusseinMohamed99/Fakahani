@@ -1,14 +1,17 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
 import 'package:fakahani/features/admin/presentation/logic/admin_cubit.dart';
+import 'package:fakahani/features/admin/presentation/views/widgets/admin_banners_tab.dart';
 import 'package:fakahani/features/admin/presentation/views/widgets/admin_baskets_tab.dart';
 import 'package:fakahani/features/admin/presentation/views/widgets/admin_coupons_tab.dart';
 import 'package:fakahani/features/admin/presentation/views/widgets/admin_orders_tab.dart';
 import 'package:fakahani/features/admin/presentation/views/widgets/admin_products_tab.dart';
+import 'package:fakahani/features/admin/presentation/views/widgets/admin_zones_tab.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Simple admin (Phase 4 PR4): products, orders, coupons
-/// and weekly baskets. The route guard in [AdminCubit.start]
+/// Simple admin: products, orders, coupons, weekly baskets,
+/// promo banners and delivery zones (Stage 4). The route guard in [AdminCubit.start]
 /// re-checks access before any data loads; non-admins only
 /// ever see the denied state.
 class AdminView extends StatelessWidget {
@@ -25,14 +28,10 @@ class AdminView extends StatelessWidget {
               current.status == AdminStatus.ready),
       listener: (BuildContext context, AdminState state) {
         if (state.actionSucceeded) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(localization.admin_saved)));
+          context.showSuccessSnackBar(localization.admin_saved);
           context.read<AdminCubit>().clearFeedback();
         } else if (state.errorMessage != null) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(localization.admin_failed)));
+          context.showErrorSnackBar(localization.admin_failed);
         }
       },
       builder: (BuildContext context, AdminState state) {
@@ -92,8 +91,9 @@ class _AdminTabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localization = context.localization;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     return DefaultTabController(
-      length: 4,
+      length: 6,
       child: Column(
         children: <Widget>[
           if (state.busy || state.status == AdminStatus.loading)
@@ -105,6 +105,8 @@ class _AdminTabs extends StatelessWidget {
               Tab(text: localization.admin_orders),
               Tab(text: localization.admin_coupons),
               Tab(text: localization.admin_baskets),
+              Tab(text: isArabic ? 'البانرات' : 'Banners'),
+              Tab(text: isArabic ? 'مناطق التوصيل' : 'Zones'),
             ],
           ),
           Expanded(
@@ -116,6 +118,11 @@ class _AdminTabs extends StatelessWidget {
                   AdminOrdersTab(orders: state.orders),
                   AdminCouponsTab(coupons: state.coupons),
                   AdminBasketsTab(baskets: state.baskets),
+                  AdminBannersTab(banners: state.banners),
+                  AdminZonesTab(
+                    zones: state.zones,
+                    giftWrappingFee: state.giftWrappingFee,
+                  ),
                 ],
               ),
             ),

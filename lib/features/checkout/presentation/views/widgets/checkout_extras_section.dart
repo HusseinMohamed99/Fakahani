@@ -2,6 +2,9 @@ import 'dart:async';
 
 import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
+import 'package:fakahani/core/logic/product_filter/product_filter.dart'
+    show formatPriceValue;
+import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/repos/orders_repo/orders_repo.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
@@ -10,6 +13,7 @@ import 'package:fakahani/core/widgets/app_section_header.dart';
 import 'package:fakahani/core/widgets/app_text_field.dart';
 import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
+import 'package:fakahani/features/storefront/data/storefront_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -36,12 +40,32 @@ class _CheckoutExtrasSectionState extends State<CheckoutExtrasSection> {
   int? _balance;
   bool _redeem = false;
 
+  /// True once the admin gift-wrapping fee was read; before
+  /// that the UI makes no claim about the fee.
+  bool _giftFeeLoaded = false;
+
   OrderEntity get _order => context.read<OrderEntity>();
 
   @override
   void initState() {
     super.initState();
     unawaited(_loadBalance());
+    unawaited(_loadGiftWrappingFee());
+  }
+
+  Future<void> _loadGiftWrappingFee() async {
+    double fee = 0;
+    if (getIt.isRegistered<StorefrontStore>()) {
+      fee = await getIt<StorefrontStore>().loadGiftWrappingFee();
+    } else if (getIt.isRegistered<DatabaseServices>()) {
+      fee = await StorefrontStore(
+        getIt<DatabaseServices>(),
+      ).loadGiftWrappingFee();
+    }
+    if (!mounted) return;
+    _order.giftWrappingFeeRate = fee;
+    setState(() => _giftFeeLoaded = true);
+    widget.onChanged();
   }
 
   @override
@@ -256,6 +280,7 @@ class _CheckoutExtrasSectionState extends State<CheckoutExtrasSection> {
                 onChanged: (value) {
                   setState(() {
                     order.isGift = value;
+                    if (value) order.giftWrapping = true;
                     if (!value) {
                       order.giftRecipientName = null;
                       order.giftMessage = null;
@@ -272,6 +297,34 @@ class _CheckoutExtrasSectionState extends State<CheckoutExtrasSection> {
                 subtitle: Text(localization.gift_order_hint),
               ),
               if (order.isGift) ...[
+                SwitchListTile(
+                  key: const ValueKey('gift-wrapping-switch'),
+                  contentPadding: EdgeInsets.zero,
+                  value: order.giftWrapping,
+                  onChanged: (value) {
+                    setState(() => order.giftWrapping = value);
+                    widget.onChanged();
+                  },
+                  title: Text(
+                    Localizations.localeOf(context).languageCode == 'ar'
+                        ? 'تغليف الهدية'
+                        : 'Gift wrapping',
+                    style: context.textStyles.bodyLarge.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  subtitle: Text(
+                    !_giftFeeLoaded
+                        ? localization.gift_order_hint
+                        : order.giftWrappingFeeRate > 0
+                        ? '${Localizations.localeOf(context).languageCode == 'ar' ? 'رسوم التغليف' : 'Wrapping fee'}: '
+                              '${formatPriceValue(order.giftWrappingFeeRate)} '
+                              '${localization.egp}'
+                        : (Localizations.localeOf(context).languageCode == 'ar'
+                              ? 'التغليف مجاني'
+                              : 'Wrapping is free'),
+                  ),
+                ),
                 Gaps.h8,
                 AppTextField(
                   key: const ValueKey('gift-recipient-field'),

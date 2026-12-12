@@ -1,4 +1,5 @@
 import 'package:fakahani/core/entities/catalog_category.dart';
+import 'package:fakahani/core/entities/promo_banner.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 
@@ -24,6 +25,7 @@ final class HomeProductsSuccess extends ProductsState {
     this.baskets = const [],
     this.categories = const [],
     this.categoriesFailed = false,
+    this.banners = const [],
   });
   final List<ProductEntity> products;
   final List<ProductEntity> bestSellingProducts;
@@ -34,6 +36,10 @@ final class HomeProductsSuccess extends ProductsState {
   final List<WeeklyBasket> baskets;
   final List<CatalogCategory> categories;
   final bool categoriesFailed;
+
+  /// Active admin promo banners; empty means the home screen
+  /// shows the existing featured-offers banner instead.
+  final List<PromoBanner> banners;
 }
 
 final class ProductsError extends ProductsState {

@@ -331,6 +331,7 @@ class FirestoreServices
       'notifications',
       'coupons',
       'referralCredits',
+      'stock_alerts',
     ]) {
       while (true) {
         final snapshot = await userRef

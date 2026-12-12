@@ -11,8 +11,8 @@ import 'package:flutter/material.dart';
 
 /// The one honest price breakdown, shared by the cart screen and
 /// the checkout summary: subtotal, coupon/loyalty discounts when
-/// applied, fixed delivery fee, total =
-/// max(subtotal - coupon - loyalty, 0) + 60.
+/// applied, delivery fee (standard rule, or the chosen zone's
+/// fee), gift-wrapping fee when wrapping is on, and the total.
 /// The minimum order comes from Remote Config
 /// `min_order_egp` (default 0 = no minimum, nothing shown);
 /// when the owner sets one, the remaining amount to reach
@@ -24,6 +24,9 @@ class CartPriceBreakdown extends StatelessWidget {
     this.couponDiscount = 0,
     this.loyaltyDiscount = 0,
     this.couponCode,
+    this.breakdownOverride,
+    this.deliveryZoneName,
+    this.giftWrapping = false,
   });
 
   final CartEntity cart;
@@ -31,15 +34,30 @@ class CartPriceBreakdown extends StatelessWidget {
   final double loyaltyDiscount;
   final String? couponCode;
 
+  /// The checkout order's own breakdown (zone + gift wrapping
+  /// included). The cart screen leaves this null and gets the
+  /// standard-rule breakdown.
+  final PriceBreakdown? breakdownOverride;
+
+  /// Chosen zone name, shown on the delivery-fee row.
+  final String? deliveryZoneName;
+
+  /// Gift wrapping is on: its row shows even when the
+  /// admin-set fee is 0 (free wrapping, said honestly).
+  final bool giftWrapping;
+
   @override
   Widget build(BuildContext context) {
     final localization = context.localization;
     final colors = context.colors;
-    final breakdown = PriceBreakdown.compute(
-      subtotal: cart.subtotal,
-      couponDiscount: couponDiscount,
-      loyaltyDiscount: loyaltyDiscount,
-    );
+    final breakdown =
+        breakdownOverride ??
+        PriceBreakdown.compute(
+          subtotal: cart.subtotal,
+          couponDiscount: couponDiscount,
+          loyaltyDiscount: loyaltyDiscount,
+        );
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
@@ -77,12 +95,25 @@ class CartPriceBreakdown extends StatelessWidget {
           Gaps.h8,
           _row(
             context,
-            localization.delivery_fee,
+            deliveryZoneName == null
+                ? localization.delivery_fee
+                : '${localization.delivery_fee} ($deliveryZoneName)',
             breakdown.deliveryFee == 0 && cart.subtotal > 0
                 ? localization.free_delivery
                 : '${formatPriceValue(breakdown.deliveryFee)} '
                       '${localization.egp}',
           ),
+          if (giftWrapping || breakdown.giftWrappingFee > 0) ...[
+            Gaps.h8,
+            _row(
+              context,
+              isArabic ? 'تغليف الهدايا' : 'Gift wrapping',
+              breakdown.giftWrappingFee == 0
+                  ? localization.free_delivery
+                  : '${formatPriceValue(breakdown.giftWrappingFee)} '
+                        '${localization.egp}',
+            ),
+          ],
           const Divider(height: AppSpacing.lg),
           _row(
             context,

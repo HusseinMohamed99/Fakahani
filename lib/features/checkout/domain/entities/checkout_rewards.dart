@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/features/checkout/data/model/order_product_model.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
+import 'package:fakahani/features/checkout/domain/entities/delivery_zone.dart';
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 
 /// Phase 4 PR2 pure logic: coupons, loyalty points, gift
@@ -163,8 +164,13 @@ abstract final class LoyaltyRules {
 }
 
 /// The one discounted breakdown:
-/// total = max(subtotal - coupon - loyalty, 0) + delivery fee.
-/// An empty cart totals 0 (no fee on nothing).
+/// total = max(subtotal - coupon - loyalty, 0)
+///       + delivery fee + gift-wrapping fee.
+/// An empty cart totals 0 (no fee on nothing). Delivery fee:
+/// a chosen [DeliveryZone] governs with its own fee/free
+/// threshold; no zone keeps the standard rule exactly (60,
+/// free at >= 1500 or the loyalty threshold, coupon cancels
+/// free delivery in both cases).
 class PriceBreakdown {
   const PriceBreakdown({
     required this.subtotal,
@@ -172,6 +178,7 @@ class PriceBreakdown {
     required this.loyaltyDiscount,
     required this.deliveryFee,
     required this.total,
+    this.giftWrappingFee = 0,
   });
 
   factory PriceBreakdown.compute({
@@ -180,12 +187,15 @@ class PriceBreakdown {
     double loyaltyDiscount = 0,
     double? deliveryFee,
     double? freeDeliveryThreshold,
+    DeliveryZone? zone,
+    double giftWrappingFee = 0,
   }) {
     final fee =
         deliveryFee ??
-        CartEntity.deliveryFeeFor(
+        deliveryFeeWithZone(
           subtotal: subtotal,
           hasCoupon: couponDiscount > 0,
+          zone: zone,
           freeThreshold: freeDeliveryThreshold,
         );
     final coupon = _round2(
@@ -194,13 +204,17 @@ class PriceBreakdown {
     final loyalty = _round2(
       math.min(math.max(loyaltyDiscount, 0), math.max(subtotal - coupon, 0)),
     );
+    final wrapping = subtotal <= 0
+        ? 0.0
+        : _round2(math.max(giftWrappingFee, 0));
     final payable = math.max(subtotal - coupon - loyalty, 0.0);
     return PriceBreakdown(
       subtotal: subtotal,
       couponDiscount: coupon,
       loyaltyDiscount: loyalty,
       deliveryFee: subtotal <= 0 ? 0 : fee,
-      total: subtotal <= 0 ? 0 : _round2(payable + fee),
+      giftWrappingFee: wrapping,
+      total: subtotal <= 0 ? 0 : _round2(payable + fee + wrapping),
     );
   }
 
@@ -208,6 +222,10 @@ class PriceBreakdown {
   final double couponDiscount;
   final double loyaltyDiscount;
   final double deliveryFee;
+
+  /// Gift-wrapping fee actually charged (0 when wrapping is
+  /// off or the admin-set fee is 0).
+  final double giftWrappingFee;
   final double total;
 
   double get subtotalAfterDiscounts =>

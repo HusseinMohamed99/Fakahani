@@ -5,6 +5,7 @@ import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/repos/orders_repo/orders_repo.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 import 'package:fakahani/features/notifications/data/notifications_read_store.dart';
+import 'package:fakahani/features/notifications/data/stock_alert_store.dart';
 import 'package:fakahani/features/notifications/domain/app_notification.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -46,12 +47,19 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     this._ordersRepo,
     this._readStore, {
     DatabaseServices? databaseServices,
+    StockAlertStore? stockAlertStore,
   }) : _databaseServices = databaseServices,
+       _stockAlertStore = stockAlertStore ?? StockAlertStore(databaseServices),
        super(const NotificationsState());
 
   final OrdersRepo _ordersRepo;
   final NotificationsReadStore _readStore;
   final DatabaseServices? _databaseServices;
+  final StockAlertStore _stockAlertStore;
+
+  /// Persisted back-in-stock notifications (Stage 4), merged
+  /// with the derived order notifications.
+  List<AppNotification> _stockItems = const [];
 
   /// Notification ids already written to
   /// `users/{uid}/notifications` this session. The document
@@ -67,8 +75,13 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   /// stream. Safe to call repeatedly, e.g. from the bell and
   /// from the notifications route.
   void ensureStarted(String userId) {
-    if (userId.isEmpty || _userId == userId) return;
+    if (userId.isEmpty) return;
+    if (_userId == userId) {
+      unawaited(refreshStockNotifications());
+      return;
+    }
     _userId = userId;
+    unawaited(refreshStockNotifications());
     emit(state.copyWith(isLoading: true, clearError: true));
     _subscription?.cancel();
     _subscription = _ordersRepo
@@ -77,16 +90,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
           (orders) {
             _orders = orders;
             _persistEntries(orders);
-            if (!isClosed) {
-              emit(
-                NotificationsState(
-                  items: NotificationDerivation.fromOrders(
-                    orders,
-                    _readStore.readIds(),
-                  ),
-                ),
-              );
-            }
+            if (!isClosed) _emitMerged();
           },
           onError: (Object error) {
             if (!isClosed) {
@@ -144,11 +148,41 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
   void _rederive(Set<String> readIds) {
     if (isClosed) return;
+    _stockItems = _stockItems
+        .map((item) => item.copyWith(isRead: readIds.contains(item.id)))
+        .toList();
+    _emitMerged(readIds: readIds);
+  }
+
+  void _emitMerged({Set<String>? readIds}) {
+    if (isClosed) return;
     emit(
       NotificationsState(
-        items: NotificationDerivation.fromOrders(_orders, readIds),
+        items: NotificationDerivation.merge(
+          NotificationDerivation.fromOrders(
+            _orders,
+            readIds ?? _readStore.readIds(),
+          ),
+          _stockItems,
+        ),
       ),
     );
+  }
+
+  /// Reloads persisted back-in-stock notifications (account +
+  /// on-device) and merges them into the center/badge.
+  /// Called on start and after a catalogue stock check fires.
+  Future<void> refreshStockNotifications() async {
+    try {
+      _stockItems = await _stockAlertStore.loadStockNotifications(
+        _readStore.readIds(),
+      );
+    } catch (_) {
+      _stockItems = _stockAlertStore.loadLocalStockNotifications(
+        _readStore.readIds(),
+      );
+    }
+    _emitMerged();
   }
 
   @override

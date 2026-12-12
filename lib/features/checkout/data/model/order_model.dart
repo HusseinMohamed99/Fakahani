@@ -19,6 +19,12 @@ class OrderModel {
     this.isGift = false,
     this.giftRecipientName,
     this.giftMessage,
+    this.giftWrapping = false,
+    this.giftWrappingFee = 0,
+    this.deliveryZoneId,
+    this.deliveryZoneNameAr,
+    this.deliveryZoneNameEn,
+    this.deliveryZoneFee,
   });
 
   factory OrderModel.fromEntity(OrderEntity orderEntity) => OrderModel(
@@ -46,6 +52,14 @@ class OrderModel {
         ? orderEntity.giftRecipientName?.trim()
         : null,
     giftMessage: orderEntity.isGift ? orderEntity.giftMessage?.trim() : null,
+    giftWrapping: orderEntity.isGift && orderEntity.giftWrapping,
+    giftWrappingFee: orderEntity.breakdown.giftWrappingFee,
+    deliveryZoneId: orderEntity.deliveryZone?.id,
+    deliveryZoneNameAr: orderEntity.deliveryZone?.nameAr,
+    deliveryZoneNameEn: orderEntity.deliveryZone?.nameEn,
+    deliveryZoneFee: orderEntity.deliveryZone == null
+        ? null
+        : orderEntity.breakdown.deliveryFee,
   );
   final double totalPrice;
   final String uId;
@@ -67,6 +81,17 @@ class OrderModel {
   final String? giftRecipientName;
   final String? giftMessage;
 
+  /// Stage 4 additive fields; absent on older orders.
+  final bool giftWrapping;
+  final double giftWrappingFee;
+  final String? deliveryZoneId;
+  final String? deliveryZoneNameAr;
+  final String? deliveryZoneNameEn;
+
+  /// Delivery fee actually charged for the chosen zone
+  /// (0 when the zone's free threshold applied).
+  final double? deliveryZoneFee;
+
   Map<String, dynamic> toJson() => {
     'orderId': orderId,
     'totalPrice': totalPrice,
@@ -85,5 +110,13 @@ class OrderModel {
     if (isGift && (giftRecipientName ?? '').isNotEmpty)
       'giftRecipientName': giftRecipientName,
     if (isGift && (giftMessage ?? '').isNotEmpty) 'giftMessage': giftMessage,
+    'giftWrapping': giftWrapping,
+    if (giftWrappingFee > 0) 'giftWrappingFee': giftWrappingFee,
+    if (deliveryZoneId != null) 'deliveryZoneId': deliveryZoneId,
+    if (deliveryZoneNameAr != null && deliveryZoneNameAr!.isNotEmpty)
+      'deliveryZoneNameAr': deliveryZoneNameAr,
+    if (deliveryZoneNameEn != null && deliveryZoneNameEn!.isNotEmpty)
+      'deliveryZoneNameEn': deliveryZoneNameEn,
+    if (deliveryZoneFee != null) 'deliveryZoneFee': deliveryZoneFee,
   };
 }

@@ -1,7 +1,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/entities/promo_banner.dart';
 import 'package:fakahani/core/networking/errors/failures.dart';
 import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
+import 'package:fakahani/features/checkout/domain/entities/delivery_zone.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_status.dart';
 import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
@@ -67,4 +69,34 @@ abstract class AdminRepo {
   /// category ids are skipped, unknown ones untouched.
   /// Returns how many were newly added.
   Future<Either<Failure, int>> seedCategories();
+
+  // Stage 4: promo banners, delivery zones, gift fee.
+  // Default bodies keep existing test fakes compiling; the
+  // real implementation overrides every one.
+
+  /// Every banner, including inactive/expired ones.
+  Future<Either<Failure, List<PromoBanner>>> getBanners() async =>
+      right(const <PromoBanner>[]);
+
+  /// Creates or overwrites the banner document (id = banner id).
+  Future<Either<Failure, void>> saveBanner(PromoBanner banner) async =>
+      right(null);
+
+  Future<Either<Failure, void>> deleteBanner(String id) async => right(null);
+
+  /// Every delivery zone, including inactive ones.
+  Future<Either<Failure, List<DeliveryZone>>> getZones() async =>
+      right(const <DeliveryZone>[]);
+
+  /// Creates or overwrites the zone document (id = zone id).
+  Future<Either<Failure, void>> saveZone(DeliveryZone zone) async =>
+      right(null);
+
+  Future<Either<Failure, void>> deleteZone(String id) async => right(null);
+
+  /// Admin-set gift-wrapping fee (`settings/store`), 0 = free.
+  Future<Either<Failure, double>> getGiftWrappingFee() async => right(0);
+
+  Future<Either<Failure, void>> saveGiftWrappingFee(double fee) async =>
+      right(null);
 }

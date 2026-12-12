@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
@@ -6,17 +8,33 @@ import 'package:fakahani/core/repos/products_repo/products_repo.dart';
 import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 
 class ProductsCubit extends Cubit<ProductsState> {
-  ProductsCubit(this.productsRepo) : super(ProductsInitial());
+  ProductsCubit(this.productsRepo, {this.onCatalogLoaded})
+    : super(ProductsInitial());
   final ProductsRepo productsRepo;
+
+  /// Stage 4 back-in-stock check, run (unawaited, guarded)
+  /// after every successful catalogue load. Wired in DI to
+  /// the stock-alert service; null in plain unit tests.
+  final Future<void> Function(List<ProductEntity> catalog)? onCatalogLoaded;
+
+  void _catalogLoaded(List<ProductEntity> products) {
+    final hook = onCatalogLoaded;
+    if (hook == null) return;
+    unawaited(
+      hook(products).catchError((Object _) {
+        // A stock-alert failure must never break browsing.
+      }),
+    );
+  }
 
   Future<void> getProducts() async {
     emit(ProductsLoading());
     final result = await productsRepo.getProducts();
 
-    result.fold(
-      (failure) => emit(ProductsError(failure.message)),
-      (products) => emit(ProductsSuccess(products)),
-    );
+    result.fold((failure) => emit(ProductsError(failure.message)), (products) {
+      emit(ProductsSuccess(products));
+      _catalogLoaded(products);
+    });
   }
 
   Future<void> getBestSellingProducts() async {
@@ -56,6 +74,10 @@ class ProductsCubit extends Cubit<ProductsState> {
       (failure) => const <WeeklyBasket>[],
       (baskets) => baskets,
     );
+    // Banners failure/empty only means the featured-offers
+    // fallback shows; never an error screen.
+    final bannersResult = await productsRepo.getBanners();
+    final banners = bannersResult.getOrElse(() => const []);
     emit(
       HomeProductsSuccess(
         products: products,
@@ -63,8 +85,10 @@ class ProductsCubit extends Cubit<ProductsState> {
         baskets: baskets,
         categories: categoryResult.getOrElse(() => const []),
         categoriesFailed: categoryResult.isLeft(),
+        banners: banners,
       ),
     );
+    _catalogLoaded(products);
   }
 
   // إضافة المراجعة للمنتج
@@ -124,6 +148,7 @@ class ProductsCubit extends Cubit<ProductsState> {
           baskets: current.baskets,
           categories: current.categories,
           categoriesFailed: current.categoriesFailed,
+          banners: current.banners,
         ),
       );
     }

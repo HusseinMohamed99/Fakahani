@@ -1,4 +1,5 @@
 import 'package:fakahani/core/entities/catalog_category.dart';
+import 'package:fakahani/core/entities/promo_banner.dart';
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
@@ -10,6 +11,7 @@ import 'package:fakahani/core/networking/errors/failures.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/repos/products_repo/products_repo.dart';
 import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
+import 'package:fakahani/features/storefront/data/storefront_store.dart';
 
 class ProductsRepoImpl extends ProductsRepo {
   ProductsRepoImpl(this.databaseServices, {String? Function()? userIdProvider})
@@ -177,6 +179,13 @@ class ProductsRepoImpl extends ProductsRepo {
     } catch (e) {
       return left(ServerFailure(e.toString()));
     }
+  }
+
+  @override
+  Future<Either<Failure, List<PromoBanner>>> getBanners() async {
+    // StorefrontStore already returns the honest empty
+    // fallback on any read failure.
+    return right(await StorefrontStore(databaseServices).loadBanners());
   }
 
   @override

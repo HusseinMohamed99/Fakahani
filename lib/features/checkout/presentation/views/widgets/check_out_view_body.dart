@@ -110,6 +110,24 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
       );
       return;
     }
+    // Zone slot guard: a zone that defines slots only accepts
+    // those slots; never place an order for a time the zone
+    // does not deliver in.
+    final zone = order.deliveryZone;
+    final slot = order.deliverySlot;
+    if (zone != null &&
+        zone.slots.isNotEmpty &&
+        (slot == null || !zone.allowsSlot(slot.id))) {
+      final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+      context.showSnackBar(
+        isArabic
+            ? 'اختار ميعاد توصيل متاح لمنطقتك أو غيّر المنطقة'
+            : 'Pick a delivery time available for your zone, '
+                  'or choose another zone',
+      );
+      _goTo(0);
+      return;
+    }
     if (!order.shippingAddressEntity.isComplete) {
       context.showSnackBar(context.localization.required_field);
       _goTo(1);

@@ -132,6 +132,24 @@ class _AdminOrdersTabState extends State<AdminOrdersTab> {
                   Text(order.shippingAddress!.phone ?? ''),
                   const SizedBox(height: 12),
                 ],
+                if (order.deliveryZoneId != null) ...<Widget>[
+                  Text(
+                    '${Localizations.localeOf(context).languageCode == 'ar' ? 'منطقة التوصيل' : 'Delivery zone'}: '
+                    '${order.deliveryZoneNameFor(isArabic: isArabicLocale(context)) ?? order.deliveryZoneId} • '
+                    '${adminNumText(order.deliveryFee)} ${localization.egp}',
+                  ),
+                  const SizedBox(height: 4),
+                ],
+                if (order.isGift) ...<Widget>[
+                  Text(
+                    '${localization.gift_order}: '
+                    '${order.giftRecipientName ?? ''}'
+                    '${order.giftWrapping ? ' • ${Localizations.localeOf(context).languageCode == 'ar' ? 'تغليف هدايا' : 'Gift wrapping'} ${adminNumText(order.giftWrappingFee)} ${localization.egp}' : ''}',
+                  ),
+                  if (order.giftMessage?.trim().isNotEmpty == true)
+                    Text(order.giftMessage!.trim()),
+                  const SizedBox(height: 4),
+                ],
                 Text(
                   '${localization.total}: '
                   '${adminNumText(order.totalPrice)} ${localization.egp} '
