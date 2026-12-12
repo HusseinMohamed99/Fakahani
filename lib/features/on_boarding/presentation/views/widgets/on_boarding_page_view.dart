@@ -94,11 +94,16 @@ class _WelcomePage extends StatelessWidget {
         ),
         SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 72, 24, 24),
+            // Reserve space for overlay progress + navigation chrome
+            // (progress bar, dots, next button, safe-area) so page
+            // content never sits underneath it.
+            padding: const EdgeInsets.fromLTRB(24, 72, 24, 148),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const FakahaniMonogram(size: 64),
+                FakahaniMonogram(
+                  size: MediaQuery.sizeOf(context).height < 700 ? 44 : 64,
+                ),
                 const Spacer(),
                 Text(
                   ar ? 'أهلاً بيك في' : 'Welcome to',
@@ -112,7 +117,7 @@ class _WelcomePage extends StatelessWidget {
                   ar ? 'فاكهاني' : 'Fakahani',
                   style: TextStyle(
                     color: colors.accent,
-                    fontSize: 52,
+                    fontSize: MediaQuery.sizeOf(context).height < 700 ? 40 : 52,
                     height: 1.05,
                     fontWeight: FontWeight.w900,
                   ),
@@ -202,7 +207,10 @@ class _RipenessPage extends StatelessWidget {
       decoration: const BoxDecoration(color: Color(0xFFFFF7E6)),
       child: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 72, 24, 24),
+          // Reserve space for overlay progress + navigation chrome
+          // (progress bar, dots, next button, safe-area) so page
+          // content never sits underneath it.
+          padding: const EdgeInsets.fromLTRB(24, 72, 24, 148),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -361,47 +369,57 @@ class _DeliveryPage extends StatelessWidget {
       ),
       child: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 72, 24, 24),
+          // Reserve space for overlay progress + navigation chrome
+          // (progress bar, dots, next button, safe-area) so page
+          // content never sits underneath it.
+          padding: const EdgeInsets.fromLTRB(24, 72, 24, 148),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Container(
-                      width: 240,
-                      height: 240,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: colors.accent, width: 4),
-                      ),
-                      child: const ClipOval(child: _Photo(_grapes)),
-                    ),
-                    PositionedDirectional(
-                      bottom: 6,
-                      end: 12,
-                      child: Container(
-                        width: 104,
-                        height: 104,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(color: Colors.white, width: 3),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SizedBox(
+                    width: 312,
+                    height: 260,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Container(
+                          width: 240,
+                          height: 240,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: colors.accent, width: 4),
+                          ),
+                          child: const ClipOval(child: _Photo(_grapes)),
                         ),
-                        child: const ClipOval(
-                          child: _Photo(_oranges, cacheWidth: 500),
+                        PositionedDirectional(
+                          bottom: 6,
+                          end: 12,
+                          child: Container(
+                            width: 104,
+                            height: 104,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(color: Colors.white, width: 3),
+                            ),
+                            child: const ClipOval(
+                              child: _Photo(_oranges, cacheWidth: 500),
+                            ),
+                          ),
                         ),
-                      ),
+                        const PositionedDirectional(
+                          top: 0,
+                          start: 8,
+                          child: FakahaniMonogram(size: 56),
+                        ),
+                      ],
                     ),
-                    const PositionedDirectional(
-                      top: 0,
-                      start: 8,
-                      child: FakahaniMonogram(size: 56),
-                    ),
-                  ],
+                  ),
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
               Text(
                 ar ? 'طلبك يوصل وانت مرتاح' : 'Delivered, stress-free',
                 textAlign: TextAlign.center,
@@ -411,7 +429,7 @@ class _DeliveryPage extends StatelessWidget {
                   fontWeight: FontWeight.w900,
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 10),
               _Row(
                 FakahaniIconKind.delivery,
                 ar
@@ -443,9 +461,9 @@ class _Row extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: 8),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
         decoration: BoxDecoration(
           color: Colors.white.withValues(alpha: 0.14),
           borderRadius: BorderRadius.circular(18),
