@@ -3,6 +3,7 @@ import 'package:fakahani/features/admin/domain/admin_validation.dart';
 import 'package:fakahani/features/admin/presentation/logic/admin_cubit.dart';
 import 'package:fakahani/features/admin/presentation/views/widgets/admin_form_widgets.dart';
 import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
+import 'package:fakahani/features/subscription/presentation/admin_subscription_discount_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -19,6 +20,7 @@ class AdminBasketsTab extends StatelessWidget {
     final bool isArabic = Localizations.localeOf(context).languageCode == 'ar';
     return Column(
       children: <Widget>[
+        const AdminSubscriptionDiscountTile(),
         Expanded(
           child: baskets.isEmpty
               ? Center(child: Text(localization.admin_empty_baskets))

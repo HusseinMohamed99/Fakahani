@@ -6,6 +6,7 @@ import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/widgets/app_button.dart';
 import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
+import 'package:fakahani/core/repos/products_repo/products_repo.dart';
 import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
 import 'package:flutter/material.dart';
 
@@ -53,22 +54,41 @@ class _ReorderButtonState extends State<ReorderButton> {
     try {
       final repo = getIt<CartRepo>();
       final current = await repo.getCart();
-      final result = mergeReorder(
+      // Buy-again checks the live catalogue: stock caps and
+      // unavailable products are reported by name instead of
+      // silently re-adding a stale snapshot.
+      final catalogResult = await getIt<ProductsRepo>().getProducts();
+      final catalog = catalogResult.fold((_) => null, (products) => products);
+      if (catalog == null) {
+        if (mounted) context.showSnackBar(localization.reorder_failed);
+        return;
+      }
+      final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+      final result = mergeBuyAgain(
         current: current,
         orderProducts: widget.order.orderProducts,
+        catalog: catalog,
+        isArabic: isArabic,
       );
+      final unavailable = result.unavailableNames.isEmpty
+          ? ''
+          : ' • ${isArabic ? 'غير متاح' : 'Unavailable'}: '
+                '${result.unavailableNames.join('، ')}';
+      final capped = result.cappedNames.isEmpty
+          ? ''
+          : ' • ${isArabic ? 'كمية محدودة بالمخزون' : 'Stock-capped'}: '
+                '${result.cappedNames.join('، ')}';
       if (result.addedItems == 0) {
         if (mounted) {
-          context.showSnackBar(localization.reorder_nothing_added);
+          context.showSnackBar(
+            '${localization.reorder_nothing_added}$unavailable',
+          );
         }
         return;
       }
       await repo.saveCart(result.cart);
       if (!mounted) return;
-      final skipped = result.skippedItems > 0
-          ? ' ${localization.reorder_skipped}: '
-                '${result.skippedItems}'
-          : '';
+      final skipped = '$unavailable$capped';
       context.showSnackBar(
         '${localization.reorder_added}: '
         '${result.addedQuantity}$skipped',

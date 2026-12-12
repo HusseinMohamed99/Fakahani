@@ -41,6 +41,15 @@ List<Widget> generalSettingsList(BuildContext context) => [
       context.pushNamed(Routes.myWishlistView);
     },
   ),
+  GeneralSettingsWidget(
+    title: Localizations.localeOf(context).languageCode == 'ar'
+        ? 'اشتراك فاكهة أسبوعي'
+        : 'Weekly fruit subscription',
+    leadingIcon: Assets.images.box,
+    onPressed: () {
+      context.pushNamed(Routes.subscriptionView);
+    },
+  ),
   const LanguageSettingsTile(),
   const ThemeSettingsTile(),
   const PushNotificationsTile(),

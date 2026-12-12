@@ -40,6 +40,13 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // App settings (e.g. subscription discount): public read,
+    // admin-only writes.
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // Reviews: public read; signed-in users create their own; admin moderates.
     match /reviews/{reviewId} {
       allow read: if true;

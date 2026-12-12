@@ -22,4 +22,5 @@ class Routes {
   static const weeklyBasketView = '/weeklyBasketView';
   static const adminView = '/adminView';
   static const dailyDealsView = '/dailyDealsView';
+  static const subscriptionView = '/subscriptionView';
 }
