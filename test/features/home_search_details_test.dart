@@ -9,6 +9,7 @@ import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
 import 'package:fakahani/core/networking/errors/failures.dart';
 import 'package:fakahani/core/repos/products_repo/products_repo.dart';
 import 'package:fakahani/core/theming/theming_manager.dart';
+import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
 import 'package:fakahani/core/widgets/product_grid_skeleton.dart';
 import 'package:fakahani/core/widgets/storefront_product_card.dart';
 import 'package:fakahani/features/checkout/data/model/order_product_model.dart';
@@ -230,6 +231,57 @@ void main() {
       expect(find.text('All · 2'), findsOneWidget);
       await tester.tap(find.text('Berries · 1'));
       expect(selected, 'berries');
+    });
+
+    testWidgets('category tiles never share a photo; All is a collage', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _host(
+          CategoryChipsRow(
+            products: [
+              // Stone-fruit apricot is first overall (the old
+              // bug: "All" borrowed this exact photo).
+              _product(name: 'Apricot').copyWith(
+                categoryId: 'stone',
+                imageURL: 'https://img/apricot.jpg',
+              ),
+              _product(name: 'Orange').copyWith(
+                categoryId: 'citrus',
+                imageURL: 'https://img/apricot.jpg',
+              ),
+              _product(name: 'Lemon').copyWith(
+                categoryId: 'citrus',
+                imageURL: 'https://img/lemon.jpg',
+              ),
+              _product(name: 'Berries').copyWith(
+                categoryId: 'berries',
+                imageURL: 'https://img/berries.jpg',
+              ),
+            ],
+            categories: const [
+              CatalogCategory('stone', 'ذات نواة', 'Stone', 1),
+              CatalogCategory('citrus', 'موالح', 'Citrus', 2),
+              CatalogCategory('berries', 'توت', 'Berries', 3),
+            ],
+            selected: null,
+            onSelected: (_) {},
+          ),
+        ),
+      );
+      await tester.pump();
+      final urls = tester
+          .widgetList<CustomCachedNetworkImageWidget>(
+            find.byType(CustomCachedNetworkImageWidget),
+          )
+          .map((w) => w.imageURL)
+          .toList();
+      // 3 collage cells (distinct category photos) + 3 tiles.
+      expect(urls.length, 6);
+      expect(urls.where((u) => u == 'https://img/apricot.jpg').length, 2);
+      expect(urls.toSet().length, 3);
+      // Citrus skipped the duplicate and used its lemon photo.
+      expect(urls, contains('https://img/lemon.jpg'));
     });
 
     test(

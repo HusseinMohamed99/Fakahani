@@ -232,16 +232,20 @@ class _FakahaniIconPainter extends CustomPainter {
         line(15.5, 15.5, 20.5, 20.5);
         dot(10.5, 10.5, 1.8);
       case FakahaniIconKind.delivery:
-        rrect(3, 7, 11, 9, 1.6);
+        // Inset glyph: nothing touches the canvas edge, and
+        // the wheels sit on the body line (not detached below
+        // it, which read as clipped in the delivery strip).
+        rrect(2.8, 6.2, 10.4, 8.6, 1.6);
         final p = Path()
-          ..moveTo(14, 10)
-          ..lineTo(17.5, 10)
-          ..lineTo(21, 13.5)
-          ..lineTo(21, 16)
-          ..lineTo(14, 16);
+          ..moveTo(13.2, 9.4)
+          ..lineTo(16.6, 9.4)
+          ..lineTo(20.2, 12.8)
+          ..lineTo(20.2, 14.8)
+          ..lineTo(13.2, 14.8);
         canvas.drawPath(p, stroke);
-        canvas.drawCircle(const Offset(7, 18.5), 2, fill);
-        dot(17.5, 18.5, 2);
+        line(2.8, 16.6, 20.2, 16.6);
+        canvas.drawCircle(const Offset(6.6, 16.9), 2, fill);
+        dot(16.8, 16.9, 2);
       case FakahaniIconKind.coupon:
         final p = Path()
           ..moveTo(4, 8)

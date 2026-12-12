@@ -32,15 +32,31 @@ class CategoryChipsRow extends StatelessWidget {
     final colors = context.colors;
     final language = Localizations.localeOf(context).languageCode;
     final counts = <String?, int>{};
-    final photos = <String?, String?>{};
     for (final product in products) {
       counts.update(
         product.categoryId,
         (count) => count + 1,
         ifAbsent: () => 1,
       );
-      photos.putIfAbsent(product.categoryId, () => product.imageURL);
     }
+    // Distinct photo per category: never reuse a photo URL
+    // already shown on an earlier tile (the old first-product
+    // pick made "All" and stone-fruit share the apricot shot).
+    final photos = <String?, String?>{};
+    final usedPhotos = <String>{};
+    for (final category in categories) {
+      for (final product in products) {
+        if (product.categoryId != category.id) continue;
+        final url = product.imageURL ?? '';
+        if (url.isEmpty || usedPhotos.contains(url)) continue;
+        photos[category.id] = url;
+        usedPhotos.add(url);
+        break;
+      }
+    }
+    // "All" gets a 2x2 collage of distinct category photos
+    // instead of borrowing one category's picture.
+    final allCollage = photos.values.whereType<String>().take(4).toList();
     return SizedBox(
       height: 104,
       child: ListView.separated(
@@ -54,9 +70,7 @@ class CategoryChipsRow extends StatelessWidget {
               ? products.length
               : counts[category.id] ?? 0;
           final label = category?.label(language) ?? context.localization.all;
-          final photo = category == null
-              ? (products.isEmpty ? null : products.first.imageURL)
-              : photos[category.id];
+          final photo = category == null ? null : photos[category.id];
           return Semantics(
             button: true,
             selected: isSelected,
@@ -83,7 +97,9 @@ class CategoryChipsRow extends StatelessWidget {
                             : colors.surface,
                       ),
                       child: ClipOval(
-                        child: photo == null || photo.isEmpty
+                        child: category == null && allCollage.isNotEmpty
+                            ? _AllCollage(photos: allCollage)
+                            : photo == null || photo.isEmpty
                             ? ColoredBox(
                                 color: colors.primaryContainer,
                                 child: const Center(
@@ -123,6 +139,51 @@ class CategoryChipsRow extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+/// 2x2 photo collage for the "All" tile: distinct category
+/// photos, so it never duplicates a single category's image.
+class _AllCollage extends StatelessWidget {
+  const _AllCollage({required this.photos});
+
+  final List<String> photos;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget cell(int index) {
+      if (index >= photos.length) {
+        return ColoredBox(color: context.colors.primaryContainer);
+      }
+      return CustomCachedNetworkImageWidget(
+        imageURL: photos[index],
+        width: 29,
+        height: 29,
+        fit: BoxFit.cover,
+        borderRadius: BorderRadius.zero,
+      );
+    }
+
+    return Column(
+      children: [
+        Expanded(
+          child: Row(
+            children: [
+              Expanded(child: cell(0)),
+              Expanded(child: cell(1)),
+            ],
+          ),
+        ),
+        Expanded(
+          child: Row(
+            children: [
+              Expanded(child: cell(2)),
+              Expanded(child: cell(3)),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

@@ -30,6 +30,9 @@ class CustomHomeAppBar extends StatelessWidget {
             children: [
               Text(
                 context.localization.good_morning,
+                maxLines: 1,
+                softWrap: false,
+                overflow: TextOverflow.ellipsis,
                 style: context.textStyles.bodyMedium.copyWith(
                   color: colors.onSurfaceVariant,
                 ),
