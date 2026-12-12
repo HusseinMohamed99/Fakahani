@@ -456,22 +456,29 @@ class _ProductsDetailsViewBodyState extends State<ProductsDetailsViewBody> {
 
   Widget _infoTiles(BuildContext context) {
     final localization = context.localization;
+    // Only meaningful stored values are shown: seeded
+    // products without weight/calories/shelf-life data
+    // (0, or the legacy 1-gram default) hide those tiles
+    // instead of displaying nonsense next to kg pricing.
     final tiles = <(IconData, String, String)>[
-      (
-        Icons.scale_outlined,
-        '${product.uintAmount} ${localization.grams}',
-        localization.weight,
-      ),
-      (
-        Icons.local_fire_department_outlined,
-        '${product.numberOfCalories}',
-        localization.calories,
-      ),
-      (
-        Icons.schedule_outlined,
-        '${product.expiryMonth} ${localization.months}',
-        localization.expiry,
-      ),
+      if (product.uintAmount > 1)
+        (
+          Icons.scale_outlined,
+          '${product.uintAmount} ${localization.grams}',
+          localization.weight,
+        ),
+      if (product.numberOfCalories > 0)
+        (
+          Icons.local_fire_department_outlined,
+          '${product.numberOfCalories}',
+          localization.calories,
+        ),
+      if (product.expiryMonth > 0)
+        (
+          Icons.schedule_outlined,
+          '${product.expiryMonth} ${localization.months}',
+          localization.expiry,
+        ),
       (
         Icons.eco_outlined,
         product.isOrganic ? localization.organic : localization.not_organic,

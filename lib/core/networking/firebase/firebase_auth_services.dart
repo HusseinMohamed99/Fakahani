@@ -325,6 +325,29 @@ class FirebaseAuthServices {
   /// The signed-in uid, or null when signed out.
   String? get currentUserId => _firebaseAuth.currentUser?.uid;
 
+  String? get currentUserEmail => _firebaseAuth.currentUser?.email;
+
+  /// Firebase requires a recent sign-in for account
+  /// deletion. True when the last sign-in is older than
+  /// five minutes (or unknown), so callers can ask for
+  /// the password BEFORE deleting any Firestore data.
+  bool get authNeedsRecentLogin {
+    final last = _firebaseAuth.currentUser?.metadata.lastSignInTime;
+    if (last == null) return true;
+    return DateTime.now().difference(last) > const Duration(minutes: 5);
+  }
+
+  Future<void> reauthenticateWithPassword(String password) async {
+    final user = _firebaseAuth.currentUser;
+    final email = user?.email;
+    if (user == null || email == null) {
+      throw StateError('no-signed-in-user');
+    }
+    await user.reauthenticateWithCredential(
+      EmailAuthProvider.credential(email: email, password: password),
+    );
+  }
+
   Future deleteUserAccount() async {
     final user = _firebaseAuth.currentUser;
     if (user == null) {

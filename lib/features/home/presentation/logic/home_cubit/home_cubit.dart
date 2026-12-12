@@ -6,6 +6,11 @@ import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/networking/firebase/firebase_auth_services.dart';
 import 'package:fakahani/features/home/presentation/logic/home_cubit/home_state.dart';
 
+/// Outcome of an account-deletion attempt. [needsPassword]
+/// means NOTHING was deleted yet: Firebase needs a recent
+/// sign-in, so the UI asks for the password and retries.
+enum DeleteAccountResult { success, needsPassword, failed }
+
 class HomeCubit extends Cubit<HomeState> {
   HomeCubit(this.firebaseAuthServices, {DatabaseServices? databaseServices})
     : _databaseServices = databaseServices,
@@ -23,25 +28,26 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  /// Deletes the signed-in account AND its Firestore data.
-  /// Order matters: the user document + subcollections
-  /// (favorites/addresses/notifications) are deleted first,
-  /// while the owner is still signed in and the rules allow
-  /// it; only then is the Auth account deleted. If the
-  /// Firestore cleanup fails, nothing is deleted and the UI
-  /// reports failure honestly. If Auth then requires a
-  /// recent sign-in, the user signs in again and retries —
-  /// the cleanup is idempotent. Guarded: with no signed-in
-  /// user it fails cleanly instead of crashing. On success
-  /// the cached user data/token are cleared; the caller
-  /// navigates to login.
-  Future<bool> deleteAccount() async {
+  /// Deletes the signed-in account AND its Firestore data,
+  /// never leaving an Auth account without its profile
+  /// (ACCOUNT-01): if Firebase would demand a recent
+  /// sign-in, nothing is deleted and [needsPassword] is
+  /// returned so the UI can collect the password first.
+  /// With a password, reauthentication happens BEFORE any
+  /// deletion; only then Firestore data, then Auth.
+  Future<DeleteAccountResult> deleteAccount({String? password}) async {
     if (!firebaseAuthServices.isLoggedIn()) {
       if (!isClosed) emit(DeleteAccountError());
-      return false;
+      return DeleteAccountResult.failed;
+    }
+    if (password == null && firebaseAuthServices.authNeedsRecentLogin) {
+      return DeleteAccountResult.needsPassword;
     }
     if (!isClosed) emit(HomeLoading());
     try {
+      if (password != null) {
+        await firebaseAuthServices.reauthenticateWithPassword(password);
+      }
       final userId = firebaseAuthServices.currentUserId ?? tryGetUserId();
       final db = _databaseServices;
       if (userId != null &&
@@ -55,10 +61,10 @@ class HomeCubit extends Cubit<HomeState> {
       await CachingHelper.removeData(SharedPrefKeys.userData);
       await CachingHelper.clearSecuredData(SharedPrefKeys.userToken);
       if (!isClosed) emit(DeleteAccountSuccess());
-      return true;
+      return DeleteAccountResult.success;
     } catch (e) {
       if (!isClosed) emit(DeleteAccountError());
-      return false;
+      return DeleteAccountResult.failed;
     }
   }
 }

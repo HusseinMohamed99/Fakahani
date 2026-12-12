@@ -261,6 +261,9 @@ class _SharedCartSectionState extends State<SharedCartSection> {
                 ),
                 Gaps.w12,
                 OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(88, 48),
+                  ),
                   onPressed: _busy ? null : _join,
                   child: Text(_isArabic ? 'ادخل' : 'Join'),
                 ),

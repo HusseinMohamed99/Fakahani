@@ -65,7 +65,7 @@ abstract final class ThemingManager {
         style: ElevatedButton.styleFrom(
           backgroundColor: colors.primary,
           foregroundColor: colors.onPrimary,
-          minimumSize: const Size.fromHeight(54),
+          minimumSize: const Size(0, 54),
           shape: buttonShape,
           textStyle: textStyles.labelLarge.copyWith(fontSize: 16),
         ),
@@ -73,9 +73,18 @@ abstract final class ThemingManager {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: colors.primary,
-          minimumSize: const Size.fromHeight(54),
+          minimumSize: const Size(0, 54),
           shape: buttonShape,
           side: BorderSide(color: colors.primary),
+          textStyle: textStyles.labelLarge.copyWith(fontSize: 16),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: colors.primary,
+          foregroundColor: colors.onPrimary,
+          minimumSize: const Size(0, 54),
+          shape: buttonShape,
           textStyle: textStyles.labelLarge.copyWith(fontSize: 16),
         ),
       ),
