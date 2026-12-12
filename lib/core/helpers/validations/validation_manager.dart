@@ -196,11 +196,16 @@ class ValidationManager {
     return validCharactersRegex.hasMatch(input);
   }
 
-  // Helper method to check if a phone number is a valid Egyptian mobile number
-  static bool _isValidEgyptianPhoneNumber(String phone) {
-    final RegExp regex = RegExp(r'^(010|011|012|015|016|017)[0-9]{8}$');
-    return regex.hasMatch(phone);
+  /// True only for an Egyptian mobile: exactly 11 digits
+  /// starting 010, 011, 012 or 015. Internal spaces are
+  /// ignored; anything else (e.g. 00000000000) is rejected.
+  static bool isValidEgyptianMobile(String phone) {
+    final String digits = phone.replaceAll(' ', '');
+    return RegExp(r'^(010|011|012|015)[0-9]{8}$').hasMatch(digits);
   }
+
+  static bool _isValidEgyptianPhoneNumber(String phone) =>
+      isValidEgyptianMobile(phone);
 
   // Helper method to check if a password is valid
   static bool _isPasswordValid(String password) {

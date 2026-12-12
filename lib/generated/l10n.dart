@@ -572,10 +572,10 @@ class S {
     );
   }
 
-  /// `Please enter a valid Egyptian mobile number.`
+  /// `Enter a valid Egyptian mobile number: 11 digits starting with 010, 011, 012 or 015.`
   String get phone_invalid_format {
     return Intl.message(
-      'Please enter a valid Egyptian mobile number.',
+      'Enter a valid Egyptian mobile number: 11 digits starting with 010, 011, 012 or 015.',
       name: 'phone_invalid_format',
       desc: '',
       args: [],

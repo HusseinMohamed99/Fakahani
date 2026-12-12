@@ -118,7 +118,7 @@
   "@phone_valid": {},
   "phone_already_exists": "رقم الهاتف موجود بالفعل",
   "@phone_already_exists": {},
-  "phone_invalid_format": "الرجاء إدخال رقم هاتف مصرى صالح",
+  "phone_invalid_format": "اكتب رقم موبايل مصري صحيح من 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015",
   "@phone_invalid_format": {},
   "otp_empty": "لا يمكن ترك رمز التحقق فارغًا",
   "@otp_empty": {},

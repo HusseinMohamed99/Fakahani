@@ -3,6 +3,7 @@ import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/features/checkout/data/checkout_sync_store.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
+import 'package:fakahani/core/helpers/validations/validation_manager.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
@@ -353,7 +354,8 @@ class _SavedAddressFormViewState extends State<SavedAddressFormView> {
                 labelText: localization.phone_number,
                 keyboardType: TextInputType.phone,
                 textInputAction: TextInputAction.next,
-                validator: required,
+                validator: (value) =>
+                    ValidationManager.phoneValidator(context, value),
               ),
               Gaps.h12,
               AppTextField(

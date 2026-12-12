@@ -252,7 +252,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "لا يمكن ترك رقم الهاتف فارغًا",
     ),
     "phone_invalid_format": MessageLookupByLibrary.simpleMessage(
-      "الرجاء إدخال رقم هاتف مصرى صالح",
+      "اكتب رقم موبايل مصري صحيح من 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015",
     ),
     "phone_number": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
     "phone_valid": MessageLookupByLibrary.simpleMessage(
