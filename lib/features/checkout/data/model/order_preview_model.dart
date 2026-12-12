@@ -21,6 +21,12 @@ class OrderPreviewModel extends OrderPreviewEntity {
     super.isGift,
     super.giftRecipientName,
     super.giftMessage,
+    super.giftWrapping,
+    super.giftWrappingFee,
+    super.deliveryZoneId,
+    super.deliveryZoneNameAr,
+    super.deliveryZoneNameEn,
+    super.deliveryZoneFee,
   });
 
   factory OrderPreviewModel.fromJson(Map<String, dynamic> json) {
@@ -56,6 +62,12 @@ class OrderPreviewModel extends OrderPreviewEntity {
       isGift: json['isGift'] == true,
       giftRecipientName: json['giftRecipientName']?.toString(),
       giftMessage: json['giftMessage']?.toString(),
+      giftWrapping: json['giftWrapping'] == true,
+      giftWrappingFee: (json['giftWrappingFee'] as num?)?.toDouble() ?? 0,
+      deliveryZoneId: json['deliveryZoneId']?.toString(),
+      deliveryZoneNameAr: json['deliveryZoneNameAr']?.toString(),
+      deliveryZoneNameEn: json['deliveryZoneNameEn']?.toString(),
+      deliveryZoneFee: (json['deliveryZoneFee'] as num?)?.toDouble(),
     );
   }
 
@@ -78,6 +90,12 @@ class OrderPreviewModel extends OrderPreviewEntity {
       'isGift': isGift,
       if (giftRecipientName != null) 'giftRecipientName': giftRecipientName,
       if (giftMessage != null) 'giftMessage': giftMessage,
+      'giftWrapping': giftWrapping,
+      if (giftWrappingFee > 0) 'giftWrappingFee': giftWrappingFee,
+      if (deliveryZoneId != null) 'deliveryZoneId': deliveryZoneId,
+      if (deliveryZoneNameAr != null) 'deliveryZoneNameAr': deliveryZoneNameAr,
+      if (deliveryZoneNameEn != null) 'deliveryZoneNameEn': deliveryZoneNameEn,
+      if (deliveryZoneFee != null) 'deliveryZoneFee': deliveryZoneFee,
     };
   }
 }

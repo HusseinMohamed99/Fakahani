@@ -1,5 +1,6 @@
 import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
 import 'package:fakahani/features/checkout/domain/entities/delivery_slot.dart';
+import 'package:fakahani/features/checkout/domain/entities/delivery_zone.dart';
 import 'package:fakahani/features/checkout/domain/entities/shipping_address_entity.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 import 'package:fakahani/features/loyalty/domain/loyalty_tier.dart';
@@ -40,6 +41,21 @@ class OrderEntity {
   String? giftRecipientName;
   String? giftMessage;
 
+  /// Gift wrapping (Stage 4): on by default inside gift
+  /// mode, can be switched off. The fee rate comes from the
+  /// admin-stored `settings/store.giftWrappingFee` (honest
+  /// default 0 = free wrapping) and is loaded at checkout.
+  bool giftWrapping = true;
+  double giftWrappingFeeRate = 0;
+
+  /// Chosen delivery zone (Stage 4); null keeps the standard
+  /// delivery rule exactly.
+  DeliveryZone? deliveryZone;
+
+  /// Wrapping fee actually charged on this order.
+  double get giftWrappingFee =>
+      isGift && giftWrapping ? giftWrappingFeeRate : 0;
+
   double get subtotal => cartEntity.subtotal;
 
   PriceBreakdown get breakdown => PriceBreakdown.compute(
@@ -47,6 +63,8 @@ class OrderEntity {
     couponDiscount: couponDiscount,
     loyaltyDiscount: LoyaltyRules.discountFor(pointsRedeemed),
     freeDeliveryThreshold: loyaltyTier.freeDeliveryThreshold,
+    zone: deliveryZone,
+    giftWrappingFee: giftWrappingFee,
   );
 
   /// Points this order earns, on the subtotal left after
@@ -56,8 +74,9 @@ class OrderEntity {
     multiplier: loyaltyTier.earnMultiplier,
   );
 
-  /// Cash on delivery is the only payment method. Delivery is
-  /// free at subtotal >= 1500 EGP unless a coupon is used.
+  /// Cash on delivery is the only payment method. Without a
+  /// zone, delivery is free at subtotal >= 1500 EGP unless a
+  /// coupon is used; a chosen zone's own values govern.
   double calculateShippingCost() {
     return breakdown.deliveryFee;
   }
@@ -67,7 +86,7 @@ class OrderEntity {
   }
 
   /// max(subtotal - coupon - loyalty, 0) + delivery fee
-  /// (60, or 0 at subtotal >= 1500 without a coupon).
+  /// + gift-wrapping fee.
   double calculateTotalPriceAfterDiscountAndShipping() {
     return breakdown.total;
   }

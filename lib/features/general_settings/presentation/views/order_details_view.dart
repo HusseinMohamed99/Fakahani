@@ -190,9 +190,23 @@ class _OrderDetailsBody extends StatelessWidget {
                   value: '-${_money(context, order.pointsRedeemed.toDouble())}',
                 ),
               _BreakdownRow(
-                label: localization.delivery_fee,
+                label:
+                    order.deliveryZoneNameFor(
+                          isArabic: isArabicLocale(context),
+                        ) ==
+                        null
+                    ? localization.delivery_fee
+                    : '${localization.delivery_fee} '
+                          '(${order.deliveryZoneNameFor(isArabic: isArabicLocale(context))})',
                 value: _money(context, order.deliveryFee),
               ),
+              if (order.giftWrapping || order.giftWrappingFee > 0)
+                _BreakdownRow(
+                  label: isArabicLocale(context)
+                      ? 'تغليف الهدايا'
+                      : 'Gift wrapping',
+                  value: _money(context, order.giftWrappingFee),
+                ),
               _BreakdownRow(
                 label: localization.total,
                 value: _money(context, order.totalPrice),
@@ -262,6 +276,29 @@ class _OrderDetailsBody extends StatelessWidget {
                   ),
                 ],
               ),
+              if (order.deliveryZoneNameFor(
+                    isArabic: isArabicLocale(context),
+                  ) !=
+                  null) ...[
+                Gaps.h8,
+                Row(
+                  children: [
+                    Icon(
+                      Icons.local_shipping_outlined,
+                      size: 18,
+                      color: colors.primary,
+                    ),
+                    Gaps.w8,
+                    Expanded(
+                      child: Text(
+                        '${isArabicLocale(context) ? 'منطقة التوصيل' : 'Delivery zone'}: '
+                        '${order.deliveryZoneNameFor(isArabic: isArabicLocale(context))}',
+                        style: context.textStyles.bodyLarge,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
               if (order.addressNote != null &&
                   order.addressNote!.trim().isNotEmpty) ...[
                 Gaps.h8,
@@ -299,6 +336,14 @@ class _OrderDetailsBody extends StatelessWidget {
                       style: context.textStyles.bodyMedium.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
+                    ),
+                  ],
+                  if (order.giftWrapping) ...[
+                    Gaps.h4,
+                    Text(
+                      '${isArabicLocale(context) ? 'تغليف الهدايا' : 'Gift wrapping'}: '
+                      '${_money(context, order.giftWrappingFee)}',
+                      style: context.textStyles.bodyMedium,
                     ),
                   ],
                 ],

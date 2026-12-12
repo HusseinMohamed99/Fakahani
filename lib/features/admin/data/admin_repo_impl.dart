@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/entities/promo_banner.dart';
 import 'package:fakahani/core/helpers/constants/firebase_endpoints.dart';
 import 'package:fakahani/core/models/product_model.dart';
 import 'package:fakahani/core/networking/errors/failures.dart';
@@ -9,9 +10,11 @@ import 'package:fakahani/features/admin/domain/admin_repo.dart';
 import 'package:fakahani/features/admin/domain/seed_categories.dart';
 import 'package:fakahani/features/checkout/data/model/order_preview_model.dart';
 import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
+import 'package:fakahani/features/checkout/domain/entities/delivery_zone.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_status.dart';
 import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
+import 'package:fakahani/features/storefront/data/storefront_store.dart';
 
 class AdminRepoImpl implements AdminRepo {
   AdminRepoImpl(this.databaseServices);
@@ -353,6 +356,154 @@ class AdminRepoImpl implements AdminRepo {
         path: FirebaseEndpoints.baskets,
         documentID: id,
       );
+      return right(null);
+    } catch (e) {
+      return left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<PromoBanner>>> getBanners() async {
+    try {
+      // No isActive filter: admin rules allow reading every
+      // banner, including inactive ones to re-activate.
+      final dynamic data = await databaseServices.getData(
+        path: FirebaseEndpoints.banners,
+        query: <String, dynamic>{},
+      );
+      if (data is! List) return right(const <PromoBanner>[]);
+      return right(
+        sortedBanners(
+          data
+              .whereType<Map<dynamic, dynamic>>()
+              .map(
+                (doc) => PromoBanner.fromJson(Map<String, dynamic>.from(doc)),
+              )
+              .where((banner) => banner.id.isNotEmpty)
+              .toList(),
+        ),
+      );
+    } catch (e) {
+      return left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> saveBanner(PromoBanner banner) async {
+    try {
+      await databaseServices.addData(
+        path: FirebaseEndpoints.banners,
+        documentID: banner.id,
+        data: banner.toJson(),
+      );
+      return right(null);
+    } catch (e) {
+      return left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> deleteBanner(String id) async {
+    try {
+      await databaseServices.deleteData(
+        path: FirebaseEndpoints.banners,
+        documentID: id,
+      );
+      return right(null);
+    } catch (e) {
+      return left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<DeliveryZone>>> getZones() async {
+    try {
+      final dynamic data = await databaseServices.getData(
+        path: FirebaseEndpoints.deliveryZones,
+        query: <String, dynamic>{},
+      );
+      if (data is! List) return right(const <DeliveryZone>[]);
+      return right(
+        sortedZones(
+          data
+              .whereType<Map<dynamic, dynamic>>()
+              .map(
+                (doc) => DeliveryZone.fromJson(Map<String, dynamic>.from(doc)),
+              )
+              .where((zone) => zone.id.isNotEmpty)
+              .toList(),
+        ),
+      );
+    } catch (e) {
+      return left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> saveZone(DeliveryZone zone) async {
+    try {
+      await databaseServices.addData(
+        path: FirebaseEndpoints.deliveryZones,
+        documentID: zone.id,
+        data: zone.toJson(),
+      );
+      return right(null);
+    } catch (e) {
+      return left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> deleteZone(String id) async {
+    try {
+      await databaseServices.deleteData(
+        path: FirebaseEndpoints.deliveryZones,
+        documentID: id,
+      );
+      return right(null);
+    } catch (e) {
+      return left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, double>> getGiftWrappingFee() async {
+    try {
+      final dynamic data = await databaseServices.getData(
+        path: FirebaseEndpoints.settings,
+        documentID: 'store',
+      );
+      return right(parseGiftWrappingFee(data));
+    } catch (e) {
+      return left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> saveGiftWrappingFee(double fee) async {
+    final double value = fee < 0 ? 0 : fee;
+    try {
+      // Update first so other settings/store fields survive;
+      // create the document when it does not exist yet.
+      try {
+        await databaseServices.updateData(
+          path: FirebaseEndpoints.settings,
+          documentID: 'store',
+          data: <String, dynamic>{
+            'giftWrappingFee': value,
+            'updatedAt': DateTime.now().toIso8601String(),
+          },
+        );
+      } catch (_) {
+        await databaseServices.addData(
+          path: FirebaseEndpoints.settings,
+          documentID: 'store',
+          data: <String, dynamic>{
+            'giftWrappingFee': value,
+            'updatedAt': DateTime.now().toIso8601String(),
+          },
+        );
+      }
       return right(null);
     } catch (e) {
       return left(ServerFailure(e.toString()));

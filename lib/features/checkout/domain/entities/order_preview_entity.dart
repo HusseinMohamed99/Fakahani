@@ -26,6 +26,12 @@ class OrderPreviewEntity {
     this.isGift = false,
     this.giftRecipientName,
     this.giftMessage,
+    this.giftWrapping = false,
+    this.giftWrappingFee = 0,
+    this.deliveryZoneId,
+    this.deliveryZoneNameAr,
+    this.deliveryZoneNameEn,
+    this.deliveryZoneFee,
   });
 
   final String orderId;
@@ -59,6 +65,21 @@ class OrderPreviewEntity {
   final String? giftRecipientName;
   final String? giftMessage;
 
+  /// Stage 4 additive fields; absent on older orders.
+  final bool giftWrapping;
+  final double giftWrappingFee;
+  final String? deliveryZoneId;
+  final String? deliveryZoneNameAr;
+  final String? deliveryZoneNameEn;
+  final double? deliveryZoneFee;
+
+  String? deliveryZoneNameFor({required bool isArabic}) {
+    final primary = isArabic ? deliveryZoneNameAr : deliveryZoneNameEn;
+    if (primary != null && primary.isNotEmpty) return primary;
+    final fallback = isArabic ? deliveryZoneNameEn : deliveryZoneNameAr;
+    return (fallback == null || fallback.isEmpty) ? null : fallback;
+  }
+
   OrderStatus get orderStatus => OrderStatus.parse(status);
 
   bool get canCancel => orderStatus.canCancel;
@@ -72,12 +93,15 @@ class OrderPreviewEntity {
     (sum, product) => sum + product.price * product.quantity,
   );
 
-  /// The delivery fee inside [totalPrice]. New orders always
-  /// carry the fixed 60 fee; deriving it keeps the breakdown
-  /// summing to the stored total even for older orders.
+  /// The delivery fee inside [totalPrice]: the stored zone
+  /// fee when the order chose a zone, otherwise derived so
+  /// the breakdown sums to the stored total even for older
+  /// orders (gift-wrapping fee excluded from the derivation).
   double get deliveryFee {
+    final stored = deliveryZoneFee;
+    if (stored != null) return stored;
     final payable = subtotal - couponDiscount - pointsRedeemed;
-    final derived = totalPrice - (payable > 0 ? payable : 0);
+    final derived = totalPrice - (payable > 0 ? payable : 0) - giftWrappingFee;
     return derived >= 0 ? derived : CartEntity.deliveryFee;
   }
 
@@ -105,6 +129,12 @@ class OrderPreviewEntity {
       isGift: isGift,
       giftRecipientName: giftRecipientName,
       giftMessage: giftMessage,
+      giftWrapping: giftWrapping,
+      giftWrappingFee: giftWrappingFee,
+      deliveryZoneId: deliveryZoneId,
+      deliveryZoneNameAr: deliveryZoneNameAr,
+      deliveryZoneNameEn: deliveryZoneNameEn,
+      deliveryZoneFee: deliveryZoneFee,
     );
   }
 }

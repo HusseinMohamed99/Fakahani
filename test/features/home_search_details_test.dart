@@ -2,6 +2,7 @@ import 'package:fakahani/core/entities/catalog_category.dart';
 import 'package:fakahani/core/models/product_model.dart';
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/entities/promo_banner.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
 import 'package:fakahani/core/logic/product_filter/product_filter.dart';
 import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
@@ -133,6 +134,11 @@ class _FakeProductsRepo implements ProductsRepo {
 
   @override
   Future<Either<Failure, List<WeeklyBasket>>> getWeeklyBaskets() async {
+    return const Right([]);
+  }
+
+  @override
+  Future<Either<Failure, List<PromoBanner>>> getBanners() async {
     return const Right([]);
   }
 }

@@ -40,10 +40,27 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // App settings (e.g. subscription discount): public read,
-    // admin-only writes.
+    // App settings (subscription discount, gift-wrapping fee
+    // in settings/store): public read, admin-only writes.
     match /settings/{settingId} {
       allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Promo banners (Stage 4): the public may read ACTIVE
+    // banners only (the app queries isActive == true; rules
+    // are not filters). Admin reads/writes everything.
+    match /banners/{bannerId} {
+      allow read: if isAdmin()
+        || resource.data.get('isActive', true) == true;
+      allow write: if isAdmin();
+    }
+
+    // Delivery zones (Stage 4): same shape as banners —
+    // public read of active zones only, admin writes.
+    match /delivery_zones/{zoneId} {
+      allow read: if isAdmin()
+        || resource.data.get('isActive', true) == true;
       allow write: if isAdmin();
     }
 
@@ -90,7 +107,24 @@ service cloud.firestore {
           && request.resource.data.get('claimed', true) == false;
       }
 
-      match /{document=**} {
+      // Back-in-stock alerts (Stage 4): owner only — not
+      // even admin. The explicit subcollection matches below
+      // replace the old recursive wildcard so this stays true
+      // (Firestore grants access if ANY match allows it).
+      match /stock_alerts/{productCode} {
+        allow read, write: if isOwner(uid);
+      }
+
+      match /favorites/{document=**} {
+        allow read, write: if isOwner(uid) || isAdmin();
+      }
+      match /addresses/{document=**} {
+        allow read, write: if isOwner(uid) || isAdmin();
+      }
+      match /notifications/{document=**} {
+        allow read, write: if isOwner(uid) || isAdmin();
+      }
+      match /coupons/{document=**} {
         allow read, write: if isOwner(uid) || isAdmin();
       }
     }

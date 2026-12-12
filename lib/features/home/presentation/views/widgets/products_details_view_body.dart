@@ -1,4 +1,9 @@
+import 'dart:async';
+
+import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
+import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/entities/product_options.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
@@ -16,6 +21,7 @@ import 'package:fakahani/core/widgets/app_section_header.dart';
 import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
 import 'package:fakahani/core/widgets/product_labels.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
+import 'package:fakahani/features/notifications/data/stock_alert_store.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_state.dart';
 import 'package:fakahani/core/widgets/scrollable_choice_row.dart';
 import 'package:flutter/material.dart';
@@ -38,6 +44,19 @@ class ProductsDetailsViewBody extends StatefulWidget {
 class _ProductsDetailsViewBodyState extends State<ProductsDetailsViewBody> {
   int _quantity = 1;
   late bool _isFavorite;
+
+  /// Back-in-stock alert state (Stage 4): null while the
+  /// stored alert is still being read.
+  bool? _stockAlertSet;
+  bool _stockAlertBusy = false;
+
+  StockAlertStore get _stockAlertStore => getIt.isRegistered<StockAlertStore>()
+      ? getIt<StockAlertStore>()
+      : StockAlertStore(
+          getIt.isRegistered<DatabaseServices>()
+              ? getIt<DatabaseServices>()
+              : null,
+        );
   RipenessChoice _ripeness = RipenessChoice.readyToEat;
   ProductUnit? _unit;
 
@@ -57,6 +76,44 @@ class _ProductsDetailsViewBodyState extends State<ProductsDetailsViewBody> {
   void initState() {
     super.initState();
     _isFavorite = product.isFavorite;
+    if (_isOutOfStock) unawaited(_loadStockAlert());
+  }
+
+  Future<void> _loadStockAlert() async {
+    final set = await _stockAlertStore.hasAlert(product.code);
+    if (mounted) setState(() => _stockAlertSet = set);
+  }
+
+  Future<void> _toggleStockAlert() async {
+    if (_stockAlertBusy) return;
+    final isArabic = isArabicLocale(context);
+    setState(() => _stockAlertBusy = true);
+    try {
+      if (_stockAlertSet == true) {
+        await _stockAlertStore.remove(product.code);
+        if (!mounted) return;
+        setState(() => _stockAlertSet = false);
+        context.showSnackBar(
+          isArabic ? 'اتلغى تنبيه التوفر' : 'Back-in-stock alert cancelled',
+        );
+      } else {
+        final result = await _stockAlertStore.add(product);
+        if (!mounted) return;
+        setState(() => _stockAlertSet = true);
+        context.showSuccessSnackBar(
+          result == StockAlertSaveResult.savedToAccount
+              ? (isArabic
+                    ? 'تمام، هنبلغك أول ما يرجع متوفر'
+                    : "Done — we'll tell you as soon as it's back")
+              : (isArabic
+                    ? 'اتحفظ التنبيه على جهازك، وهنبلغك هنا أول ما يرجع متوفر'
+                    : 'Alert saved on this device — we will tell '
+                          'you here as soon as it is back'),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _stockAlertBusy = false);
+    }
   }
 
   void _toggleFavorite() {
@@ -525,29 +582,42 @@ class _ProductsDetailsViewBodyState extends State<ProductsDetailsViewBody> {
       ),
       child: SafeArea(
         top: false,
-        child: Row(
-          children: [
-            _QuantityCounter(
-              quantity: _quantity,
-              onDecrement: _quantity > 1
-                  ? () => setState(() => _quantity--)
-                  : null,
-              onIncrement: _quantity < _maxQuantity
-                  ? () => setState(() => _quantity++)
-                  : null,
-            ),
-            Gaps.w12,
-            Expanded(
-              child: AppButton.primary(
-                label: _isOutOfStock
-                    ? localization.out_of_stock
-                    : '${localization.add_to_cart} · '
+        child: _isOutOfStock
+            ? AppButton.primary(
+                key: const ValueKey('notify-me-button'),
+                label: _stockAlertSet == true
+                    ? (isArabicLocale(context)
+                          ? 'هنبلغك لما يرجع — دوس للإلغاء'
+                          : "We'll notify you — tap to cancel")
+                    : (isArabicLocale(context)
+                          ? 'بلغني لما يرجع متوفر'
+                          : 'Notify me when back in stock'),
+                icon: _stockAlertSet == true
+                    ? Icons.notifications_active_outlined
+                    : Icons.notifications_outlined,
+                isLoading: _stockAlertBusy || _stockAlertSet == null,
+                onPressed: _toggleStockAlert,
+              )
+            : Row(
+                children: [
+                  _QuantityCounter(
+                    quantity: _quantity,
+                    onDecrement: _quantity > 1
+                        ? () => setState(() => _quantity--)
+                        : null,
+                    onIncrement: _quantity < _maxQuantity
+                        ? () => setState(() => _quantity++)
+                        : null,
+                  ),
+                  Gaps.w12,
+                  Expanded(
+                    child: AppButton.primary(
+                      label:
+                          '${localization.add_to_cart} · '
                           '${formatPriceValue(total)} '
                           '${localization.egp}',
-                icon: Icons.shopping_cart_outlined,
-                onPressed: _isOutOfStock
-                    ? null
-                    : () {
+                      icon: Icons.shopping_cart_outlined,
+                      onPressed: () {
                         context.read<CartCubit>().addProductWithQuantity(
                           product,
                           _quantity,
@@ -556,10 +626,10 @@ class _ProductsDetailsViewBodyState extends State<ProductsDetailsViewBody> {
                           unitPrice: _selectedUnitPrice,
                         );
                       },
+                    ),
+                  ),
+                ],
               ),
-            ),
-          ],
-        ),
       ),
     );
   }

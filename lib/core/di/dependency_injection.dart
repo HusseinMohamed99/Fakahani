@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:fakahani/core/helpers/functions/get_user.dart';
 import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
 import 'package:fakahani/core/notifications/push_notification_service.dart';
@@ -20,6 +22,8 @@ import 'package:fakahani/features/home/data/repos/cart_repo_impl.dart';
 import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/notifications/data/notifications_read_store.dart';
+import 'package:fakahani/features/notifications/data/stock_alert_store.dart';
+import 'package:fakahani/features/storefront/data/storefront_store.dart';
 import 'package:fakahani/features/notifications/presentation/logic/notifications_cubit.dart';
 import 'package:fakahani/features/profile/data/repos/profile_repo_impl.dart';
 import 'package:fakahani/features/profile/domain/repos/profile_repo.dart';
@@ -64,7 +68,34 @@ Future<void> setupGetIt() async {
 
   /// Cubits
   getIt.registerFactory(() => CartCubit(getIt<CartRepo>()));
-  getIt.registerFactory(() => ProductsCubit(getIt<ProductsRepo>()));
+
+  /// Stage 4 storefront data (banners/zones/gift fee) and
+  /// back-in-stock alerts. The catalogue-load hook fires
+  /// stock alerts and refreshes the notifications center.
+  getIt.registerLazySingleton<StorefrontStore>(
+    () => StorefrontStore(getIt<DatabaseServices>()),
+  );
+  getIt.registerLazySingleton<StockAlertStore>(
+    () => StockAlertStore(getIt<DatabaseServices>()),
+  );
+  getIt.registerLazySingleton<StockAlertService>(
+    () => StockAlertService(
+      getIt<StockAlertStore>(),
+      databaseServices: getIt<DatabaseServices>(),
+      onNotificationsChanged: () {
+        if (getIt.isRegistered<NotificationsCubit>()) {
+          unawaited(getIt<NotificationsCubit>().refreshStockNotifications());
+        }
+      },
+    ),
+  );
+  getIt.registerFactory(
+    () => ProductsCubit(
+      getIt<ProductsRepo>(),
+      onCatalogLoaded: (catalog) =>
+          getIt<StockAlertService>().checkCatalog(catalog),
+    ),
+  );
 
   getIt.registerFactory(() => OrderCubit(getIt()));
 
@@ -75,6 +106,7 @@ Future<void> setupGetIt() async {
       getIt<OrdersRepo>(),
       const CachingNotificationsReadStore(),
       databaseServices: getIt<DatabaseServices>(),
+      stockAlertStore: getIt<StockAlertStore>(),
     ),
   );
   getIt.registerLazySingleton<PushNotificationService>(

@@ -18,7 +18,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Real notifications center: one entry per order reflecting
-/// its current status, unread state persisted on-device, and a
+/// its current status, back-in-stock entries for alerts the
+/// customer set, unread state persisted on-device, and a
 /// first-visit push opt-in prompt. No offers feed exists in
 /// the backend yet, so no offer notifications are invented.
 class NotificationsViewBody extends StatefulWidget {
@@ -138,10 +139,14 @@ class _NotificationsViewBodyState extends State<NotificationsViewBody> {
                                 item.id,
                               ),
                             );
-                            context.pushNamed(
-                              Routes.orderDetailsView,
-                              arguments: item.order,
-                            );
+                            // Stock-back entries have no order to
+                            // open; tapping only marks them read.
+                            if (!item.isStockBack && item.order != null) {
+                              context.pushNamed(
+                                Routes.orderDetailsView,
+                                arguments: item.order,
+                              );
+                            }
                           },
                         );
                       },

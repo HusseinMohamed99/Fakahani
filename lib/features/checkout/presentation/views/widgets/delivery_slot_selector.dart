@@ -15,10 +15,15 @@ class DeliverySlotSelector extends StatelessWidget {
     required this.selected,
     required this.onSelected,
     this.now,
+    this.allowedSlotIds = const <String>[],
   });
 
   final DeliverySlot selected;
   final ValueChanged<DeliverySlot> onSelected;
+
+  /// Stage 4 delivery-zone constraint: when non-empty, only
+  /// these slot ids are offered. Empty = every slot.
+  final List<String> allowedSlotIds;
 
   /// Injectable clock for tests.
   final DateTime? now;
@@ -26,13 +31,31 @@ class DeliverySlotSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localization = context.localization;
-    final available = DeliverySlots.availableAt(now ?? DateTime.now());
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final allAvailable = DeliverySlots.availableAt(now ?? DateTime.now());
+    final available = allowedSlotIds.isEmpty
+        ? allAvailable
+        : allAvailable
+              .where((slot) => allowedSlotIds.contains(slot.id))
+              .toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppSectionHeader(title: localization.delivery_time),
         Gaps.h12,
-        _chips(context, available),
+        if (available.isEmpty)
+          Text(
+            isArabic
+                ? 'مفيش مواعيد توصيل متاحة لمنطقتك دلوقتي، جرّب منطقة تانية أو التوصيل العادي.'
+                : 'No delivery times are available for your zone '
+                      'right now. Try another zone or standard delivery.',
+            style: context.textStyles.bodyMedium.copyWith(
+              color: context.colors.error,
+              fontWeight: FontWeight.w700,
+            ),
+          )
+        else
+          _chips(context, available),
       ],
     );
   }

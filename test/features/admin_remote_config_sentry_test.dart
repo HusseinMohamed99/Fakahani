@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/entities/promo_banner.dart';
 import 'package:fakahani/core/networking/errors/failures.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/remote_config/app_gate.dart';
@@ -12,6 +13,7 @@ import 'package:fakahani/features/admin/domain/admin_validation.dart';
 import 'package:fakahani/features/admin/presentation/logic/admin_cubit.dart';
 import 'package:fakahani/features/auth/data/models/user_model.dart';
 import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
+import 'package:fakahani/features/checkout/domain/entities/delivery_zone.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_status.dart';
 import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
@@ -592,4 +594,33 @@ class _FakeAdminRepo implements AdminRepo {
 
   @override
   Future<Either<Failure, int>> seedCategories() async => right(0);
+
+  @override
+  Future<Either<Failure, List<PromoBanner>>> getBanners() async =>
+      right(const <PromoBanner>[]);
+
+  @override
+  Future<Either<Failure, void>> saveBanner(PromoBanner banner) async =>
+      right(null);
+
+  @override
+  Future<Either<Failure, void>> deleteBanner(String id) async => right(null);
+
+  @override
+  Future<Either<Failure, List<DeliveryZone>>> getZones() async =>
+      right(const <DeliveryZone>[]);
+
+  @override
+  Future<Either<Failure, void>> saveZone(DeliveryZone zone) async =>
+      right(null);
+
+  @override
+  Future<Either<Failure, void>> deleteZone(String id) async => right(null);
+
+  @override
+  Future<Either<Failure, double>> getGiftWrappingFee() async => right(0);
+
+  @override
+  Future<Either<Failure, void>> saveGiftWrappingFee(double fee) async =>
+      right(null);
 }

@@ -2,6 +2,7 @@ import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
+import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/order_status_timeline.dart';
 import 'package:fakahani/features/notifications/domain/app_notification.dart';
 import 'package:flutter/material.dart';
@@ -29,6 +30,7 @@ class NotificationsItem extends StatelessWidget {
     final shortId = notification.orderId.length > 8
         ? notification.orderId.substring(0, 8)
         : notification.orderId;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     return Card(
       margin: EdgeInsets.zero,
       color: notification.isRead ? colors.surface : colors.primaryContainer,
@@ -54,7 +56,13 @@ class NotificationsItem extends StatelessWidget {
                   shape: BoxShape.circle,
                   border: Border.all(color: colors.border),
                 ),
-                child: Icon(notification.status.icon, color: colors.primary),
+                child: notification.isStockBack
+                    ? FakahaniIcon(
+                        FakahaniIconKind.leaf,
+                        color: colors.primary,
+                        accentColor: colors.accent,
+                      )
+                    : Icon(notification.status!.icon, color: colors.primary),
               ),
               Gaps.w12,
               Expanded(
@@ -62,7 +70,9 @@ class NotificationsItem extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      localization.order_update_notification,
+                      notification.isStockBack
+                          ? (isArabic ? 'رجع متوفر' : 'Back in stock')
+                          : localization.order_update_notification,
                       style: context.textStyles.bodyLarge.copyWith(
                         fontWeight: notification.isRead
                             ? FontWeight.w400
@@ -71,8 +81,11 @@ class NotificationsItem extends StatelessWidget {
                     ),
                     Gaps.h4,
                     Text(
-                      '${localization.order_number} #$shortId · '
-                      '${notification.status.label(context)}',
+                      notification.isStockBack
+                          ? '${notification.productNameFor(isArabic: isArabic)}'
+                                '${isArabic ? ' رجع متوفر، اطلبه دلوقتي' : ' is back in stock — order it now'}'
+                          : '${localization.order_number} #$shortId · '
+                                '${notification.status!.label(context)}',
                       style: context.textStyles.bodyMedium.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
