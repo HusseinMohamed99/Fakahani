@@ -7,6 +7,10 @@
 /// Only non-secret identifiers (OAuth client ids) belong here. Payment
 /// is cash on delivery, so the app holds no payment credentials at all.
 abstract final class AppConfig {
+  /// Canonical privacy policy (Fakahani identity page, ar/en/zh).
+  static const String privacyPolicyUrl =
+      'https://husseinmohamed99.github.io/privacy/fakahani/';
+
   /// Google Sign-In iOS client id (`--dart-define=IOS_CLIENT_ID=...`).
   static const String iosClientId = String.fromEnvironment(
     'IOS_CLIENT_ID',
