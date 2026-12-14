@@ -88,10 +88,21 @@ class AppProductCard extends StatelessWidget {
                 children: [
                   AspectRatio(
                     aspectRatio: 4 / 3,
-                    child: CustomCachedNetworkImageWidget(
-                      imageURL: imageUrl,
-                      width: double.infinity,
-                      height: double.infinity,
+                    // Padded clear of the favorite heart (top-end)
+                    // and badge (top-start) so wide cutouts never
+                    // slide under them.
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        28,
+                        20,
+                        28,
+                        4,
+                      ),
+                      child: CustomCachedNetworkImageWidget(
+                        imageURL: imageUrl,
+                        width: double.infinity,
+                        height: double.infinity,
+                      ),
                     ),
                   ),
                   if (badgeLabel != null)
