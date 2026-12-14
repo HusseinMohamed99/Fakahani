@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:flutter/material.dart';
@@ -21,36 +20,26 @@ class OnBoardingPageView extends StatelessWidget {
   }
 }
 
-const _strawberry =
-    'https://thumb.wikimedia.org/wikipedia/commons/thumb/'
-    'c/ce/Bowl_of_Strawberries.jpg/960px-Bowl_of_Strawberries.jpg';
-const _mango =
-    'https://thumb.wikimedia.org/wikipedia/commons/thumb/'
-    'a/af/Mango_fruit_Nam_Dok_Mai.jpg/960px-Mango_fruit_Nam_Dok_Mai.jpg';
-const _grapes =
-    'https://thumb.wikimedia.org/wikipedia/commons/thumb/'
-    '9/96/2021-07-11_13_07_30_Red_table_grapes_in_the_Franklin_Farm_'
-    'section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/'
-    '960px-2021-07-11_13_07_30_Red_table_grapes_in_the_Franklin_Farm_'
-    'section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg';
-const _oranges =
-    'https://thumb.wikimedia.org/wikipedia/commons/thumb/'
-    '4/43/Ambersweet_oranges.jpg/960px-Ambersweet_oranges.jpg';
+const _strawberry = 'assets/images/fruit/fak-004.webp';
+const _mango = 'assets/images/fruit/fak-010.webp';
+const _grapes = 'assets/images/fruit/fak-017.webp';
+const _oranges = 'assets/images/fruit/fak-001.webp';
 
 bool _ar(BuildContext c) => Localizations.localeOf(c).languageCode == 'ar';
 
+/// Transparent fruit cutout — no photo rectangle/background.
 class _Photo extends StatelessWidget {
-  const _Photo(this.url, {this.cacheWidth = 900});
-  final String url;
-  final int cacheWidth;
+  const _Photo(this.asset);
+  final String asset;
   @override
   Widget build(BuildContext context) {
-    return CachedNetworkImage(
-      imageUrl: url,
-      fit: BoxFit.cover,
-      memCacheWidth: cacheWidth,
-      placeholder: (_, __) => const _Fallback(),
-      errorWidget: (_, __, ___) => const _Fallback(),
+    return Padding(
+      padding: const EdgeInsets.all(12),
+      child: Image.asset(
+        asset,
+        fit: BoxFit.contain,
+        errorBuilder: (_, __, ___) => const _Fallback(),
+      ),
     );
   }
 }
@@ -81,7 +70,22 @@ class _WelcomePage extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        const _Photo(_strawberry),
+        const DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xFF701A75), Color(0xFF4A044E)],
+            ),
+          ),
+        ),
+        const Positioned(
+          top: 40,
+          left: 24,
+          right: 24,
+          height: 340,
+          child: _Photo(_strawberry),
+        ),
         const DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
@@ -392,7 +396,7 @@ class _DeliveryPage extends StatelessWidget {
                             shape: BoxShape.circle,
                             border: Border.all(color: colors.accent, width: 4),
                           ),
-                          child: const ClipOval(child: _Photo(_grapes)),
+                          child: const _Photo(_grapes),
                         ),
                         PositionedDirectional(
                           bottom: 6,
@@ -404,9 +408,7 @@ class _DeliveryPage extends StatelessWidget {
                               shape: BoxShape.circle,
                               border: Border.all(color: Colors.white, width: 3),
                             ),
-                            child: const ClipOval(
-                              child: _Photo(_oranges, cacheWidth: 500),
-                            ),
+                            child: const _Photo(_oranges),
                           ),
                         ),
                         const PositionedDirectional(

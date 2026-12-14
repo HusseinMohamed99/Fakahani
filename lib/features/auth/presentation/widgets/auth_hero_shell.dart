@@ -2,7 +2,6 @@ import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/fakahani_icons.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -53,15 +52,14 @@ class AuthHeroShell extends StatelessWidget {
               left: 0,
               right: 0,
               height: 380,
-              child: CachedNetworkImage(
-                imageUrl:
-                    'https://thumb.wikimedia.org/wikipedia/commons/thumb/'
-                    'c/ce/Bowl_of_Strawberries.jpg/'
-                    '960px-Bowl_of_Strawberries.jpg',
-                fit: BoxFit.cover,
-                memCacheWidth: 900,
-                placeholder: (context, _) => const SizedBox.shrink(),
-                errorWidget: (context, _, __) => const SizedBox.shrink(),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(48, 24, 48, 90),
+                child: Image.asset(
+                  'assets/images/fruit/fak-004.webp',
+                  fit: BoxFit.contain,
+                  alignment: Alignment.topCenter,
+                  errorBuilder: (context, _, __) => const SizedBox.shrink(),
+                ),
               ),
             ),
             const Positioned(

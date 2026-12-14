@@ -3,6 +3,7 @@ import 'package:fakahani/features/review/data/review_photo.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/widgets/fakahani_icons.dart';
+import 'package:fakahani/core/widgets/fruit_image_assets.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -39,8 +40,22 @@ class CustomCachedNetworkImageWidget extends StatelessWidget {
     final url = imageURL?.trim() ?? '';
 
     final Widget image;
+    final fruitAsset = FruitImageAssets.forUrl(url);
     final inlineBytes = decodeReviewPhoto(url);
-    if (url.isEmpty) {
+    if (fruitAsset != null) {
+      // Seeded fruit: transparent cutout on the surface,
+      // never a photo rectangle. Contain + breathing room.
+      image = Padding(
+        padding: const EdgeInsets.all(6),
+        child: Image.asset(
+          fruitAsset,
+          width: width,
+          height: height,
+          fit: BoxFit.contain,
+          errorBuilder: (context, _, __) => _fallback(colors),
+        ),
+      );
+    } else if (url.isEmpty) {
       image = _fallback(colors);
     } else if (inlineBytes != null) {
       // Inline base64 photo (review photos until Firebase
