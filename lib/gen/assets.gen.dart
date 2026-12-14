@@ -1,3 +1,5 @@
+// dart format width=80
+
 /// GENERATED CODE - DO NOT MODIFY BY HAND
 /// *****************************************************
 ///  FlutterGen
@@ -5,7 +7,7 @@
 
 // coverage:ignore-file
 // ignore_for_file: type=lint
-// ignore_for_file: directives_ordering,unnecessary_import,implicit_dynamic_list_literal,deprecated_member_use
+// ignore_for_file: deprecated_member_use,directives_ordering,implicit_dynamic_list_literal,unnecessary_import
 
 import 'package:flutter/widgets.dart';
 
@@ -79,14 +81,8 @@ class $AssetsImagesGen {
   /// File path: assets/images/Star.svg
   String get star => 'assets/images/Star.svg';
 
-  /// File path: assets/images/arrow-down.svg
-  String get arrowDown => 'assets/images/arrow-down.svg';
-
   /// File path: assets/images/box.svg
   String get box => 'assets/images/box.svg';
-
-  /// File path: assets/images/boxing.svg
-  String get boxing => 'assets/images/boxing.svg';
 
   /// File path: assets/images/calendar.svg
   String get calendar => 'assets/images/calendar.svg';
@@ -97,14 +93,14 @@ class $AssetsImagesGen {
   /// File path: assets/images/cart_in_active.svg
   String get cartInActive => 'assets/images/cart_in_active.svg';
 
-  /// File path: assets/images/empty-wallet.svg
-  String get emptyWallet => 'assets/images/empty-wallet.svg';
-
   /// File path: assets/images/error.svg
   String get error => 'assets/images/error.svg';
 
   /// File path: assets/images/filter_icon.svg
   String get filterIcon => 'assets/images/filter_icon.svg';
+
+  /// Directory path: assets/images/fruit
+  $AssetsImagesFruitGen get fruit => const $AssetsImagesFruitGen();
 
   /// File path: assets/images/fruit_test.png
   AssetGenImage get fruitTest =>
@@ -145,25 +141,8 @@ class $AssetsImagesGen {
   /// File path: assets/images/logout.svg
   String get logout => 'assets/images/logout.svg';
 
-  /// File path: assets/images/magicpen.svg
-  String get magicpen => 'assets/images/magicpen.svg';
-
   /// File path: assets/images/notification_icon.svg
   String get notificationIcon => 'assets/images/notification_icon.svg';
-
-  /// File path: assets/images/page_view1_background_image.svg
-  String get pageView1BackgroundImage =>
-      'assets/images/page_view1_background_image.svg';
-
-  /// File path: assets/images/page_view1_image.svg
-  String get pageView1Image => 'assets/images/page_view1_image.svg';
-
-  /// File path: assets/images/page_view2_background_image.svg
-  String get pageView2BackgroundImage =>
-      'assets/images/page_view2_background_image.svg';
-
-  /// File path: assets/images/page_view2_image.svg
-  String get pageView2Image => 'assets/images/page_view2_image.svg';
 
   /// File path: assets/images/product_active.svg
   String get productActive => 'assets/images/product_active.svg';
@@ -173,10 +152,6 @@ class $AssetsImagesGen {
 
   /// File path: assets/images/profile_active.svg
   String get profileActive => 'assets/images/profile_active.svg';
-
-  /// File path: assets/images/profile_image.png
-  AssetGenImage get profileImage =>
-      const AssetGenImage('assets/images/profile_image.png');
 
   /// File path: assets/images/profile_in_active.svg
   String get profileInActive => 'assets/images/profile_in_active.svg';
@@ -200,9 +175,6 @@ class $AssetsImagesGen {
   /// File path: assets/images/swapHorizontal.svg
   String get swapHorizontal => 'assets/images/swapHorizontal.svg';
 
-  /// File path: assets/images/trash.svg
-  String get trash => 'assets/images/trash.svg';
-
   /// File path: assets/images/user.svg
   String get user => 'assets/images/user.svg';
 
@@ -217,13 +189,10 @@ class $AssetsImagesGen {
     googleIcons,
     organic,
     star,
-    arrowDown,
     box,
-    boxing,
     calendar,
     cartActive,
     cartInActive,
-    emptyWallet,
     error,
     filterIcon,
     fruitTest,
@@ -238,16 +207,10 @@ class $AssetsImagesGen {
     infoCircle,
     location,
     logout,
-    magicpen,
     notificationIcon,
-    pageView1BackgroundImage,
-    pageView1Image,
-    pageView2BackgroundImage,
-    pageView2Image,
     productActive,
     productInActive,
     profileActive,
-    profileImage,
     profileInActive,
     searchIcon,
     shapeFeatureItem,
@@ -255,8 +218,135 @@ class $AssetsImagesGen {
     splashAndroid12,
     success,
     swapHorizontal,
-    trash,
     user,
+  ];
+}
+
+class $AssetsImagesFruitGen {
+  const $AssetsImagesFruitGen();
+
+  /// File path: assets/images/fruit/fak-001.webp
+  AssetGenImage get fak001 =>
+      const AssetGenImage('assets/images/fruit/fak-001.webp');
+
+  /// File path: assets/images/fruit/fak-002.webp
+  AssetGenImage get fak002 =>
+      const AssetGenImage('assets/images/fruit/fak-002.webp');
+
+  /// File path: assets/images/fruit/fak-003.webp
+  AssetGenImage get fak003 =>
+      const AssetGenImage('assets/images/fruit/fak-003.webp');
+
+  /// File path: assets/images/fruit/fak-004.webp
+  AssetGenImage get fak004 =>
+      const AssetGenImage('assets/images/fruit/fak-004.webp');
+
+  /// File path: assets/images/fruit/fak-005.webp
+  AssetGenImage get fak005 =>
+      const AssetGenImage('assets/images/fruit/fak-005.webp');
+
+  /// File path: assets/images/fruit/fak-006.webp
+  AssetGenImage get fak006 =>
+      const AssetGenImage('assets/images/fruit/fak-006.webp');
+
+  /// File path: assets/images/fruit/fak-007.webp
+  AssetGenImage get fak007 =>
+      const AssetGenImage('assets/images/fruit/fak-007.webp');
+
+  /// File path: assets/images/fruit/fak-008.webp
+  AssetGenImage get fak008 =>
+      const AssetGenImage('assets/images/fruit/fak-008.webp');
+
+  /// File path: assets/images/fruit/fak-009.webp
+  AssetGenImage get fak009 =>
+      const AssetGenImage('assets/images/fruit/fak-009.webp');
+
+  /// File path: assets/images/fruit/fak-010.webp
+  AssetGenImage get fak010 =>
+      const AssetGenImage('assets/images/fruit/fak-010.webp');
+
+  /// File path: assets/images/fruit/fak-011.webp
+  AssetGenImage get fak011 =>
+      const AssetGenImage('assets/images/fruit/fak-011.webp');
+
+  /// File path: assets/images/fruit/fak-012.webp
+  AssetGenImage get fak012 =>
+      const AssetGenImage('assets/images/fruit/fak-012.webp');
+
+  /// File path: assets/images/fruit/fak-013.webp
+  AssetGenImage get fak013 =>
+      const AssetGenImage('assets/images/fruit/fak-013.webp');
+
+  /// File path: assets/images/fruit/fak-014.webp
+  AssetGenImage get fak014 =>
+      const AssetGenImage('assets/images/fruit/fak-014.webp');
+
+  /// File path: assets/images/fruit/fak-015.webp
+  AssetGenImage get fak015 =>
+      const AssetGenImage('assets/images/fruit/fak-015.webp');
+
+  /// File path: assets/images/fruit/fak-016.webp
+  AssetGenImage get fak016 =>
+      const AssetGenImage('assets/images/fruit/fak-016.webp');
+
+  /// File path: assets/images/fruit/fak-017.webp
+  AssetGenImage get fak017 =>
+      const AssetGenImage('assets/images/fruit/fak-017.webp');
+
+  /// File path: assets/images/fruit/fak-018.webp
+  AssetGenImage get fak018 =>
+      const AssetGenImage('assets/images/fruit/fak-018.webp');
+
+  /// File path: assets/images/fruit/fak-019.webp
+  AssetGenImage get fak019 =>
+      const AssetGenImage('assets/images/fruit/fak-019.webp');
+
+  /// File path: assets/images/fruit/fak-020.webp
+  AssetGenImage get fak020 =>
+      const AssetGenImage('assets/images/fruit/fak-020.webp');
+
+  /// File path: assets/images/fruit/fak-021.webp
+  AssetGenImage get fak021 =>
+      const AssetGenImage('assets/images/fruit/fak-021.webp');
+
+  /// File path: assets/images/fruit/fak-022.webp
+  AssetGenImage get fak022 =>
+      const AssetGenImage('assets/images/fruit/fak-022.webp');
+
+  /// File path: assets/images/fruit/fak-023.webp
+  AssetGenImage get fak023 =>
+      const AssetGenImage('assets/images/fruit/fak-023.webp');
+
+  /// File path: assets/images/fruit/fak-024.webp
+  AssetGenImage get fak024 =>
+      const AssetGenImage('assets/images/fruit/fak-024.webp');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [
+    fak001,
+    fak002,
+    fak003,
+    fak004,
+    fak005,
+    fak006,
+    fak007,
+    fak008,
+    fak009,
+    fak010,
+    fak011,
+    fak012,
+    fak013,
+    fak014,
+    fak015,
+    fak016,
+    fak017,
+    fak018,
+    fak019,
+    fak020,
+    fak021,
+    fak022,
+    fak023,
+    fak024,
   ];
 }
 
@@ -268,12 +358,18 @@ class Assets {
 }
 
 class AssetGenImage {
-  const AssetGenImage(this._assetName, {this.size, this.flavors = const {}});
+  const AssetGenImage(
+    this._assetName, {
+    this.size,
+    this.flavors = const {},
+    this.animation,
+  });
 
   final String _assetName;
 
   final Size? size;
   final Set<String> flavors;
+  final AssetGenImageAnimation? animation;
 
   Image image({
     Key? key,
@@ -335,4 +431,16 @@ class AssetGenImage {
   String get path => _assetName;
 
   String get keyName => _assetName;
+}
+
+class AssetGenImageAnimation {
+  const AssetGenImageAnimation({
+    required this.isAnimation,
+    required this.duration,
+    required this.frames,
+  });
+
+  final bool isAnimation;
+  final Duration duration;
+  final int frames;
 }
