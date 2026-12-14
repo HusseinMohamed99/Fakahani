@@ -104,13 +104,16 @@ class _AdminSubscriptionDiscountTileState
               ),
             ),
             SizedBox(
-              width: 72,
-              child: TextField(
-                controller: _controller,
-                enabled: !_loading && !_saving,
-                keyboardType: TextInputType.number,
-                textAlign: TextAlign.center,
-                decoration: const InputDecoration(suffixText: '%'),
+              width: 88,
+              child: Directionality(
+                textDirection: TextDirection.ltr,
+                child: TextField(
+                  controller: _controller,
+                  enabled: !_loading && !_saving,
+                  keyboardType: TextInputType.number,
+                  textAlign: TextAlign.center,
+                  decoration: const InputDecoration(suffixText: '%'),
+                ),
               ),
             ),
             const SizedBox(width: 8),

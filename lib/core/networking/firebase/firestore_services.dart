@@ -124,7 +124,10 @@ class FirestoreServices
   }) async {
     try {
       // تحديث الـ reviews مع بيانات المنتج
-      await firestore.collection(path).doc(documentID).update(data);
+      await firestore
+          .collection(path)
+          .doc(documentID)
+          .set(data, SetOptions(merge: true));
     } catch (e) {
       AppLogs.errorLog('Error updating data: $e');
       rethrow;

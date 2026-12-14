@@ -38,7 +38,7 @@ void main() {
     for (final screen in arabicFlow) {
       expect(html, contains('src="screenshots/$screen.png"'));
     }
-    expect(html, contains('releases/download/v2.2.0/fakahani-2.2.0.apk'));
+    expect(html, contains('releases/download/v2.2.1/fakahani-2.2.1.apk'));
     expect(html, contains('لا توجد تقييمات بعد'));
     expect(File('docs/favicon.svg').existsSync(), isTrue);
   });
