@@ -13,6 +13,16 @@ subprojects { module ->
     ['com.android.application', 'com.android.library'].each { pluginId ->
         module.pluginManager.withPlugin(pluginId) {
             module.androidComponents.finalizeDsl { android ->
+                // Some plugins (e.g. flutter_facebook_auth) hardcode an old
+                // compileSdk (31) that AGP 9 rejects against newer AndroidX
+                // AAR metadata (androidx.fragment 1.7.1 needs 34+). Compile
+                // every module against the app's SDK level.
+                def currentSdk = android.getCompileSdkVersion()
+                def currentSdkInt = currentSdk == null ? 0 :
+                        (currentSdk.replace('android-', '') as Integer)
+                if (currentSdkInt < 36) {
+                    android.setCompileSdkVersion(36)
+                }
                 android.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
                 android.compileOptions.targetCompatibility = JavaVersion.VERSION_17
             }
