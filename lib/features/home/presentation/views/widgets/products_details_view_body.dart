@@ -487,7 +487,7 @@ class _ProductsDetailsViewBodyState extends State<ProductsDetailsViewBody> {
       (
         Icons.eco_outlined,
         product.isOrganic ? localization.organic : localization.not_organic,
-        localization.organic,
+        localization.farming_type,
       ),
     ];
     return GridView.builder(

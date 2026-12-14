@@ -70,7 +70,7 @@ class _AdminProductsTabState extends State<AdminProductsTab> {
                       subtitle: Text(
                         '${product.code} • ${adminNumText(product.price)} '
                         '${localization.egp}'
-                        '${product.stock != null ? ' • ${localization.admin_stock}: ${product.stock}' : ''}'
+                        '${product.stock != null ? ' • ${localization.admin_stock_list}: ${product.stock}' : ''}'
                         '${product.isActive ? '' : ' • ${localization.admin_inactive}'}'
                         '${product.isFeaturedItem ? ' • ${localization.admin_featured}' : ''}',
                       ),

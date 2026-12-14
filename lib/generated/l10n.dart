@@ -1341,6 +1341,15 @@ class S {
     return Intl.message('Organic', name: 'organic', desc: '', args: []);
   }
 
+  String get farming_type {
+    return Intl.message(
+      "Farming type",
+      name: 'farming_type',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Price Range`
   String get price_range {
     return Intl.message('Price Range', name: 'price_range', desc: '', args: []);
@@ -3236,6 +3245,10 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  String get admin_stock_list {
+    return Intl.message("Stock", name: 'admin_stock_list', desc: '', args: []);
   }
 
   String get admin_description {

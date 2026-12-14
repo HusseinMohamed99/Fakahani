@@ -29,7 +29,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "account_exists_message": MessageLookupByLibrary.simpleMessage(
       "يوجد حساب بالفعل ببيانات مختلفة.",
     ),
-    "add_to_cart": MessageLookupByLibrary.simpleMessage("اضافة الى السلة"),
+    "add_to_cart": MessageLookupByLibrary.simpleMessage("إضافة إلى السلة"),
     "address": MessageLookupByLibrary.simpleMessage("العنوان"),
     "all": MessageLookupByLibrary.simpleMessage("الكل"),
     "all_products": MessageLookupByLibrary.simpleMessage("كل المنتجات"),
@@ -123,8 +123,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "featured_offers": MessageLookupByLibrary.simpleMessage("عروض مميزة"),
     "filters": MessageLookupByLibrary.simpleMessage("الفلاتر"),
     "floor_number": MessageLookupByLibrary.simpleMessage("رقم الطابق"),
-    "forgot_password_instructions": MessageLookupByLibrary.simpleMessage("لا تقلق، اكتب بريدك الإلكتروني وهنبعتلك رابط إعادة تعيين كلمة المرور."),
-    "forgot_password_sent": MessageLookupByLibrary.simpleMessage("لو البريد مسجل عندنا، هيوصلك رابط إعادة التعيين. شيك على صندوق الوارد والرسائل غير المرغوبة."),
+    "forgot_password_instructions": MessageLookupByLibrary.simpleMessage(
+      "لا تقلق، اكتب بريدك الإلكتروني وهنبعتلك رابط إعادة تعيين كلمة المرور.",
+    ),
+    "forgot_password_sent": MessageLookupByLibrary.simpleMessage(
+      "لو البريد مسجل عندنا، هيوصلك رابط إعادة التعيين. شيك على صندوق الوارد والرسائل غير المرغوبة.",
+    ),
     "forgot_password": MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور"),
     "full_name": MessageLookupByLibrary.simpleMessage("الاسم كامل"),
     "full_name_cannot_be_only_numbers": MessageLookupByLibrary.simpleMessage(
@@ -197,6 +201,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "or": MessageLookupByLibrary.simpleMessage("أو"),
     "organic": MessageLookupByLibrary.simpleMessage("عضوي"),
+    "farming_type": MessageLookupByLibrary.simpleMessage("نوع الزراعة"),
     "otp": MessageLookupByLibrary.simpleMessage("رمز التحقق"),
     "otp_empty": MessageLookupByLibrary.simpleMessage(
       "لا يمكن ترك رمز التحقق فارغًا",
@@ -261,7 +266,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "price_range": MessageLookupByLibrary.simpleMessage("نطاق السعر"),
     "privacy_policy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
     "product_added_successfully": MessageLookupByLibrary.simpleMessage(
-      "تمت اضافة المنتج بنجاح",
+      "تمت إضافة المنتج بنجاح",
     ),
     "product_removed_successfully": MessageLookupByLibrary.simpleMessage(
       "تمت ازالة المنتج بنجاح",
@@ -736,6 +741,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "admin_stock": MessageLookupByLibrary.simpleMessage(
       "الكمية بالمخزون (اختياري)",
     ),
+    "admin_stock_list": MessageLookupByLibrary.simpleMessage("المخزون"),
     "admin_description": MessageLookupByLibrary.simpleMessage("الوصف"),
     "admin_unit": MessageLookupByLibrary.simpleMessage("وحدة البيع"),
     "admin_unit_none": MessageLookupByLibrary.simpleMessage("غير محددة"),

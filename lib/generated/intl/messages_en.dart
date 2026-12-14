@@ -121,8 +121,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "featured_offers": MessageLookupByLibrary.simpleMessage("Featured Offers"),
     "filters": MessageLookupByLibrary.simpleMessage("Filters"),
     "floor_number": MessageLookupByLibrary.simpleMessage("Flour Number"),
-    "forgot_password_instructions": MessageLookupByLibrary.simpleMessage("No worries — enter your email and we will send you a password reset link."),
-    "forgot_password_sent": MessageLookupByLibrary.simpleMessage("If this email is registered, a reset link is on its way. Check your inbox and spam folder."),
+    "forgot_password_instructions": MessageLookupByLibrary.simpleMessage(
+      "No worries — enter your email and we will send you a password reset link.",
+    ),
+    "forgot_password_sent": MessageLookupByLibrary.simpleMessage(
+      "If this email is registered, a reset link is on its way. Check your inbox and spam folder.",
+    ),
     "forgot_password": MessageLookupByLibrary.simpleMessage("Forgot Password"),
     "full_name": MessageLookupByLibrary.simpleMessage("Full Name"),
     "full_name_cannot_be_only_numbers": MessageLookupByLibrary.simpleMessage(
@@ -144,9 +148,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "general_error": MessageLookupByLibrary.simpleMessage(
       "An error occurred, please try again later.",
     ),
-    "good_afternoon": MessageLookupByLibrary.simpleMessage(
-      "Good afternoon",
-    ),
+    "good_afternoon": MessageLookupByLibrary.simpleMessage("Good afternoon"),
     "good_evening": MessageLookupByLibrary.simpleMessage("Good evening"),
     "good_morning": MessageLookupByLibrary.simpleMessage("Good morning"),
     "good_night": MessageLookupByLibrary.simpleMessage("Good night"),
@@ -199,6 +201,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "or": MessageLookupByLibrary.simpleMessage("Or"),
     "organic": MessageLookupByLibrary.simpleMessage("Organic"),
+    "farming_type": MessageLookupByLibrary.simpleMessage("Farming type"),
     "otp": MessageLookupByLibrary.simpleMessage("OTP"),
     "otp_empty": MessageLookupByLibrary.simpleMessage("OTP can\'t be empty"),
     "otp_invalid_format": MessageLookupByLibrary.simpleMessage(
@@ -746,6 +749,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "admin_stock": MessageLookupByLibrary.simpleMessage(
       "Stock quantity (optional)",
     ),
+    "admin_stock_list": MessageLookupByLibrary.simpleMessage("Stock"),
     "admin_description": MessageLookupByLibrary.simpleMessage("Description"),
     "admin_unit": MessageLookupByLibrary.simpleMessage("Selling unit"),
     "admin_unit_none": MessageLookupByLibrary.simpleMessage("Not set"),
