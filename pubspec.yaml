@@ -1,5 +1,5 @@
 name: fakahani
-version: "2.2.1+9"
+version: "2.2.2+10"
 publish_to: none
 environment:
   sdk: ^3.8.0
