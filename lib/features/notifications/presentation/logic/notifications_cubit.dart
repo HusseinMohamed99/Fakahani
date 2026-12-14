@@ -93,14 +93,16 @@ class NotificationsCubit extends Cubit<NotificationsState> {
             if (!isClosed) _emitMerged();
           },
           onError: (Object error) {
-            if (!isClosed) {
-              emit(
-                state.copyWith(
-                  isLoading: false,
-                  errorMessage: error.toString(),
-                ),
-              );
+            // After logout the orders stream loses permission;
+            // that is expected, not a user-facing error.
+            if (isClosed) return;
+            final text = error.toString();
+            if (text.contains('permission-denied') ||
+                text.contains('unauthenticated')) {
+              emit(const NotificationsState());
+              return;
             }
+            emit(state.copyWith(isLoading: false, errorMessage: text));
           },
         );
   }
@@ -131,6 +133,17 @@ class NotificationsCubit extends Cubit<NotificationsState> {
             _persistedIds.remove(id);
           });
     }
+  }
+
+  /// Stops listening (call on logout) and clears state so a
+  /// signed-out session never surfaces permission errors.
+  void stop() {
+    _subscription?.cancel();
+    _subscription = null;
+    _userId = null;
+    _orders = const [];
+    _stockItems = const [];
+    if (!isClosed) emit(const NotificationsState());
   }
 
   Future<void> markRead(String notificationId) async {

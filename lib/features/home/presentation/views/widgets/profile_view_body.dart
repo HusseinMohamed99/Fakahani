@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
@@ -12,6 +13,7 @@ import 'package:fakahani/core/widgets/app_avatar.dart';
 import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:fakahani/features/home/presentation/logic/home_cubit/home_cubit.dart';
 import 'package:fakahani/features/loyalty/presentation/loyalty_account_card.dart';
+import 'package:fakahani/features/notifications/presentation/logic/notifications_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/general_settings_list_view.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/preferences_settings_widgets.dart';
 import 'package:flutter/material.dart';
@@ -184,6 +186,9 @@ class ProfileViewBody extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppRadius.xl),
           child: InkWell(
             onTap: () {
+              if (getIt.isRegistered<NotificationsCubit>()) {
+                getIt<NotificationsCubit>().stop();
+              }
               context.read<HomeCubit>().logout();
               context.pushReplacementNamed(Routes.loginView);
             },

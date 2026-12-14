@@ -1,5 +1,11 @@
 # سجل التغييرات / Changelog
 
+## 2.2.1+9 — إصلاحات تجربة / Trial fixes
+- رسائل التنبيه تحت الشاشة من غير ما تغطي المحتوى، وزر سياسة الخصوصية بيفتح الرابط.
+- حفظ إعدادات الإدارة حتى لو المستند مش موجود، ولا أخطاء إشعارات بعد الخروج.
+- إصلاح عرض نسبة خصم الاشتراك، وتحديث أدوات البناء.
+- Bottom-anchored snackbars, privacy link opens, admin settings save creates missing doc, no notification errors after logout, discount percent display, toolchain updates.
+
 ## 2.2.0+8 — صور شفافة وخصوصية / Transparent fruit & privacy
 - كل صور الفاكهة بخلفية شفافة في التطبيق.
 - صفحة خصوصية بهوية فاكهاني مربوطة من التطبيق وصفحة التطبيق.

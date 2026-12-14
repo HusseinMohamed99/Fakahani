@@ -23,7 +23,7 @@ abstract final class AppSnackbar {
     /// Extra bottom clearance for screens with a sticky CTA bar
     /// taller than the floating nav (product details quantity +
     /// add-to-cart bar), so feedback never covers controls.
-    double bottomClearance = 84,
+    double bottomClearance = 8,
   }) {
     final colors = context.colors;
     final (icon, disc) = switch (kind) {
@@ -141,7 +141,7 @@ abstract final class AppSnackbar {
   static void success(
     BuildContext context,
     String message, {
-    double bottomClearance = 84,
+    double bottomClearance = 8,
   }) => show(
     context,
     message,
@@ -153,7 +153,7 @@ abstract final class AppSnackbar {
   static void error(
     BuildContext context,
     String message, {
-    double bottomClearance = 84,
+    double bottomClearance = 8,
   }) => show(
     context,
     message,
