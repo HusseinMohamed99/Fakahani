@@ -60,7 +60,6 @@ class VoiceSearchService {
             onWords(result.recognizedWords, result.finalResult),
         listenOptions: SpeechListenOptions(
           localeId: localeId,
-          partialResults: true,
           cancelOnError: true,
           listenFor: const Duration(seconds: 15),
           pauseFor: const Duration(seconds: 3),

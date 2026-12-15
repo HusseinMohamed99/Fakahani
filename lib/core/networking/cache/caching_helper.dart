@@ -64,7 +64,7 @@ class CachingHelper {
   }
 
   /// Retrieves a value from SharedPreferences based on its type.
-  static getData<T>(String key) {
+  static T? getData<T>(String key) {
     _logAction('Getting data', key);
     final prefs = _preferences;
     return prefs.get(key) as T?;

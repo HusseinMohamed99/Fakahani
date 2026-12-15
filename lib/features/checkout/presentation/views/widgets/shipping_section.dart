@@ -2,22 +2,22 @@ import 'dart:async';
 
 import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
-import 'package:fakahani/core/networking/firebase/database_service.dart';
-import 'package:fakahani/features/checkout/data/checkout_sync_store.dart';
 import 'package:fakahani/core/logic/product_filter/product_filter.dart';
+import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/app_section_header.dart';
-import 'package:fakahani/features/checkout/data/checkout_local_store.dart';
 import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:fakahani/core/widgets/product_labels.dart' show isArabicLocale;
 import 'package:fakahani/core/widgets/scrollable_choice_row.dart';
+import 'package:fakahani/features/checkout/data/checkout_local_store.dart';
+import 'package:fakahani/features/checkout/data/checkout_sync_store.dart';
 import 'package:fakahani/features/checkout/domain/entities/delivery_slot.dart';
 import 'package:fakahani/features/checkout/domain/entities/delivery_zone.dart';
-import 'package:fakahani/features/storefront/data/storefront_store.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/delivery_slot_selector.dart';
+import 'package:fakahani/features/storefront/data/storefront_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

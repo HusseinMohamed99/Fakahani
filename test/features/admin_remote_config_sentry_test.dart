@@ -2,20 +2,20 @@ import 'dart:io';
 
 import 'package:dartz/dartz.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
-import 'package:fakahani/core/entities/review_entity.dart';
 import 'package:fakahani/core/entities/promo_banner.dart';
+import 'package:fakahani/core/entities/review_entity.dart';
 import 'package:fakahani/core/networking/errors/failures.dart';
 import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/remote_config/app_gate.dart';
 import 'package:fakahani/features/admin/data/admin_repo_impl.dart';
 import 'package:fakahani/features/admin/domain/admin_gate.dart';
 import 'package:fakahani/features/admin/domain/admin_repo.dart';
-import 'package:fakahani/features/admin/domain/dashboard_stats.dart';
-import 'package:fakahani/features/checkout/domain/entities/courier_info.dart';
 import 'package:fakahani/features/admin/domain/admin_validation.dart';
+import 'package:fakahani/features/admin/domain/dashboard_stats.dart';
 import 'package:fakahani/features/admin/presentation/logic/admin_cubit.dart';
 import 'package:fakahani/features/auth/data/models/user_model.dart';
 import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
+import 'package:fakahani/features/checkout/domain/entities/courier_info.dart';
 import 'package:fakahani/features/checkout/domain/entities/delivery_zone.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_status.dart';
@@ -27,17 +27,14 @@ void main() {
     test('document flag is primary', () {
       expect(isAdminUser(documentIsAdmin: true), isTrue);
       expect(isAdminUser(documentIsAdmin: false), isFalse);
-      expect(isAdminUser(documentIsAdmin: null), isFalse);
+      expect(isAdminUser(), isFalse);
       // A readable document saying false beats a stale cache.
       expect(isAdminUser(documentIsAdmin: false, cachedIsAdmin: true), isFalse);
     });
 
     test('cached flag only when document unreadable', () {
       expect(isAdminUser(documentReadable: false, cachedIsAdmin: true), isTrue);
-      expect(
-        isAdminUser(documentReadable: false, cachedIsAdmin: false),
-        isFalse,
-      );
+      expect(isAdminUser(documentReadable: false), isFalse);
     });
 
     test('owner email is allowlisted and allowlist works when set', () {

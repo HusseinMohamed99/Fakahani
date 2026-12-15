@@ -5,30 +5,6 @@ import 'package:flutter/material.dart';
 /// `context.textStyles`.
 @immutable
 class AppTextStyles extends ThemeExtension<AppTextStyles> {
-  const AppTextStyles({
-    required this.displayLarge,
-    required this.headlineMedium,
-    required this.titleLarge,
-    required this.titleMedium,
-    required this.bodyLarge,
-    required this.bodyMedium,
-    required this.bodySmall,
-    required this.labelLarge,
-    required this.price,
-  });
-
-  final TextStyle displayLarge;
-  final TextStyle headlineMedium;
-  final TextStyle titleLarge;
-  final TextStyle titleMedium;
-  final TextStyle bodyLarge;
-  final TextStyle bodyMedium;
-  final TextStyle bodySmall;
-  final TextStyle labelLarge;
-
-  /// Product price emphasis on cards and checkout totals.
-  final TextStyle price;
-
   factory AppTextStyles.build({
     required String fontFamily,
     required Color color,
@@ -55,6 +31,29 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
       price: style(16, FontWeight.w800, height: 1.35),
     );
   }
+  const AppTextStyles({
+    required this.displayLarge,
+    required this.headlineMedium,
+    required this.titleLarge,
+    required this.titleMedium,
+    required this.bodyLarge,
+    required this.bodyMedium,
+    required this.bodySmall,
+    required this.labelLarge,
+    required this.price,
+  });
+
+  final TextStyle displayLarge;
+  final TextStyle headlineMedium;
+  final TextStyle titleLarge;
+  final TextStyle titleMedium;
+  final TextStyle bodyLarge;
+  final TextStyle bodyMedium;
+  final TextStyle bodySmall;
+  final TextStyle labelLarge;
+
+  /// Product price emphasis on cards and checkout totals.
+  final TextStyle price;
 
   TextTheme toTextTheme() {
     return TextTheme(

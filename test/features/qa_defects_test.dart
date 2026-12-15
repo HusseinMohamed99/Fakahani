@@ -81,8 +81,8 @@ class _FakeAuth implements FirebaseAuthServices {
 }
 
 class _FakeDb implements DatabaseServices, TransactionalDatabaseServices {
-  final List<String> calls;
   _FakeDb(this.calls);
+  final List<String> calls;
 
   @override
   Future<void> deleteUserDocumentTree(String userId) async =>

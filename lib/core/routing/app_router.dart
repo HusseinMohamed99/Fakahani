@@ -18,10 +18,11 @@ import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.
 import 'package:fakahani/features/checkout/presentation/logic/order_cubit/order_cubit.dart';
 import 'package:fakahani/features/checkout/presentation/views/check_out_view.dart';
 import 'package:fakahani/features/checkout/presentation/views/saved_addresses_view.dart';
+import 'package:fakahani/features/deals/presentation/daily_deals_view.dart';
 import 'package:fakahani/features/general_settings/presentation/views/about_us_view.dart';
 import 'package:fakahani/features/general_settings/presentation/views/my_order_view.dart';
-import 'package:fakahani/features/general_settings/presentation/views/order_details_view.dart';
 import 'package:fakahani/features/general_settings/presentation/views/my_wishlist_view.dart';
+import 'package:fakahani/features/general_settings/presentation/views/order_details_view.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
@@ -37,7 +38,6 @@ import 'package:fakahani/features/profile/presentation/logic/profile_cubit.dart'
 import 'package:fakahani/features/profile/presentation/pages/personal_profile_view.dart';
 import 'package:fakahani/features/review/presentation/view/review_view.dart';
 import 'package:fakahani/features/search/presentation/logic/search_cubit.dart';
-import 'package:fakahani/features/deals/presentation/daily_deals_view.dart';
 import 'package:fakahani/features/search/presentation/search_view.dart';
 import 'package:fakahani/features/subscription/presentation/subscription_view.dart';
 import 'package:fakahani/generated/l10n.dart';

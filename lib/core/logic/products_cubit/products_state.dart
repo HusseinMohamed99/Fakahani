@@ -1,6 +1,6 @@
 import 'package:fakahani/core/entities/catalog_category.dart';
-import 'package:fakahani/core/entities/promo_banner.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/entities/promo_banner.dart';
 import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 
 abstract class ProductsState {}

@@ -34,6 +34,7 @@ class ForgetPasswordView extends StatelessWidget {
                 context.showSnackBar(context.localization.forgot_password_sent);
 
                 Future.delayed(const Duration(seconds: 3), () {
+                  if (!context.mounted) return;
                   context.pushReplacementNamed(Routes.loginView);
                 });
               } else if (state is ForgetPasswordError) {

@@ -1,8 +1,8 @@
 import 'package:fakahani/core/di/dependency_injection.dart';
-import 'package:fakahani/core/logic/product_filter/product_filter.dart';
-import 'package:fakahani/core/remote_config/remote_config_service.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
+import 'package:fakahani/core/logic/product_filter/product_filter.dart';
+import 'package:fakahani/core/remote_config/remote_config_service.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/widgets/app_button.dart';
 import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';

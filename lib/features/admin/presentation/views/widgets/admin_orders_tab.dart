@@ -1,13 +1,13 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/widgets/product_labels.dart' show isArabicLocale;
+import 'package:fakahani/core/widgets/scrollable_choice_row.dart';
 import 'package:fakahani/features/admin/domain/dashboard_stats.dart';
 import 'package:fakahani/features/admin/presentation/logic/admin_cubit.dart';
-import 'package:fakahani/features/checkout/domain/entities/courier_info.dart';
 import 'package:fakahani/features/admin/presentation/views/widgets/admin_form_widgets.dart';
 import 'package:fakahani/features/checkout/data/model/order_product_model.dart';
+import 'package:fakahani/features/checkout/domain/entities/courier_info.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_status.dart';
-import 'package:fakahani/core/widgets/scrollable_choice_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

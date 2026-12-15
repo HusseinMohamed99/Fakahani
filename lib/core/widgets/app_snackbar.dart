@@ -162,5 +162,5 @@ abstract final class AppSnackbar {
   );
 
   static void info(BuildContext context, String message) =>
-      show(context, message, kind: AppSnackbarKind.info);
+      show(context, message);
 }

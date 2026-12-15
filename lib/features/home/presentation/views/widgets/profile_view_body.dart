@@ -12,10 +12,10 @@ import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/app_avatar.dart';
 import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:fakahani/features/home/presentation/logic/home_cubit/home_cubit.dart';
-import 'package:fakahani/features/loyalty/presentation/loyalty_account_card.dart';
-import 'package:fakahani/features/notifications/presentation/logic/notifications_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/general_settings_list_view.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/preferences_settings_widgets.dart';
+import 'package:fakahani/features/loyalty/presentation/loyalty_account_card.dart';
+import 'package:fakahani/features/notifications/presentation/logic/notifications_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -275,7 +275,7 @@ class _Shortcut extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                     alignment: Alignment.center,
-                    child: FakahaniIcon(icon, size: 24),
+                    child: FakahaniIcon(icon),
                   ),
                   Gaps.h4,
                   SizedBox(
@@ -343,7 +343,7 @@ class _AccountRow extends StatelessWidget {
                     borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                   alignment: Alignment.center,
-                  child: const FakahaniIcon(FakahaniIconKind.info, size: 24),
+                  child: const FakahaniIcon(FakahaniIconKind.info),
                 ),
                 Gaps.w12,
                 Expanded(

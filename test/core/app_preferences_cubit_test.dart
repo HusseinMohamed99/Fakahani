@@ -7,7 +7,7 @@ void main() {
     test('defaults to Arabic with empty storage', () {
       final cubit = AppPreferencesCubit(
         reader: (_) => '',
-        writer: (_, __) async => true,
+        writer: (_, _) async => true,
       );
       expect(cubit.state.locale, const Locale('ar'));
       cubit.close();
@@ -30,7 +30,7 @@ void main() {
     test('unrecognized stored values fall back to Arabic', () {
       final cubit = AppPreferencesCubit(
         reader: (_) => 'garbage',
-        writer: (_, __) async => true,
+        writer: (_, _) async => true,
       );
       expect(cubit.state.locale, const Locale('ar'));
       cubit.close();
@@ -48,37 +48,37 @@ void main() {
       await cubit.setLocale(const Locale('en'));
       expect(cubit.state.locale, const Locale('en'));
       expect(stored['language'], 'en');
-      cubit.close();
+      await cubit.close();
     });
 
     test('failed language write rolls back', () async {
       final cubit = AppPreferencesCubit(
         reader: (_) => '',
-        writer: (_, __) async => false,
+        writer: (_, _) async => false,
       );
       await cubit.setLocale(const Locale('en'));
       expect(cubit.state.locale, const Locale('ar'));
-      cubit.close();
+      await cubit.close();
     });
 
     test('throwing writer rolls back instead of crashing', () async {
       final cubit = AppPreferencesCubit(
         reader: (_) => '',
-        writer: (_, __) async => throw StateError('disk full'),
+        writer: (_, _) async => throw StateError('disk full'),
       );
       await cubit.setLocale(const Locale('en'));
       expect(cubit.state.locale, const Locale('ar'));
-      cubit.close();
+      await cubit.close();
     });
 
     test('unsupported locale is ignored', () async {
       final cubit = AppPreferencesCubit(
         reader: (_) => '',
-        writer: (_, __) async => true,
+        writer: (_, _) async => true,
       );
       await cubit.setLocale(const Locale('fr'));
       expect(cubit.state.locale, const Locale('ar'));
-      cubit.close();
+      await cubit.close();
     });
   });
 }

@@ -211,8 +211,8 @@ void main() {
     });
 
     test('cancel/edit eligibility is before preparing only', () {
-      expect(_order(status: 'pending').canCancel, isTrue);
-      expect(_order(status: 'pending').canEdit, isTrue);
+      expect(_order().canCancel, isTrue);
+      expect(_order().canEdit, isTrue);
       expect(_order(status: 'preparing').canCancel, isFalse);
       expect(_order(status: 'preparing').canEdit, isFalse);
       expect(_order(status: 'onTheWay').canCancel, isFalse);
@@ -373,7 +373,7 @@ void main() {
 
     test('a status change produces a new unread notification', () {
       final before = NotificationDerivation.fromOrders(
-        [_order(status: 'pending')],
+        [_order()],
         {'order_order-1_received'},
       );
       expect(before.single.isRead, isTrue);

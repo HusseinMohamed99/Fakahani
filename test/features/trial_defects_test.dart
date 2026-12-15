@@ -57,9 +57,9 @@ void main() {
                 GlobalWidgetsLocalizations.delegate,
                 GlobalCupertinoLocalizations.delegate,
               ],
-              home: Scaffold(
+              home: const Scaffold(
                 body: AdminInventoryTab(
-                  products: const [
+                  products: [
                     ProductEntity(
                       name: 'Mango',
                       nameAr: 'مانجو',

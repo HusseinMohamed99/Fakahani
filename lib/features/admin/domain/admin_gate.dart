@@ -8,6 +8,7 @@
 /// a deliberate code change. Firestore security rules remain
 /// the real enforcement and are the owner's Firebase step;
 /// this gate only controls what the UI shows and opens.
+library;
 
 /// Uids allowed into admin regardless of the user document.
 /// Empty by default.

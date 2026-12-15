@@ -175,10 +175,7 @@ class _AdminReviewsTabState extends State<AdminReviewsTab> {
                           children: [
                             Row(
                               children: [
-                                const FakahaniIcon(
-                                  FakahaniIconKind.loyalty,
-                                  size: 24,
-                                ),
+                                const FakahaniIcon(FakahaniIconKind.loyalty),
                                 Gaps.w8,
                                 Expanded(
                                   child: Text(

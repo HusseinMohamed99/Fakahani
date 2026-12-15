@@ -1,9 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:fakahani/features/review/data/review_photo.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:fakahani/core/widgets/fruit_image_assets.dart';
+import 'package:fakahani/features/review/data/review_photo.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -52,7 +52,7 @@ class CustomCachedNetworkImageWidget extends StatelessWidget {
           width: width,
           height: height,
           fit: BoxFit.contain,
-          errorBuilder: (context, _, __) => _fallback(colors),
+          errorBuilder: (context, _, _) => _fallback(colors),
         ),
       );
     } else if (url.isEmpty) {
@@ -65,7 +65,7 @@ class CustomCachedNetworkImageWidget extends StatelessWidget {
         width: width,
         height: height,
         fit: fit,
-        errorBuilder: (context, _, __) => _fallback(colors),
+        errorBuilder: (context, _, _) => _fallback(colors),
       );
     } else {
       image = CachedNetworkImage(
@@ -83,7 +83,7 @@ class CustomCachedNetworkImageWidget extends StatelessWidget {
             color: colors.shimmerBase,
           ),
         ),
-        errorWidget: (context, _, __) => _fallback(colors),
+        errorWidget: (context, _, _) => _fallback(colors),
       );
     }
 

@@ -113,7 +113,6 @@ class CategoryChipsRow extends StatelessWidget {
                                 imageURL: photo,
                                 width: 58,
                                 height: 58,
-                                fit: BoxFit.cover,
                                 borderRadius: BorderRadius.circular(29),
                               ),
                       ),
@@ -160,7 +159,6 @@ class _AllCollage extends StatelessWidget {
         imageURL: photos[index],
         width: 29,
         height: 29,
-        fit: BoxFit.cover,
         borderRadius: BorderRadius.zero,
       );
     }

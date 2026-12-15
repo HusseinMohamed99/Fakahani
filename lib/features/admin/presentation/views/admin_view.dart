@@ -6,9 +6,9 @@ import 'package:fakahani/features/admin/presentation/views/widgets/admin_baskets
 import 'package:fakahani/features/admin/presentation/views/widgets/admin_coupons_tab.dart';
 import 'package:fakahani/features/admin/presentation/views/widgets/admin_customers_reviews_tab.dart';
 import 'package:fakahani/features/admin/presentation/views/widgets/admin_dashboard_tab.dart';
-import 'package:fakahani/features/admin/presentation/views/widgets/admin_settings_hub_tab.dart';
 import 'package:fakahani/features/admin/presentation/views/widgets/admin_orders_tab.dart';
 import 'package:fakahani/features/admin/presentation/views/widgets/admin_products_tab.dart';
+import 'package:fakahani/features/admin/presentation/views/widgets/admin_settings_hub_tab.dart';
 import 'package:fakahani/features/admin/presentation/views/widgets/admin_zones_tab.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

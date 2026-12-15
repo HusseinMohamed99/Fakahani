@@ -158,8 +158,8 @@ void main() {
     test('groups by user, enriches from user docs, sorts by spend', () {
       final customers = aggregateCustomers(
         orders: [
-          order(id: 'a', date: now, total: 300, userId: 'u1'),
-          order(id: 'b', date: now, total: 100, userId: 'u1'),
+          order(id: 'a', date: now, total: 300),
+          order(id: 'b', date: now, total: 100),
           order(
             id: 'c',
             date: now,
@@ -189,7 +189,7 @@ void main() {
         status: 'preparing',
         courier: const CourierInfo(name: 'Ali', status: CourierStatus.assigned),
       ),
-      order(id: 'ord-3', date: now, status: 'delivered'),
+      order(id: 'ord-3', date: now),
     ];
 
     test('status + today + needs courier + search combine', () {

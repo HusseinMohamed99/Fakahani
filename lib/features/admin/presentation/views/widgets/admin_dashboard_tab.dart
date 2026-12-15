@@ -318,7 +318,7 @@ class _SectionCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              FakahaniIcon(icon, size: 24),
+              FakahaniIcon(icon),
               Gaps.w8,
               Expanded(
                 child: Text(title, style: context.textStyles.titleMedium),

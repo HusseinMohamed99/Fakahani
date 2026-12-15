@@ -307,7 +307,7 @@ List<FruitRecipe> recipesForCart(
     final hits = recipe.fruitKeys
         .map(normalizeFruitText)
         .toSet()
-        .where((key) => haystack.contains(key))
+        .where(haystack.contains)
         .length;
     if (hits > 0) scored.add((recipe, hits));
   }

@@ -1,12 +1,12 @@
 import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
-import 'package:fakahani/core/networking/firebase/database_service.dart';
-import 'package:fakahani/features/checkout/data/checkout_sync_store.dart';
-import 'package:fakahani/features/checkout/domain/entities/delivery_slot.dart';
 import 'package:fakahani/core/helpers/functions/get_user.dart';
+import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/widgets/custom_secondary_app_bar.dart';
 import 'package:fakahani/features/checkout/data/checkout_local_store.dart';
+import 'package:fakahani/features/checkout/data/checkout_sync_store.dart';
+import 'package:fakahani/features/checkout/domain/entities/delivery_slot.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/shipping_address_entity.dart';
 import 'package:fakahani/features/checkout/presentation/views/widgets/add_order_cubit_bloc_builder.dart';
@@ -37,7 +37,6 @@ class _CheckOutViewState extends State<CheckOutView> {
     orderEntity = OrderEntity(
       userID: getUser().uId,
       widget.cartEntity,
-      payWithCash: true,
       shippingAddressEntity:
           savedAddress?.toShippingAddressEntity() ?? ShippingAddressEntity(),
       deliverySlot: DeliverySlotStore().restore(),

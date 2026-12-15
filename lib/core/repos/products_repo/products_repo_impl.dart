@@ -1,7 +1,7 @@
-import 'package:fakahani/core/entities/catalog_category.dart';
-import 'package:fakahani/core/entities/promo_banner.dart';
 import 'package:dartz/dartz.dart';
+import 'package:fakahani/core/entities/catalog_category.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
+import 'package:fakahani/core/entities/promo_banner.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
 import 'package:fakahani/core/helpers/constants/firebase_endpoints.dart';
 import 'package:fakahani/core/helpers/constants/firebase_keys.dart';

@@ -87,7 +87,7 @@ class CustomTextFormField extends StatelessWidget {
                 ),
                 child: prefixIcon,
               ),
-        prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
+        prefixIconConstraints: const BoxConstraints(),
         border: border(colors.border),
         enabledBorder: border(colors.border),
         focusedBorder: border(colors.primary, 1.8),

@@ -166,8 +166,8 @@ class _CartSkeleton extends StatelessWidget {
       highlightColor: colors.shimmerHighlight,
       child: ListView.separated(
         itemCount: 4,
-        separatorBuilder: (_, __) => Gaps.h12,
-        itemBuilder: (_, __) => Container(
+        separatorBuilder: (_, _) => Gaps.h12,
+        itemBuilder: (_, _) => Container(
           height: 96,
           decoration: BoxDecoration(
             color: colors.shimmerBase,
