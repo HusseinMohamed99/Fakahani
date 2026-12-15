@@ -215,9 +215,16 @@ class _ShippingSectionState extends State<ShippingSection>
             for (final zone in _zones)
               chip(
                 key: ValueKey('zone-${zone.id}'),
-                label:
-                    '${zone.nameFor(isArabic: isArabic)} · '
-                    '${zone.feeFor(subtotal: order.subtotal, hasCoupon: order.couponDiscount > 0) == 0 && order.subtotal > 0 ? localization.free_delivery : '${formatPriceValue(zone.fee)} ${localization.egp}'}',
+                label: () {
+                  final fee = zone.feeFor(
+                    subtotal: order.subtotal,
+                    hasCoupon: order.couponDiscount > 0,
+                  );
+                  final feeText = fee == 0 && order.subtotal > 0
+                      ? localization.free_delivery
+                      : '${formatPriceValue(zone.fee)} ${localization.egp}';
+                  return '${zone.nameFor(isArabic: isArabic)} · $feeText';
+                }(),
                 isSelected: selected?.id == zone.id,
                 onSelected: () => _onZoneSelected(zone),
               ),
@@ -226,13 +233,20 @@ class _ShippingSectionState extends State<ShippingSection>
         if (selected != null) ...[
           Gaps.h8,
           Text(
-            selected.freeThreshold > 0
-                ? (isArabic
-                      ? 'التوصيل مجاني في ${selected.nameFor(isArabic: true)} من ${formatPriceValue(selected.freeThreshold)} جنيه من غير كوبون.'
-                      : 'Free delivery in ${selected.nameFor(isArabic: false)} from ${formatPriceValue(selected.freeThreshold)} EGP without a coupon.')
-                : (isArabic
-                      ? 'رسوم توصيل ${selected.nameFor(isArabic: true)}: ${formatPriceValue(selected.fee)} جنيه.'
-                      : '${selected.nameFor(isArabic: false)} delivery fee: ${formatPriceValue(selected.fee)} EGP.'),
+            () {
+              final threshold = formatPriceValue(selected.freeThreshold);
+              final name = selected.nameFor(isArabic: isArabic);
+              if (selected.freeThreshold > 0) {
+                return isArabic
+                    ? 'التوصيل مجاني في $name من $threshold جنيه من غير كوبون.'
+                    : 'Free delivery in $name from $threshold EGP '
+                          'without a coupon.';
+              }
+              final feeText = formatPriceValue(selected.fee);
+              return isArabic
+                  ? 'رسوم توصيل $name: $feeText جنيه.'
+                  : '$name delivery fee: $feeText EGP.';
+            }(),
             style: context.textStyles.bodySmall.copyWith(
               color: colors.onSurfaceVariant,
             ),

@@ -97,12 +97,22 @@ class _AdminOrdersTabState extends State<AdminOrdersTab> {
                       title: Text(
                         '${localization.order_number} ${order.orderId}',
                       ),
-                      subtitle: Text(
-                        '${adminStatusLabel(context, order.orderStatus)} • '
-                        '${order.date.toIso8601String().split('T').first} • '
-                        '${adminNumText(order.totalPrice)} ${localization.egp} • '
-                        '${order.courier.isAssigned ? (order.courier.name ?? '') : (isArabic ? 'من غير مندوب' : 'No courier')}',
-                      ),
+                      subtitle: Text(() {
+                        final courier = order.courier.isAssigned
+                            ? (order.courier.name ?? '')
+                            : (isArabic ? 'من غير مندوب' : 'No courier');
+                        final date = order.date
+                            .toIso8601String()
+                            .split('T')
+                            .first;
+                        final status = adminStatusLabel(
+                          context,
+                          order.orderStatus,
+                        );
+                        return '$status • $date • '
+                            '${adminNumText(order.totalPrice)} '
+                            '${localization.egp} • $courier';
+                      }()),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => _showDetails(context, order),
                     );
@@ -259,7 +269,8 @@ class _AdminOrdersTabState extends State<AdminOrdersTab> {
                 ),
                 for (final OrderProductModel item in order.orderProducts)
                   Text(
-                    '${item.nameFor(isArabic: isArabicLocale(context))} x${item.quantity} — '
+                    '${item.nameFor(isArabic: isArabicLocale(context))} '
+                    'x${item.quantity} — '
                     '${adminNumText(item.price * item.quantity)} '
                     '${localization.egp}',
                   ),
@@ -275,19 +286,32 @@ class _AdminOrdersTabState extends State<AdminOrdersTab> {
                   const SizedBox(height: 12),
                 ],
                 if (order.deliveryZoneId != null) ...<Widget>[
-                  Text(
-                    '${Localizations.localeOf(context).languageCode == 'ar' ? 'منطقة التوصيل' : 'Delivery zone'}: '
-                    '${order.deliveryZoneNameFor(isArabic: isArabicLocale(context)) ?? order.deliveryZoneId} • '
-                    '${adminNumText(order.deliveryFee)} ${localization.egp}',
-                  ),
+                  Text(() {
+                    final isAr =
+                        Localizations.localeOf(context).languageCode == 'ar';
+                    final label = isAr ? 'منطقة التوصيل' : 'Delivery zone';
+                    final zoneName =
+                        order.deliveryZoneNameFor(isArabic: isAr) ??
+                        order.deliveryZoneId;
+                    return '$label: $zoneName • '
+                        '${adminNumText(order.deliveryFee)} '
+                        '${localization.egp}';
+                  }()),
                   const SizedBox(height: 4),
                 ],
                 if (order.isGift) ...<Widget>[
-                  Text(
-                    '${localization.gift_order}: '
-                    '${order.giftRecipientName ?? ''}'
-                    '${order.giftWrapping ? ' • ${Localizations.localeOf(context).languageCode == 'ar' ? 'تغليف هدايا' : 'Gift wrapping'} ${adminNumText(order.giftWrappingFee)} ${localization.egp}' : ''}',
-                  ),
+                  Text(() {
+                    final isAr =
+                        Localizations.localeOf(context).languageCode == 'ar';
+                    final wrapLabel = isAr ? 'تغليف هدايا' : 'Gift wrapping';
+                    final wrapText = order.giftWrapping
+                        ? ' • $wrapLabel '
+                              '${adminNumText(order.giftWrappingFee)} '
+                              '${localization.egp}'
+                        : '';
+                    return '${localization.gift_order}: '
+                        '${order.giftRecipientName ?? ''}$wrapText';
+                  }()),
                   if (order.giftMessage?.trim().isNotEmpty == true)
                     Text(order.giftMessage!.trim()),
                   const SizedBox(height: 4),
@@ -299,15 +323,21 @@ class _AdminOrdersTabState extends State<AdminOrdersTab> {
                       : 'Courier & tracking',
                   style: Theme.of(dialogContext).textTheme.titleSmall,
                 ),
-                Text(
-                  order.courier.isAssigned
-                      ? '${order.courier.name ?? ''} · ${order.courier.phone ?? ''} · '
-                            '${order.courier.status.labelFor(isArabic: isArabicLocale(context))}'
-                            '${order.courier.etaAt == null ? '' : ' · ETA ${order.courier.etaAt!.hour.toString().padLeft(2, '0')}:${order.courier.etaAt!.minute.toString().padLeft(2, '0')}'}'
-                      : order.courier.status.labelFor(
-                          isArabic: isArabicLocale(context),
-                        ),
-                ),
+                Text(() {
+                  final isAr = isArabicLocale(context);
+                  final statusLabel = order.courier.status.labelFor(
+                    isArabic: isAr,
+                  );
+                  if (!order.courier.isAssigned) return statusLabel;
+                  final eta = order.courier.etaAt;
+                  final etaText = eta == null
+                      ? ''
+                      : ' · ETA ${eta.hour.toString().padLeft(2, '0')}:'
+                            '${eta.minute.toString().padLeft(2, '0')}';
+                  return '${order.courier.name ?? ''} · '
+                      '${order.courier.phone ?? ''} · '
+                      '$statusLabel$etaText';
+                }()),
                 const SizedBox(height: 8),
                 FilledButton.tonalIcon(
                   onPressed: () => Navigator.of(dialogContext).pop('courier'),

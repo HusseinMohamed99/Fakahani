@@ -220,7 +220,8 @@ class FirebaseAuthServices {
       }
     } on FirebaseAuthException catch (e) {
       AppLogs.errorLog(
-        'FirebaseAuthServices.signInWithGoogle FirebaseAuthException: ${e.code}',
+        'FirebaseAuthServices.signInWithGoogle FirebaseAuthException: '
+            '${e.code}',
         'Auth',
       );
       if (e.code == 'account-exists-with-different-credential') {

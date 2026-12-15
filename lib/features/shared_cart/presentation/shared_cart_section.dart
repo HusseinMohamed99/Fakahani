@@ -94,7 +94,8 @@ class _SharedCartSectionState extends State<SharedCartSection> {
     } catch (_) {
       _error(
         'ما تمتش — اتأكد من النت وإن قواعد قاعدة البيانات منشورة',
-        'It did not go through — check connection and published Firestore rules',
+        'It did not go through — check connection and published Firestore '
+            'rules',
       );
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -229,7 +230,8 @@ class _SharedCartSectionState extends State<SharedCartSection> {
             Text(
               _isArabic
                   ? 'اعمل سلة وشارك الكود، أو ادخل كود جالك من العيلة'
-                  : 'Create a cart and share its code, or enter a code you received',
+                  : 'Create a cart and share its code, or enter a code you '
+                        'received',
               style: context.textStyles.bodyMedium,
             ),
             Gaps.h12,
@@ -272,8 +274,10 @@ class _SharedCartSectionState extends State<SharedCartSection> {
           ] else ...[
             Text(
               _isArabic
-                  ? 'الكود: ${cart.code} · ${cart.memberIds.length} أعضاء · ${cart.totalQuantity} منتج'
-                  : 'Code: ${cart.code} · ${cart.memberIds.length} members · ${cart.totalQuantity} items',
+                  ? 'الكود: ${cart.code} · ${cart.memberIds.length} أعضاء · '
+                        '${cart.totalQuantity} منتج'
+                  : 'Code: ${cart.code} · ${cart.memberIds.length} members · '
+                        '${cart.totalQuantity} items',
               style: context.textStyles.bodyLarge.copyWith(
                 fontWeight: FontWeight.w800,
               ),
@@ -285,10 +289,12 @@ class _SharedCartSectionState extends State<SharedCartSection> {
                         ? 'السلة المشتركة فاضية لسه'
                         : 'The shared cart is still empty')
                   : cart.items
-                        .map(
-                          (item) =>
-                              '${item.productEntity.nameFor(isArabic: _isArabic)} x${item.quantity}',
-                        )
+                        .map((item) {
+                          final name = item.productEntity.nameFor(
+                            isArabic: _isArabic,
+                          );
+                          return '$name x${item.quantity}';
+                        })
                         .join(' · '),
               style: context.textStyles.bodyMedium,
             ),

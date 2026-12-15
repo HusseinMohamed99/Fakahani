@@ -40,7 +40,8 @@ class AdminZonesTab extends StatelessWidget {
                   child: Text(
                     isArabic
                         ? 'لا توجد مناطق توصيل بعد. من غير مناطق، '
-                              'التوصيل بالقاعدة العادية: ٦٠ جنيه ومجاني من ١٥٠٠ من غير كوبون.'
+                              'التوصيل بالقاعدة العادية: ٦٠ جنيه ومجاني من '
+                              '١٥٠٠ من غير كوبون.'
                         : 'No delivery zones yet. Without zones, '
                               'delivery uses the standard rule: 60 EGP, '
                               'free from 1500 without a coupon.',
@@ -56,12 +57,21 @@ class AdminZonesTab extends StatelessWidget {
                       accentColor: context.colors.accent,
                     ),
                     title: Text(zone.nameFor(isArabic: isArabic)),
-                    subtitle: Text(
-                      '${adminNumText(zone.fee)} ${localization.egp}'
-                      '${zone.freeThreshold > 0 ? ' • ${isArabic ? 'مجاني من' : 'free from'} ${adminNumText(zone.freeThreshold)} ${localization.egp}' : ''}'
-                      '${zone.slots.isNotEmpty ? ' • ${zone.slots.join(', ')}' : ''}'
-                      '${zone.isActive ? '' : ' • ${isArabic ? 'موقوفة' : 'Inactive'}'}',
-                    ),
+                    subtitle: Text(() {
+                      final freeText = zone.freeThreshold > 0
+                          ? ' • ${isArabic ? 'مجاني من' : 'free from'} '
+                                '${adminNumText(zone.freeThreshold)} '
+                                '${localization.egp}'
+                          : '';
+                      final slotsText = zone.slots.isNotEmpty
+                          ? ' • ${zone.slots.join(', ')}'
+                          : '';
+                      final activeText = zone.isActive
+                          ? ''
+                          : ' • ${isArabic ? 'موقوفة' : 'Inactive'}';
+                      return '${adminNumText(zone.fee)} ${localization.egp}'
+                          '$freeText$slotsText$activeText';
+                    }()),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
@@ -214,7 +224,8 @@ class _GiftWrappingFeeCardState extends State<_GiftWrappingFeeCard> {
           Gaps.h4,
           Text(
             isArabic
-                ? 'بتتضاف على الطلب لما العميل يفعّل وضع الهدية والتغليف. صفر يعني التغليف مجاني.'
+                ? 'بتتضاف على الطلب لما العميل يفعّل وضع الهدية والتغليف. صفر '
+                      'يعني التغليف مجاني.'
                 : 'Added when the customer turns on gift mode with '
                       'wrapping. 0 means wrapping is free.',
           ),
@@ -338,8 +349,10 @@ class _ZoneFormDialogState extends State<_ZoneFormDialog> {
     if (invalid.isNotEmpty) {
       setState(
         () => _error = fail(
-          'مواعيد غير صحيحة: ${invalid.join(', ')}. مثال: today_9_12, tomorrow_15_18',
-          'Unknown slots: ${invalid.join(', ')}. Example: today_9_12, tomorrow_15_18',
+          'مواعيد غير صحيحة: ${invalid.join(', ')}. '
+              'مثال: today_9_12, tomorrow_15_18',
+          'Unknown slots: ${invalid.join(', ')}. '
+              'Example: today_9_12, tomorrow_15_18',
         ),
       );
       return;

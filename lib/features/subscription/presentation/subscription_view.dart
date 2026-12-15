@@ -182,9 +182,14 @@ class _SubscriptionViewState extends State<SubscriptionView> {
                     Gaps.h8,
                     Text(
                       _discountPercent > 0
-                          ? (isArabic
-                                ? 'خصم الاشتراك: ${_discountPercent.toStringAsFixed(0)}٪ — الدفع كاش عند الاستلام'
-                                : 'Subscription discount: ${_discountPercent.toStringAsFixed(0)}% — cash on delivery')
+                          ? () {
+                              final pct = _discountPercent.toStringAsFixed(0);
+                              return isArabic
+                                  ? 'خصم الاشتراك: $pct٪ — '
+                                        'الدفع كاش عند الاستلام'
+                                  : 'Subscription discount: $pct% — '
+                                        'cash on delivery';
+                            }()
                           : (isArabic
                                 ? 'الدفع كاش عند الاستلام'
                                 : 'Cash on delivery'),
@@ -325,10 +330,14 @@ class _SubscriptionViewState extends State<SubscriptionView> {
             for (final item in sub.items)
               Text('• ${item.nameFor(isArabic: isArabic)} × ${item.quantity}'),
             Gaps.h8,
-            Text(
-              '${_weekdayName(sub.weekday, isArabic)} • ${sub.slotLabel}'
-              '${next != null ? ' • ${isArabic ? 'الجاي' : 'Next'}: ${dateFormat.format(next)}' : ''}',
-            ),
+            Text(() {
+              final nextText = next == null
+                  ? ''
+                  : ' • ${isArabic ? 'الجاي' : 'Next'}: '
+                        '${dateFormat.format(next)}';
+              return '${_weekdayName(sub.weekday, isArabic)} • '
+                  '${sub.slotLabel}$nextText';
+            }()),
             if (sub.discountPercent > 0)
               Text(
                 isArabic

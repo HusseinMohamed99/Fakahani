@@ -46,7 +46,8 @@ class DeliverySlotSelector extends StatelessWidget {
         if (available.isEmpty)
           Text(
             isArabic
-                ? 'مفيش مواعيد توصيل متاحة لمنطقتك دلوقتي، جرّب منطقة تانية أو التوصيل العادي.'
+                ? 'مفيش مواعيد توصيل متاحة لمنطقتك دلوقتي، جرّب منطقة تانية أو '
+                      'التوصيل العادي.'
                 : 'No delivery times are available for your zone '
                       'right now. Try another zone or standard delivery.',
             style: context.textStyles.bodyMedium.copyWith(

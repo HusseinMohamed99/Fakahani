@@ -44,8 +44,12 @@ class OrderSummaryWidget extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '${item.productEntity.nameFor(isArabic: isArabicLocale(context))} '
-                            '× ${item.quantity}',
+                            () {
+                              final name = item.productEntity.nameFor(
+                                isArabic: isArabicLocale(context),
+                              );
+                              return '$name × ${item.quantity}';
+                            }(),
                             style: context.textStyles.bodyMedium,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,

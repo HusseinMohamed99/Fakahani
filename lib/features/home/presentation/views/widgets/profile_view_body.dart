@@ -382,8 +382,10 @@ Future<String?> _askPassword(BuildContext context) {
         children: [
           Text(
             isArabic
-                ? 'لأمانك، اكتب كلمة المرور عشان نكمل حذف الحساب. لسه ما اتحذفش حاجة.'
-                : 'For your security, enter your password to finish deleting your account. Nothing has been deleted yet.',
+                ? 'لأمانك، اكتب كلمة المرور عشان نكمل حذف الحساب. لسه ما '
+                      'اتحذفش حاجة.'
+                : 'For your security, enter your password to finish deleting '
+                      'your account. Nothing has been deleted yet.',
           ),
           const SizedBox(height: 12),
           TextField(

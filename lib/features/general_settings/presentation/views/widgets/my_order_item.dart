@@ -64,11 +64,12 @@ class MyOrderItem extends StatelessWidget {
                     Row(
                       children: [
                         Expanded(
-                          child: Text(
-                            '${localization.order_number} '
-                            '#${order.orderId.length > 8 ? order.orderId.substring(0, 8) : order.orderId}',
-                            style: context.textStyles.titleMedium,
-                          ),
+                          child: Text(() {
+                            final shortId = order.orderId.length > 8
+                                ? order.orderId.substring(0, 8)
+                                : order.orderId;
+                            return '${localization.order_number} #$shortId';
+                          }(), style: context.textStyles.titleMedium),
                         ),
                         OrderStatusChip(status: order.orderStatus),
                       ],

@@ -65,8 +65,11 @@ class CartRecipesSection extends StatelessWidget {
                             Gaps.h4,
                             Text(
                               isArabic
-                                  ? '${recipe.minutes} دقايق · ${recipe.ingredientsAr.length} مكونات'
-                                  : '${recipe.minutes} min · ${recipe.ingredientsEn.length} ingredients',
+                                  ? '${recipe.minutes} دقايق · '
+                                        '${recipe.ingredientsAr.length} مكونات'
+                                  : '${recipe.minutes} min · '
+                                        '${recipe.ingredientsEn.length} '
+                                        'ingredients',
                               style: context.textStyles.bodySmall.copyWith(
                                 color: colors.onSurfaceVariant,
                               ),

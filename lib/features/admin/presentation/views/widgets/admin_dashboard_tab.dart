@@ -270,14 +270,17 @@ class _KpiRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${adminNumText(window.sales)} ${isArabic ? 'جنيه' : 'EGP'}',
+                      '${adminNumText(window.sales)} '
+                      '${isArabic ? 'جنيه' : 'EGP'}',
                       style: context.textStyles.titleLarge,
                     ),
                     Gaps.h4,
                     Text(
                       isArabic
-                          ? '${window.orders} طلب · متوسط ${adminNumText(window.averageOrder)} جنيه'
-                          : '${window.orders} orders · avg ${adminNumText(window.averageOrder)} EGP',
+                          ? '${window.orders} طلب · متوسط '
+                                '${adminNumText(window.averageOrder)} جنيه'
+                          : '${window.orders} orders · avg '
+                                '${adminNumText(window.averageOrder)} EGP',
                       style: context.textStyles.bodySmall,
                     ),
                   ],
@@ -607,7 +610,8 @@ class _AdminInventoryTabState extends State<AdminInventoryTab> {
                       subtitle: Text(
                         '${product.code} · ${adminNumText(product.price)} '
                         '${isArabic ? 'جنيه' : 'EGP'}'
-                        '${product.isActive ? '' : (isArabic ? ' · متوقف' : ' · inactive')}',
+                        '${product.isActive ? '' : (isArabic ? ' · متوقف' : ''
+                                        ' · inactive')}',
                       ),
                       trailing: Text(
                         stock == null
