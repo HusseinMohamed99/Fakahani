@@ -1,10 +1,10 @@
 name: Release APK
 
+# Manual only: releases are built and published manually until the
+# FAKAHANI_* signing secrets are added. A tag trigger here fails on
+# every release tag because those secrets are not set.
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - 'v*'
 
 concurrency:
   group: release-${{ github.ref }}
@@ -49,15 +49,10 @@ jobs:
         run: |
           APK=build/app/outputs/flutter-apk/app-release.apk
           $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -1)/apksigner verify --print-certs "$APK"
-          cp "$APK" fakahani-2.0.0.apk
-          ls -lh fakahani-2.0.0.apk
+          VERSION=$(grep -m1 "^version:" pubspec.yaml | sed "s/version: *//; s/+.*//")
+          cp "$APK" "fakahani-$VERSION.apk"
+          ls -lh "fakahani-$VERSION.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: fakahani-2.0.0-apk
-          path: fakahani-2.0.0.apk
-      - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: fakahani-2.0.0.apk
-          generate_release_notes: true
+          name: fakahani-release-apk
+          path: fakahani-*.apk
