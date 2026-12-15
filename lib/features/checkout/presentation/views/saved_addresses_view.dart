@@ -1,9 +1,8 @@
 import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
-import 'package:fakahani/core/networking/firebase/database_service.dart';
-import 'package:fakahani/features/checkout/data/checkout_sync_store.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
 import 'package:fakahani/core/helpers/validations/validation_manager.dart';
+import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
@@ -12,6 +11,7 @@ import 'package:fakahani/core/widgets/app_state_view.dart';
 import 'package:fakahani/core/widgets/app_text_field.dart';
 import 'package:fakahani/core/widgets/custom_secondary_app_bar.dart';
 import 'package:fakahani/features/checkout/data/checkout_local_store.dart';
+import 'package:fakahani/features/checkout/data/checkout_sync_store.dart';
 import 'package:fakahani/features/checkout/domain/entities/saved_address.dart';
 import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
@@ -162,11 +162,11 @@ class _SavedAddressesViewState extends State<SavedAddressesView> {
                         title: localization.saved_addresses,
                         message: localization.no_saved_addresses,
                         actionLabel: localization.add_address,
-                        onAction: () => _addOrEdit(),
+                        onAction: _addOrEdit,
                       )
                     : ListView.separated(
                         itemCount: _addresses.length,
-                        separatorBuilder: (_, __) => Gaps.h12,
+                        separatorBuilder: (_, _) => Gaps.h12,
                         itemBuilder: (context, index) {
                           final address = _addresses[index];
                           final isSelected = address.id == _selectedId;
@@ -252,7 +252,7 @@ class _SavedAddressesViewState extends State<SavedAddressesView> {
                 AppButton.primary(
                   label: localization.add_address,
                   icon: Icons.add_location_alt_outlined,
-                  onPressed: () => _addOrEdit(),
+                  onPressed: _addOrEdit,
                 ),
               ],
             ],

@@ -12,7 +12,7 @@ Widget _host(Locale locale) {
   return BlocProvider(
     create: (_) => AppPreferencesCubit(
       reader: (_) => locale.languageCode,
-      writer: (_, __) async => true,
+      writer: (_, _) async => true,
     ),
     child: MaterialApp(
       theme: ThemingManager.light(),

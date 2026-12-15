@@ -106,10 +106,10 @@ void main() {
       final expired = Coupon(
         code: 'OLD',
         percentOff: 10,
-        expiresAt: DateTime(2026, 1, 1),
+        expiresAt: DateTime(2026),
       );
       expect(
-        expired.validate(subtotal: 500, now: DateTime(2026, 6, 1)).status,
+        expired.validate(subtotal: 500, now: DateTime(2026, 6)).status,
         CouponStatus.expired,
       );
       const minimum = Coupon(code: 'BIG', fixedOff: 50, minSubtotal: 300);
@@ -227,7 +227,7 @@ void main() {
   group('reorder merge', () {
     test('quantities merge by code, new lines added, bad skipped', () {
       final current = CartEntity([
-        CartItemEntity(productEntity: _product('mango', 80), quantity: 1),
+        CartItemEntity(productEntity: _product('mango', 80)),
       ]);
       final result = mergeReorder(
         current: current,

@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/features/checkout/data/model/order_product_model.dart';
-import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/delivery_zone.dart';
+import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 
 /// Phase 4 PR2 pure logic: coupons, loyalty points, gift

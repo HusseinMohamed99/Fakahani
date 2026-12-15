@@ -177,7 +177,7 @@ void main() {
       );
       expect(
         reminderFromLastOrder(
-          lastOrderAt: DateTime(2026, 12, 1),
+          lastOrderAt: DateTime(2026, 12),
           now: DateTime(2026, 12, 12),
         ),
         isNull,

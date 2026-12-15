@@ -58,7 +58,7 @@ class AuthHeroShell extends StatelessWidget {
                   'assets/images/fruit/fak-004.webp',
                   fit: BoxFit.contain,
                   alignment: Alignment.topCenter,
-                  errorBuilder: (context, _, __) => const SizedBox.shrink(),
+                  errorBuilder: (context, _, _) => const SizedBox.shrink(),
                 ),
               ),
             ),
@@ -88,7 +88,7 @@ class AuthHeroShell extends StatelessWidget {
               end: -30,
               child: _Disc(size: 150, color: colors.accent, alpha: 0.16),
             ),
-            PositionedDirectional(
+            const PositionedDirectional(
               top: 70,
               start: -52,
               child: _Disc(size: 130, color: Colors.white, alpha: 0.10),

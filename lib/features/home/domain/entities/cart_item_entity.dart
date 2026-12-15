@@ -3,6 +3,7 @@ import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/entities/product_options.dart';
 import 'package:fakahani/core/logic/product_extras/product_extras.dart';
 
+// ignore: must_be_immutable
 class CartItemEntity extends Equatable {
   CartItemEntity({
     required this.productEntity,

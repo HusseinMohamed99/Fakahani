@@ -3,6 +3,7 @@
 /// Firestore fields (harvest, origin, tips, unit pricing,
 /// seasonal offers). Nothing here invents data: absent fields
 /// parse to null and the UI hides the related section.
+library;
 
 /// How ripe the customer wants the fruit. Stored on the cart
 /// line and the order item snapshot; [readyToEat] is the

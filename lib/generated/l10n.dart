@@ -1,7 +1,7 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
+import 'package:fakahani/generated/intl/messages_all.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'intl/messages_all.dart';
 
 // **************************************************************************
 // Generator: Flutter Intl IDE plugin
@@ -1343,7 +1343,7 @@ class S {
 
   String get farming_type {
     return Intl.message(
-      "Farming type",
+      'Farming type',
       name: 'farming_type',
       desc: '',
       args: [],
@@ -2418,7 +2418,7 @@ class S {
 
   String get weekly_basket {
     return Intl.message(
-      "Weekly basket",
+      'Weekly basket',
       name: 'weekly_basket',
       desc: '',
       args: [],
@@ -2427,7 +2427,7 @@ class S {
 
   String get weekly_basket_subtitle {
     return Intl.message(
-      "A ready basket for the week, added to your cart in one tap",
+      'A ready basket for the week, added to your cart in one tap',
       name: 'weekly_basket_subtitle',
       desc: '',
       args: [],
@@ -2436,7 +2436,7 @@ class S {
 
   String get basket_fallback_note {
     return Intl.message(
-      "Composed from our best-selling and featured fruits at their real prices",
+      'Composed from our best-selling and featured fruits at their real prices',
       name: 'basket_fallback_note',
       desc: '',
       args: [],
@@ -2445,7 +2445,7 @@ class S {
 
   String get basket_items_total {
     return Intl.message(
-      "Items total",
+      'Items total',
       name: 'basket_items_total',
       desc: '',
       args: [],
@@ -2454,7 +2454,7 @@ class S {
 
   String get basket_stored_price {
     return Intl.message(
-      "Basket price",
+      'Basket price',
       name: 'basket_stored_price',
       desc: '',
       args: [],
@@ -2463,7 +2463,7 @@ class S {
 
   String get basket_price_note {
     return Intl.message(
-      "Cart lines are priced at the real product prices shown",
+      'Cart lines are priced at the real product prices shown',
       name: 'basket_price_note',
       desc: '',
       args: [],
@@ -2472,7 +2472,7 @@ class S {
 
   String get basket_missing_items {
     return Intl.message(
-      "Unavailable items skipped",
+      'Unavailable items skipped',
       name: 'basket_missing_items',
       desc: '',
       args: [],
@@ -2481,7 +2481,7 @@ class S {
 
   String get add_basket_to_cart {
     return Intl.message(
-      "Add basket to cart",
+      'Add basket to cart',
       name: 'add_basket_to_cart',
       desc: '',
       args: [],
@@ -2490,7 +2490,7 @@ class S {
 
   String get basket_added {
     return Intl.message(
-      "Basket added to cart",
+      'Basket added to cart',
       name: 'basket_added',
       desc: '',
       args: [],
@@ -2498,12 +2498,12 @@ class S {
   }
 
   String get view_basket {
-    return Intl.message("View basket", name: 'view_basket', desc: '', args: []);
+    return Intl.message('View basket', name: 'view_basket', desc: '', args: []);
   }
 
   String get no_basket_available {
     return Intl.message(
-      "No weekly basket is available right now",
+      'No weekly basket is available right now',
       name: 'no_basket_available',
       desc: '',
       args: [],
@@ -2521,7 +2521,7 @@ class S {
 
   String get harvested_today {
     return Intl.message(
-      "Harvested today",
+      'Harvested today',
       name: 'harvested_today',
       desc: '',
       args: [],
@@ -2530,7 +2530,7 @@ class S {
 
   String get harvested_yesterday {
     return Intl.message(
-      "Harvested yesterday",
+      'Harvested yesterday',
       name: 'harvested_yesterday',
       desc: '',
       args: [],
@@ -2538,12 +2538,12 @@ class S {
   }
 
   String get origin_label {
-    return Intl.message("Origin", name: 'origin_label', desc: '', args: []);
+    return Intl.message('Origin', name: 'origin_label', desc: '', args: []);
   }
 
   String get seasonal_offers {
     return Intl.message(
-      "Seasonal offers",
+      'Seasonal offers',
       name: 'seasonal_offers',
       desc: '',
       args: [],
@@ -2551,24 +2551,24 @@ class S {
   }
 
   String get offer_ends_in {
-    return Intl.message("Ends in", name: 'offer_ends_in', desc: '', args: []);
+    return Intl.message('Ends in', name: 'offer_ends_in', desc: '', args: []);
   }
 
   String get countdown_days {
-    return Intl.message("d", name: 'countdown_days', desc: '', args: []);
+    return Intl.message('d', name: 'countdown_days', desc: '', args: []);
   }
 
   String get countdown_hours {
-    return Intl.message("h", name: 'countdown_hours', desc: '', args: []);
+    return Intl.message('h', name: 'countdown_hours', desc: '', args: []);
   }
 
   String get countdown_minutes {
-    return Intl.message("m", name: 'countdown_minutes', desc: '', args: []);
+    return Intl.message('m', name: 'countdown_minutes', desc: '', args: []);
   }
 
   String get ripeness_choice {
     return Intl.message(
-      "How ripe do you want it?",
+      'How ripe do you want it?',
       name: 'ripeness_choice',
       desc: '',
       args: [],
@@ -2577,7 +2577,7 @@ class S {
 
   String get ripeness_ready {
     return Intl.message(
-      "Ready to eat",
+      'Ready to eat',
       name: 'ripeness_ready',
       desc: '',
       args: [],
@@ -2586,7 +2586,7 @@ class S {
 
   String get ripeness_ripen_at_home {
     return Intl.message(
-      "Ripen at home",
+      'Ripen at home',
       name: 'ripeness_ripen_at_home',
       desc: '',
       args: [],
@@ -2595,7 +2595,7 @@ class S {
 
   String get unit_choice {
     return Intl.message(
-      "Selling unit",
+      'Selling unit',
       name: 'unit_choice',
       desc: '',
       args: [],
@@ -2603,24 +2603,24 @@ class S {
   }
 
   String get unit_kg {
-    return Intl.message("kg", name: 'unit_kg', desc: '', args: []);
+    return Intl.message('kg', name: 'unit_kg', desc: '', args: []);
   }
 
   String get unit_piece {
-    return Intl.message("piece", name: 'unit_piece', desc: '', args: []);
+    return Intl.message('piece', name: 'unit_piece', desc: '', args: []);
   }
 
   String get per_kg {
-    return Intl.message("per kg", name: 'per_kg', desc: '', args: []);
+    return Intl.message('per kg', name: 'per_kg', desc: '', args: []);
   }
 
   String get per_piece {
-    return Intl.message("per piece", name: 'per_piece', desc: '', args: []);
+    return Intl.message('per piece', name: 'per_piece', desc: '', args: []);
   }
 
   String get ripeness_tip {
     return Intl.message(
-      "Ripeness tip",
+      'Ripeness tip',
       name: 'ripeness_tip',
       desc: '',
       args: [],
@@ -2628,12 +2628,12 @@ class S {
   }
 
   String get storage_tip {
-    return Intl.message("Storage tip", name: 'storage_tip', desc: '', args: []);
+    return Intl.message('Storage tip', name: 'storage_tip', desc: '', args: []);
   }
 
   String get rate_your_order {
     return Intl.message(
-      "Rate your order",
+      'Rate your order',
       name: 'rate_your_order',
       desc: '',
       args: [],
@@ -2642,7 +2642,7 @@ class S {
 
   String get rate_product_hint {
     return Intl.message(
-      "Write your review (optional)",
+      'Write your review (optional)',
       name: 'rate_product_hint',
       desc: '',
       args: [],
@@ -2651,7 +2651,7 @@ class S {
 
   String get submit_review {
     return Intl.message(
-      "Submit review",
+      'Submit review',
       name: 'submit_review',
       desc: '',
       args: [],
@@ -2660,7 +2660,7 @@ class S {
 
   String get review_submitted {
     return Intl.message(
-      "Thanks! Your review was submitted",
+      'Thanks! Your review was submitted',
       name: 'review_submitted',
       desc: '',
       args: [],
@@ -2669,7 +2669,7 @@ class S {
 
   String get review_already_submitted {
     return Intl.message(
-      "You reviewed this item",
+      'You reviewed this item',
       name: 'review_already_submitted',
       desc: '',
       args: [],
@@ -2678,7 +2678,7 @@ class S {
 
   String get review_submit_failed {
     return Intl.message(
-      "Could not submit the review. Please try again.",
+      'Could not submit the review. Please try again.',
       name: 'review_submit_failed',
       desc: '',
       args: [],
@@ -2687,7 +2687,7 @@ class S {
 
   String get review_photo_note {
     return Intl.message(
-      "You can attach a photo of the fruit you received to your review",
+      'You can attach a photo of the fruit you received to your review',
       name: 'review_photo_note',
       desc: '',
       args: [],
@@ -2696,7 +2696,7 @@ class S {
 
   String get review_add_photo {
     return Intl.message(
-      "Add a photo",
+      'Add a photo',
       name: 'review_add_photo',
       desc: '',
       args: [],
@@ -2705,7 +2705,7 @@ class S {
 
   String get review_photo_gallery {
     return Intl.message(
-      "From gallery",
+      'From gallery',
       name: 'review_photo_gallery',
       desc: '',
       args: [],
@@ -2714,7 +2714,7 @@ class S {
 
   String get review_photo_camera {
     return Intl.message(
-      "Take a photo",
+      'Take a photo',
       name: 'review_photo_camera',
       desc: '',
       args: [],
@@ -2723,7 +2723,7 @@ class S {
 
   String get review_remove_photo {
     return Intl.message(
-      "Remove photo",
+      'Remove photo',
       name: 'review_remove_photo',
       desc: '',
       args: [],
@@ -2732,7 +2732,7 @@ class S {
 
   String get review_photo_too_large {
     return Intl.message(
-      "That photo is too large, pick a smaller one",
+      'That photo is too large, pick a smaller one',
       name: 'review_photo_too_large',
       desc: '',
       args: [],
@@ -2741,7 +2741,7 @@ class S {
 
   String get review_photo_pick_failed {
     return Intl.message(
-      "Could not open that photo, please try again",
+      'Could not open that photo, please try again',
       name: 'review_photo_pick_failed',
       desc: '',
       args: [],
@@ -2750,7 +2750,7 @@ class S {
 
   String get admin_seed_categories {
     return Intl.message(
-      "Seed categories",
+      'Seed categories',
       name: 'admin_seed_categories',
       desc: '',
       args: [],
@@ -2759,7 +2759,7 @@ class S {
 
   String get admin_seed_done_prefix {
     return Intl.message(
-      "Seeded",
+      'Seeded',
       name: 'admin_seed_done_prefix',
       desc: '',
       args: [],
@@ -2768,7 +2768,7 @@ class S {
 
   String get admin_seed_done_suffix {
     return Intl.message(
-      "categories",
+      'categories',
       name: 'admin_seed_done_suffix',
       desc: '',
       args: [],
@@ -2777,7 +2777,7 @@ class S {
 
   String get admin_empty_guided {
     return Intl.message(
-      "Start here: seed the categories, then add your first product with its real price and photo.",
+      'Start here: seed the categories, then add your first product with its real price and photo.',
       name: 'admin_empty_guided',
       desc: '',
       args: [],
@@ -2786,7 +2786,7 @@ class S {
 
   String get catalog_empty_message {
     return Intl.message(
-      "The shop is being stocked. Check back soon — no products are listed yet.",
+      'The shop is being stocked. Check back soon — no products are listed yet.',
       name: 'catalog_empty_message',
       desc: '',
       args: [],
@@ -2795,7 +2795,7 @@ class S {
 
   String get increase_quantity {
     return Intl.message(
-      "Increase quantity",
+      'Increase quantity',
       name: 'increase_quantity',
       desc: '',
       args: [],
@@ -2804,7 +2804,7 @@ class S {
 
   String get decrease_quantity {
     return Intl.message(
-      "Decrease quantity",
+      'Decrease quantity',
       name: 'decrease_quantity',
       desc: '',
       args: [],
@@ -2813,7 +2813,7 @@ class S {
 
   String get terms_of_use {
     return Intl.message(
-      "Terms of Use",
+      'Terms of Use',
       name: 'terms_of_use',
       desc: '',
       args: [],
@@ -2822,7 +2822,7 @@ class S {
 
   String get out_of_stock {
     return Intl.message(
-      "Out of stock",
+      'Out of stock',
       name: 'out_of_stock',
       desc: '',
       args: [],
@@ -2830,16 +2830,16 @@ class S {
   }
 
   String get stock_left_prefix {
-    return Intl.message("Only", name: 'stock_left_prefix', desc: '', args: []);
+    return Intl.message('Only', name: 'stock_left_prefix', desc: '', args: []);
   }
 
   String get stock_left_suffix {
-    return Intl.message("left", name: 'stock_left_suffix', desc: '', args: []);
+    return Intl.message('left', name: 'stock_left_suffix', desc: '', args: []);
   }
 
   String get min_order_remaining_prefix {
     return Intl.message(
-      "Add",
+      'Add',
       name: 'min_order_remaining_prefix',
       desc: '',
       args: [],
@@ -2848,7 +2848,7 @@ class S {
 
   String get min_order_remaining_suffix {
     return Intl.message(
-      "more to reach the minimum order",
+      'more to reach the minimum order',
       name: 'min_order_remaining_suffix',
       desc: '',
       args: [],
@@ -2857,7 +2857,7 @@ class S {
 
   String get tip_banana_ripeness {
     return Intl.message(
-      "Yellow with a few brown spots means sweet and ready; green bananas ripen in 2-3 days at room temperature.",
+      'Yellow with a few brown spots means sweet and ready; green bananas ripen in 2-3 days at room temperature.',
       name: 'tip_banana_ripeness',
       desc: '',
       args: [],
@@ -2866,7 +2866,7 @@ class S {
 
   String get tip_banana_storage {
     return Intl.message(
-      "Keep at room temperature away from other fruit; refrigerate only once ripe to slow browning.",
+      'Keep at room temperature away from other fruit; refrigerate only once ripe to slow browning.',
       name: 'tip_banana_storage',
       desc: '',
       args: [],
@@ -2875,7 +2875,7 @@ class S {
 
   String get tip_mango_ripeness {
     return Intl.message(
-      "A ripe mango gives slightly to gentle pressure and smells sweet near the stem.",
+      'A ripe mango gives slightly to gentle pressure and smells sweet near the stem.',
       name: 'tip_mango_ripeness',
       desc: '',
       args: [],
@@ -2884,7 +2884,7 @@ class S {
 
   String get tip_mango_storage {
     return Intl.message(
-      "Ripen at room temperature, then refrigerate and eat within a few days.",
+      'Ripen at room temperature, then refrigerate and eat within a few days.',
       name: 'tip_mango_storage',
       desc: '',
       args: [],
@@ -2893,7 +2893,7 @@ class S {
 
   String get tip_avocado_ripeness {
     return Intl.message(
-      "Ready when it yields to gentle pressure in your palm; hard fruit needs a few days.",
+      'Ready when it yields to gentle pressure in your palm; hard fruit needs a few days.',
       name: 'tip_avocado_ripeness',
       desc: '',
       args: [],
@@ -2902,7 +2902,7 @@ class S {
 
   String get tip_avocado_storage {
     return Intl.message(
-      "Ripen on the counter; once ripe, refrigerate to hold it for a few more days.",
+      'Ripen on the counter; once ripe, refrigerate to hold it for a few more days.',
       name: 'tip_avocado_storage',
       desc: '',
       args: [],
@@ -2911,7 +2911,7 @@ class S {
 
   String get tip_berries_ripeness {
     return Intl.message(
-      "Berries do not ripen after picking; choose deep, even color with no soft spots.",
+      'Berries do not ripen after picking; choose deep, even color with no soft spots.',
       name: 'tip_berries_ripeness',
       desc: '',
       args: [],
@@ -2920,7 +2920,7 @@ class S {
 
   String get tip_berries_storage {
     return Intl.message(
-      "Refrigerate unwashed in a breathable container and wash just before eating.",
+      'Refrigerate unwashed in a breathable container and wash just before eating.',
       name: 'tip_berries_storage',
       desc: '',
       args: [],
@@ -2929,7 +2929,7 @@ class S {
 
   String get tip_citrus_ripeness {
     return Intl.message(
-      "Citrus is picked ripe; heavier fruit for its size is juicier.",
+      'Citrus is picked ripe; heavier fruit for its size is juicier.',
       name: 'tip_citrus_ripeness',
       desc: '',
       args: [],
@@ -2938,7 +2938,7 @@ class S {
 
   String get tip_citrus_storage {
     return Intl.message(
-      "Keep at room temperature for a week, or refrigerate for longer storage.",
+      'Keep at room temperature for a week, or refrigerate for longer storage.',
       name: 'tip_citrus_storage',
       desc: '',
       args: [],
@@ -2947,7 +2947,7 @@ class S {
 
   String get tip_melon_ripeness {
     return Intl.message(
-      "A ripe melon smells sweet at the blossom end and sounds hollow when tapped.",
+      'A ripe melon smells sweet at the blossom end and sounds hollow when tapped.',
       name: 'tip_melon_ripeness',
       desc: '',
       args: [],
@@ -2956,7 +2956,7 @@ class S {
 
   String get tip_melon_storage {
     return Intl.message(
-      "Keep whole at room temperature; refrigerate once cut and cover the flesh.",
+      'Keep whole at room temperature; refrigerate once cut and cover the flesh.',
       name: 'tip_melon_storage',
       desc: '',
       args: [],
@@ -2965,7 +2965,7 @@ class S {
 
   String get tip_apple_pear_ripeness {
     return Intl.message(
-      "Apples are ready firm and crisp; pears ripen from the inside, so check near the stem.",
+      'Apples are ready firm and crisp; pears ripen from the inside, so check near the stem.',
       name: 'tip_apple_pear_ripeness',
       desc: '',
       args: [],
@@ -2974,7 +2974,7 @@ class S {
 
   String get tip_apple_pear_storage {
     return Intl.message(
-      "Refrigerate in the crisper drawer away from strong-smelling foods.",
+      'Refrigerate in the crisper drawer away from strong-smelling foods.',
       name: 'tip_apple_pear_storage',
       desc: '',
       args: [],
@@ -2983,7 +2983,7 @@ class S {
 
   String get tip_stone_ripeness {
     return Intl.message(
-      "Ripe stone fruit is fragrant and gives slightly; avoid hard, green-tinged fruit.",
+      'Ripe stone fruit is fragrant and gives slightly; avoid hard, green-tinged fruit.',
       name: 'tip_stone_ripeness',
       desc: '',
       args: [],
@@ -2992,7 +2992,7 @@ class S {
 
   String get tip_stone_storage {
     return Intl.message(
-      "Ripen at room temperature, then refrigerate and eat within 2-3 days.",
+      'Ripen at room temperature, then refrigerate and eat within 2-3 days.',
       name: 'tip_stone_storage',
       desc: '',
       args: [],
@@ -3001,7 +3001,7 @@ class S {
 
   String get tip_grapes_ripeness {
     return Intl.message(
-      "Grapes do not ripen after picking; plump, firmly attached berries are freshest.",
+      'Grapes do not ripen after picking; plump, firmly attached berries are freshest.',
       name: 'tip_grapes_ripeness',
       desc: '',
       args: [],
@@ -3010,7 +3010,7 @@ class S {
 
   String get tip_grapes_storage {
     return Intl.message(
-      "Refrigerate unwashed in a ventilated bag and rinse before eating.",
+      'Refrigerate unwashed in a ventilated bag and rinse before eating.',
       name: 'tip_grapes_storage',
       desc: '',
       args: [],
@@ -3019,7 +3019,7 @@ class S {
 
   String get tip_generic_ripeness {
     return Intl.message(
-      "Ripe fruit usually smells sweet and gives slightly to gentle pressure.",
+      'Ripe fruit usually smells sweet and gives slightly to gentle pressure.',
       name: 'tip_generic_ripeness',
       desc: '',
       args: [],
@@ -3028,7 +3028,7 @@ class S {
 
   String get tip_generic_storage {
     return Intl.message(
-      "Keep at room temperature until ripe, then refrigerate to keep it fresh longer.",
+      'Keep at room temperature until ripe, then refrigerate to keep it fresh longer.',
       name: 'tip_generic_storage',
       desc: '',
       args: [],
@@ -3036,28 +3036,28 @@ class S {
   }
 
   String get admin_title {
-    return Intl.message("Admin", name: 'admin_title', desc: '', args: []);
+    return Intl.message('Admin', name: 'admin_title', desc: '', args: []);
   }
 
   String get admin_products {
-    return Intl.message("Products", name: 'admin_products', desc: '', args: []);
+    return Intl.message('Products', name: 'admin_products', desc: '', args: []);
   }
 
   String get admin_orders {
-    return Intl.message("Orders", name: 'admin_orders', desc: '', args: []);
+    return Intl.message('Orders', name: 'admin_orders', desc: '', args: []);
   }
 
   String get admin_coupons {
-    return Intl.message("Coupons", name: 'admin_coupons', desc: '', args: []);
+    return Intl.message('Coupons', name: 'admin_coupons', desc: '', args: []);
   }
 
   String get admin_baskets {
-    return Intl.message("Baskets", name: 'admin_baskets', desc: '', args: []);
+    return Intl.message('Baskets', name: 'admin_baskets', desc: '', args: []);
   }
 
   String get admin_denied_title {
     return Intl.message(
-      "Admin access only",
+      'Admin access only',
       name: 'admin_denied_title',
       desc: '',
       args: [],
@@ -3066,7 +3066,7 @@ class S {
 
   String get admin_denied_message {
     return Intl.message(
-      "This area is for store admins. If you should have access, ask the owner to enable it on your account.",
+      'This area is for store admins. If you should have access, ask the owner to enable it on your account.',
       name: 'admin_denied_message',
       desc: '',
       args: [],
@@ -3075,7 +3075,7 @@ class S {
 
   String get admin_checking {
     return Intl.message(
-      "Checking access\u2026",
+      'Checking access\u2026',
       name: 'admin_checking',
       desc: '',
       args: [],
@@ -3084,7 +3084,7 @@ class S {
 
   String get admin_saved {
     return Intl.message(
-      "Saved successfully",
+      'Saved successfully',
       name: 'admin_saved',
       desc: '',
       args: [],
@@ -3093,7 +3093,7 @@ class S {
 
   String get admin_failed {
     return Intl.message(
-      "Something went wrong. Check your connection and try again.",
+      'Something went wrong. Check your connection and try again.',
       name: 'admin_failed',
       desc: '',
       args: [],
@@ -3102,7 +3102,7 @@ class S {
 
   String get admin_empty_products {
     return Intl.message(
-      "No products yet. Add the first one.",
+      'No products yet. Add the first one.',
       name: 'admin_empty_products',
       desc: '',
       args: [],
@@ -3111,7 +3111,7 @@ class S {
 
   String get admin_empty_orders {
     return Intl.message(
-      "No orders in this state.",
+      'No orders in this state.',
       name: 'admin_empty_orders',
       desc: '',
       args: [],
@@ -3120,7 +3120,7 @@ class S {
 
   String get admin_empty_coupons {
     return Intl.message(
-      "No coupons yet. Create the first one.",
+      'No coupons yet. Create the first one.',
       name: 'admin_empty_coupons',
       desc: '',
       args: [],
@@ -3129,7 +3129,7 @@ class S {
 
   String get admin_empty_baskets {
     return Intl.message(
-      "No weekly baskets yet. Create the first one.",
+      'No weekly baskets yet. Create the first one.',
       name: 'admin_empty_baskets',
       desc: '',
       args: [],
@@ -3138,7 +3138,7 @@ class S {
 
   String get admin_search_products {
     return Intl.message(
-      "Search by name or code",
+      'Search by name or code',
       name: 'admin_search_products',
       desc: '',
       args: [],
@@ -3147,7 +3147,7 @@ class S {
 
   String get admin_add_product {
     return Intl.message(
-      "Add product",
+      'Add product',
       name: 'admin_add_product',
       desc: '',
       args: [],
@@ -3156,7 +3156,7 @@ class S {
 
   String get admin_edit_product {
     return Intl.message(
-      "Edit product",
+      'Edit product',
       name: 'admin_edit_product',
       desc: '',
       args: [],
@@ -3165,7 +3165,7 @@ class S {
 
   String get admin_add_coupon {
     return Intl.message(
-      "Add coupon",
+      'Add coupon',
       name: 'admin_add_coupon',
       desc: '',
       args: [],
@@ -3174,7 +3174,7 @@ class S {
 
   String get admin_edit_coupon {
     return Intl.message(
-      "Edit coupon",
+      'Edit coupon',
       name: 'admin_edit_coupon',
       desc: '',
       args: [],
@@ -3183,7 +3183,7 @@ class S {
 
   String get admin_add_basket {
     return Intl.message(
-      "Add basket",
+      'Add basket',
       name: 'admin_add_basket',
       desc: '',
       args: [],
@@ -3192,7 +3192,7 @@ class S {
 
   String get admin_edit_basket {
     return Intl.message(
-      "Edit basket",
+      'Edit basket',
       name: 'admin_edit_basket',
       desc: '',
       args: [],
@@ -3200,12 +3200,12 @@ class S {
   }
 
   String get admin_name {
-    return Intl.message("Name", name: 'admin_name', desc: '', args: []);
+    return Intl.message('Name', name: 'admin_name', desc: '', args: []);
   }
 
   String get admin_name_ar {
     return Intl.message(
-      "Name (Arabic)",
+      'Name (Arabic)',
       name: 'admin_name_ar',
       desc: '',
       args: [],
@@ -3214,7 +3214,7 @@ class S {
 
   String get admin_name_en {
     return Intl.message(
-      "Name (English)",
+      'Name (English)',
       name: 'admin_name_en',
       desc: '',
       args: [],
@@ -3222,16 +3222,16 @@ class S {
   }
 
   String get admin_code {
-    return Intl.message("Code", name: 'admin_code', desc: '', args: []);
+    return Intl.message('Code', name: 'admin_code', desc: '', args: []);
   }
 
   String get admin_price {
-    return Intl.message("Price (EGP)", name: 'admin_price', desc: '', args: []);
+    return Intl.message('Price (EGP)', name: 'admin_price', desc: '', args: []);
   }
 
   String get admin_image_url {
     return Intl.message(
-      "Image URL",
+      'Image URL',
       name: 'admin_image_url',
       desc: '',
       args: [],
@@ -3240,7 +3240,7 @@ class S {
 
   String get admin_stock {
     return Intl.message(
-      "Stock quantity (optional)",
+      'Stock quantity (optional)',
       name: 'admin_stock',
       desc: '',
       args: [],
@@ -3248,12 +3248,12 @@ class S {
   }
 
   String get admin_stock_list {
-    return Intl.message("Stock", name: 'admin_stock_list', desc: '', args: []);
+    return Intl.message('Stock', name: 'admin_stock_list', desc: '', args: []);
   }
 
   String get admin_description {
     return Intl.message(
-      "Description",
+      'Description',
       name: 'admin_description',
       desc: '',
       args: [],
@@ -3261,24 +3261,24 @@ class S {
   }
 
   String get admin_unit {
-    return Intl.message("Selling unit", name: 'admin_unit', desc: '', args: []);
+    return Intl.message('Selling unit', name: 'admin_unit', desc: '', args: []);
   }
 
   String get admin_unit_none {
-    return Intl.message("Not set", name: 'admin_unit_none', desc: '', args: []);
+    return Intl.message('Not set', name: 'admin_unit_none', desc: '', args: []);
   }
 
   String get admin_unit_kg {
-    return Intl.message("Kilogram", name: 'admin_unit_kg', desc: '', args: []);
+    return Intl.message('Kilogram', name: 'admin_unit_kg', desc: '', args: []);
   }
 
   String get admin_unit_piece {
-    return Intl.message("Piece", name: 'admin_unit_piece', desc: '', args: []);
+    return Intl.message('Piece', name: 'admin_unit_piece', desc: '', args: []);
   }
 
   String get admin_price_per_kg {
     return Intl.message(
-      "Price per kg (optional)",
+      'Price per kg (optional)',
       name: 'admin_price_per_kg',
       desc: '',
       args: [],
@@ -3287,7 +3287,7 @@ class S {
 
   String get admin_price_per_piece {
     return Intl.message(
-      "Price per piece (optional)",
+      'Price per piece (optional)',
       name: 'admin_price_per_piece',
       desc: '',
       args: [],
@@ -3296,7 +3296,7 @@ class S {
 
   String get admin_offer_price {
     return Intl.message(
-      "Offer price (optional)",
+      'Offer price (optional)',
       name: 'admin_offer_price',
       desc: '',
       args: [],
@@ -3305,7 +3305,7 @@ class S {
 
   String get admin_offer_ends {
     return Intl.message(
-      "Offer ends (YYYY-MM-DD, optional)",
+      'Offer ends (YYYY-MM-DD, optional)',
       name: 'admin_offer_ends',
       desc: '',
       args: [],
@@ -3314,7 +3314,7 @@ class S {
 
   String get admin_harvest_date {
     return Intl.message(
-      "Harvest date (YYYY-MM-DD, optional)",
+      'Harvest date (YYYY-MM-DD, optional)',
       name: 'admin_harvest_date',
       desc: '',
       args: [],
@@ -3323,7 +3323,7 @@ class S {
 
   String get admin_origin_ar {
     return Intl.message(
-      "Origin / governorate (Arabic)",
+      'Origin / governorate (Arabic)',
       name: 'admin_origin_ar',
       desc: '',
       args: [],
@@ -3332,7 +3332,7 @@ class S {
 
   String get admin_origin_en {
     return Intl.message(
-      "Origin / governorate (English)",
+      'Origin / governorate (English)',
       name: 'admin_origin_en',
       desc: '',
       args: [],
@@ -3340,12 +3340,12 @@ class S {
   }
 
   String get admin_featured {
-    return Intl.message("Featured", name: 'admin_featured', desc: '', args: []);
+    return Intl.message('Featured', name: 'admin_featured', desc: '', args: []);
   }
 
   String get admin_active {
     return Intl.message(
-      "Active in store",
+      'Active in store',
       name: 'admin_active',
       desc: '',
       args: [],
@@ -3354,7 +3354,7 @@ class S {
 
   String get admin_inactive {
     return Intl.message(
-      "Hidden from store",
+      'Hidden from store',
       name: 'admin_inactive',
       desc: '',
       args: [],
@@ -3362,12 +3362,12 @@ class S {
   }
 
   String get admin_organic {
-    return Intl.message("Organic", name: 'admin_organic', desc: '', args: []);
+    return Intl.message('Organic', name: 'admin_organic', desc: '', args: []);
   }
 
   String get admin_seasonal_offer {
     return Intl.message(
-      "Seasonal offer",
+      'Seasonal offer',
       name: 'admin_seasonal_offer',
       desc: '',
       args: [],
@@ -3376,7 +3376,7 @@ class S {
 
   String get admin_delete_confirm {
     return Intl.message(
-      "Delete this item permanently?",
+      'Delete this item permanently?',
       name: 'admin_delete_confirm',
       desc: '',
       args: [],
@@ -3385,7 +3385,7 @@ class S {
 
   String get admin_percent_off {
     return Intl.message(
-      "Percent off % (optional)",
+      'Percent off % (optional)',
       name: 'admin_percent_off',
       desc: '',
       args: [],
@@ -3394,7 +3394,7 @@ class S {
 
   String get admin_fixed_off {
     return Intl.message(
-      "Fixed amount off EGP (optional)",
+      'Fixed amount off EGP (optional)',
       name: 'admin_fixed_off',
       desc: '',
       args: [],
@@ -3403,7 +3403,7 @@ class S {
 
   String get admin_min_subtotal {
     return Intl.message(
-      "Minimum subtotal (EGP)",
+      'Minimum subtotal (EGP)',
       name: 'admin_min_subtotal',
       desc: '',
       args: [],
@@ -3412,7 +3412,7 @@ class S {
 
   String get admin_max_discount {
     return Intl.message(
-      "Max discount cap (optional)",
+      'Max discount cap (optional)',
       name: 'admin_max_discount',
       desc: '',
       args: [],
@@ -3421,7 +3421,7 @@ class S {
 
   String get admin_expires_at {
     return Intl.message(
-      "Expiry (YYYY-MM-DD, optional)",
+      'Expiry (YYYY-MM-DD, optional)',
       name: 'admin_expires_at',
       desc: '',
       args: [],
@@ -3430,7 +3430,7 @@ class S {
 
   String get admin_coupon_active {
     return Intl.message(
-      "Coupon active",
+      'Coupon active',
       name: 'admin_coupon_active',
       desc: '',
       args: [],
@@ -3439,7 +3439,7 @@ class S {
 
   String get admin_deactivate {
     return Intl.message(
-      "Deactivate",
+      'Deactivate',
       name: 'admin_deactivate',
       desc: '',
       args: [],
@@ -3448,7 +3448,7 @@ class S {
 
   String get admin_basket_id {
     return Intl.message(
-      "Basket id",
+      'Basket id',
       name: 'admin_basket_id',
       desc: '',
       args: [],
@@ -3457,7 +3457,7 @@ class S {
 
   String get admin_basket_items {
     return Intl.message(
-      "Items, one per line: code or code x quantity",
+      'Items, one per line: code or code x quantity',
       name: 'admin_basket_items',
       desc: '',
       args: [],
@@ -3466,7 +3466,7 @@ class S {
 
   String get admin_basket_price {
     return Intl.message(
-      "Basket price (optional)",
+      'Basket price (optional)',
       name: 'admin_basket_price',
       desc: '',
       args: [],
@@ -3475,7 +3475,7 @@ class S {
 
   String get admin_order_status_change {
     return Intl.message(
-      "Change status",
+      'Change status',
       name: 'admin_order_status_change',
       desc: '',
       args: [],
@@ -3484,7 +3484,7 @@ class S {
 
   String get admin_order_status_confirm {
     return Intl.message(
-      "Move this order to the new status? The customer will see the update.",
+      'Move this order to the new status? The customer will see the update.',
       name: 'admin_order_status_confirm',
       desc: '',
       args: [],
@@ -3492,12 +3492,12 @@ class S {
   }
 
   String get admin_all_statuses {
-    return Intl.message("All", name: 'admin_all_statuses', desc: '', args: []);
+    return Intl.message('All', name: 'admin_all_statuses', desc: '', args: []);
   }
 
   String get admin_cash_on_delivery {
     return Intl.message(
-      "Cash on delivery",
+      'Cash on delivery',
       name: 'admin_cash_on_delivery',
       desc: '',
       args: [],
@@ -3506,7 +3506,7 @@ class S {
 
   String get admin_err_name {
     return Intl.message(
-      "A name is required",
+      'A name is required',
       name: 'admin_err_name',
       desc: '',
       args: [],
@@ -3515,7 +3515,7 @@ class S {
 
   String get admin_err_code {
     return Intl.message(
-      "A code without spaces is required",
+      'A code without spaces is required',
       name: 'admin_err_code',
       desc: '',
       args: [],
@@ -3524,7 +3524,7 @@ class S {
 
   String get admin_err_price {
     return Intl.message(
-      "Enter a price greater than zero",
+      'Enter a price greater than zero',
       name: 'admin_err_price',
       desc: '',
       args: [],
@@ -3533,7 +3533,7 @@ class S {
 
   String get admin_err_stock {
     return Intl.message(
-      "Stock cannot be negative",
+      'Stock cannot be negative',
       name: 'admin_err_stock',
       desc: '',
       args: [],
@@ -3542,7 +3542,7 @@ class S {
 
   String get admin_err_image {
     return Intl.message(
-      "Image URL must start with http:// or https://",
+      'Image URL must start with http:// or https://',
       name: 'admin_err_image',
       desc: '',
       args: [],
@@ -3551,7 +3551,7 @@ class S {
 
   String get admin_err_offer {
     return Intl.message(
-      "Offer price must be positive and below the price",
+      'Offer price must be positive and below the price',
       name: 'admin_err_offer',
       desc: '',
       args: [],
@@ -3560,7 +3560,7 @@ class S {
 
   String get admin_err_date {
     return Intl.message(
-      "Enter a valid date like 2026-12-31",
+      'Enter a valid date like 2026-12-31',
       name: 'admin_err_date',
       desc: '',
       args: [],
@@ -3569,7 +3569,7 @@ class S {
 
   String get admin_err_coupon_discount {
     return Intl.message(
-      "Set a percent or a fixed discount",
+      'Set a percent or a fixed discount',
       name: 'admin_err_coupon_discount',
       desc: '',
       args: [],
@@ -3578,7 +3578,7 @@ class S {
 
   String get admin_err_coupon_percent {
     return Intl.message(
-      "Percent must be between 1 and 100",
+      'Percent must be between 1 and 100',
       name: 'admin_err_coupon_percent',
       desc: '',
       args: [],
@@ -3587,7 +3587,7 @@ class S {
 
   String get admin_err_coupon_amount {
     return Intl.message(
-      "Amounts cannot be negative or zero here",
+      'Amounts cannot be negative or zero here',
       name: 'admin_err_coupon_amount',
       desc: '',
       args: [],
@@ -3596,7 +3596,7 @@ class S {
 
   String get admin_err_basket_items {
     return Intl.message(
-      "Add at least one item line: code or code x quantity",
+      'Add at least one item line: code or code x quantity',
       name: 'admin_err_basket_items',
       desc: '',
       args: [],
@@ -3605,7 +3605,7 @@ class S {
 
   String get gate_force_update_title {
     return Intl.message(
-      "Please update Fakahani",
+      'Please update Fakahani',
       name: 'gate_force_update_title',
       desc: '',
       args: [],
@@ -3614,7 +3614,7 @@ class S {
 
   String get gate_force_update_message {
     return Intl.message(
-      "This version is no longer supported. Update the app to keep ordering fresh fruit.",
+      'This version is no longer supported. Update the app to keep ordering fresh fruit.',
       name: 'gate_force_update_message',
       desc: '',
       args: [],
@@ -3623,7 +3623,7 @@ class S {
 
   String get gate_maintenance_title {
     return Intl.message(
-      "We are doing maintenance",
+      'We are doing maintenance',
       name: 'gate_maintenance_title',
       desc: '',
       args: [],
@@ -3632,7 +3632,7 @@ class S {
 
   String get gate_maintenance_message {
     return Intl.message(
-      "Fakahani is briefly unavailable while we improve it. Please try again soon.",
+      'Fakahani is briefly unavailable while we improve it. Please try again soon.',
       name: 'gate_maintenance_message',
       desc: '',
       args: [],
@@ -3640,11 +3640,11 @@ class S {
   }
 
   String get gate_retry {
-    return Intl.message("Check again", name: 'gate_retry', desc: '', args: []);
+    return Intl.message('Check again', name: 'gate_retry', desc: '', args: []);
   }
 
   String get admin_confirm {
-    return Intl.message("Confirm", name: 'admin_confirm', desc: '', args: []);
+    return Intl.message('Confirm', name: 'admin_confirm', desc: '', args: []);
   }
 }
 

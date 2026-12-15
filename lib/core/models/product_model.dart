@@ -111,8 +111,6 @@ class ProductModel {
           .whereType<Map<dynamic, dynamic>>()
           .map((e) => ReviewModel.fromJson(Map<String, dynamic>.from(e)))
           .toList(),
-      // Per-user only; see ProductEntity.fromMap.
-      isFavorite: false,
       harvestDate: parseOptionalDate(json['harvestDate']),
       originAr: parseOptionalString(json['originAr'] ?? json['governorateAr']),
       originEn: parseOptionalString(json['originEn'] ?? json['governorateEn']),

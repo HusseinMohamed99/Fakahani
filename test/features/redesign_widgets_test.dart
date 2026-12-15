@@ -65,7 +65,7 @@ void main() {
       );
       expect(find.text('HM'), findsOneWidget);
       expect(find.byIcon(Icons.image_not_supported_outlined), findsNothing);
-      await tester.pumpWidget(_host(const AppAvatar(name: '', imageUrl: null)));
+      await tester.pumpWidget(_host(const AppAvatar(name: '')));
       expect(find.text('ف'), findsOneWidget);
     });
 

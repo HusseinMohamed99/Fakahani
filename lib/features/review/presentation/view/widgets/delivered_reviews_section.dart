@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/entities/review_entity.dart';
@@ -15,8 +13,8 @@ import 'package:fakahani/core/widgets/custom_cached_network_image.dart';
 import 'package:fakahani/core/widgets/product_labels.dart' show isArabicLocale;
 import 'package:fakahani/features/checkout/data/model/order_product_model.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
-import 'package:fakahani/features/review/data/reviewed_orders_store.dart';
 import 'package:fakahani/features/review/data/review_photo.dart';
+import 'package:fakahani/features/review/data/reviewed_orders_store.dart';
 import 'package:fakahani/features/review/domain/review_eligibility.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -62,7 +60,7 @@ class _DeliveredReviewsSectionState extends State<DeliveredReviewsSection> {
       );
       _catalogue = catalogue;
     }
-    final List<ProductEntity> products = catalogue ?? const <ProductEntity>[];
+    final List<ProductEntity> products = catalogue;
     for (final product in products) {
       if (product.code == code) return product;
     }
@@ -391,7 +389,7 @@ class _ProductReviewFormState extends State<_ProductReviewForm> {
                       _controller.text.trim(),
                       _photoDataUri,
                     );
-                    if (!mounted) return;
+                    if (!context.mounted) return;
                     setState(() => _submitting = false);
                     context.showSnackBar(
                       done

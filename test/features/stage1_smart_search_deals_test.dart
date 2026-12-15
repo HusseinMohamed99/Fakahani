@@ -123,10 +123,10 @@ void main() {
 
     test('only real discounts; seasonal flag alone excluded', () {
       final deals = dailyDeals([
-        _product(name: 'A', price: 100, offerPrice: 75),
-        _product(name: 'B', price: 100, seasonal: true),
-        _product(name: 'C', price: 100, offerPrice: 100),
-        _product(name: 'D', price: 100),
+        _product(name: 'A', offerPrice: 75),
+        _product(name: 'B', seasonal: true),
+        _product(name: 'C', offerPrice: 100),
+        _product(name: 'D'),
       ], now: now);
       expect(deals.map((p) => p.name), ['A']);
       expect(discountPercent(deals.first, now: now), 25);
@@ -134,11 +134,10 @@ void main() {
 
     test('expired offer excluded; biggest discount first', () {
       final deals = dailyDeals([
-        _product(name: 'Small', price: 100, offerPrice: 90),
-        _product(name: 'Big', price: 100, offerPrice: 50),
+        _product(name: 'Small', offerPrice: 90),
+        _product(name: 'Big', offerPrice: 50),
         _product(
           name: 'Expired',
-          price: 100,
           offerPrice: 10,
           offerEndsAt: now.subtract(const Duration(hours: 1)),
         ),
@@ -150,26 +149,23 @@ void main() {
       final hourly = hourlyDeal([
         _product(
           name: 'Later',
-          price: 100,
           offerPrice: 80,
           offerEndsAt: DateTime(2026, 12, 12, 20),
         ),
         _product(
           name: 'Soon',
-          price: 100,
           offerPrice: 80,
           offerEndsAt: DateTime(2026, 12, 12, 12),
         ),
         _product(
           name: 'Tomorrow',
-          price: 100,
           offerPrice: 80,
           offerEndsAt: DateTime(2026, 12, 13, 12),
         ),
       ], now: now);
       expect(hourly?.name, 'Soon');
       expect(
-        hourlyDeal([_product(name: 'X', price: 100, offerPrice: 80)], now: now),
+        hourlyDeal([_product(name: 'X', offerPrice: 80)], now: now),
         isNull,
       );
     });

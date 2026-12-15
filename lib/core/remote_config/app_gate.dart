@@ -3,6 +3,7 @@
 /// maintenance decision. No Firebase code here, so every
 /// rule is unit-testable and the app never depends on the
 /// network to start.
+library;
 
 /// Keep this in sync with the version in pubspec.yaml, excluding the build number.
 const String appVersion = '2.2.2';

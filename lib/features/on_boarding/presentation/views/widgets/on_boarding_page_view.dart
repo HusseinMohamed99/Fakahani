@@ -38,7 +38,7 @@ class _Photo extends StatelessWidget {
       child: Image.asset(
         asset,
         fit: BoxFit.contain,
-        errorBuilder: (_, __, ___) => const _Fallback(),
+        errorBuilder: (_, _, _) => const _Fallback(),
       ),
     );
   }
@@ -221,13 +221,13 @@ class _RipenessPage extends StatelessWidget {
               Expanded(
                 child: Stack(
                   children: [
-                    Positioned.fill(
+                    const Positioned.fill(
                       child: ClipRRect(
-                        borderRadius: const BorderRadius.vertical(
+                        borderRadius: BorderRadius.vertical(
                           top: Radius.circular(180),
                           bottom: Radius.circular(28),
                         ),
-                        child: const _Photo(_mango),
+                        child: _Photo(_mango),
                       ),
                     ),
                     PositionedDirectional(
@@ -475,7 +475,6 @@ class _Row extends StatelessWidget {
           children: [
             FakahaniIcon(
               icon,
-              size: 24,
               color: Colors.white,
               accentColor: context.colors.accent,
             ),

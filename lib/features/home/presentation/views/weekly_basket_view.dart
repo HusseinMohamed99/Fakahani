@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
@@ -179,7 +181,7 @@ class _BasketDetails extends StatelessWidget {
               children: [
                 Text(localization.basket_stored_price),
                 Text(
-                  '${formatPriceValue(storedPrice!)} '
+                  '${formatPriceValue(storedPrice)} '
                   '${localization.egp}',
                 ),
               ],
@@ -216,7 +218,7 @@ class _BasketDetails extends StatelessWidget {
               final added = await context.read<CartCubit>().addBasket(basket);
               if (!context.mounted || added == 0) return;
               context.showSnackBar(localization.basket_added);
-              context.pushNamed(Routes.cartView);
+              unawaited(context.pushNamed(Routes.cartView));
             },
           ),
         ],

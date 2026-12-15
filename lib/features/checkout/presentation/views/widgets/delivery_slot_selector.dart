@@ -3,8 +3,8 @@ import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/app_section_header.dart';
-import 'package:fakahani/features/checkout/domain/entities/delivery_slot.dart';
 import 'package:fakahani/core/widgets/scrollable_choice_row.dart';
+import 'package:fakahani/features/checkout/domain/entities/delivery_slot.dart';
 import 'package:flutter/material.dart';
 
 /// "Today / Tomorrow" delivery-slot chips. Past today slots are

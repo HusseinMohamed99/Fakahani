@@ -11,15 +11,15 @@ import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/app_section_header.dart';
-import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:fakahani/core/widgets/app_state_view.dart';
+import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:fakahani/core/widgets/product_grid_skeleton.dart';
 import 'package:fakahani/core/widgets/products_grid_view.dart';
 import 'package:fakahani/features/home/domain/entities/weekly_basket.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/category_chips_row.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/custom_home_app_bar.dart';
-import 'package:fakahani/features/home/presentation/views/widgets/promo_banners_carousel.dart';
 import 'package:fakahani/features/home/presentation/views/widgets/home_storefront_sections.dart';
+import 'package:fakahani/features/home/presentation/views/widgets/promo_banners_carousel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shimmer/shimmer.dart';
@@ -123,9 +123,9 @@ class _HomeViewBodyState extends State<HomeViewBody> {
           ),
         ),
 
-        SliverToBoxAdapter(child: Gaps.h16),
-        ProductGridSkeleton.sliver(),
-        SliverToBoxAdapter(child: Gaps.h24),
+        const SliverToBoxAdapter(child: Gaps.h16),
+        const ProductGridSkeleton.sliver(),
+        const SliverToBoxAdapter(child: Gaps.h24),
       ];
     }
 

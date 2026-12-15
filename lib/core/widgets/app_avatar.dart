@@ -60,7 +60,7 @@ class AppAvatar extends StatelessWidget {
                 fit: BoxFit.cover,
                 memCacheWidth: (size * 3).round(),
                 placeholder: (context, _) => _initialsDisc(context),
-                errorWidget: (context, _, __) => _initialsDisc(context),
+                errorWidget: (context, _, _) => _initialsDisc(context),
               ),
       ),
     );

@@ -25,10 +25,6 @@ class ProductEntity extends Equatable {
           .whereType<Map<dynamic, dynamic>>()
           .map((e) => ReviewEntity.fromMap(Map<String, dynamic>.from(e)))
           .toList(),
-      // isFavorite is per-user state (users/{uid}/favorites),
-      // overlaid by the repo; a legacy global flag on the
-      // product document is never read.
-      isFavorite: false,
       harvestDate: parseOptionalDate(map['harvestDate']),
       originAr: parseOptionalString(map['originAr'] ?? map['governorateAr']),
       originEn: parseOptionalString(map['originEn'] ?? map['governorateEn']),

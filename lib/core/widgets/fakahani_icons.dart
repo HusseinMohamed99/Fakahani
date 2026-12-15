@@ -226,7 +226,7 @@ class _FakahaniIconPainter extends CustomPainter {
           ..cubicTo(6, 16, 9, 14.5, 12, 14.5)
           ..cubicTo(15, 14.5, 18, 16, 19.5, 20.5);
         canvas.drawPath(p, stroke);
-        dot(18.6, 5.4, 1.7);
+        dot(18.6, 5.4);
       case FakahaniIconKind.search:
         canvas.drawCircle(const Offset(10.5, 10.5), 6.5, stroke);
         line(15.5, 15.5, 20.5, 20.5);
@@ -284,7 +284,7 @@ class _FakahaniIconPainter extends CustomPainter {
         }
         p.close();
         canvas.drawPath(p, stroke);
-        dot(12, 12, 1.7);
+        dot(12, 12);
       case FakahaniIconKind.admin:
         final p = Path()
           ..moveTo(12, 3.5)
@@ -327,11 +327,7 @@ class _FakahaniIconPainter extends CustomPainter {
         final p = Path()
           ..moveTo(12, 21)
           ..cubicTo(7, 16.5, 5, 13.2, 5, 10)
-          ..arcToPoint(
-            const Offset(19, 10),
-            radius: const Radius.circular(7),
-            clockwise: true,
-          )
+          ..arcToPoint(const Offset(19, 10), radius: const Radius.circular(7))
           ..cubicTo(19, 13.2, 17, 16.5, 12, 21);
         canvas.drawPath(p, stroke);
         dot(12, 10, 2.1);
@@ -346,7 +342,7 @@ class _FakahaniIconPainter extends CustomPainter {
       case FakahaniIconKind.info:
         canvas.drawCircle(const Offset(12, 12), 8.5, stroke);
         line(12, 11, 12, 16);
-        dot(12, 7.8, 1.7);
+        dot(12, 7.8);
       case FakahaniIconKind.warning:
         final p = Path()
           ..moveTo(12, 4)

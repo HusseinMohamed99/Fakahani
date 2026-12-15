@@ -25,7 +25,7 @@ class CustomHomeAppBar extends StatelessWidget {
       children: [
         GestureDetector(
           onTap: onTap,
-          child: AppAvatar(name: user.name, imageUrl: user.image, size: 52),
+          child: AppAvatar(name: user.name, imageUrl: user.image),
         ),
         const SizedBox(width: 12),
         Expanded(

@@ -1,6 +1,7 @@
 import 'package:fakahani/core/entities/product_entity.dart';
 import 'package:fakahani/core/entities/promo_banner.dart';
 import 'package:fakahani/core/networking/cache/caching_helper.dart';
+import 'package:fakahani/core/theming/theming_manager.dart';
 import 'package:fakahani/features/checkout/data/model/order_model.dart';
 import 'package:fakahani/features/checkout/data/model/order_preview_model.dart';
 import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
@@ -8,14 +9,13 @@ import 'package:fakahani/features/checkout/domain/entities/delivery_slot.dart';
 import 'package:fakahani/features/checkout/domain/entities/delivery_zone.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_entity.dart';
 import 'package:fakahani/features/checkout/domain/entities/shipping_address_entity.dart';
+import 'package:fakahani/features/checkout/presentation/views/widgets/delivery_slot_selector.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
+import 'package:fakahani/features/home/presentation/views/widgets/promo_banners_carousel.dart';
 import 'package:fakahani/features/notifications/data/stock_alert_store.dart';
 import 'package:fakahani/features/notifications/domain/app_notification.dart';
 import 'package:fakahani/features/notifications/domain/stock_alert.dart';
-import 'package:fakahani/core/theming/theming_manager.dart';
-import 'package:fakahani/features/checkout/presentation/views/widgets/delivery_slot_selector.dart';
-import 'package:fakahani/features/home/presentation/views/widgets/promo_banners_carousel.dart';
 import 'package:fakahani/features/storefront/data/storefront_store.dart';
 import 'package:fakahani/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -279,7 +279,7 @@ void main() {
     StockAlert alert(String code, {DateTime? notifiedAt}) => StockAlert(
       productCode: code,
       productName: code,
-      createdAt: DateTime(2026, 12, 1),
+      createdAt: DateTime(2026, 12),
       notifiedAt: notifiedAt,
     );
 
@@ -293,7 +293,7 @@ void main() {
           alert('done', notifiedAt: DateTime(2026, 12, 2)),
         ],
         catalog: [
-          product(code: 'mango', stock: 5),
+          product(stock: 5),
           product(code: 'fig'),
           product(code: 'date', stock: null),
           product(code: 'done', stock: 9),
@@ -305,7 +305,7 @@ void main() {
     test('inactive products never trigger', () {
       final triggers = triggeredStockAlerts(
         alerts: [alert('mango')],
-        catalog: [product(code: 'mango', stock: 5, isActive: false)],
+        catalog: [product(stock: 5, isActive: false)],
       );
       expect(triggers, isEmpty);
     });
@@ -316,7 +316,7 @@ void main() {
         SharedPreferences.setMockInitialValues({});
         await CachingHelper.init();
         final store = StockAlertStore(null, userIdProvider: () => null);
-        final result = await store.add(product(code: 'mango'));
+        final result = await store.add(product());
         expect(result, StockAlertSaveResult.savedOnDeviceOnly);
         expect(await store.hasAlert('mango'), isTrue);
 
@@ -330,19 +330,14 @@ void main() {
             expect(body, contains('مانجو'));
           },
         );
-        final created = await service.checkCatalog([
-          product(code: 'mango', stock: 3),
-        ]);
+        final created = await service.checkCatalog([product(stock: 3)]);
         expect(created, hasLength(1));
         expect(created.single.isStockBack, isTrue);
         expect(created.single.productNameFor(isArabic: true), 'مانجو');
         expect(localShown, 1);
         // Alert removed; a second check creates nothing new.
         expect(await store.hasAlert('mango'), isFalse);
-        expect(
-          await service.checkCatalog([product(code: 'mango', stock: 3)]),
-          isEmpty,
-        );
+        expect(await service.checkCatalog([product(stock: 3)]), isEmpty);
         // The in-app notification is persisted on-device.
         final persisted = store.loadLocalStockNotifications(const {});
         expect(persisted.map((n) => n.id), [created.single.id]);
@@ -400,13 +395,7 @@ void main() {
       await tester.pumpWidget(
         host(
           PromoBannersCarousel(
-            banners: const [
-              PromoBanner(
-                id: 'eid',
-                titleEn: 'Eid fruit box',
-                targetType: BannerTargetType.deals,
-              ),
-            ],
+            banners: const [PromoBanner(id: 'eid', titleEn: 'Eid fruit box')],
             products: [featured],
             categories: const [],
             onCategorySelected: (_) {},

@@ -127,10 +127,9 @@ void main() {
     test('merge adds quantities onto matching lines only', () {
       final mango = _product('mango', 50);
       final current = CartEntity([
-        CartItemEntity(productEntity: mango, quantity: 1),
+        CartItemEntity(productEntity: mango),
         CartItemEntity(
           productEntity: mango,
-          quantity: 1,
           ripeness: RipenessChoice.ripenAtHome,
         ),
       ]);
@@ -162,7 +161,7 @@ void main() {
 
     test('section list is freshest first and hides when empty', () {
       final products = [
-        _product('old', 10, harvestDate: DateTime(2026, 12, 1)),
+        _product('old', 10, harvestDate: DateTime(2026, 12)),
         _product('yday', 10, harvestDate: DateTime(2026, 12, 8)),
         _product('today', 10, harvestDate: DateTime(2026, 12, 9)),
         _product('none', 10),
@@ -241,7 +240,7 @@ void main() {
         'b',
         100,
         offerPrice: 75,
-        offerEndsAt: DateTime(2026, 12, 1),
+        offerEndsAt: DateTime(2026, 12),
       );
       expect(effectivePrice(live, now: now), 75);
       expect(effectivePrice(expired, now: now), 100);

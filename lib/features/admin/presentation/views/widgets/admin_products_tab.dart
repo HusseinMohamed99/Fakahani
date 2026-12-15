@@ -423,14 +423,13 @@ class _ProductFormDialogState extends State<_ProductFormDialog> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: DropdownButtonFormField<ProductUnit?>(
-                  value: _unit,
+                  initialValue: _unit,
                   decoration: InputDecoration(
                     labelText: localization.admin_unit,
                     border: const OutlineInputBorder(),
                   ),
                   items: <DropdownMenuItem<ProductUnit?>>[
                     DropdownMenuItem<ProductUnit?>(
-                      value: null,
                       child: Text(localization.admin_unit_none),
                     ),
                     DropdownMenuItem<ProductUnit?>(

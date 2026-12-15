@@ -1,12 +1,14 @@
+import 'dart:async';
+
 import 'package:fakahani/core/di/dependency_injection.dart';
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/navigation_extension.dart';
 import 'package:fakahani/core/helpers/extensions/snack_bar_extension.dart';
+import 'package:fakahani/core/repos/products_repo/products_repo.dart';
 import 'package:fakahani/core/routing/routes.dart';
 import 'package:fakahani/core/widgets/app_button.dart';
 import 'package:fakahani/features/checkout/domain/entities/checkout_rewards.dart';
 import 'package:fakahani/features/checkout/domain/entities/order_preview_entity.dart';
-import 'package:fakahani/core/repos/products_repo/products_repo.dart';
 import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
 import 'package:flutter/material.dart';
 
@@ -63,6 +65,7 @@ class _ReorderButtonState extends State<ReorderButton> {
         if (mounted) context.showSnackBar(localization.reorder_failed);
         return;
       }
+      if (!mounted) return;
       final isArabic = Localizations.localeOf(context).languageCode == 'ar';
       final result = mergeBuyAgain(
         current: current,
@@ -115,7 +118,7 @@ class _ReorderButtonState extends State<ReorderButton> {
         ),
       );
       if (goCart == true && mounted) {
-        context.pushNamed(Routes.cartView);
+        unawaited(context.pushNamed(Routes.cartView));
       }
     } catch (_) {
       if (mounted) {

@@ -5,6 +5,7 @@ import 'package:fakahani/core/networking/firebase/database_service.dart';
 import 'package:fakahani/features/home/domain/entities/cart_entity.dart';
 import 'package:fakahani/features/home/domain/entities/cart_item_entity.dart';
 import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
+import 'package:flutter/foundation.dart';
 
 class CartRepoImpl extends CartRepo {
   CartRepoImpl({required this.databaseServices});
@@ -95,7 +96,7 @@ class CartRepoImpl extends CartRepo {
         );
       }
     } catch (e) {
-      print('Error updating cart data: $e');
+      debugPrint('Error updating cart data: $e');
     }
   }
 

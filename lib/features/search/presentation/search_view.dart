@@ -12,8 +12,8 @@ import 'package:fakahani/core/theming/app_spacing.dart';
 import 'package:fakahani/core/theming/app_text_styles.dart';
 import 'package:fakahani/core/widgets/app_state_view.dart';
 import 'package:fakahani/core/widgets/app_text_field.dart';
-import 'package:fakahani/core/widgets/product_grid_skeleton.dart';
 import 'package:fakahani/core/widgets/fakahani_icons.dart';
+import 'package:fakahani/core/widgets/product_grid_skeleton.dart';
 import 'package:fakahani/core/widgets/products_grid_view.dart';
 import 'package:fakahani/features/search/data/search_history_store.dart';
 import 'package:fakahani/features/search/data/voice_search_service.dart';
@@ -66,7 +66,7 @@ class _SearchPageState extends State<SearchPage> {
     _controller.text = query;
     _controller.selection = TextSelection.collapsed(offset: query.length);
     setState(() => _typedQuery = query);
-    context.read<SearchCubit>().search(query);
+    unawaited(context.read<SearchCubit>().search(query));
     final history = await _historyStore.record(query);
     if (mounted) setState(() => _history = history);
   }

@@ -1,9 +1,9 @@
 import 'package:fakahani/core/theming/theming_manager.dart';
-import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:fakahani/core/widgets/app_button.dart';
 import 'package:fakahani/core/widgets/app_floating_bottom_nav.dart';
 import 'package:fakahani/core/widgets/app_product_card.dart';
 import 'package:fakahani/core/widgets/app_state_view.dart';
+import 'package:fakahani/core/widgets/fakahani_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

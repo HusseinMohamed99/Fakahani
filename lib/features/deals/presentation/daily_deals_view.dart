@@ -125,8 +125,8 @@ class _DailyDealsPageState extends State<DailyDealsPage> {
       ),
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: const [Color(0xFF4A044E), Color(0xFFA21CAF)],
+        gradient: const LinearGradient(
+          colors: [Color(0xFF4A044E), Color(0xFFA21CAF)],
         ),
         borderRadius: BorderRadius.circular(AppRadius.lg),
       ),

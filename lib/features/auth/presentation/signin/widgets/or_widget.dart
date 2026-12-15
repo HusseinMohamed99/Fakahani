@@ -1,10 +1,9 @@
 import 'package:fakahani/core/helpers/extensions/localization_extension.dart';
 import 'package:fakahani/core/helpers/extensions/widget_extension.dart';
 import 'package:fakahani/core/helpers/value_manager/dimensions.dart';
-import 'package:fakahani/core/theming/color_manager/color_manager.dart';
+import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:fakahani/core/theming/style_manager/text_style.dart';
 import 'package:fakahani/core/widgets/custom_divider.dart';
-import 'package:fakahani/core/theming/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class OrWidget extends StatelessWidget {

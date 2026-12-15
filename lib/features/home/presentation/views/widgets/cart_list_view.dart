@@ -11,7 +11,7 @@ class CartListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SliverList.separated(
-      separatorBuilder: (_, __) => Gaps.h12,
+      separatorBuilder: (_, _) => Gaps.h12,
       itemBuilder: (context, index) => CartItem(
         key: ValueKey(cartItems[index].productEntity.code),
         cartItemEntity: cartItems[index],

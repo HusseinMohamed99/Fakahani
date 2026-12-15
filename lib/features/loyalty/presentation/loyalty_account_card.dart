@@ -146,7 +146,6 @@ class _LoyaltyAccountCardState extends State<LoyaltyAccountCard> {
                 alignment: Alignment.center,
                 child: FakahaniIcon(
                   FakahaniIconKind.loyalty,
-                  size: 24,
                   color: colors.onAccent,
                 ),
               ),
