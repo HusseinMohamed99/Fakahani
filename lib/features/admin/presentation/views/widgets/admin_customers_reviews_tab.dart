@@ -93,8 +93,10 @@ class _AdminCustomersTabState extends State<AdminCustomersTab> {
                           ),
                           Text(
                             isArabic
-                                ? '${customer.ordersCount} طلب · ${customer.loyaltyPoints} نقطة'
-                                : '${customer.ordersCount} orders · ${customer.loyaltyPoints} pts',
+                                ? '${customer.ordersCount} طلب · '
+                                      '${customer.loyaltyPoints} نقطة'
+                                : '${customer.ordersCount} orders · '
+                                      '${customer.loyaltyPoints} pts',
                             style: context.textStyles.bodySmall,
                           ),
                         ],
@@ -180,7 +182,8 @@ class _AdminReviewsTabState extends State<AdminReviewsTab> {
                                 Expanded(
                                   child: Text(
                                     '${product.nameFor(isArabic: isArabic)} · '
-                                    '${review.name} · ★ ${adminNumText(review.ratting)}',
+                                    '${review.name} · ★ '
+                                    '${adminNumText(review.ratting)}',
                                     style: context.textStyles.labelLarge,
                                   ),
                                 ),

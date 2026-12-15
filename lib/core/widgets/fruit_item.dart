@@ -68,7 +68,8 @@ class FruitItem extends StatelessWidget {
                         children: [
                           TextSpan(
                             text:
-                                '${productEntity.price} ${context.localization.egp}',
+                                '${productEntity.price} '
+                                '${context.localization.egp}',
                             style: TextStyleManager.bold13(
                               context: context,
                             ).copyWith(color: ColorManager.vibrantOrange),

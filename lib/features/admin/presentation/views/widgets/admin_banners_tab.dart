@@ -32,7 +32,8 @@ class AdminBannersTab extends StatelessWidget {
                     padding: const EdgeInsets.all(24),
                     child: Text(
                       isArabic
-                          ? 'لا توجد بانرات بعد. أضف أول بانر وهيظهر في الرئيسية.'
+                          ? 'لا توجد بانرات بعد. أضف أول بانر وهيظهر في '
+                                'الرئيسية.'
                           : 'No banners yet. Add the first one and it '
                                 'will show on the home screen.',
                       textAlign: TextAlign.center,
@@ -55,15 +56,23 @@ class AdminBannersTab extends StatelessWidget {
                             ? banner.id
                             : banner.titleFor(isArabic: isArabic),
                       ),
-                      subtitle: Text(
-                        '${_targetLabel(banner, isArabic)} • '
-                        '${visible
+                      subtitle: Text(() {
+                        final statusText = visible
                             ? (isArabic ? 'ظاهر الآن' : 'Live now')
                             : banner.isActive
-                            ? (isArabic ? 'خارج فترة العرض' : 'Outside its window')
-                            : (isArabic ? 'موقوف' : 'Inactive')}'
-                        '${banner.startAt != null || banner.endAt != null ? ' • ${_dateText(banner.startAt)} → ${_dateText(banner.endAt)}' : ''}',
-                      ),
+                            ? (isArabic
+                                  ? 'خارج فترة العرض'
+                                  : 'Outside its window')
+                            : (isArabic ? 'موقوف' : 'Inactive');
+                        final hasWindow =
+                            banner.startAt != null || banner.endAt != null;
+                        final windowText = hasWindow
+                            ? ' • ${_dateText(banner.startAt)} → '
+                                  '${_dateText(banner.endAt)}'
+                            : '';
+                        return '${_targetLabel(banner, isArabic)} • '
+                            '$statusText$windowText';
+                      }()),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[

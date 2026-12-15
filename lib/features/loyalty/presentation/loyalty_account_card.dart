@@ -190,22 +190,30 @@ class _LoyaltyAccountCardState extends State<LoyaltyAccountCard> {
             tier.next == null
                 ? (isArabic ? 'انت في أعلى مستوى' : 'You are at the top tier')
                 : (isArabic
-                      ? 'باقي $toNext نقطة وتوصل ${tier.next!.label(isArabic: true)}'
-                      : '$toNext points to ${tier.next!.label(isArabic: false)}'),
+                      ? 'باقي $toNext نقطة وتوصل '
+                            '${tier.next!.label(isArabic: true)}'
+                      : '$toNext points to '
+                            '${tier.next!.label(isArabic: false)}'),
             style: context.textStyles.bodySmall.copyWith(
               color: colors.onSurfaceVariant,
             ),
           ),
           Gaps.h8,
           // Real perks only — exactly what checkout applies.
-          Text(
-            isArabic
-                ? 'مزاياك: نقاط ×${tier.earnMultiplier} على كل طلب'
-                      '${tier == LoyaltyTier.gold ? '، وتوصيل مجاني من ${tier.freeDeliveryThreshold.toInt()} جنيه من غير كوبون' : ''}'
-                : 'Your perks: x${tier.earnMultiplier} points on every order'
-                      '${tier == LoyaltyTier.gold ? ', free delivery from ${tier.freeDeliveryThreshold.toInt()} EGP without a coupon' : ''}',
-            style: context.textStyles.bodyMedium,
-          ),
+          Text(() {
+            final freeLimit = tier.freeDeliveryThreshold.toInt();
+            if (isArabic) {
+              final goldPerk = tier == LoyaltyTier.gold
+                  ? '، وتوصيل مجاني من $freeLimit جنيه من غير كوبون'
+                  : '';
+              return 'مزاياك: نقاط ×${tier.earnMultiplier} على كل طلب$goldPerk';
+            }
+            final goldPerk = tier == LoyaltyTier.gold
+                ? ', free delivery from $freeLimit EGP without a coupon'
+                : '';
+            return 'Your perks: x${tier.earnMultiplier} '
+                'points on every order$goldPerk';
+          }(), style: context.textStyles.bodyMedium),
           if (_coupons.isNotEmpty) ...[
             Gaps.h16,
             Text(

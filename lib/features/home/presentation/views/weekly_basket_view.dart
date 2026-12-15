@@ -157,11 +157,10 @@ class _BasketDetails extends StatelessWidget {
                     ],
                   ),
                 ),
-                Text(
-                  '${formatPriceValue(effectivePrice(line.product) * line.quantity)} '
-                  '${localization.egp}',
-                  style: context.textStyles.labelLarge,
-                ),
+                Text(() {
+                  final total = effectivePrice(line.product) * line.quantity;
+                  return '${formatPriceValue(total)} ${localization.egp}';
+                }(), style: context.textStyles.labelLarge),
               ],
             ),
             Gaps.h12,

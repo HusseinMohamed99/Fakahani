@@ -15,7 +15,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Strong admin dashboard (Stage 5): overview KPIs/chart,
 /// products, orders+couriers, inventory, customers, reviews
-/// moderation, coupons, baskets, banners, zones, settings. The route guard in [AdminCubit.start]
+/// moderation, coupons, baskets, banners, zones, settings. The route guard in
+/// [AdminCubit.start]
 /// re-checks access before any data loads; non-admins only
 /// ever see the denied state.
 class AdminView extends StatelessWidget {

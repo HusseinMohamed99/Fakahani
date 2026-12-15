@@ -67,13 +67,22 @@ class _AdminProductsTabState extends State<AdminProductsTab> {
                       title: Text(
                         product.nameFor(isArabic: isArabicLocale(context)),
                       ),
-                      subtitle: Text(
-                        '${product.code} • ${adminNumText(product.price)} '
-                        '${localization.egp}'
-                        '${product.stock != null ? ' • ${localization.admin_stock_list}: ${product.stock}' : ''}'
-                        '${product.isActive ? '' : ' • ${localization.admin_inactive}'}'
-                        '${product.isFeaturedItem ? ' • ${localization.admin_featured}' : ''}',
-                      ),
+                      subtitle: Text(() {
+                        final stockText = product.stock != null
+                            ? ' • ${localization.admin_stock_list}: '
+                                  '${product.stock}'
+                            : '';
+                        final activeText = product.isActive
+                            ? ''
+                            : ' • ${localization.admin_inactive}';
+                        final featuredText = product.isFeaturedItem
+                            ? ' • ${localization.admin_featured}'
+                            : '';
+                        return '${product.code} • '
+                            '${adminNumText(product.price)} '
+                            '${localization.egp}'
+                            '$stockText$activeText$featuredText';
+                      }()),
                       trailing: PopupMenuButton<String>(
                         onSelected: (String action) =>
                             _onAction(context, product, action),
@@ -204,7 +213,8 @@ class _AdminProductsTabState extends State<AdminProductsTab> {
           context,
           title: context.localization.delete,
           message:
-              '${product.nameFor(isArabic: isArabicLocale(context))}\n${context.localization.admin_delete_confirm}',
+              '${product.nameFor(isArabic: isArabicLocale(context))}\n'
+              '${context.localization.admin_delete_confirm}',
         );
         if (confirmed) await cubit.deleteProduct(product);
     }

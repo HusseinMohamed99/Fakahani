@@ -284,39 +284,27 @@ void main() {
       expect(urls, contains('https://img/lemon.jpg'));
     });
 
-    test(
-      'active category documents sort and match products by id in both languages',
-      () {
-        final categories = CatalogCategory.parse([
-          {
-            'id': 'berries',
-            'nameAr': 'توت',
-            'nameEn': 'Berries',
-            'sortOrder': 2,
-          },
-          {'id': 'hidden', 'nameAr': 'مخفي', 'isActive': false},
-          {
-            'id': 'citrus',
-            'nameAr': 'موالح',
-            'nameEn': 'Citrus',
-            'sortOrder': 1,
-          },
-        ]);
-        expect(categories.map((c) => c.label('ar')), ['موالح', 'توت']);
-        expect(categories.first.label('en'), 'Citrus');
-        final products = [
-          for (var i = 0; i < 3; i++)
-            ProductModel.fromJson({
-              'categoryId': 'citrus',
-              'code': 'c$i',
-            }).toEntity().copyWith(isFavorite: true),
-          _product(),
-        ];
-        expect(productsInCategory(products, null), hasLength(4));
-        expect(productsInCategory(products, 'citrus'), hasLength(3));
-        expect(productsInCategory(products, 'berries'), isEmpty);
-      },
-    );
+    test('active category documents sort and match products by id in both '
+        'languages', () {
+      final categories = CatalogCategory.parse([
+        {'id': 'berries', 'nameAr': 'توت', 'nameEn': 'Berries', 'sortOrder': 2},
+        {'id': 'hidden', 'nameAr': 'مخفي', 'isActive': false},
+        {'id': 'citrus', 'nameAr': 'موالح', 'nameEn': 'Citrus', 'sortOrder': 1},
+      ]);
+      expect(categories.map((c) => c.label('ar')), ['موالح', 'توت']);
+      expect(categories.first.label('en'), 'Citrus');
+      final products = [
+        for (var i = 0; i < 3; i++)
+          ProductModel.fromJson({
+            'categoryId': 'citrus',
+            'code': 'c$i',
+          }).toEntity().copyWith(isFavorite: true),
+        _product(),
+      ];
+      expect(productsInCategory(products, null), hasLength(4));
+      expect(productsInCategory(products, 'citrus'), hasLength(3));
+      expect(productsInCategory(products, 'berries'), isEmpty);
+    });
   });
 
   group('HomeOffersBanner', () {

@@ -39,7 +39,9 @@ class AdminBasketsTab extends StatelessWidget {
                       subtitle: Text(
                         '${basket.id} • ${basket.items.length} '
                         '${localization.admin_baskets}'
-                        '${basket.price != null ? ' • ${adminNumText(basket.price)} ${localization.egp}' : ''}',
+                        '${basket.price != null ? ' • '
+                                  '${adminNumText(basket.price)} '
+                                  '${localization.egp}' : ''}',
                       ),
                       trailing: PopupMenuButton<String>(
                         onSelected: (String action) =>

@@ -317,9 +317,18 @@ class _CheckoutExtrasSectionState extends State<CheckoutExtrasSection> {
                     !_giftFeeLoaded
                         ? localization.gift_order_hint
                         : order.giftWrappingFeeRate > 0
-                        ? '${Localizations.localeOf(context).languageCode == 'ar' ? 'رسوم التغليف' : 'Wrapping fee'}: '
-                              '${formatPriceValue(order.giftWrappingFeeRate)} '
-                              '${localization.egp}'
+                        ? () {
+                            final isAr =
+                                Localizations.localeOf(context).languageCode ==
+                                'ar';
+                            final label = isAr
+                                ? 'رسوم التغليف'
+                                : 'Wrapping fee';
+                            final fee = formatPriceValue(
+                              order.giftWrappingFeeRate,
+                            );
+                            return '$label: $fee ${localization.egp}';
+                          }()
                         : (Localizations.localeOf(context).languageCode == 'ar'
                               ? 'التغليف مجاني'
                               : 'Wrapping is free'),

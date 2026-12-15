@@ -65,8 +65,10 @@ class CourierTrackingCard extends StatelessWidget {
               order.orderStatus.isTerminal
                   ? courier.status.labelFor(isArabic: isArabic)
                   : (isArabic
-                        ? 'طلبك مستني تعيين مندوب — أول ما يتعين هتشوف اسمه وميعاد الوصول هنا'
-                        : 'Your order is waiting for a courier — name and ETA will appear here once assigned'),
+                        ? 'طلبك مستني تعيين مندوب — أول ما يتعين هتشوف اسمه '
+                              'وميعاد الوصول هنا'
+                        : 'Your order is waiting for a courier — name and ETA '
+                              'will appear here once assigned'),
               style: context.textStyles.bodyMedium,
             )
           else ...[

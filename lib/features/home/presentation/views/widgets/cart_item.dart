@@ -98,8 +98,10 @@ class CartItem extends StatelessWidget {
                     ),
                     const Spacer(),
                     Text(
-                      '${formatPriceValue(cartItemEntity.calculateTotalPrice())} '
-                      '${localization.egp}',
+                      () {
+                        final total = cartItemEntity.calculateTotalPrice();
+                        return '${formatPriceValue(total)} ${localization.egp}';
+                      }(),
                       style: context.textStyles.titleMedium.copyWith(
                         color: colors.primary,
                       ),

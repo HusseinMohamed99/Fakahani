@@ -82,8 +82,15 @@ class NotificationsItem extends StatelessWidget {
                     Gaps.h4,
                     Text(
                       notification.isStockBack
-                          ? '${notification.productNameFor(isArabic: isArabic)}'
-                                '${isArabic ? ' رجع متوفر، اطلبه دلوقتي' : ' is back in stock — order it now'}'
+                          ? () {
+                              final name = notification.productNameFor(
+                                isArabic: isArabic,
+                              );
+                              final suffix = isArabic
+                                  ? ' رجع متوفر، اطلبه دلوقتي'
+                                  : ' is back in stock — order it now';
+                              return '$name$suffix';
+                            }()
                           : '${localization.order_number} #$shortId · '
                                 '${notification.status!.label(context)}',
                       style: context.textStyles.bodyMedium.copyWith(

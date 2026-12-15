@@ -82,8 +82,10 @@ class _DailyDealsPageState extends State<DailyDealsPage> {
                         ? 'لا توجد عروض حقيقية النهاردة'
                         : 'No real deals today',
                     message: isArabic
-                        ? 'العروض تظهر هنا فقط عندما يضيف المتجر خصمًا حقيقيًا على منتج.'
-                        : 'Deals appear here only when the shop adds a real discount to a product.',
+                        ? 'العروض تظهر هنا فقط عندما يضيف المتجر خصمًا حقيقيًا '
+                              'على منتج.'
+                        : 'Deals appear here only when the shop adds a real '
+                              'discount to a product.',
                   ),
                 )
               else ...[

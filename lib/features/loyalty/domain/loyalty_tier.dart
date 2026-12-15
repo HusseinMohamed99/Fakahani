@@ -156,7 +156,8 @@ abstract final class ReferralRules {
       ? 'جرّب فاكهاني، فاكهة طازة لحد بابك والدفع كاش عند الاستلام. '
             'استخدم كودي $code وهتكسب ${ReferralRules.rewardPoints} نقطة ولاء.'
       : 'Try Fakahani — fresh fruit to your door, cash on delivery. '
-            'Use my code $code and earn ${ReferralRules.rewardPoints} loyalty points.';
+            'Use my code $code and earn ${ReferralRules.rewardPoints} loyalty '
+            'points.';
 }
 
 enum ReferralStatus {

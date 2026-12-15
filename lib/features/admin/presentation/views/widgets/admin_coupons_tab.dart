@@ -27,19 +27,26 @@ class AdminCouponsTab extends StatelessWidget {
                     final Coupon coupon = coupons[index];
                     final String discount = coupon.percentOff != null
                         ? '${adminNumText(coupon.percentOff)}%'
-                        : '${adminNumText(coupon.fixedOff)} ${localization.egp}';
+                        : '${adminNumText(coupon.fixedOff)} '
+                              '${localization.egp}';
                     return ListTile(
                       leading: Icon(
                         Icons.local_offer,
                         color: Theme.of(context).colorScheme.primary,
                       ),
                       title: Text(coupon.code),
-                      subtitle: Text(
-                        '$discount • ${localization.admin_min_subtotal}: '
-                        '${adminNumText(coupon.minSubtotal)}'
-                        '${coupon.active ? '' : ' • ${localization.coupon_inactive}'}'
-                        '${coupon.expiresAt != null ? ' • ${coupon.expiresAt!.toIso8601String().split('T').first}' : ''}',
-                      ),
+                      subtitle: Text(() {
+                        final inactive = coupon.active
+                            ? ''
+                            : ' • ${localization.coupon_inactive}';
+                        final exp = coupon.expiresAt;
+                        final expText = exp != null
+                            ? ' • ${exp.toIso8601String().split('T').first}'
+                            : '';
+                        return '$discount • ${localization.admin_min_subtotal}'
+                            ': ${adminNumText(coupon.minSubtotal)}'
+                            '$inactive$expText';
+                      }()),
                       trailing: PopupMenuButton<String>(
                         onSelected: (String action) =>
                             _onAction(context, coupon, action),

@@ -73,8 +73,10 @@ class _AdminSettingsHubTabState extends State<AdminSettingsHubTab> {
         FakahaniIconKind.location,
         isArabic ? 'مناطق ورسوم التوصيل' : 'Delivery zones & fees',
         isArabic
-            ? '${state.zones.length} منطقة · تغليف الهدايا ${adminNumText(state.giftWrappingFee)} جنيه'
-            : '${state.zones.length} zones · gift wrap ${adminNumText(state.giftWrappingFee)} EGP',
+            ? '${state.zones.length} منطقة · تغليف الهدايا '
+                  '${adminNumText(state.giftWrappingFee)} جنيه'
+            : '${state.zones.length} zones · gift wrap '
+                  '${adminNumText(state.giftWrappingFee)} EGP',
         9,
       ),
       (
@@ -113,8 +115,10 @@ class _AdminSettingsHubTabState extends State<AdminSettingsHubTab> {
         Gaps.h4,
         Text(
           isArabic
-              ? 'الدفع عند الاستلام فقط · توصيل ٦٠ جنيه ومجاني من ١٥٠٠ من غير كوبون'
-              : 'Cash on delivery only · 60 EGP delivery, free from 1500 without a coupon',
+              ? 'الدفع عند الاستلام فقط · توصيل ٦٠ جنيه ومجاني من ١٥٠٠ من غير '
+                    'كوبون'
+              : 'Cash on delivery only · 60 EGP delivery, free from 1500 '
+                    'without a coupon',
           style: context.textStyles.bodyMedium.copyWith(
             color: context.colors.onSurfaceVariant,
           ),
@@ -155,8 +159,11 @@ class _AdminSettingsHubTabState extends State<AdminSettingsHubTab> {
                           ),
                           Text(
                             isArabic
-                                ? 'صفر يعني مفيش حد أدنى. لو حددت قيمة في إعدادات التحكم عن بُعد هتكون هي اللي شغالة'
-                                : 'Zero means no minimum. A Remote Config value, when set, takes precedence',
+                                ? 'صفر يعني مفيش حد أدنى. لو حددت قيمة في '
+                                      'إعدادات التحكم عن بُعد '
+                                      'هتكون هي اللي شغالة'
+                                : 'Zero means no minimum. A Remote Config '
+                                      'value, when set, takes precedence',
                             style: context.textStyles.bodySmall,
                           ),
                         ],

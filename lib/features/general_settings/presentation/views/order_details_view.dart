@@ -99,11 +99,12 @@ class _OrderDetailsBody extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text(
-                '${localization.order_number} '
-                '#${order.orderId.length > 8 ? order.orderId.substring(0, 8) : order.orderId}',
-                style: context.textStyles.titleMedium,
-              ),
+              child: Text(() {
+                final shortId = order.orderId.length > 8
+                    ? order.orderId.substring(0, 8)
+                    : order.orderId;
+                return '${localization.order_number} #$shortId';
+              }(), style: context.textStyles.titleMedium),
             ),
             OrderStatusChip(status: order.orderStatus),
           ],
@@ -156,10 +157,17 @@ class _OrderDetailsBody extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              '${localization.quantity}: '
-                              '${product.quantity}'
-                              ' · ${ripenessLabel(context, product.ripeness)}'
-                              '${product.unit == null ? '' : ' · ${unitLabel(context, product.unit!)}'}',
+                              () {
+                                final unitText = product.unit == null
+                                    ? ''
+                                    : ' · ${unitLabel(context, product.unit!)}';
+                                final ripeness = ripenessLabel(
+                                  context,
+                                  product.ripeness,
+                                );
+                                return '${localization.quantity}: '
+                                    '${product.quantity} · $ripeness$unitText';
+                              }(),
                               style: context.textStyles.bodySmall.copyWith(
                                 color: colors.onSurfaceVariant,
                               ),
@@ -193,14 +201,14 @@ class _OrderDetailsBody extends StatelessWidget {
                   value: '-${_money(context, order.pointsRedeemed.toDouble())}',
                 ),
               _BreakdownRow(
-                label:
-                    order.deliveryZoneNameFor(
-                          isArabic: isArabicLocale(context),
-                        ) ==
-                        null
-                    ? localization.delivery_fee
-                    : '${localization.delivery_fee} '
-                          '(${order.deliveryZoneNameFor(isArabic: isArabicLocale(context))})',
+                label: () {
+                  final zone = order.deliveryZoneNameFor(
+                    isArabic: isArabicLocale(context),
+                  );
+                  return zone == null
+                      ? localization.delivery_fee
+                      : '${localization.delivery_fee} ($zone)';
+                }(),
                 value: _money(context, order.deliveryFee),
               ),
               if (order.giftWrapping || order.giftWrappingFee > 0)
@@ -293,11 +301,12 @@ class _OrderDetailsBody extends StatelessWidget {
                     ),
                     Gaps.w8,
                     Expanded(
-                      child: Text(
-                        '${isArabicLocale(context) ? 'منطقة التوصيل' : 'Delivery zone'}: '
-                        '${order.deliveryZoneNameFor(isArabic: isArabicLocale(context))}',
-                        style: context.textStyles.bodyLarge,
-                      ),
+                      child: Text(() {
+                        final isAr = isArabicLocale(context);
+                        final label = isAr ? 'منطقة التوصيل' : 'Delivery zone';
+                        final name = order.deliveryZoneNameFor(isArabic: isAr);
+                        return '$label: $name';
+                      }(), style: context.textStyles.bodyLarge),
                     ),
                   ],
                 ),
@@ -343,11 +352,13 @@ class _OrderDetailsBody extends StatelessWidget {
                   ],
                   if (order.giftWrapping) ...[
                     Gaps.h4,
-                    Text(
-                      '${isArabicLocale(context) ? 'تغليف الهدايا' : 'Gift wrapping'}: '
-                      '${_money(context, order.giftWrappingFee)}',
-                      style: context.textStyles.bodyMedium,
-                    ),
+                    Text(() {
+                      final label = isArabicLocale(context)
+                          ? 'تغليف الهدايا'
+                          : 'Gift wrapping';
+                      final fee = _money(context, order.giftWrappingFee);
+                      return '$label: $fee';
+                    }(), style: context.textStyles.bodyMedium),
                   ],
                 ],
                 if (order.pointsRedeemed > 0) ...[

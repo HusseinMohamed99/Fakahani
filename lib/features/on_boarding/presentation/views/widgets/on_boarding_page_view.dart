@@ -129,8 +129,11 @@ class _WelcomePage extends StatelessWidget {
                 const SizedBox(height: 10),
                 Text(
                   ar
-                      ? 'من أول مانجا في الموسم لآخر حبة توت، اختار فاكهتك وإحنا نوصّلها لبابك.'
-                      : 'From the first mangoes of the season to the last berry in the basket, pick your favourites for delivery.',
+                      ? 'من أول مانجا في الموسم لآخر حبة توت، اختار فاكهتك '
+                            'وإحنا نوصّلها لبابك.'
+                      : 'From the first mangoes of the season to the last '
+                            'berry in the basket, pick your favourites for '
+                            'delivery.',
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 16,
@@ -267,8 +270,10 @@ class _RipenessPage extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 ar
-                    ? 'مستعجل على أول قضمة؟ اختارها جاهزة للأكل أو سيبها تستوي عندك في البيت.'
-                    : 'Choose ready-to-eat fruit for today or let it ripen at home for later this week.',
+                    ? 'مستعجل على أول قضمة؟ اختارها جاهزة للأكل أو سيبها تستوي '
+                          'عندك في البيت.'
+                    : 'Choose ready-to-eat fruit for today or let it ripen at '
+                          'home for later this week.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: colors.onSurfaceVariant,
