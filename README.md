@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/cover.png" width="100%" alt="Fakahani — فاكهاني، فاكهة طازة لحد بابك، الدفع عند الاستلام" />
+<img src="docs/assets/cover.jpg" width="100%" alt="Fakahani — فاكهاني، فاكهة طازة لحد بابك، الدفع عند الاستلام" />
 
 # فاكهاني — Fakahani
 
