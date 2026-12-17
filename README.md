@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/icon/app_icon_1024.png" width="120" alt="Fakahani app icon" />
+<img src="docs/assets/cover.png" width="100%" alt="Fakahani — فاكهاني، فاكهة طازة لحد بابك، الدفع عند الاستلام" />
 
 # فاكهاني — Fakahani
 
