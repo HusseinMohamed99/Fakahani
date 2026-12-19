@@ -4,6 +4,7 @@ import 'package:fakahani/core/helpers/functions/get_user.dart';
 import 'package:fakahani/core/logic/products_cubit/products_cubit.dart';
 import 'package:fakahani/core/repos/orders_repo/orders_repo.dart';
 import 'package:fakahani/core/routing/routes.dart';
+import 'package:fakahani/core/share/product_share.dart';
 import 'package:fakahani/features/admin/presentation/logic/admin_cubit.dart';
 import 'package:fakahani/features/admin/presentation/views/admin_view.dart';
 import 'package:fakahani/features/auth/domain/entities/user_entity.dart';
@@ -28,6 +29,7 @@ import 'package:fakahani/features/home/domain/repos/cart_repo.dart';
 import 'package:fakahani/features/home/presentation/logic/cart_cubit/cart_cubit.dart';
 import 'package:fakahani/features/home/presentation/views/best_selling_view.dart';
 import 'package:fakahani/features/home/presentation/views/cart_view.dart';
+import 'package:fakahani/features/home/presentation/views/deep_link_product_view.dart';
 import 'package:fakahani/features/home/presentation/views/main_view.dart';
 import 'package:fakahani/features/home/presentation/views/products_details_view.dart';
 import 'package:fakahani/features/home/presentation/views/weekly_basket_view.dart';
@@ -49,6 +51,16 @@ class AppRouters {
     // This arguments to be passed
     // in any screen like this (arguments as ClassName)
     final arguments = settings.arguments;
+
+    // Shared product deep links: fakahani://product/<CODE> or
+    // .../product/<CODE> arrive as the route name.
+    final deepLinkCode = ProductLinks.productCodeFrom(settings.name);
+    if (deepLinkCode != null) {
+      return MaterialPageRoute(
+        builder: (_) => DeepLinkProductView(code: deepLinkCode),
+        settings: settings,
+      );
+    }
 
     switch (settings.name) {
       case Routes.onBoardingView:
