@@ -61,6 +61,7 @@ Real screenshots from the app on a Pixel 10 Pro emulator, in user-journey order.
 ## المميزات / Features
 
 - **بحث ذكي وصوتي** بالاسم أو التصنيف أو بصوتك، مع اقتراحات وسجل بحث — Smart & voice search with suggestions and history.
+- **مشاركة منتج** ببطاقة صورة بهوية فاكهاني ورابط عميق يفتح المنتج نفسه — Product sharing as an identity image card with a deep link that opens the product.
 - **قطفة النهاردة وعروض يومية** بعدّاد، ودرجة نضج تختارها بنفسك — Today's pick & daily deals with countdown and ripeness choice.
 - **اشتراك فاكهة أسبوعي** بميعاد ثابت وتذكير وإيقاف واستئناف — Weekly fruit subscription with reminders, pause and resume.
 - **ولاء بمستويات** فضي وذهبي، كوبونات شخصية، وإحالة صديق بمكافأة — Tiered loyalty (silver/gold), personal coupons, referral rewards.
@@ -77,7 +78,7 @@ Real screenshots from the app on a Pixel 10 Pro emulator, in user-journey order.
 - **Sentry** crash reporting — DSN via `--dart-define=SENTRY_DSN=...` only, never in code
 - `cached_network_image` + `shimmer`, transparent bundled fruit cutouts with network fallback
 - GitHub Actions CI (format, analyze, test) and Fastlane lanes
-- 317 automated tests; analyzer at zero issues
+- 322 automated tests; analyzer at zero issues
 
 ## التشغيل / Run
 
