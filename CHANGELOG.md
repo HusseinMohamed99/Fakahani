@@ -1,5 +1,9 @@
 # سجل التغييرات / Changelog
 
+## 2.2.3+11 — مشاركة المنتج / Product sharing
+- مشاركة أي منتج ببطاقة صورة بهوية فاكهاني ورابط عميق يفتح المنتج نفسه داخل التطبيق.
+- Share any product as an identity image card with a deep link that opens the product in the app.
+
 ## 2.2.2+10 — إصلاح بناء أندرويد / Android build fix
 - إصلاح فشل بناء أندرويد: كل الوحدات تُبنى بمستوى SDK 36 بدل مستوى قديم في بعض الإضافات.
 - Android build fix: every module compiles against SDK 36 instead of a plugin-hardcoded old level.

@@ -7,13 +7,13 @@
 ### فاكهة طازة لحد بابك، والدفع عند الاستلام
 ### Fresh fruit to your door in Egypt — cash on delivery
 
-[![Version](https://img.shields.io/badge/version-2.2.2-A21CAF)](https://github.com/HusseinMohamed99/Fakahani/releases/tag/v2.2.2)
+[![Version](https://img.shields.io/badge/version-2.2.3-A21CAF)](https://github.com/HusseinMohamed99/Fakahani/releases/tag/v2.2.3)
 [![Flutter](https://img.shields.io/badge/Flutter-Cubit-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore%20%7C%20FCM-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com)
 [![Platform](https://img.shields.io/badge/Android%20%7C%20iOS-light--only-4A044E)](#)
 
 **[🌐 صفحة التطبيق / Landing](https://husseinmohamed99.github.io/Fakahani/)** ·
-**[⬇️ تحميل أندرويد 2.2.2 / Download Android](https://github.com/HusseinMohamed99/Fakahani/releases/tag/v2.2.2)** ·
+**[⬇️ تحميل أندرويد 2.2.3 / Download Android](https://github.com/HusseinMohamed99/Fakahani/releases/tag/v2.2.3)** ·
 **[🔒 سياسة الخصوصية / Privacy](https://husseinmohamed99.github.io/privacy/fakahani/)**
 
 > Huawei AppGallery: قيد المراجعة حاليًا — التنزيل الرسمي المتاح الآن هو ملف أندرويد الموقّع من صفحة الإصدارات.
@@ -31,10 +31,10 @@ Fakahani is a fresh-fruit e-commerce app for Egypt, Arabic/English (full RTL), w
 
 | | |
 |---|---|
-| الإصدار / Version | **2.2.2+10** |
+| الإصدار / Version | **2.2.3+11** |
 | الحزمة / Package | `com.hsmsoftware.fakahani` |
 | الحد الأدنى لأندرويد / Minimum Android | 7.0 (API 24) |
-| حجم ملف أندرويد / Android size | 75.5 MB |
+| حجم ملف أندرويد / Android size | 75.6 MB |
 | رسوم التوصيل / Delivery fee | 60 EGP — مجاني من 1,500 EGP ما لم يُستخدم كوبون / free at 1,500+ EGP unless a coupon is used |
 | الدفع / Payment | عند الاستلام فقط / Cash on delivery only |
 | الإعلانات / Ads | لا إعلانات ولا مشتريات داخلية / No ads, no in-app purchases |
